@@ -401,10 +401,6 @@ p + p {
     filter 0.6s,
     transform 0.9s var(--ease);
 }
-.gallery:focus-within > img {
-  filter: grayscale(0);
-  transform: scale(1.015);
-}
 @media (hover: hover) and (pointer: fine) {
   .gallery:hover > img {
     filter: grayscale(0);
