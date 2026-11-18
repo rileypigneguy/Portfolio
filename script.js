@@ -213,8 +213,15 @@ form.addEventListener("submit", async (event) => {
   const message = fields.message.value.trim(),
     email = fields.email.value.trim(),
     name = fields.name.value.trim();
+  fields.name.removeAttribute("aria-invalid");
   fields.email.removeAttribute("aria-invalid");
   fields.message.removeAttribute("aria-invalid");
+  if (!name) {
+    fields.name.setAttribute("aria-invalid", "true");
+    say("Add your name first.", "error");
+    fields.name.focus();
+    return;
+  }
   if (!message) {
     fields.message.setAttribute("aria-invalid", "true");
     say("Write a message first.", "error");

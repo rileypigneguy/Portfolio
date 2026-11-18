@@ -59,6 +59,9 @@ export default {
     const email = clean(payload.email, 320);
     const message = clean(payload.message, 5000, true);
 
+    if (!name) {
+      return json({ ok: false, error: "Please enter your name." }, 400, cors);
+    }
     if (!message) {
       return json({ ok: false, error: "Please write a message first." }, 400, cors);
     }

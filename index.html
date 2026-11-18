@@ -1112,15 +1112,15 @@
             <form class="contact-form" data-endpoint="/api/contact" novalidate>
               <p class="form-caption">A NOTE, STRAIGHT TO MY INBOX.</p>
               <div class="form-field">
-                <label for="contact-name"
-                  >Your name <span>(optional)</span></label
-                ><input
+                <label for="contact-name">Your name</label><input
                   id="contact-name"
                   name="name"
                   type="text"
                   maxlength="100"
                   autocomplete="name"
                   placeholder="Your name"
+                  required
+                  aria-describedby="form-status"
                 />
               </div>
               <div class="form-field">
