@@ -1282,3 +1282,19 @@ body.dialog-open {
     transform: none !important;
   }
 }
+
+/* A lone last featured card spans both columns, with its screenshots beside the text */
+@media (min-width: 651px) {
+  .featured-grid > .project:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .featured-grid > .project:last-child:nth-child(odd) > .window-bar {
+    grid-column: 1 / -1;
+  }
+  .featured-grid > .project:last-child:nth-child(odd) > .gallery {
+    border-bottom: 0;
+    border-right: 1px solid var(--ink);
+  }
+}
