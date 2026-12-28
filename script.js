@@ -171,7 +171,7 @@ addEventListener("scroll", hideLabel, { passive: true });
 for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
   labelled(shot, "Open the demo");
 
-// The screens in the pictures work. As soon as the mouse moves onto one, the picture turns and moves
+// The screens in the pictures work. As soon as the mouse moves onto a picture, it turns and moves
 // in until the site is face-on and fills it, and leaving the picture puts everything back. The demos
 // are the real pages. The two clients' sites are long pictures: The Sound Sculptor doesn't allow being
 // shown inside another site, and Danielle's has a contact form that would really send.
@@ -402,13 +402,21 @@ const hold = (on) => {
   dispatchEvent(new Event("zooming"));
 };
 let scrolled = 0;
-addEventListener("scroll", () => (scrolled = performance.now()), { passive: true });
-// Where the mouse last was, to tell a real move from the page sliding along under a still mouse.
-let mouse = "";
+// Where the mouse is, and where it was when the page last scrolled. A picture only wakes for a real
+// move, not for the page sliding along under the mouse or a hand trembling on the wheel.
+let mouse = [0, 0];
+let parked = mouse;
+addEventListener(
+  "scroll",
+  () => {
+    scrolled = performance.now();
+    parked = mouse;
+  },
+  { passive: true },
+);
 const moved = (event) => {
-  const before = mouse;
-  mouse = `${event.screenX},${event.screenY}`;
-  return mouse !== before;
+  mouse = [event.screenX, event.screenY];
+  return Math.hypot(mouse[0] - parked[0], mouse[1] - parked[1]) > 12;
 };
 const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
@@ -536,7 +544,7 @@ if (matchMedia("(min-width: 901px)").matches) {
         spot.turned = () => at(zoom.effect.getComputedTiming().progress ?? 1);
         zoom.onfinish = done;
       });
-      const wake = () => {
+      spot.wake = () => {
         if (screen.classList.contains("live")) return;
         fill();
         sleep(screen);
@@ -544,35 +552,45 @@ if (matchMedia("(min-width: 901px)").matches) {
         hideLabel();
         aims.get(screen)(true);
       };
-      screen.addEventListener("click", wake);
-      // The mouse wakes it by moving, not by the page scrolling along underneath. If the page has
-      // only just stopped, wait that moment out. The cover stays on while the picture moves in
-      // ("waking"), so someone who was only passing can scroll on, which sends it back to sleep.
-      let soon = 0;
-      const over = (event) => {
-        if (event.pointerType !== "mouse" || !moved(event)) return;
-        if (event.buttons || calm.matches || screen.classList.contains("live")) return;
-        clearTimeout(soon);
-        const wait = 200 - (performance.now() - scrolled);
-        if (wait <= 0) wake();
-        else soon = setTimeout(wake, wait);
-      };
-      screen.addEventListener("pointerenter", over);
-      screen.addEventListener("pointermove", over);
-      screen.addEventListener("pointerleave", () => clearTimeout(soon));
-      screen.addEventListener(
-        "wheel",
-        () => {
-          clearTimeout(soon);
-          if (screen.classList.contains("waking")) sleep();
-        },
-        { passive: true },
-      );
-      // Moving onto a screen wakes it, so it only needs a label when it waits for a click.
+      screen.addEventListener("click", spot.wake);
+      // Moving onto a picture wakes its screen, so a screen only needs a label when it waits for a click.
       if (calm.matches) labelled(screen, details.demo ? "Try it here" : "Scroll it here");
       layer.append(screen, face);
       return spot;
     });
+    // The mouse wakes the screen from anywhere on the picture, by moving, not by the page scrolling
+    // along underneath. If the page has only just stopped, wait that moment out. The cover stays on
+    // while the picture moves in ("waking"), so someone who was only passing can scroll on, which
+    // sends it back to sleep.
+    let soon = 0;
+    const over = (event) => {
+      if (event.pointerType !== "mouse" || !moved(event) || event.buttons || calm.matches) return;
+      // The screen under the mouse, or else the nearest one, unless one is awake already.
+      let spot = placed.find(({ screen }) => screen.contains(event.target));
+      if (!spot) {
+        if (view.querySelector(".live")) return;
+        const off = ({ screen }) => {
+          const box = screen.getBoundingClientRect();
+          return Math.abs(event.clientX - box.left - box.width / 2);
+        };
+        spot = placed.reduce((best, next) => (off(next) < off(best) ? next : best));
+      }
+      clearTimeout(soon);
+      const wait = 200 - (performance.now() - scrolled);
+      if (wait <= 0) spot.wake();
+      else soon = setTimeout(spot.wake, wait);
+    };
+    view.addEventListener("pointerover", over);
+    view.addEventListener("pointermove", over);
+    view.addEventListener("pointerleave", () => clearTimeout(soon));
+    view.addEventListener(
+      "wheel",
+      () => {
+        clearTimeout(soon);
+        if (view.querySelector(".waking")) sleep();
+      },
+      { passive: true },
+    );
     // The picture is cropped to fit its box, so work out where the corners have ended up.
     const place = () => {
       const [boxW, boxH] = [picture.clientWidth, picture.clientHeight];
