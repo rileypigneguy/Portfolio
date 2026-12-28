@@ -208,7 +208,8 @@ const screens = {
       size: [1400, 848],
       bar: 44,
       top: "bar-danielle-2800-edc29a2f88.webp",
-      face: "face-danielle0-3000-fb0751513f.webp",
+      face: "face-danielle0-3000-2150b84fb0.webp",
+      radius: 34,
       corners: [[18.8, 21.92], [59.02, 19.55], [64.31, 66.93], [24.16, 77.3]],
       header: "long-danielle-head-2800-f47a142f97.webp",
       pictures: [
@@ -507,7 +508,7 @@ const setUpScreens = () => {
         // that, so there it is as wide as the tile and runs off the bottom.
         const wide = across / (w * 1.12);
         const tile = h > w * 2 && down > across;
-        const whole = Math.min(wide, down / (h * (details.radius ? 1.09 : 1.15)));
+        const whole = Math.min(wide, down / (h * (h > w ? 1.09 : 1.15)));
         // In a very wide, low picture, come close enough for the room to reach both sides.
         const scale = Math.max(tile ? wide : whole, across / (h * 2.8));
         const edge = (across - w * scale) / 2;
