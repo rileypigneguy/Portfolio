@@ -10,7 +10,7 @@ const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
-// The homepage shows one demo picture at a time, for whichever demo is pointed at or focused.
+// The homepage shows one demo picture at a time, for whichever demo is reached, pointed at or focused.
 const demos = document.querySelector("[data-demos]");
 if (demos) {
   const items = [...demos.querySelectorAll(".demo")];
@@ -23,6 +23,20 @@ if (demos) {
   });
   show(items[0]);
   demos.classList.add("picker");
+  // While the section holds still, scrolling moves on to the next demo.
+  const section = demos.closest("section");
+  let step = 0;
+  addEventListener(
+    "scroll",
+    () => {
+      const spare = section.offsetHeight - section.firstElementChild.offsetHeight;
+      if (getComputedStyle(section.firstElementChild).position !== "sticky") return;
+      const done = (header.offsetHeight - section.getBoundingClientRect().top) / spare;
+      const next = Math.min(Math.max(Math.floor(done * items.length), 0), items.length - 1);
+      if (next !== step) show(items[(step = next)]);
+    },
+    { passive: true },
+  );
   // The hidden pictures never count as on screen, so ask for them when the list is close.
   new IntersectionObserver(
     ([entry], observer) => {
@@ -39,7 +53,9 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 // Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
 // with scrolling, and rise around the pointer. With reduced motion they are drawn once.
 // `fill` says how much of its lane each stripe covers, from the far edge (0) to the near one (1).
-const swell = (host, fill, climbs = 0) => {
+// The canvas can reach above and below its host; there the swell climbs and falls on the right,
+// so it runs into its neighbours in a curve instead of being cut off straight.
+const swell = (host, fill) => {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
@@ -51,6 +67,7 @@ const swell = (host, fill, climbs = 0) => {
     height = 0,
     lanes = 0,
     climb = 0,
+    bleed = 0,
     paint,
     visible = false,
     frame = 0;
@@ -59,6 +76,7 @@ const swell = (host, fill, climbs = 0) => {
     const t = now / 1000 + scrollY / 500;
     const size = Math.min(36, 20 + width / 70);
     const narrow = Math.max(1, 700 / width);
+    const floor = bleed ? height - bleed - 90 : height;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = paint;
     // Where the edge of a lane sits at x. Neighbouring lanes are slightly out of step, which
@@ -67,7 +85,8 @@ const swell = (host, fill, climbs = 0) => {
       const near = lane / lanes;
       const across = Math.min(Math.max((x / width - 0.52) / 0.48, 0), 1);
       const far = size * 1.5 + climb * (1 - across * across * (3 - 2 * across));
-      const flat = far + (height - far) * near ** 1.45;
+      const close = floor + bleed * across * across * (3 - 2 * across);
+      const flat = far + (close - far) * near ** 1.45;
       let y =
         flat +
         (0.35 + near * 0.65) *
@@ -80,7 +99,7 @@ const swell = (host, fill, climbs = 0) => {
       }
       return y;
     };
-    for (let lane = 0; lane < lanes + 4; lane++) {
+    for (let lane = 0; lane < lanes + (bleed ? 0 : 4); lane++) {
       const thick = fill(Math.min(lane / lanes, 1));
       ctx.beginPath();
       for (let x = 0; x <= width + 10; x += 10) ctx.lineTo(x, edge(lane, x));
@@ -108,8 +127,9 @@ const swell = (host, fill, climbs = 0) => {
     const scale = Math.min(devicePixelRatio, 2);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    climb = Math.max(height - host.clientHeight, 0) * climbs;
-    lanes = Math.round((height - climb) / 21);
+    climb = -canvas.offsetTop;
+    bleed = Math.max(height - climb - host.clientHeight - 60, 0);
+    lanes = Math.round((height - climb - bleed) / 21);
     canvas.width = width * scale;
     canvas.height = height * scale;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -134,8 +154,28 @@ const swell = (host, fill, climbs = 0) => {
     pointer.until = performance.now() + 900;
   });
 };
-swell(document.querySelector("[data-swell]"), (near) => 0.1 + near * 0.55, 1);
+swell(document.querySelector("[data-swell]"), (near) =>
+  near < 0.7 ? 0.1 + near * 0.7 : 0.59 - ((near - 0.7) / 0.3) * 0.5,
+);
 swell(document.querySelector(".contact"), (near) => 0.06 + near ** 1.3 * 1.1);
+
+// With a mouse, a label follows the pointer over pictures that open a demo.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const label = document.createElement("div");
+  label.className = "pointer";
+  label.textContent = "Open the demo";
+  label.setAttribute("aria-hidden", "true");
+  document.body.append(label);
+  const hide = () => label.classList.remove("on");
+  for (const shot of document.querySelectorAll('.demo-shot, .shot[href^="/demos/"]')) {
+    shot.addEventListener("pointermove", (event) => {
+      label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+      label.classList.add("on");
+    });
+    shot.addEventListener("pointerleave", hide);
+  }
+  addEventListener("scroll", hide, { passive: true });
+}
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {

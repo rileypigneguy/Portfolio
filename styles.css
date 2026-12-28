@@ -255,13 +255,27 @@ button {
   height: 100%;
   pointer-events: none;
 }
+.swell {
+  --climb: 0px;
+  --bleed: clamp(50px, 7vw, 110px);
+}
+.swell canvas {
+  top: calc(-1 * var(--climb));
+  height: calc(100% + var(--climb) + var(--bleed) + 60px);
+}
+/* The swell runs on into the next section, behind its words. */
+main .wrap {
+  position: relative;
+  z-index: 1;
+}
 .swell .wrap {
   position: relative;
   max-width: 1060px;
   padding-block: 0 clamp(60px, 9vw, 130px);
 }
 
-/* Home. On a wide screen the swell climbs up beside the words; --climb is how far. */
+/* Home. On a wide screen the swell climbs up beside the words, and falls further into the
+   section below, on the side away from its heading. */
 .hero {
   position: relative;
   z-index: 1;
@@ -272,10 +286,7 @@ button {
 @media (min-width: 901px) {
   .hero + main .swell {
     --climb: 72svh;
-  }
-  .hero + main .swell canvas {
-    top: calc(-1 * var(--climb));
-    height: calc(100% + var(--climb));
+    --bleed: 190px;
   }
 }
 .hero h1 {
@@ -408,8 +419,6 @@ button {
   }
   .picker .demo-shot {
     grid-row: 1 / span 3;
-    position: sticky;
-    top: calc(var(--bar) + 40px);
     align-self: start;
     visibility: hidden;
     opacity: 0;
@@ -424,7 +433,76 @@ button {
   }
 }
 
-/* A short word about me */
+/* Where it all fits, the section holds still with its heading at the top, and scrolling steps
+   through the three demos. Shorter windows scroll past it as usual. */
+@media (min-width: 1100px) and (min-height: 640px), (min-width: 901px) and (min-height: 860px) {
+  .demos:has(.picker) {
+    height: calc(100svh - var(--bar) + 120svh);
+    padding-block: 0;
+  }
+  .demos:has(.picker) > .wrap {
+    position: sticky;
+    top: var(--bar);
+    height: calc(100svh - var(--bar));
+    padding-top: clamp(16px, 3.6svh, 64px);
+  }
+  .demos h2 {
+    font-size: clamp(46px, min(6vw, 10svh), 92px);
+  }
+  .demos .section-top p {
+    max-width: 62ch;
+  }
+  .demo-list.picker {
+    margin-top: clamp(16px, 3.5svh, 48px);
+  }
+  .picker .demo-copy {
+    padding: clamp(10px, 1.8svh, 22px) 0 clamp(8px, 1.8svh, 28px);
+    line-height: 1.5;
+  }
+  .picker .demo h3 {
+    font-size: clamp(30px, min(4vw, 5.6svh), 60px);
+  }
+  .picker .demo .kind {
+    margin: 4px 0;
+  }
+  .picker .links {
+    margin-top: 2px;
+  }
+  .picker .demo img {
+    max-height: calc(100svh - var(--bar) - 25svh);
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+@media (min-width: 1100px) and (min-height: 640px) and (max-height: 829px) {
+  .picker .demo h3 {
+    margin-bottom: 5px;
+  }
+  .picker .demo .kind {
+    display: none;
+  }
+}
+
+/* With a mouse, script.js moves this label along with it over pictures that open a demo. */
+.pointer {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  padding: 11px 22px;
+  border-radius: 99px;
+  background: var(--ember);
+  color: #fff;
+  font-weight: 550;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.pointer.on {
+  opacity: 1;
+}
+
+/* A bit about me */
 .hello-grid,
 .story > .wrap:first-child,
 .built .wrap,
@@ -439,6 +517,12 @@ button {
   font-size: clamp(32px, 3.6vw, 54px);
   letter-spacing: -0.02em;
   line-height: 1.08;
+}
+.hello .year:first-child {
+  margin-top: clamp(50px, 6vw, 90px);
+}
+.hello .actions {
+  margin-top: clamp(36px, 4vw, 60px);
 }
 .hello-grid p:not(.big) {
   max-width: 58ch;
@@ -464,7 +548,6 @@ button {
 .note {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 4px 30px;
   padding-top: 24px;
 }
@@ -816,7 +899,7 @@ h2 + .year {
 }
 
 @media (max-width: 900px) {
-  .site-header nav a:not(.button, [href="/about/"]) {
+  .site-header nav a:not(.button, [href$="about/"], [href="#about"]) {
     display: none;
   }
   .site-header nav {
