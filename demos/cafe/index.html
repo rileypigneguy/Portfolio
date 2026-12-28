@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#bfe4f3" />
+    <title>Early Tern | Demo cafe website by Riley Pigneguy</title>
+    <meta
+      name="description"
+      content="A demo cafe website with a filterable menu and live opening hours. Early Tern is a made-up business."
+    />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <style>
+      @font-face {
+        font-family: "Caprasimo";
+        src: url("/Assets/fonts/caprasimo.woff2") format("woff2");
+        font-display: swap;
+      }
+      :root {
+        --sky: #bfe4f3;
+        --sea: #1b6f8f;
+        --deep: #12303d;
+        --bill: #dc3a22;
+        --sun: #ffd45c;
+      }
+      body {
+        color: var(--deep);
+        background: #fff;
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Caprasimo", Georgia, serif;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: clamp(40px, 6vw, 76px);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 10px 26px;
+        border-radius: 99px;
+        background: var(--bill);
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .button:hover {
+        background: #b82a15;
+      }
+      .button.plain {
+        background: #fff;
+        color: var(--deep);
+      }
+      .button.plain:hover {
+        background: var(--deep);
+        color: #fff;
+      }
+
+      .hero {
+        position: relative;
+        background: var(--sky);
+        overflow: hidden;
+      }
+      .hero header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 22px;
+        position: relative;
+        z-index: 2;
+      }
+      .logo {
+        font-size: 27px;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-weight: 600;
+      }
+      nav a {
+        text-decoration: none;
+        padding: 10px 0;
+      }
+      nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      .hero-body {
+        position: relative;
+        z-index: 2;
+        padding-block: clamp(30px, 5vw, 64px) clamp(170px, 17vw, 240px);
+      }
+      .hero h1 {
+        font-size: clamp(60px, 10vw, 146px);
+        line-height: 0.88;
+        max-width: 7ch;
+      }
+      .hero-body > p:not(.open) {
+        max-width: 34ch;
+        margin: 24px 0 28px;
+        font-size: 20px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .open {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+        padding: 8px 16px;
+        border-radius: 99px;
+        background: #fff;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .open::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bill);
+      }
+      .open.is-open::before {
+        background: #1e9e5a;
+      }
+      .scene {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 50%;
+        height: 92%;
+        overflow: visible;
+      }
+      .tern {
+        transform-box: fill-box;
+        transform-origin: 40% 100%;
+        animation: bob 3.6s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: rotate(-3deg);
+        }
+      }
+
+      .menu {
+        padding-block: clamp(64px, 9vw, 120px);
+      }
+      .menu-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 36px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .filters button {
+        min-height: 46px;
+        padding: 8px 18px;
+        border: 2px solid var(--deep);
+        border-radius: 99px;
+        background: none;
+        font-weight: 600;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--deep);
+        color: #fff;
+      }
+      .menu-cols {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 56px clamp(40px, 7vw, 100px);
+      }
+      .menu h3 {
+        font-size: 32px;
+        color: var(--bill);
+        padding-bottom: 12px;
+      }
+      .menu li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 20px;
+        padding: 14px 0;
+        border-top: 1.5px solid #cfdde3;
+        transition: opacity 0.2s;
+      }
+      .menu li.off {
+        opacity: 0.22;
+      }
+      .menu li b {
+        font-size: 19px;
+      }
+      .menu li b small {
+        margin-left: 6px;
+        font-size: 14px;
+        color: var(--sea);
+      }
+      .menu li p {
+        grid-column: 1;
+        color: #3f5964;
+      }
+      .menu li span {
+        grid-column: 2;
+        grid-row: 1;
+        font-weight: 700;
+      }
+      .stack {
+        display: grid;
+        gap: 48px;
+        align-content: start;
+      }
+      .key {
+        margin-top: 32px;
+        color: #3f5964;
+        font-size: 15px;
+      }
+
+      .visit {
+        background: var(--sea);
+        color: #fff;
+        padding-block: clamp(64px, 9vw, 120px);
+      }
+      .visit .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px clamp(40px, 7vw, 100px);
+      }
+      .visit h2 {
+        margin-bottom: 26px;
+      }
+      .hours div {
+        display: flex;
+        justify-content: space-between;
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-size: 19px;
+      }
+      .hours .today {
+        background: var(--sun);
+        color: var(--deep);
+        font-weight: 700;
+      }
+      .find p {
+        font-size: 20px;
+        max-width: 34ch;
+        margin-bottom: 18px;
+      }
+      .find .actions {
+        margin-top: 28px;
+      }
+      footer {
+        background: var(--deep);
+        color: #fff;
+        padding-block: 30px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 30px;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      @media (max-width: 800px) {
+        nav a:not(.button) {
+          display: none;
+        }
+        nav .button {
+          min-height: 46px;
+        }
+        .open {
+          font-size: 15px;
+        }
+        .menu-cols,
+        .visit .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-body {
+          padding-bottom: 400px;
+        }
+        .scene {
+          width: 100%;
+          height: 380px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/#demos">← Riley’s portfolio</a>
+      <p>This is a demo. Early Tern isn’t a real cafe.</p>
+      <a href="/?demo=cafe#contact">Want one like this?</a>
+    </aside>
+
+    <div class="hero" id="top">
+      <svg
+        class="scene"
+        viewBox="730 130 680 670"
+        preserveAspectRatio="xMidYMax meet"
+        aria-hidden="true"
+      >
+        <circle cx="1030" cy="560" r="330" fill="#ffd45c" />
+        <path d="M-3000 640h8000v160h-8000z" fill="#1b6f8f" />
+        <path
+          d="M790 672h480M850 700h360M910 728h240"
+          stroke="#ffd45c"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          d="M60 690h150M330 730h110M620 700h80M1310 705h90"
+          stroke="#5fa5bd"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+        <!-- cup -->
+        <path d="M922 480h216l-22 300q-2 20-22 20H966q-20 0-22-20z" fill="#fff" />
+        <path d="M1064 480h74l-22 300q-2 20-22 20h-50z" fill="#dfeaf0" />
+        <path d="M929 566h202l-10 128H939z" fill="#dc3a22" />
+        <path d="M1061 566h70l-10 128h-68z" fill="#b82a15" />
+        <path d="M906 448h248q8 0 8 9v18q0 9-8 9H906q-8 0-8-9v-18q0-9 8-9z" fill="#12303d" />
+        <path d="M926 420h208l10 30H916z" fill="#1f4555" />
+        <!-- tern -->
+        <g class="tern">
+          <path d="M1012 372v50M1046 372v50" stroke="#dc3a22" stroke-width="9" stroke-linecap="round" />
+          <path d="M996 422h22M1030 422h22" stroke="#dc3a22" stroke-width="8" stroke-linecap="round" />
+          <path d="M1120 318l190 44-150 2 112 42-176-28z" fill="#fff" />
+          <path
+            d="M880 236c4-50 42-80 88-74 44 6 60 42 74 72 20 42 74 56 130 92 10 8 4 14-6 18-60 26-150 46-212 12-46-26-70-74-74-120z"
+            fill="#fff"
+          />
+          <path
+            d="M1010 262c50-14 110 16 170 62l122 46c-92 4-196 6-252-24-36-20-56-58-40-84z"
+            fill="#a9bcc6"
+          />
+          <path d="M1050 346c56 30 160 28 252 24l-70-26c-60 14-130 18-182 2z" fill="#7d94a0" />
+          <path
+            d="M876 214c6-40 44-64 88-58 38 6 56 32 68 58-26-14-46-16-74-12-30 6-52 14-82 12z"
+            fill="#12303d"
+          />
+          <path d="M880 208l-104 34 104 4q10-20 0-38z" fill="#dc3a22" />
+          <path d="M776 242l104 4q4-8 4-18z" fill="#b82a15" />
+          <circle cx="922" cy="196" r="6" fill="#fff" />
+        </g>
+      </svg>
+      <div class="wrap">
+        <header>
+          <a class="logo" href="#top">Early Tern</a>
+          <nav aria-label="Main">
+            <a href="#menu">Menu</a>
+            <a href="#hours">Hours</a>
+            <a href="#find">Find us</a>
+            <a class="button plain" href="tel:+61855500142">Call us</a>
+          </nav>
+        </header>
+        <main class="hero-body">
+          <p class="open" data-open>Open Tuesday to Sunday</p>
+          <h1>Up with the birds.</h1>
+          <p>
+            Breakfast, good coffee and things still warm from the oven, a short
+            walk from the water in Fremantle.
+          </p>
+          <div class="actions">
+            <a class="button" href="#menu">See the menu</a>
+            <a class="button plain" href="#find">Find us</a>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="menu-top">
+          <h2 id="menu-title">The menu</h2>
+          <div class="filters" role="group" aria-label="Show me food that is" data-filters hidden>
+            <button type="button" aria-pressed="true" data-diet="">Everything</button>
+            <button type="button" aria-pressed="false" data-diet="v">Vegetarian</button>
+            <button type="button" aria-pressed="false" data-diet="vg">Vegan</button>
+            <button type="button" aria-pressed="false" data-diet="gf">Gluten free</button>
+          </div>
+        </div>
+        <div class="menu-cols">
+          <div>
+            <h3>All-day breakfast</h3>
+            <ul>
+              <li data-diet="v"><b>Eggs your way <small>V</small></b><span>$15</span><p>Two free-range eggs, sourdough, tomato relish</p></li>
+              <li data-diet="v vg"><b>Smashed avo <small>V VG</small></b><span>$21</span><p>Lemon, dukkah, pickled onion, seeded toast</p></li>
+              <li data-diet=""><b>Bacon and egg roll</b><span>$14</span><p>Smoky bacon, fried egg, barbecue sauce, milk bun</p></li>
+              <li data-diet="v gf"><b>Corn fritters <small>V GF</small></b><span>$23</span><p>Poached egg, whipped feta, green herbs</p></li>
+              <li data-diet="gf"><b>The big tern <small>GF</small></b><span>$28</span><p>Eggs, bacon, mushrooms, hash browns, greens</p></li>
+              <li data-diet="v vg gf"><b>Coconut chia bowl <small>V VG GF</small></b><span>$17</span><p>Mango, passionfruit, toasted coconut</p></li>
+            </ul>
+          </div>
+          <div class="stack">
+            <div>
+              <h3>Coffee and cold things</h3>
+              <ul>
+                <li data-diet="v vg gf"><b>Black</b><span>$4.80</span></li>
+                <li data-diet="v gf"><b>White</b><span>$5.50</span></li>
+                <li data-diet="v vg gf"><b>Cold brew</b><span>$6.50</span></li>
+                <li data-diet="v gf"><b>Iced chocolate</b><span>$8</span></li>
+                <li data-diet="v vg gf"><b>Orange juice, squeezed here</b><span>$9</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>From the oven</h3>
+              <ul>
+                <li data-diet="v"><b>Butter croissant <small>V</small></b><span>$6.50</span></li>
+                <li data-diet="v vg"><b>Banana bread <small>V VG</small></b><span>$7.50</span></li>
+                <li data-diet="v gf"><b>Orange almond cake <small>V GF</small></b><span>$8.50</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="key">
+          V vegetarian, VG vegan, GF gluten free. Oat, soy and almond milk 80c.
+          <span class="sr" role="status" data-count></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="visit">
+      <div class="wrap">
+        <div id="hours">
+          <h2>Hours</h2>
+          <dl class="hours" data-hours>
+            <div><dt>Monday</dt><dd>Closed</dd></div>
+            <div><dt>Tuesday</dt><dd>6:30 am to 2:30 pm</dd></div>
+            <div><dt>Wednesday</dt><dd>6:30 am to 2:30 pm</dd></div>
+            <div><dt>Thursday</dt><dd>6:30 am to 2:30 pm</dd></div>
+            <div><dt>Friday</dt><dd>6:30 am to 2:30 pm</dd></div>
+            <div><dt>Saturday</dt><dd>7 am to 3 pm</dd></div>
+            <div><dt>Sunday</dt><dd>7 am to 3 pm</dd></div>
+          </dl>
+        </div>
+        <div class="find" id="find">
+          <h2>Find us</h2>
+          <p>12 Sample Street, Fremantle. Look for the red door.</p>
+          <p>Free two-hour parking out the back. Dogs welcome on the deck.</p>
+          <p>Coming with eight or more? Give us a ring and we’ll push some tables together.</p>
+          <div class="actions">
+            <a class="button plain" href="tel:+61855500142">(08) 5550 0142</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span class="logo">Early Tern</span>
+        <span>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>.</span>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+      // Opening hours in minutes after midnight, Sunday first. null means closed.
+      const HOURS = [[420, 900], null, [390, 870], [390, 870], [390, 870], [390, 870], [420, 900]];
+      const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const clock = (m) =>
+        `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ":" + String(m % 60).padStart(2, "0") : ""} ${m < 720 ? "am" : "pm"}`;
+
+      function updateOpen() {
+        const parts = Object.fromEntries(
+          new Intl.DateTimeFormat("en-AU", {
+            timeZone: "Australia/Perth",
+            weekday: "long",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          })
+            .formatToParts(new Date())
+            .map((part) => [part.type, part.value]),
+        );
+        const day = DAYS.indexOf(parts.weekday);
+        const now = Number(parts.hour) * 60 + Number(parts.minute);
+        const today = HOURS[day];
+        const isOpen = Boolean(today && now >= today[0] && now < today[1]);
+        let text;
+        if (isOpen) text = `Open now until ${clock(today[1])}`;
+        else if (today && now < today[0]) text = `Opens at ${clock(today[0])} today`;
+        else {
+          let ahead = 1;
+          while (!HOURS[(day + ahead) % 7]) ahead++;
+          const next = (day + ahead) % 7;
+          text = `Closed. Opens ${ahead === 1 ? "tomorrow" : DAYS[next]} at ${clock(HOURS[next][0])}`;
+        }
+        const pill = document.querySelector("[data-open]");
+        pill.textContent = text;
+        pill.classList.toggle("is-open", isOpen);
+        document.querySelectorAll("[data-hours] div").forEach((row) => {
+          row.classList.toggle("today", row.firstElementChild.textContent === DAYS[day]);
+        });
+      }
+      updateOpen();
+      setInterval(updateOpen, 60000);
+
+      const filters = document.querySelector("[data-filters]");
+      const items = [...document.querySelectorAll(".menu li")];
+      filters.hidden = false;
+      filters.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const diet = button.dataset.diet;
+        filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        let shown = 0;
+        items.forEach((item) => {
+          const match = !diet || item.dataset.diet.split(" ").includes(diet);
+          item.classList.toggle("off", !match);
+          item.setAttribute("aria-hidden", String(!match));
+          if (match) shown++;
+        });
+        document.querySelector("[data-count]").textContent = `${shown} items match.`;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<svg viewBox="220 106 860 440" xmlns="http://www.w3.org/2000/svg">
+<path d="M420 250h600v280H420z" fill="#e8785a"></path>
+<path d="M420 250l170-120 170 120z" fill="#e8785a"></path>
+<path d="M420 282h600M420 314h600M420 346h600M420 378h600M420 410h600M420 442h600M420 474h600M420 506h600M465 218h250M510 186h160M555 154h70" stroke="#000" stroke-opacity=".13" stroke-width="3"></path>
+<path d="M760 250h260v34H760z" fill="#000" opacity=".16"></path>
+<path d="M392 262l198-146 198 146-16 20-182-134-182 134z" fill="#f7f7f2"></path>
+<path d="M700 172h270l84 88H788l-90-66z" fill="#7b8b8f"></path>
+<path d="M770 176l56 82M840 176l50 82M910 176l50 82" stroke="#65757a" stroke-width="5"></path>
+<path d="M930 120h44v70h-44z" fill="#a4533f"></path>
+<g>
+<path d="M478 316h160v130H478z" fill="#f7f7f2"></path>
+<path d="M490 328h62v106h-62zM564 328h62v106h-62z" fill="#3d5c68"></path>
+<path d="M490 328h62l-62 70zM564 328h62l-62 70z" fill="#6e909d"></path>
+<path d="M468 446h180v14H468z" fill="#f7f7f2"></path>
+<path d="M860 316h110v130H860z" fill="#f7f7f2"></path>
+<path d="M872 328h86v106h-86z" fill="#3d5c68"></path>
+<path d="M872 328h86l-86 80z" fill="#6e909d"></path>
+<path d="M850 446h130v14H850z" fill="#f7f7f2"></path>
+</g>
+<path d="M688 330h100v200H688z" fill="#f7f7f2"></path>
+<path d="M700 342h76v188h-76z" fill="#1f4d4a"></path>
+<path d="M714 358h48v50h-48zM714 424h48v84h-48z" fill="#000" opacity=".16"></path>
+<circle cx="766" cy="440" r="5" fill="#ffd21f"></circle>
+<path d="M668 520h140v14H668z" fill="#cfc6b8"></path>
+<path d="M330 540l78-330M374 540l70-322" stroke="#d99a2b" stroke-width="11" stroke-linecap="round"></path>
+<path d="M342 490h42M352 446h42M362 402h42M373 358h41M383 314h41M394 270h40" stroke="#d99a2b" stroke-width="8"></path>
+<path d="M240 486h68l-6 58h-56z" fill="#f7f7f2"></path>
+<path d="M236 478h76v14h-10v18q-6 8-12 0v-18h-54z" fill="#e8785a"></path>
+<path d="M244 480q30-56 60 0" stroke="#7b8b8f" stroke-width="4" fill="none"></path>
+<path d="M850 534c-6-34 26-50 50-36 14-26 60-24 68 4 30-8 56 8 52 32z" fill="#47856a"></path>
+<path d="M440 534c0-30 28-40 48-26 18-20 58-14 60 26z" fill="#47856a"></path>
+</svg>

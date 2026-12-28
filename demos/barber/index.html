@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2440c9" />
+    <title>Cowlick Barbers | Demo barber website by Riley Pigneguy</title>
+    <meta
+      name="description"
+      content="A demo barber website with online booking. Cowlick Barbers is a made-up business."
+    />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <style>
+      @font-face {
+        font-family: "Anybody";
+        src: url("/Assets/fonts/anybody.woff2") format("woff2");
+        font-weight: 100 900;
+        font-stretch: 50% 150%;
+        font-display: swap;
+      }
+      :root {
+        --blue: #2440c9;
+        --night: #14205f;
+        --red: #ef3e36;
+        --ice: #e6ebff;
+      }
+      body {
+        color: var(--night);
+        background: #fff;
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Anybody", Impact, sans-serif;
+        font-weight: 850;
+        font-stretch: 120%;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      .hero {
+        background: var(--blue);
+        color: #fff;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-block: 22px;
+      }
+      .logo {
+        font-size: 25px;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-weight: 600;
+      }
+      nav a {
+        text-decoration: none;
+        padding: 10px 0;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 10px 28px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--night);
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .button:hover {
+        background: var(--night);
+        color: #fff;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: end;
+        gap: 20px;
+      }
+      .hero-copy {
+        padding-block: clamp(30px, 6vw, 80px) clamp(40px, 7vw, 100px);
+        align-self: center;
+      }
+      h1 {
+        font-size: clamp(50px, 8.6vw, 124px);
+      }
+      .hero-copy p {
+        max-width: 36ch;
+        margin: 26px 0 30px;
+        font-size: 20px;
+      }
+      .head {
+        width: min(100%, 540px);
+        justify-self: center;
+      }
+      .hair > g {
+        opacity: 0;
+        transform: translateY(-26px);
+        transition:
+          opacity 0.18s,
+          transform 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+      }
+      .hair > g.on {
+        opacity: 1;
+        transform: none;
+      }
+      .stripes {
+        height: 34px;
+        background: repeating-linear-gradient(
+          120deg,
+          var(--red) 0 40px,
+          #fff 40px 80px,
+          var(--night) 80px 120px,
+          #fff 120px 160px
+        );
+        background-size: 184.75px 100%;
+        animation: pole 5s linear infinite;
+      }
+      @keyframes pole {
+        to {
+          background-position-x: 184.75px;
+        }
+      }
+
+      .book {
+        padding-block: clamp(60px, 8vw, 110px);
+      }
+      h2 {
+        font-size: clamp(36px, 5.6vw, 72px);
+      }
+      .book-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: clamp(30px, 5vw, 70px);
+        margin-top: 40px;
+        align-items: start;
+      }
+      legend {
+        padding: 0 0 14px;
+        font-weight: 800;
+        font-size: 21px;
+      }
+      fieldset + fieldset {
+        margin-top: 38px;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 10px;
+      }
+      .options.days {
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      }
+      .options.times {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      }
+      .options label {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 52px;
+        padding: 13px 16px;
+        border-radius: 8px;
+        background: var(--ice);
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .options label:hover {
+        background: #cfd8ff;
+      }
+      .options small {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .days label,
+      .times label {
+        display: block;
+        text-align: center;
+      }
+      .options input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .options label:has(:checked) {
+        background: var(--blue);
+        color: #fff;
+      }
+      .options label:has(:focus-visible) {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .options label:has(:disabled) {
+        background: none;
+        color: #6d749b;
+        text-decoration: line-through;
+        cursor: not-allowed;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .details label {
+        font-weight: 600;
+      }
+      .details input {
+        display: block;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 6px;
+        padding: 10px 14px;
+        border: 2px solid var(--night);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .ticket {
+        position: sticky;
+        top: 24px;
+        background: var(--red);
+        color: #1c0705;
+        border-radius: 14px;
+        padding: 28px;
+      }
+      .ticket svg {
+        width: 190px;
+        margin: -10px auto 0;
+      }
+      .ticket svg + h3 {
+        border-top: 3px solid #1c0705;
+        padding-top: 20px;
+      }
+      .ticket h3 {
+        font-size: 29px;
+        margin-bottom: 20px;
+      }
+      .ticket dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-top: 1.5px solid #1c070544;
+      }
+      .ticket dd {
+        font-weight: 800;
+        text-align: right;
+      }
+      .ticket .button {
+        width: 100%;
+        margin-top: 20px;
+      }
+      .ticket .note {
+        margin-top: 12px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+
+      .shop {
+        background: var(--night);
+        color: #fff;
+        padding-block: clamp(60px, 8vw, 110px);
+      }
+      .shop .wrap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+      }
+      .shop h2 {
+        grid-column: 1 / -1;
+      }
+      .shop h3 {
+        font-size: 24px;
+        margin-bottom: 12px;
+      }
+      footer {
+        padding-block: 28px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px 30px;
+      }
+      @media (max-width: 820px) {
+        nav a:not(.button) {
+          display: none;
+        }
+        nav .button {
+          min-height: 46px;
+          padding-inline: 20px;
+        }
+        .hero-grid,
+        .book-grid,
+        .shop .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-copy {
+          padding-bottom: 0;
+        }
+        .head {
+          width: min(82%, 380px);
+        }
+        .ticket {
+          position: static;
+        }
+      }
+      @media (max-width: 480px) {
+        .details {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .logo {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/#demos">← Riley’s portfolio</a>
+      <p>This is a demo. Cowlick isn’t a real barber.</p>
+      <a href="/?demo=barber#contact">Want one like this?</a>
+    </aside>
+
+    <div class="hero" id="top">
+      <div class="wrap">
+        <header>
+          <a class="logo" href="#top">Cowlick</a>
+          <nav aria-label="Main">
+            <a href="#book">Cuts and prices</a>
+            <a href="#shop">The shop</a>
+            <a class="button" href="#book">Book a cut</a>
+          </nav>
+        </header>
+        <main class="hero-grid">
+          <div class="hero-copy">
+            <h1>We’ll sort that out.</h1>
+            <p>
+              Fades, scissor cuts and beard tidies in Mount Lawley. Pick a cut,
+              pick a time, turn up.
+            </p>
+            <a class="button" href="#book">Book a cut</a>
+          </div>
+          <svg class="head" viewBox="0 -40 540 640" role="img" aria-label="Drawing of a customer whose hairstyle changes with the cut you choose">
+            <!-- neck and cape -->
+            <path d="M216 400h108v110H216z" fill="#c98762" />
+            <path d="M0 600c10-90 90-128 196-142q74 40 148 0c106 14 186 52 196 142z" fill="#fff" />
+            <path d="M196 458q74 40 148 0l12 20q-86 46-172 0z" fill="#ef3e36" />
+            <path d="M120 480l-34 120h46l28-130zM420 480l34 120h-46l-28-130zM250 498v102h40V498q-20 4-40 0z" fill="#c9d3ff" />
+            <!-- ears and face -->
+            <ellipse cx="134" cy="292" rx="26" ry="40" fill="#d99872" />
+            <ellipse cx="406" cy="292" rx="26" ry="40" fill="#c98762" />
+            <path d="M146 210c0-90 60-130 124-130s124 40 124 130v90c0 90-60 142-124 142s-124-52-124-142z" fill="#e5a983" />
+            <path d="M330 96c42 20 64 62 64 114v90c0 90-60 142-124 142 70-30 96-100 92-190-2-60-10-110-32-156z" fill="#d99872" />
+            <!-- beard sits under the features -->
+            <g class="hair">
+              <g data-hair="beard">
+                <path d="M146 280c14 26 26 44 46 52 26-20 130-20 156 0 20-8 32-26 46-52v40c0 100-62 148-124 148s-124-48-124-148z" fill="#3a1f1a" />
+                <path d="M226 356q44-22 88 0-44 30-88 0z" fill="#e5a983" />
+              </g>
+            </g>
+            <circle cx="216" cy="272" r="10" fill="#14205f" />
+            <circle cx="324" cy="272" r="10" fill="#14205f" />
+            <path d="M192 238q24-14 48-2M300 236q24-12 48 2" stroke="#3a1f1a" stroke-width="11" fill="none" stroke-linecap="round" />
+            <path d="M270 276l-14 46h22" stroke="#b06f4c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M234 358q36 26 74-4" stroke="#7c2b22" stroke-width="8" fill="none" stroke-linecap="round" />
+            <g class="hair">
+              <g data-hair="mop" class="on">
+                <path d="M118 300c-24-90-24-190 50-232 20-36 70-50 110-40 54-16 110 14 124 58 48 50 44 140 20 214-16-30-26-58-30-92-20 10-40 8-54-8-18 18-46 20-66 4-20 18-48 18-66 0-14 14-36 16-56 6-4 34-14 62-32 90z" fill="#3a1f1a" />
+                <path d="M262 34c-12-40 20-50 44-30-20 0-20 16-8 34zM306 40c10-34 44-32 56-8-18-6-28 4-28 20z" fill="#3a1f1a" />
+                <path d="M190 90q40-36 90-30M320 90q40 20 50 70M170 150q10-30 34-44" stroke="#5c342b" stroke-width="7" fill="none" stroke-linecap="round" />
+              </g>
+              <g data-hair="fade">
+                <path d="M142 250c-6-70 6-120 40-146h176c34 26 46 76 40 146-10-40-18-60-34-76H176c-16 16-24 36-34 76z" fill="#3a1f1a" opacity=".38" />
+                <path d="M160 176c-14-70 10-126 70-138 70-26 160-10 166 40 6 40-8 74-20 98-14-22-34-32-60-32-60 0-110-6-156 32z" fill="#3a1f1a" />
+                <path d="M206 96q70-36 150-10M190 130q80-34 170-12" stroke="#5c342b" stroke-width="7" fill="none" stroke-linecap="round" />
+              </g>
+              <g data-hair="scissor">
+                <path d="M138 262c-20-100-2-200 100-214 100-18 180 40 164 214-12-22-20-44-24-72-70-4-130-26-164-72-10 36-28 54-50 68-10 24-18 48-26 76z" fill="#3a1f1a" />
+                <path d="M224 100q50 62 150 70M240 76q60 50 132 58" stroke="#5c342b" stroke-width="7" fill="none" stroke-linecap="round" />
+              </g>
+              <g data-hair="buzz">
+                <path d="M144 246c-8-110 40-176 126-176s134 66 126 176c-10-30-14-50-26-70-60-26-140-26-200 0-12 20-16 40-26 70z" fill="#3a1f1a" opacity=".78" />
+              </g>
+              <g data-hair="kids">
+                <path d="M130 250c-18-120 40-200 140-200s158 80 140 200c-10-10-14-20-18-32-80 14-164 14-244 0-4 12-8 22-18 32z" fill="#3a1f1a" />
+                <path d="M270 54c-16-40 20-56 42-30-20-2-22 14-14 34z" fill="#3a1f1a" />
+                <path d="M190 200q-10-60 30-110M270 206V90M350 200q10-60-30-110" stroke="#5c342b" stroke-width="7" fill="none" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+        </main>
+      </div>
+      <div class="stripes" aria-hidden="true"></div>
+    </div>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="wrap">
+        <h2 id="book-title">Book a cut</h2>
+        <noscript><p>Online booking needs JavaScript. Call the shop on (08) 5550 0168 instead.</p></noscript>
+        <form class="book-grid" data-book novalidate>
+          <div>
+            <fieldset>
+              <legend>What are we doing?</legend>
+              <div class="options">
+                <label><input type="radio" name="service" value="Skin fade" data-price="48" data-style="fade" /><span>Skin fade<small>45 minutes</small></span><span>$48</span></label>
+                <label><input type="radio" name="service" value="Scissor cut" data-price="45" data-style="scissor" /><span>Scissor cut<small>45 minutes</small></span><span>$45</span></label>
+                <label><input type="radio" name="service" value="Buzz cut" data-price="30" data-style="buzz" /><span>Buzz cut<small>20 minutes</small></span><span>$30</span></label>
+                <label><input type="radio" name="service" value="Cut and beard" data-price="65" data-style="fade beard" /><span>Cut and beard<small>60 minutes</small></span><span>$65</span></label>
+                <label><input type="radio" name="service" value="Kids’ cut" data-price="32" data-style="kids" /><span>Kids’ cut<small>30 minutes, under 12s</small></span><span>$32</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Who with?</legend>
+              <div class="options">
+                <label><input type="radio" name="barber" value="Anyone free" checked /><span>Anyone free</span></label>
+                <label><input type="radio" name="barber" value="Marco" /><span>Marco</span></label>
+                <label><input type="radio" name="barber" value="Tess" /><span>Tess</span></label>
+                <label><input type="radio" name="barber" value="Dev" /><span>Dev</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Which day?</legend>
+              <div class="options days" data-days></div>
+            </fieldset>
+            <fieldset>
+              <legend>What time?</legend>
+              <div class="options times" data-times></div>
+            </fieldset>
+            <fieldset>
+              <legend>Who’s it for?</legend>
+              <div class="details">
+                <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
+                <label>Mobile<input id="book-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="off" maxlength="20" /></label>
+              </div>
+            </fieldset>
+          </div>
+          <aside class="ticket" aria-label="Your booking">
+            <h3 data-ticket-title tabindex="-1">Your booking</h3>
+            <dl>
+              <div><dt>Cut</dt><dd data-out="service">Pick one</dd></div>
+              <div><dt>With</dt><dd data-out="barber">Anyone free</dd></div>
+              <div><dt>Day</dt><dd data-out="day">Pick one</dd></div>
+              <div><dt>Time</dt><dd data-out="time">Pick one</dd></div>
+              <div><dt>Pay in shop</dt><dd data-out="price">$0</dd></div>
+            </dl>
+            <button class="button" type="submit" data-submit>Book it</button>
+            <p class="note" role="status" data-note>Demo only. Nothing gets booked or saved.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="wrap">
+        <h2 id="shop-title">The shop</h2>
+        <div><h3>Where</h3><p>8 Example Lane, Mount Lawley.<br />Up the side, under the pole.</p></div>
+        <div><h3>When</h3><p>Tuesday to Friday, 9 am to 6 pm.<br />Saturday, 8 am to 3 pm.</p></div>
+        <div><h3>Walk-ins</h3><p>Always fine if a chair is free. Booking means you don’t have to wait.</p></div>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">
+        <span class="logo">Cowlick</span>
+        <span>A made-up barber. Website by <a href="/">Riley Pigneguy</a>.</span>
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+      const form = document.querySelector("[data-book]");
+      const out = (name) => form.querySelector(`[data-out="${name}"]`);
+      const note = form.querySelector("[data-note]");
+      const title = form.querySelector("[data-ticket-title]");
+      const submit = form.querySelector("[data-submit]");
+      const picked = (name) => form.querySelector(`input[name="${name}"]:checked`);
+      let booked = false;
+
+      // Repeat the drawing beside the form, so the haircut changes where people are choosing.
+      const mirror = document.querySelector(".head").cloneNode(true);
+      mirror.removeAttribute("class");
+      mirror.removeAttribute("role");
+      mirror.removeAttribute("aria-label");
+      mirror.setAttribute("aria-hidden", "true");
+      title.before(mirror);
+
+      function option(name, value, disabled, small) {
+        const label = document.createElement("label");
+        const input = Object.assign(document.createElement("input"), { type: "radio", name, value, disabled });
+        const text = document.createElement("span");
+        if (small) {
+          const top = document.createElement("small");
+          top.textContent = small[0];
+          text.append(top, small[1]);
+        } else text.textContent = value;
+        label.append(input, text);
+        return label;
+      }
+
+      // The next seven opening days, by Perth's calendar. The shop shuts Sunday and Monday.
+      const perthToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date());
+      const days = [];
+      for (let ahead = 1; days.length < 7; ahead++) {
+        const date = new Date(`${perthToday}T00:00:00Z`);
+        date.setUTCDate(date.getUTCDate() + ahead);
+        if (date.getUTCDay() > 1) days.push(date);
+      }
+      const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
+      const dayBox = form.querySelector("[data-days]");
+      days.forEach((date) => {
+        dayBox.append(
+          option("day", format(date, { weekday: "short", day: "numeric", month: "short" }), false, [
+            format(date, { weekday: "short" }),
+            format(date, { day: "numeric" }),
+          ]),
+        );
+      });
+      dayBox.querySelector("input").checked = true;
+
+      // Sample availability: a fixed pattern per barber and day, so choices look lived-in.
+      const timeBox = form.querySelector("[data-times]");
+      function drawTimes() {
+        const keep = picked("time")?.value;
+        const index = [...dayBox.querySelectorAll("input")].findIndex((input) => input.checked);
+        const saturday = days[index].getUTCDay() === 6;
+        const barber = ["Anyone free", "Marco", "Tess", "Dev"].indexOf(picked("barber").value);
+        const [first, last] = saturday ? [8, 14] : [9, 17];
+        timeBox.replaceChildren();
+        for (let hour = first; hour <= last; hour++) {
+          const full = (hour * 7 + index * 5 + barber * 3) % (barber ? 3 : 5) === 0;
+          const label = option("time", `${hour % 12 || 12}:00 ${hour < 12 ? "am" : "pm"}`, full);
+          if (full) label.title = "Taken";
+          const input = label.querySelector("input");
+          if (input.value === keep && !full) input.checked = true;
+          timeBox.append(label);
+        }
+      }
+
+      function update() {
+        const service = picked("service");
+        out("service").textContent = service?.value ?? "Pick one";
+        out("price").textContent = `$${service?.dataset.price ?? 0}`;
+        out("barber").textContent = picked("barber").value;
+        out("day").textContent = picked("day").value;
+        out("time").textContent = picked("time")?.value ?? "Pick one";
+        const styles = service ? service.dataset.style.split(" ") : ["mop"];
+        document.querySelectorAll("[data-hair]").forEach((hair) => {
+          hair.classList.toggle("on", styles.includes(hair.dataset.hair));
+        });
+      }
+
+      form.addEventListener("change", (event) => {
+        if (event.target.name === "day" || event.target.name === "barber") drawTimes();
+        if (booked) {
+          booked = false;
+          title.textContent = "Your booking";
+          submit.textContent = "Book it";
+        }
+        note.textContent = "Demo only. Nothing gets booked or saved.";
+        update();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const missing = [
+          ["service", "Pick a cut first."],
+          ["time", "Pick a time first."],
+        ].find(([name]) => !picked(name));
+        if (missing) {
+          note.textContent = missing[1];
+          form.querySelector(`input[name="${missing[0]}"]:not(:disabled)`).focus();
+          return;
+        }
+        const name = form.elements.name.value.trim();
+        if (!name) {
+          note.textContent = "Add a name so we know who to call.";
+          form.elements.name.focus();
+          return;
+        }
+        if (form.elements.mobile.value.replace(/\D/g, "").length < 8) {
+          note.textContent = "Add a mobile number for the reminder text.";
+          form.elements.mobile.focus();
+          return;
+        }
+        booked = true;
+        title.textContent = `See you then, ${name}.`;
+        submit.textContent = "Booked";
+        note.textContent =
+          "On a real site, the customer gets a text and the shop’s calendar fills in. This is a demo, so nothing was booked.";
+        title.focus();
+      });
+
+      drawTimes();
+      update();
+    </script>
+  </body>
+</html>

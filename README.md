@@ -1,15 +1,15 @@
 # Riley Pigneguy, portfolio
 
-My personal portfolio site, showing the projects I've built, where I study and how to get in touch.
+My personal portfolio site, where small business owners can see sites I've built, try three demo sites and get in touch.
 
 **Live:** [riley-pigneguy-portfolio.vercel.app](https://riley-pigneguy-portfolio.vercel.app/)
 
-![Portfolio screenshot](Assets/site-screenshot-preview.jpg)
+![Portfolio screenshot](Assets/site-preview.jpg)
 
 ## How it's built
 
 - Plain HTML, CSS and JavaScript, with no framework and no build step
-- A design inspired by monochrome print, file windows and dot textures
+- Bold type on flat colour, with three demo sites in `demos/` for made-up businesses: a cafe, a barber and a painter
 - Respects reduced-motion settings, and the content reads fine without JavaScript
 - The contact form has validation, a spam honeypot and loading and error states. It posts to a Vercel Function that forwards to a Cloudflare Worker, which sends the email, so no email key lives in this repo
 

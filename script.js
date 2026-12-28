@@ -5,13 +5,12 @@ const EMAIL = "riley.pigneguy@gmail.com";
 // A local clock is a small reminder that there is a person behind the work.
 const perthClock = new Intl.DateTimeFormat("en-AU", {
   timeZone: "Australia/Perth",
-  hour: "2-digit",
+  hour: "numeric",
   minute: "2-digit",
-  hour12: false,
 });
 function updateClock() {
   document.querySelectorAll("[data-perth-time]").forEach((el) => {
-    el.textContent = perthClock.format(new Date()) + " AWST";
+    el.textContent = perthClock.format(new Date());
   });
 }
 updateClock();
@@ -20,174 +19,59 @@ document
   .querySelectorAll("[data-year]")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// Animate the entrance only. The document stays readable if scripts are unavailable.
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (!motion.matches)
-          entry.target.animate(
-            [
-              { opacity: 0, transform: "translateY(18px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 650, easing: "cubic-bezier(.22,1,.36,1)" },
-          );
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.06 },
+// Each trade in the headline has a colour and a drawing. Pointing at a word (or its
+// drawing) brings them up. On load, each takes one turn, then the hero settles.
+const hero = document.querySelector("[data-hero]");
+const trades = [...hero.querySelectorAll("[data-trade]")];
+function showTrade(name) {
+  if (name) hero.dataset.active = name;
+  else delete hero.dataset.active;
+  trades.forEach((el) => el.classList.toggle("on", el.dataset.trade === name));
+}
+let tour = [];
+const stopTour = () => {
+  tour.forEach(clearTimeout);
+  tour = [];
+};
+if (!motion.matches)
+  tour = ["cafe", "barber", "painter", ""].map((name, index) =>
+    setTimeout(() => showTrade(name), 1500 + index * 1700),
   );
-  document
-    .querySelectorAll("[data-reveal]")
-    .forEach((el) => observer.observe(el));
-}
-
-// Fetch and decode each project's screenshots before the visitor selects them.
-// Observe the project wrapper because closed <details> hide the gallery itself.
-const decodedSources = new WeakMap();
-const imageLoads = new WeakMap();
-const galleryPreloads = new WeakMap();
-function prepareScreenshot(image) {
-  if (
-    image.complete &&
-    image.naturalWidth &&
-    decodedSources.get(image) === image.currentSrc
-  )
-    return Promise.resolve();
-  if (!imageLoads.has(image)) {
-    image.loading = "eager";
-    const ready = image
-      .decode()
-      .then(() => {
-        decodedSources.set(image, image.currentSrc);
-      })
-      .finally(() => {
-        imageLoads.delete(image);
-      });
-    imageLoads.set(image, ready);
-  }
-  return imageLoads.get(image);
-}
-const galleryObserver =
-  "IntersectionObserver" in window
-    ? new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            galleryPreloads.get(entry.target)();
-            galleryObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "600px 0px" },
-      )
-    : null;
-
-document.querySelectorAll("[data-gallery]").forEach((gallery) => {
-  const images = [...gallery.querySelectorAll("img")];
-  const buttons = [...gallery.querySelectorAll("[data-slide]")];
-  const project = gallery.closest(".project, .archive-project");
-  const status = document.createElement("p");
-  status.className = "gallery-status";
-  status.setAttribute("role", "status");
-  status.hidden = true;
-  gallery.append(status);
-  let selection = 0;
-  let loadingNotice;
-
-  const preload = () =>
-    images.forEach((image) => {
-      image.fetchPriority = image.hidden ? "low" : "auto";
-      prepareScreenshot(image).catch(() => {});
+trades.forEach((el) => {
+  for (const type of ["pointerenter", "focus"])
+    el.addEventListener(type, () => {
+      stopTour();
+      showTrade(el.dataset.trade);
     });
-  galleryPreloads.set(project, preload);
-  if (galleryObserver) galleryObserver.observe(project);
-  else preload();
-  project.addEventListener("pointerenter", preload, { once: true });
-  project.addEventListener("focusin", preload, { once: true });
-
-  buttons.forEach((button) =>
-    button.addEventListener("click", async () => {
-      const request = ++selection;
-      const selected = Number(button.dataset.slide);
-      clearTimeout(loadingNotice);
-      status.hidden = true;
-      gallery.setAttribute("aria-busy", "true");
-      loadingNotice = setTimeout(() => {
-        status.textContent = "Loading screenshot…";
-        status.hidden = false;
-      }, 150);
-      try {
-        // Keep the previous screenshot visible until the new one is decoded.
-        // The selection guard prevents a slower earlier click replacing a newer one.
-        await prepareScreenshot(images[selected]);
-        if (request !== selection) return;
-        images.forEach((image, index) => {
-          image.hidden = index !== selected;
-        });
-        buttons.forEach((item, index) => {
-          item.setAttribute("aria-pressed", String(index === selected));
-        });
-        status.hidden = true;
-        if (!motion.matches)
-          images[selected].animate([{ opacity: 0.8 }, { opacity: 1 }], {
-            duration: 140,
-          });
-      } catch {
-        if (request !== selection) return;
-        status.textContent = "Couldn’t load this screenshot. Try again.";
-        status.hidden = false;
-      } finally {
-        if (request === selection) {
-          clearTimeout(loadingNotice);
-          gallery.setAttribute("aria-busy", "false");
-        }
-      }
-    }),
-  );
+});
+hero.querySelectorAll("h1 a").forEach((el) =>
+  el.addEventListener("blur", () => showTrade("")),
+);
+hero.addEventListener("pointerleave", () => {
+  if (!tour.length) showTrade("");
 });
 
-// A native dialog handles Escape and focus trapping; the iframe is loaded on demand.
-const dialog = document.querySelector(".live-dialog");
-const frame = dialog.querySelector("[data-preview-frame]");
-document.querySelector("[data-live-preview]").addEventListener("click", () => {
-  frame.src = "https://michaelpigneguy.com/";
-  dialog.showModal();
-  document.body.classList.add("dialog-open");
-});
-dialog
-  .querySelector(".dialog-close")
-  .addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) {
-    const r = dialog.getBoundingClientRect();
-    if (
-      event.clientX < r.left ||
-      event.clientX > r.right ||
-      event.clientY < r.top ||
-      event.clientY > r.bottom
-    )
-      dialog.close();
-  }
-});
-dialog.addEventListener("close", () => {
-  frame.removeAttribute("src");
-  document.body.classList.remove("dialog-open");
-});
+// Visitors who come from a demo get a head start on their message.
+const demoMessages = {
+  cafe: "Hi Riley, I had a look at the cafe demo and I’d like something similar for ",
+  barber: "Hi Riley, I had a look at the barber demo and I’d like something similar for ",
+  painter: "Hi Riley, I had a look at the painter demo and I’d like something similar for ",
+};
+const fromDemo = new URLSearchParams(location.search).get("demo");
+if (Object.hasOwn(demoMessages, fromDemo ?? ""))
+  document.querySelector("#contact-message").value = demoMessages[fromDemo];
 
 const copy = document.querySelector("[data-copy]");
-const copyHint = copy.querySelector("[data-copy-hint]");
 let copyTimer;
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(EMAIL);
-    copyHint.textContent = "Copied. Say hello!";
+    copy.textContent = "Copied";
     document.querySelector(".copy-status").textContent =
       "Email address copied to clipboard.";
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      copyHint.textContent = "Copy email address";
+      copy.textContent = "Copy email address";
     }, 2600);
   } catch {
     window.location.href = "mailto:" + EMAIL;
