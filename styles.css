@@ -600,8 +600,8 @@ main .wrap {
 .screen.ready > * {
   opacity: 1;
 }
-/* The address bar or clock, and the edge of the device, both sharper than in the picture. They
-   appear as the picture moves in. */
+/* The address bar or clock, and the room seen from straight ahead, both sharper than the picture
+   when it is enlarged. They appear as the picture moves in. */
 .screen .top {
   position: absolute;
   top: 0;
@@ -609,20 +609,97 @@ main .wrap {
   height: var(--bar-height);
 }
 .screen .top,
-.rim {
+.face {
   opacity: 0;
-  transition: opacity 0.12s;
+  transition: opacity 0.16s;
 }
 .screen.live .top,
-.screen.live + .rim {
+.screen.live + .face {
   opacity: 1;
 }
-.rim {
+.face {
   position: absolute;
   left: 0;
   top: 0;
-  box-sizing: content-box;
-  border: solid #131314;
+  max-width: none;
+  transform-origin: 0 0;
+}
+/* The live screen lies over its room, and the room over any other screen in it. */
+.screen,
+.face {
+  z-index: 0;
+  transition:
+    opacity 0.16s,
+    z-index 0s 0.16s;
+}
+.screen.live,
+.screen.live + .face {
+  z-index: 1;
+  transition-delay: 0s;
+}
+.screen.live {
+  z-index: 2;
+}
+.press {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  cursor: pointer;
+}
+.press:hover {
+  background: #ffffff30;
+}
+/* The question that comes up when someone presses "Buy" in a picture of a shop. The screens are
+   shown at about half size, so everything here is drawn large. */
+.screen > .ask {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1d1b1b80;
+  cursor: default;
+}
+.ask > div {
+  width: 660px;
+  padding: 48px 52px 52px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.ask p {
+  margin: 0 0 32px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+.ask p:first-child {
+  margin-bottom: 12px;
+  font: 400 60px/1.05 var(--serif);
+  letter-spacing: -0.03em;
+}
+.ask :is(a, button) {
+  display: inline-block;
+  margin-right: 14px;
+  padding: 18px 32px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ask button {
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.ask a:hover {
+  background: var(--ember);
 }
 /* A clear cover catches the mouse until the screen is awake. */
 .screen::after {

@@ -148,15 +148,22 @@ for (const host of document.querySelectorAll(".demos, .ebb, .contact"))
 const label = document.createElement("div");
 label.className = "pointer";
 label.setAttribute("aria-hidden", "true");
-const hideLabel = () => label.classList.remove("on");
+let coming = 0;
+const hideLabel = () => {
+  clearTimeout(coming);
+  label.classList.remove("on");
+};
 const labelled = (el, text) => {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (!label.isConnected) document.body.append(label);
   el.addEventListener("pointermove", (event) => {
-    if (el.classList.contains("live")) return;
+    if (el.matches(".live") || el.parentElement.querySelector(".live")) return;
     label.textContent = text;
     label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
-    label.classList.add("on");
+    // Not at once, so it doesn't flash up on the way to a screen that is about to wake.
+    clearTimeout(coming);
+    if (!label.classList.contains("on"))
+      coming = setTimeout(() => label.classList.add("on"), 150);
   });
   el.addEventListener("pointerleave", hideLabel);
 };
@@ -170,15 +177,30 @@ for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
 // shown inside another site, and Danielle's has a contact form that would really send.
 // `corners` are the screen's corners in the picture, in percent, clockwise from the top left.
 // `bar` is the height of the part above the page (the address bar, or the phone's clock), and `top`
-// a sharp picture of it, since the one in the scene blurs when it is enlarged.
+// a sharp picture of it, since the one in the scene blurs when it is enlarged. `face` is the same
+// room seen square to the screen, which takes over as the picture moves in: the screen is in its
+// middle, and it is 1.2 times the screen's height and 2.875 times that height wide.
 const screens = {
   sound: [
     {
       size: [1400, 814],
       bar: 44,
       top: "bar-sound-2800-2d0b849768.webp",
+      face: "face-sound0-2400-837fd38c0f.webp",
       corners: [[21.78, 17.79], [76.72, 15.89], [76.4, 77.47], [21.49, 74.34]],
       pictures: ["long-sound-2100-42e3275510.webp"],
+      // What can be pressed in the picture: left, top, width, height, and what pressing it would do.
+      // sound-nav.js, next to long.js, measures these.
+      site: "https://thesoundsculptor.com.au/",
+      presses: [
+        [931, 643, 322, 45, "buy"],
+        [85, 1582, 361, 83, "listen"],
+        [319, 1718, 127, 38, "buy"],
+        [520, 1551, 361, 83, "listen"],
+        [711, 1718, 169, 38, "buy"],
+        [1150, 1718, 165, 38, "buy"],
+        [130, 2200, 188, 45, 1056],
+      ],
     },
   ],
   danielle: [
@@ -186,8 +208,9 @@ const screens = {
       size: [1400, 848],
       bar: 44,
       top: "bar-danielle-2800-edc29a2f88.webp",
+      face: "face-danielle0-3000-fb0751513f.webp",
       corners: [[18.8, 21.92], [59.02, 19.55], [64.31, 66.93], [24.16, 77.3]],
-      header: "long-danielle-head-2800-e7c23f0721.webp",
+      header: "long-danielle-head-2800-f47a142f97.webp",
       pictures: [
         "long-danielle1-1400-6d1f859a73.webp",
         "long-danielle2-1400-af326f52f5.webp",
@@ -201,7 +224,7 @@ const screens = {
         ["Work", 40, 35, 1326],
         ["About", 95, 40, 7323],
         ["Archive", 155, 49, 8762],
-        ["CV", 224, 19, "https://daniellethompson.au/documents/danielle-thompson-cv.pdf"],
+        ["CV download", 224, 86, "https://daniellethompson.au/documents/danielle-thompson-cv.pdf"],
         ["Danielle Thompson", 547, 305, 0],
         ["Contact", 1308, 52, "long-danielle-contact-1400-f42bc5480d.webp"],
       ],
@@ -212,6 +235,7 @@ const screens = {
       size: [820, 1130],
       bar: 28,
       top: "bar-cafe-2460-fa75f2a6f5.webp",
+      face: "face-cafe0-2400-49cd072f98.webp",
       radius: 21,
       corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
       demo: "/demos/cafe/",
@@ -222,6 +246,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-barber-1170-1dd982b475.webp",
+      face: "face-barber0-2400-7be271c464.webp",
       radius: 57,
       corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
       demo: "/demos/barber/",
@@ -232,6 +257,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-painter-1170-04b80ab3fe.webp",
+      face: "face-painter0-2400-0b156d49de.webp",
       radius: 57,
       corners: [[30.13, 17.33], [46.5, 16.53], [48.84, 80.57], [32.39, 82.81]],
       demo: "/demos/painter/",
@@ -240,6 +266,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-painter-1170-04b80ab3fe.webp",
+      face: "face-painter1-2400-a2c4fc1dd2.webp",
       radius: 57,
       corners: [[53.17, 15.05], [69.23, 15.4], [68.33, 78.0], [52.18, 77.02]],
       demo: "/demos/painter/",
@@ -301,8 +328,38 @@ const demoPage = (screen, { demo, start }) => {
   frame.src = demo;
   return frame;
 };
-const longPicture = (screen, { header, pictures, menu = [] }) => {
+// Buying and listening only work on the client's own site, so offer to go there.
+const ask = (screen, site, what) => {
+  const box = document.createElement("div");
+  box.className = "ask";
+  box.innerHTML = `<div>
+    <p>${what === "buy" ? "Want to buy this?" : "Want to hear this?"}</p>
+    <p>This is only a preview, so you can’t ${what} here. You can on the real site.</p>
+    <a href="${site}" target="_blank" rel="noreferrer" tabindex="-1">Go to the real site ↗</a>
+    <button type="button" tabindex="-1">Keep looking</button>
+  </div>`;
+  box.addEventListener("click", (event) => {
+    if (event.target === box || event.target.closest("a, button")) box.remove();
+  });
+  box.addEventListener("wheel", (event) => {
+    event.preventDefault(); // or the homepage would scroll instead
+    box.remove();
+  });
+  screen.append(box);
+};
+const longPicture = (screen, { header, pictures, menu = [], site, presses = [] }) => {
   const page = document.createElement("div");
+  for (const [left, top, width, height, what] of presses) {
+    const press = document.createElement("button");
+    press.className = "press";
+    press.tabIndex = -1;
+    press.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
+    press.addEventListener("click", () => {
+      if (typeof what === "string") ask(screen, site, what);
+      else page.scrollTo({ top: what, behavior: calm.matches ? "instant" : "smooth" });
+    });
+    page.append(press);
+  }
   const add = (name, to = page) => {
     const image = new Image();
     image.alt = "";
@@ -358,6 +415,7 @@ const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
       screen.classList.remove("live", "waking");
+      screen.querySelector(".ask")?.remove();
       aims.get(screen)(false);
     }
 };
@@ -390,36 +448,38 @@ if (matchMedia("(min-width: 901px)").matches) {
       screen.style.cssText = `width:${w}px;height:${h}px;--bar-height:${details.bar}px;border-radius:${details.radius ?? 0}px`;
       const fill = () => {
         if (screen.firstChild) return;
+        face.src = "/Assets/previews/" + details.face;
         const top = new Image();
         top.className = "top";
         top.alt = "";
         top.src = "/Assets/previews/" + details.top;
         screen.append((details.demo ? demoPage : longPicture)(screen, details), top);
       };
-      // The edge of the device, drawn afresh over the one in the scene, which blurs when enlarged.
-      const rim = document.createElement("div");
-      rim.className = "rim";
+      const face = new Image();
+      face.className = "face";
+      face.alt = "";
+      face.decoding = "async";
+      face.width = h * 2.875;
+      face.height = h * 1.2;
       near.push(fill);
-      // Move the room so that the screen's own corners glide to a flat rectangle that fills the
-      // picture. `turn` runs from 0, at rest, to 1, face-on.
+      // Move the room so that the screen's own corners glide to a flat rectangle in the middle
+      // of the picture. `turn` runs from 0, at rest, to 1, face-on.
       const spot = { screen, w, h, corners: details.corners, turn: 0 };
       const flat = () => {
         const [across, down] = [view.clientWidth, view.clientHeight];
-        const gap = across * 0.02;
-        let scale = (across - 2 * gap) / w;
-        // A phone in a wide picture would lose most of its height, so there it is shown whole.
-        const whole = h * scale > down * 1.7;
-        if (whole) scale = (down - 2 * gap) / h;
+        // The whole device, edges included. A phone in a tall tile would be too small to read like
+        // that, so there it is as wide as the tile and runs off the bottom.
+        const wide = across / (w * 1.12);
+        const tile = h > w * 2 && down > across;
+        const whole = Math.min(wide, down / (h * (details.radius ? 1.09 : 1.15)));
+        // In a very wide, low picture, come close enough for the room to reach both sides.
+        const scale = Math.max(tile ? wide : whole, across / (h * 2.8));
         const edge = (across - w * scale) / 2;
-        const top = Math.max(gap, (down - h * scale) / 2);
+        const top = Math.max((down - h * scale) / 2, edge * tile);
         const [right, bottom] = [across - edge, top + h * scale];
-        // A tall screen runs off the bottom of the picture, so leave room to scroll to its end.
+        // What runs off the bottom needs room to scroll to its end.
         const hidden = Math.max(0, (bottom - down) / scale);
-        // Around a phone shown whole, the rim is as thick as a phone's. Otherwise it covers the
-        // picture right into the corners, so nothing of the room shows around it.
-        const round = details.radius ?? 0;
-        const thick = whole ? w * 0.05 : (round + gap / scale) * Math.SQRT2 - round + 1;
-        return { hidden, thick, to: [[edge, top], [right, top], [right, bottom], [edge, bottom]] };
+        return { hidden, to: [[edge, top], [right, top], [right, bottom], [edge, bottom]] };
       };
       // The room's transform at a given turn.
       const pose = (turn) => {
@@ -432,12 +492,16 @@ if (matchMedia("(min-width: 901px)").matches) {
         const rest = new DOMMatrix(onto(w, h, spot.from));
         return new DOMMatrix(onto(w, h, now)).multiply(rest.inverse()).toString();
       };
+      // Lay the face-on picture around the screen, in the same plane.
+      spot.settle = () => {
+        const [x, y] = [(face.width - w) / 2, (face.height - h) / 2];
+        face.style.transform = `${screen.style.transform} translate(${-x}px, ${-y}px)`;
+      };
       spot.pose = () => (room.style.transform = pose(spot.turn));
-      // Size the rim, and leave room to scroll to the end of a tall screen. Done ahead of time, because laying the
+      // Leave room to scroll to the end of a tall screen. Done ahead of time, because laying the
       // site out again as the zoom starts would make it stutter.
       spot.pad = () => {
-        const { hidden, thick } = flat();
-        rim.style.cssText = `width:${w}px;height:${h}px;border-width:${thick}px;margin:${-thick}px;border-radius:${details.radius ? details.radius + thick : 0}px;transform-origin:${thick}px ${thick}px;transform:${screen.style.transform}`;
+        const { hidden } = flat();
         const inside = screen.firstChild?.contentDocument?.documentElement ?? screen.firstChild;
         if (inside) inside.style.paddingBottom = `${hidden}px`;
       };
@@ -504,8 +568,9 @@ if (matchMedia("(min-width: 901px)").matches) {
         },
         { passive: true },
       );
-      labelled(screen, details.demo ? "Try it here" : "Scroll it here");
-      layer.append(screen, rim);
+      // Moving onto a screen wakes it, so it only needs a label when it waits for a click.
+      if (calm.matches) labelled(screen, details.demo ? "Try it here" : "Scroll it here");
+      layer.append(screen, face);
       return spot;
     });
     // The picture is cropped to fit its box, so work out where the corners have ended up.
@@ -519,6 +584,7 @@ if (matchMedia("(min-width: 901px)").matches) {
       for (const spot of placed) {
         spot.from = spot.corners.map(([x, y]) => [left + (x * width) / 100, top + (y * height) / 100]);
         spot.screen.style.transform = onto(spot.w, spot.h, spot.from);
+        spot.settle();
         if (spot.turn) spot.pose();
         spot.pad();
       }
