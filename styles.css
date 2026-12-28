@@ -249,7 +249,8 @@ button {
 }
 .swell canvas,
 .contact canvas,
-.demos canvas {
+.demos canvas,
+.ebb canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -366,7 +367,9 @@ main .wrap {
 .demos {
   --head: clamp(84px, 13svh, 118px);
   --side: max(var(--gutter), (100% - 1320px) / 2);
-  padding-bottom: 0;
+}
+.work {
+  padding-bottom: clamp(50px, 6vw, 90px);
 }
 .section-bar {
   z-index: 2;
@@ -491,7 +494,8 @@ main .wrap {
 }
 
 /* The demos aren't real clients, so they get a different place and a different shape: the swell
-   rises into solid colour and they stand in a row on it. The contact section carries on from there. */
+   rises into solid colour and they stand in a row on it. Riley wants the break
+   between the two kinds of work to be stark. */
 .demos {
   padding-bottom: clamp(40px, 5vw, 80px);
 }
@@ -551,12 +555,16 @@ main .wrap {
   background: #fff;
   color: var(--ink);
 }
-.demos + .contact {
-  padding-top: 0;
+/* After the demos the solid colour thins back out into stripes, and the page is paper again. */
+.ebb {
+  position: relative;
+  height: clamp(240px, 40svh, 420px);
 }
-.demos + .contact .contact-grid {
-  border-top: 1px solid #fff6;
-  padding-top: clamp(48px, 6vw, 90px);
+.ebb canvas {
+  transform: scaleY(-1);
+}
+.ebb + .band {
+  padding-top: clamp(30px, 4vw, 60px);
 }
 
 /* With a mouse, script.js moves this label along with it over pictures that open a demo. */

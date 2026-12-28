@@ -108,7 +108,8 @@ const swell = (host, fill) => {
   addEventListener("pointermove", (event) => {
     const box = canvas.getBoundingClientRect();
     pointer.toX = event.clientX - box.left;
-    pointer.toY = event.clientY - box.top;
+    pointer.toY =
+      host.matches(".ebb") ? box.bottom - event.clientY : event.clientY - box.top;
     if (pointer.force < 0.02) {
       pointer.x = pointer.toX;
       pointer.y = pointer.toY;
@@ -119,8 +120,10 @@ const swell = (host, fill) => {
 swell(document.querySelector("[data-swell]"), (near) =>
   near < 0.7 ? 0.1 + near * 0.7 : 0.59 - ((near - 0.7) / 0.3) * 0.5,
 );
-// The stripes thicken into the solid colour under the demos, or under the form where there are none.
-swell(document.querySelector(".demos") ?? document.querySelector(".contact"), (near) => 0.06 + near ** 1.3 * 1.1);
+// The stripes thicken into solid colour under the demos and the form. After the demos the same
+// drawing is turned upside down in the CSS, so the colour thins back out.
+for (const host of document.querySelectorAll(".demos, .ebb, .contact"))
+  swell(host, (near) => 0.06 + near ** 1.3 * 1.25);
 
 // With a mouse, a label follows the pointer over pictures that open a demo.
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
