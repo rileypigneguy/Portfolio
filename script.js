@@ -413,8 +413,8 @@ const message = () => {
   const under = document.elementFromPoint(mouse.x, mouse.y);
   const view = under?.closest(".view");
   if (view !== tried) tried = undefined;
-  // Not while the picture is still moving in.
-  if (view?.querySelector(".waking")) return "";
+  // Not while the picture is still visibly moving in.
+  if (view?.querySelector(".arriving")) return "";
   const screen = under?.closest(".screen");
   if (screen) return !tried && (calm.matches || screen.matches(".live")) ? screen.dataset.message : "";
   const to = under?.closest(".shot")?.getAttribute("href") ?? "";
@@ -427,14 +427,15 @@ const tell = () => {
   if (label.textContent !== text) label.textContent = text;
   const { x, y } = mouse;
   const [width, height] = [label.offsetWidth, label.offsetHeight];
-  const left = x + 16 + width > document.documentElement.clientWidth - 8 ? x - 12 - width : x + 16;
-  const top = y + 22 + height > innerHeight - 8 ? y - 12 - height : y + 22;
+  const left = x + 11 + width > document.documentElement.clientWidth - 8 ? x - 6 - width : x + 11;
+  const top = y + 14 + height > innerHeight - 8 ? y - 6 - height : y + 14;
   label.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
-  // Not at once, so it doesn't flash up on the way to a screen that is about to wake.
-  coming ||= setTimeout(() => label.classList.add("on"), 150);
+  // On a screen at once. Around it, not until the mouse has had time to reach the screen.
+  if (text.startsWith("Click")) label.classList.add("on");
+  else coming ||= setTimeout(() => label.classList.add("on"), 150);
 };
 const used = (screen) => {
-  if (screen.matches(".waking, .held")) return;
+  if (screen.matches(".held")) return;
   tried = screen.closest(".view");
   hideLabel();
 };
@@ -445,22 +446,13 @@ document.documentElement.addEventListener("pointerleave", () => {
   mouse.type = "";
   hideLabel();
 });
-// Out of the way while the page scrolls, and back once it has stopped.
-let stopping;
-addEventListener(
-  "scroll",
-  () => {
-    hideLabel();
-    clearTimeout(stopping);
-    stopping = setTimeout(tell, 200);
-  },
-  { passive: true },
-);
+// The page can also bring a picture to the mouse, or take it away.
+addEventListener("scroll", () => tell(), { passive: true });
 const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
-      screen.classList.remove("live", "waking", "held");
+      screen.classList.remove("live", "waking", "arriving", "held");
       screen.querySelector(".ask")?.remove();
       aims.get(screen)(false);
     }
@@ -511,6 +503,7 @@ const setUpScreens = () => {
     });
     const near = [];
     let glide; // the zoom that is running, if any
+    let landing;
     const placed = screens[name].map((details) => {
       const screen = document.createElement("div");
       const [w, h] = details.size;
@@ -591,7 +584,7 @@ const setUpScreens = () => {
         const done = () => {
           glide = undefined;
           spot.turned = () => spot.turn;
-          screen.classList.remove("waking");
+          screen.classList.remove("waking", "arriving");
           hold(false);
           tell();
         };
@@ -604,6 +597,12 @@ const setUpScreens = () => {
         path[24].transform = pose(spot.turn || 0.0001);
         hold(true);
         const zoom = (glide = room.animate(path, 420));
+        // It has all but arrived after 280 ms, so the message can fade in as it lands.
+        clearTimeout(landing);
+        landing = setTimeout(() => {
+          screen.classList.remove("arriving");
+          tell();
+        }, 280);
         spot.turned = () => at(zoom.effect.getComputedTiming().progress ?? 1);
         zoom.onfinish = done;
       });
@@ -611,7 +610,7 @@ const setUpScreens = () => {
         if (screen.classList.contains("live")) return;
         fill();
         sleep(screen);
-        screen.classList.add("live", "waking");
+        screen.classList.add("live", "waking", "arriving");
         // Woken by the page scrolling. The cover stays on until the scrolling has paused and the mouse
         // moves, so that scrolling on moves the page and not the site on the screen.
         screen.classList.toggle("held", !calm.matches && !strayed());
