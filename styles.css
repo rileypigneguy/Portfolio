@@ -994,28 +994,69 @@ h2 + .year {
 .year li + li {
   margin-top: 6px;
 }
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 60px clamp(24px, 3vw, 48px);
-  margin-top: clamp(36px, 4vw, 60px);
+/* Riley's own projects: the words show, and the picture opens underneath on a click. */
+.own {
+  margin-top: clamp(28px, 3vw, 44px);
+  border-bottom: 1px solid #b3b1ad;
+  interpolate-size: allow-keywords;
 }
-.project-grid img {
+.own details {
+  border-top: 1px solid #b3b1ad;
+}
+.own details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+.own details[open]::details-content {
+  height: auto;
+}
+.own summary {
+  position: relative;
+  padding: 24px 64px 24px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.own summary::-webkit-details-marker {
+  display: none;
+}
+.own summary::after {
+  content: "+";
+  position: absolute;
+  top: 18px;
+  right: 6px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  transition: rotate 0.2s;
+}
+.own [open] summary::after {
+  rotate: 45deg;
+}
+.own summary:hover h3,
+.own summary:hover::after {
+  color: var(--ember);
+}
+.own h3 {
+  margin: 0 0 4px;
+  transition: color 0.2s;
+}
+.own .kind {
+  margin-bottom: 8px;
+}
+.own summary p {
+  max-width: 60ch;
+}
+.own img {
   width: 100%;
-  aspect-ratio: 1600 / 872;
-  object-fit: cover;
-  object-position: 50% 0;
+  height: auto;
+  margin-bottom: 28px;
   border-radius: 6px;
 }
-.project-grid h3 {
-  margin: 20px 0 6px;
-}
-.project-grid h3 a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
-}
-.project-grid .kind {
-  margin-bottom: 8px;
+.own img + p {
+  margin: -8px 0 28px;
 }
 .toolkit dl {
   margin-top: clamp(36px, 4vw, 60px);
@@ -1170,7 +1211,6 @@ h2 + .year {
   .shots,
   .real .wrap,
   .year,
-  .project-grid,
   .toolkit dl div,
   .faq .wrap,
   .tiles,
