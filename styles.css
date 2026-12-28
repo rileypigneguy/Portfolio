@@ -1,5 +1,5 @@
-/* Neutral paper, dark ink and one sea blue. Big serif headings carry the character, so the
-   work supplies the rest of the colour. The demos in /demos/ each have their own look. */
+/* Neutral paper, dark ink and one sea blue. The character comes from big serif headings that
+   slip into italics, moving water (drawn in script.js) and tints taken from the work itself. The demos in /demos/ each have their own look. */
 @font-face {
   font-family: "Mona Sans";
   src: url("/Assets/fonts/mona-sans.woff2") format("woff2");
@@ -25,6 +25,7 @@
   --ink: #1b1f20;
   --soft: #535b5d;
   --sea: #17475a;
+  --gutter: clamp(20px, 4vw, 60px);
   --serif: "Libre Caslon Condensed", "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bar: 76px;
@@ -73,6 +74,10 @@ h3 {
   line-height: 0.98;
   text-wrap: balance;
 }
+h1 em,
+h2 em {
+  letter-spacing: -0.02em;
+}
 h1 {
   font-size: clamp(60px, 10vw, 156px);
   line-height: 0.9;
@@ -114,7 +119,7 @@ button {
   outline-offset: 4px;
 }
 .wrap {
-  width: min(1320px, 100% - 2 * clamp(20px, 4vw, 60px));
+  width: min(1320px, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 .visually-hidden,
@@ -193,7 +198,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-inline: clamp(20px, 4vw, 60px);
+  padding-inline: var(--gutter);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   transition: border-color 0.3s;
@@ -227,27 +232,64 @@ button {
 
 /* Home */
 .hero {
-  padding-block: clamp(40px, 8svh, 100px) 0;
+  position: relative;
+  display: grid;
+  min-height: calc(100svh - var(--bar));
+  padding-block: clamp(24px, 5svh, 64px) clamp(170px, 27svh, 300px);
+  background: radial-gradient(
+    130% 78% at 50% 108%,
+    var(--sea) 0%,
+    #3d7888 24%,
+    #8fb7bf 48%,
+    #d5e3e4 72%,
+    #f5f6f500 100%
+  );
+}
+.hero .wrap {
+  position: relative;
 }
 .hero h1 {
-  font-size: clamp(56px, min(13.2vw, 21.5svh), 220px);
+  width: fit-content;
+  margin-inline: auto;
+  font-size: clamp(56px, min(11.4vw, 17.5svh), 190px);
   line-height: 0.93;
 }
 .line {
   display: block;
   white-space: nowrap;
 }
+.line:nth-child(2) {
+  margin-left: 1.15em;
+}
+.line:nth-child(3) {
+  margin-left: 0.3em;
+}
+.line em,
+.amp {
+  color: var(--sea);
+}
 .amp {
   margin-right: 0.07em;
-  color: var(--sea);
   font-style: italic;
 }
 .hero-note {
-  max-width: 560px;
-  margin: clamp(30px, 5svh, 60px) 0 0 auto;
+  max-width: 760px;
+  margin: clamp(24px, 4.5svh, 54px) auto 0;
+}
+.hero-note .lead {
+  max-width: none;
 }
 .hero-note .actions {
-  margin-top: 24px;
+  margin-top: 20px;
+}
+
+/* Lines of swell that move around the pointer. script.js adds and draws them. */
+.swell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .section-top {
   display: flex;
@@ -260,31 +302,83 @@ button {
   max-width: 46ch;
 }
 
-/* Work */
+/* Work. Each project fills the screen in a tint of its own, and the next one slides over it. */
+.work {
+  padding-bottom: 0;
+}
+.work h2,
+.demos h2,
+#hello-title {
+  font-size: clamp(52px, 8.4vw, 132px);
+  line-height: 0.92;
+}
+.work h2 em,
+.demos h2 em,
+.hello-grid h2 em {
+  display: block;
+  margin-left: 0.7em;
+  white-space: nowrap;
+}
+.tint-sound {
+  background: radial-gradient(90% 120% at 85% 100%, #e3a585 0%, #eccdb9 45%, #efe5da 100%);
+}
+.tint-danielle {
+  background: radial-gradient(90% 120% at 85% 0%, #6f8fae 0%, #b3c0c8 45%, #dcd3bd 100%);
+}
+.tint-cafe {
+  background: linear-gradient(200deg, #c9d2c4, #ebe6da);
+}
+.tint-barber {
+  background: linear-gradient(200deg, #57504c, #26211f);
+}
+.tint-painter {
+  background: linear-gradient(200deg, #b9c9d6, #e6e8e4);
+}
 .sites {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.site {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 60px clamp(24px, 3vw, 48px);
-  margin-top: clamp(36px, 4vw, 60px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(48px, 7svh, 90px) var(--gutter);
 }
 .shot {
   display: block;
   padding: clamp(20px, 4vw, 56px) clamp(16px, 3vw, 44px);
-  background: var(--panel);
+}
+.site .shot {
+  grid-column: 2;
+  padding: 0;
+  background: none;
 }
 .shot img {
   width: 100%;
   border-radius: 6px;
   transition: transform 0.7s var(--ease);
 }
-.site:hover .shot img {
-  transform: scale(1.02);
+.site .shot img {
+  box-shadow: 0 30px 70px -30px #1b1f2073;
+}
+a.shot:hover img {
+  transform: scale(1.015);
 }
 .site-copy {
-  margin-top: 24px;
+  grid-area: 1 / 1;
 }
 .site h3 {
-  font-size: clamp(36px, 3.8vw, 56px);
+  font-size: clamp(44px, 5vw, 84px);
+}
+.site .kind {
+  color: var(--ink);
+}
+@media (min-width: 901px) and (min-height: 600px) {
+  .site {
+    position: sticky;
+    top: var(--bar);
+    min-height: calc(100svh - var(--bar));
+  }
 }
 .site h3 a,
 .demo h3 a {
@@ -317,8 +411,11 @@ button {
   gap: 24px clamp(28px, 5vw, 80px);
   align-items: center;
 }
-.demo img {
+.demo-shot {
+  display: block;
   grid-column: 2;
+}
+.demo img {
   box-shadow: 0 0 0 1px var(--line);
   width: 100%;
   border-radius: 6px;
@@ -345,27 +442,43 @@ button {
     transition: border-color 0.3s;
   }
   .picker .demo h3 {
-    color: #747c7e;
-    transition: color 0.3s;
+    color: #6a7274;
+    transition:
+      color 0.3s,
+      transform 0.6s var(--ease);
   }
   .picker .current h3 {
-    color: var(--ink);
+    color: var(--sea);
+    font-style: italic;
+    transform: translateX(0.35em);
   }
   .picker .current .demo-copy {
     border-color: var(--ink);
   }
-  .picker .demo img {
+  /* The new picture wipes in over the old one, which waits underneath before it goes. */
+  .picker .demo-shot {
     grid-row: 1 / span 3;
-    align-self: center;
-    opacity: 0;
-    transition: opacity 0.35s;
+    position: sticky;
+    top: calc(var(--bar) + 40px);
+    align-self: start;
+    visibility: hidden;
+    clip-path: inset(100% 0 0);
+    transition:
+      clip-path 0s 0.7s,
+      visibility 0s 0.7s;
   }
-  .picker .current img {
-    opacity: 1;
+  .picker .current .demo-shot {
+    z-index: 1;
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.7s var(--ease);
   }
 }
 
 /* A short word about me */
+#hello-title {
+  font-size: clamp(52px, 6.8vw, 108px);
+}
 .hello-grid,
 .story > .wrap:first-child,
 .built .wrap,
@@ -387,6 +500,9 @@ button {
 }
 
 /* Inner pages */
+.page-top {
+  background: radial-gradient(60% 110% at 100% 0%, #b9d2d6 0%, #dfe9e9 45%, #f5f6f500 100%);
+}
 .page-top .wrap {
   padding-block: clamp(36px, 6vw, 90px) clamp(40px, 5vw, 76px);
 }
@@ -421,6 +537,9 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px clamp(24px, 3vw, 48px);
   margin-top: clamp(50px, 6vw, 90px);
+}
+.shots figure:only-child {
+  grid-column: 1 / -1;
 }
 .shots img {
   border-radius: 6px;
@@ -460,10 +579,14 @@ figcaption {
   margin-top: 6px;
   font: 400 clamp(46px, 6vw, 92px)/1 var(--serif);
   letter-spacing: -0.03em;
-  transition: color 0.25s;
+  transition:
+    color 0.25s,
+    transform 0.6s var(--ease);
 }
 .next:hover b {
   color: var(--sea);
+  font-style: italic;
+  transform: translateX(0.2em);
 }
 .real {
   padding-top: 0;
@@ -521,6 +644,9 @@ figcaption {
 .bio p + p {
   max-width: 60ch;
   margin-top: 18px;
+}
+.bio .actions {
+  margin-top: 26px;
 }
 .bio .big {
   max-width: 26ch;
@@ -639,6 +765,7 @@ h2 + .year {
 
 /* Contact */
 .contact {
+  position: relative;
   padding-block: clamp(76px, 9vw, 140px);
   background: var(--sea);
   color: #fff;
@@ -648,6 +775,7 @@ h2 + .year {
   color: var(--sea);
 }
 .contact-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 50px clamp(40px, 7vw, 120px);
@@ -673,6 +801,10 @@ h2 + .year {
   border-radius: 99px;
   background: none;
   transition: background 0.25s;
+}
+.contact-copy > .clock {
+  margin: 34px 0 0;
+  font: italic clamp(26px, 2.4vw, 34px)/1.2 var(--serif);
 }
 .copy-button:hover {
   background: #ffffff1f;
@@ -728,7 +860,7 @@ h2 + .year {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 28px;
-  padding: 28px clamp(20px, 4vw, 60px);
+  padding: 28px var(--gutter);
 }
 .site-footer > :first-child {
   margin-right: auto;
@@ -742,12 +874,9 @@ h2 + .year {
     gap: 18px;
   }
   .hero h1 {
-    font-size: clamp(44px, 14.6vw, 130px);
+    font-size: clamp(42px, 13.4vw, 124px);
   }
-  .hero-note {
-    margin-left: 0;
-  }
-  .sites,
+  .site,
   .demo,
   .hello-grid,
   .story > .wrap:first-child,
@@ -761,7 +890,9 @@ h2 + .year {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .demo img,
+  .site .shot,
+  .site-copy,
+  .demo-shot,
   .demo-copy {
     grid-column: 1;
     grid-row: auto;
@@ -771,6 +902,9 @@ h2 + .year {
   }
 }
 @media (max-width: 640px) {
+  .line:nth-child(2) {
+    margin-left: 0.7em;
+  }
   .name {
     font-size: clamp(21px, 7vw, 28px);
   }
@@ -790,6 +924,25 @@ h2 + .year {
   }
 }
 
+/* A label that follows the mouse over a picture you can open. */
+.pointer {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 550;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.pointer.on {
+  opacity: 1;
+}
+
 /* Motion is extra. Everything above reads the same without it. */
 @media (prefers-reduced-motion: no-preference) {
   .line {
@@ -800,6 +953,34 @@ h2 + .year {
   }
   .line:nth-child(3) {
     animation-delay: 0.16s;
+  }
+  .wait {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  .arrive {
+    transition:
+      opacity 0.9s var(--ease),
+      transform 0.9s var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    .site .shot {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+  @keyframes lift {
+    from {
+      transform: translateY(70px);
+    }
+  }
+  /* A soft fade from one page to the next, with the menu holding still. */
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: header;
   }
   @keyframes rise {
     from {

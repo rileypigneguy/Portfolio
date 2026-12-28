@@ -125,3 +125,10 @@ img {
     transition: none !important;
   }
 }
+
+/* The same soft fade between pages as the rest of the site. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

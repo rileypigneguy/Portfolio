@@ -12,7 +12,9 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 
 - The homepage is a person's portfolio first and sells quietly, in one "Working with me" section. Direct selling to a trade lives on `/cafes/`, `/barbers/` and `/tradies/`, which Riley links to from emails. `/about/` is for employers. `/work/<name>/` tells the story first and the technical part last.
 - Plain words, for people who don't build websites.
-- Design of everything except the demos: big Libre Caslon Condensed headings and Mona Sans text on neutral paper, with one sea blue, set in `:root` in `styles.css`. Riley wants it calm and professional, with the work supplying the colour, so no extra bright colours, cartoon drawings or jokey headings. All pages share `styles.css` and `script.js`, but the header, contact form and footer are repeated in each page's HTML, so change them everywhere.
+- Design of everything except the demos: big Libre Caslon Condensed headings that slip into italics (`<em>`), Mona Sans text, neutral paper and one sea blue, set in `:root` in `styles.css`. Riley found an earlier version too youthful and a later one clean but dull, so keep it calm and grown-up but alive: the moving swell lines, projects that slide over each other in tints taken from their own pictures (`.tint-*`), the label that follows the mouse, and warm first-person wording. No extra bright colours, cartoon drawings or jokey headings. All pages share `styles.css` and `script.js`, but the header, contact form and footer are repeated in each page's HTML, so change them everywhere.
+- The Sound Sculptor: never name the person behind it or mention family, in text, image descriptions or screenshots. Its homepage shows the name, so don't use a screenshot of that.
+- `Assets/riley-pigneguy-cv.pdf` is Riley's CV, linked from `/about/` only. It is exported from the Google Doc "Riley Pigneguy CV - Dec 2026" with the phone number taken out. Never publish the phone number.
 - The header is sticky; `--bar` in `styles.css` is its height.
 - Fonts are self-hosted in `Assets/fonts/`.
 - Riley's photo is on `/about/` only, never the homepage.
