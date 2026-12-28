@@ -569,7 +569,6 @@ main .wrap {
 .has-screens {
   position: relative;
   transform-origin: 0 0;
-  transition: transform 0.7s var(--ease);
 }
 .screens {
   position: absolute;

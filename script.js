@@ -162,8 +162,8 @@ addEventListener("scroll", hideLabel, { passive: true });
 for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
   labelled(shot, "Open the demo");
 
-// The screens in the pictures work. Resting the mouse on one, or clicking it, wakes it up and leaving
-// the picture puts it back to sleep, so scrolling down the page doesn't get caught in one. The demos
+// The screens in the pictures work. As soon as the mouse moves onto one, the picture turns and moves
+// in until the site is face-on and fills it, and leaving the picture puts everything back. The demos
 // are the real pages. The two clients' sites are long pictures: The Sound Sculptor doesn't allow being
 // shown inside another site, and Danielle's has a contact form that would really send.
 // `corners` are the screen's corners in the picture, in percent, clockwise from the top left.
@@ -332,13 +332,22 @@ const longPicture = (screen, { header, pictures, menu = [] }) => {
 };
 let scrolled = 0;
 addEventListener("scroll", () => (scrolled = performance.now()), { passive: true });
+// Where the mouse last was, to tell a real move from the page sliding along under a still mouse.
+let mouse = "";
+const moved = (event) => {
+  const before = mouse;
+  mouse = `${event.screenX},${event.screenY}`;
+  return mouse !== before;
+};
+const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
       screen.classList.remove("live", "waking");
-      screen.closest(".has-screens").style.transform = "";
+      aims.get(screen)(false);
     }
 };
+addEventListener("pointermove", moved);
 // On phones the screens would be too small to use, so there the pictures stay plain links.
 if (matchMedia("(min-width: 901px)").matches) {
   for (const shot of document.querySelectorAll(".shot")) {
@@ -358,6 +367,8 @@ if (matchMedia("(min-width: 901px)").matches) {
     view.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "mouse") sleep();
     });
+    const near = [];
+    let frame = 0;
     const placed = screens[name].map((details) => {
       const screen = document.createElement("div");
       const [w, h] = details.size;
@@ -367,53 +378,84 @@ if (matchMedia("(min-width: 901px)").matches) {
         if (!screen.firstChild)
           screen.append((details.demo ? demoPage : longPicture)(screen, details));
       };
-      room.addEventListener("pointerenter", fill);
+      near.push(fill);
+      // Move the room so that the screen's own corners glide to a flat rectangle that fills the
+      // picture. `turn` runs from 0, at rest, to 1, face-on.
+      const spot = { screen, w, h, corners: details.corners, turn: 0 };
+      const flat = () => {
+        const [across, down] = [view.clientWidth, view.clientHeight];
+        const gap = across * 0.02;
+        let scale = (across - 2 * gap) / w;
+        // A phone in a wide picture would lose most of its height, so there it is shown whole.
+        if (h * scale > down * 1.7) scale = (down - 2 * gap) / h;
+        const edge = (across - w * scale) / 2;
+        const top = Math.max(gap, (down - h * scale) / 2);
+        const [right, bottom] = [across - edge, top + h * scale];
+        // A tall screen runs off the bottom of the picture, so leave room to scroll to its end.
+        const hidden = Math.max(0, (bottom - down) / scale);
+        return { hidden, to: [[edge, top], [right, top], [right, bottom], [edge, bottom]] };
+      };
+      spot.pose = () => {
+        if (!spot.turn) return (room.style.transform = "");
+        const { to } = flat();
+        const now = spot.from.map(([x, y], i) => [
+          x + (to[i][0] - x) * spot.turn,
+          y + (to[i][1] - y) * spot.turn,
+        ]);
+        const rest = new DOMMatrix(onto(w, h, spot.from));
+        room.style.transform = new DOMMatrix(onto(w, h, now)).multiply(rest.inverse()).toString();
+      };
+      aims.set(screen, (goal) => {
+        const inside = screen.firstChild?.contentDocument?.documentElement ?? screen.firstChild;
+        if (goal && inside) inside.style.paddingBottom = `${flat().hidden}px`;
+        // Two screens can share a room, so whichever moved last takes over from the other.
+        for (const other of placed) if (other !== spot && goal) other.turn = 0;
+        cancelAnimationFrame(frame);
+        const [start, began] = [spot.turn, performance.now()];
+        const step = (now) => {
+          const u = calm.matches ? 1 : Math.min(Math.max((now - began) / 450, 0), 1);
+          spot.turn = start + ((goal ? 1 : 0) - start) * (1 - (1 - u) ** 3);
+          spot.pose();
+          if (u < 1) frame = requestAnimationFrame(step);
+          else screen.classList.remove("waking");
+        };
+        step(began);
+      });
       const wake = () => {
         if (screen.classList.contains("live")) return;
         fill();
         sleep(screen);
-        screen.classList.add("live");
+        screen.classList.add("live", "waking");
         hideLabel();
-        // Move in, so the site is big enough to use, without leaving the edge of the picture.
-        const { x, y, width: across, height: down } = screen.getBoundingClientRect();
-        const box = view.getBoundingClientRect();
-        const zoom = Math.min((box.width * 0.96) / across, (box.height * 0.96) / down, 1.8);
-        if (zoom < 1.05) return;
-        const move = (size, start, length) =>
-          Math.min(0, Math.max(size - size * zoom, size / 2 - (start + length / 2) * zoom));
-        room.style.transform = `translate(${move(box.width, x - box.x, across)}px, ${move(box.height, y - box.y, down)}px) scale(${zoom})`;
+        aims.get(screen)(true);
       };
       screen.addEventListener("click", wake);
-      // Without a click, the mouse has to stop on the screen first, and the page must not be
-      // scrolling. For a moment after that the cover stays on ("waking"), so someone who was only
-      // passing can scroll on, which sends the screen back to sleep.
-      let rest = 0;
-      let woken = 0;
-      screen.addEventListener("pointermove", (event) => {
-        clearTimeout(rest);
-        if (event.pointerType !== "mouse" || event.buttons || calm.matches) return;
-        if (!(event.movementX || event.movementY) || screen.classList.contains("live")) return;
-        if (performance.now() - scrolled < 400) return;
-        rest = setTimeout(() => {
-          screen.classList.add("waking");
-          wake();
-          clearTimeout(woken);
-          woken = setTimeout(() => screen.classList.remove("waking"), 700);
-        }, 220);
-      });
-      screen.addEventListener("pointerleave", () => clearTimeout(rest));
-      screen.addEventListener("pointerdown", () => screen.classList.remove("waking"));
+      // The mouse wakes it by moving, not by the page scrolling along underneath. If the page has
+      // only just stopped, wait that moment out. The cover stays on while the picture moves in
+      // ("waking"), so someone who was only passing can scroll on, which sends it back to sleep.
+      let soon = 0;
+      const over = (event) => {
+        if (event.pointerType !== "mouse" || !moved(event)) return;
+        if (event.buttons || calm.matches || screen.classList.contains("live")) return;
+        clearTimeout(soon);
+        const wait = 200 - (performance.now() - scrolled);
+        if (wait <= 0) wake();
+        else soon = setTimeout(wake, wait);
+      };
+      screen.addEventListener("pointerenter", over);
+      screen.addEventListener("pointermove", over);
+      screen.addEventListener("pointerleave", () => clearTimeout(soon));
       screen.addEventListener(
         "wheel",
         () => {
-          clearTimeout(rest);
+          clearTimeout(soon);
           if (screen.classList.contains("waking")) sleep();
         },
         { passive: true },
       );
       labelled(screen, details.demo ? "Try it here" : "Scroll it here");
       layer.append(screen);
-      return { screen, w, h, corners: details.corners };
+      return spot;
     });
     // The picture is cropped to fit its box, so work out where the corners have ended up.
     const place = () => {
@@ -423,14 +465,22 @@ if (matchMedia("(min-width: 901px)").matches) {
       const [px, py] = getComputedStyle(picture).objectPosition.split(" ").map(parseFloat);
       const [left, top] = [((boxW - width) * px) / 100, ((boxH - height) * py) / 100];
       layer.style.cssText = `left:${shot.offsetLeft}px;top:${shot.offsetTop}px;width:${boxW}px;height:${boxH}px`;
-      for (const { screen, w, h, corners } of placed)
-        screen.style.transform = onto(
-          w,
-          h,
-          corners.map(([x, y]) => [left + (x * width) / 100, top + (y * height) / 100]),
-        );
+      for (const spot of placed) {
+        spot.from = spot.corners.map(([x, y]) => [left + (x * width) / 100, top + (y * height) / 100]);
+        spot.screen.style.transform = onto(spot.w, spot.h, spot.from);
+        if (spot.turn) spot.pose();
+      }
     };
     new ResizeObserver(place).observe(picture);
+    // Load the sites shortly before they come into view, so they are there when the mouse is.
+    new IntersectionObserver(
+      ([{ isIntersecting }], observer) => {
+        if (!isIntersecting) return;
+        observer.disconnect();
+        for (const fill of near) fill();
+      },
+      { rootMargin: "300px" },
+    ).observe(view);
   }
   addEventListener("keydown", (event) => event.key === "Escape" && sleep());
   addEventListener("pointerdown", (event) => sleep(event.target.closest(".screen")));
