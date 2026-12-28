@@ -144,33 +144,6 @@ swell(document.querySelector("[data-swell]"), (near) =>
 for (const host of document.querySelectorAll(".demos, .ebb, .contact"))
   swell(host, (near) => 0.06 + near ** 1.3 * 1.25);
 
-// A label that follows the mouse: over pictures that open a demo, and over screens you can use.
-const label = document.createElement("div");
-label.className = "pointer";
-label.setAttribute("aria-hidden", "true");
-let coming = 0;
-const hideLabel = () => {
-  clearTimeout(coming);
-  label.classList.remove("on");
-};
-const labelled = (el, text) => {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  if (!label.isConnected) document.body.append(label);
-  el.addEventListener("pointermove", (event) => {
-    if (el.matches(".live") || el.parentElement.querySelector(".live")) return;
-    label.textContent = text;
-    label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
-    // Not at once, so it doesn't flash up on the way to a screen that is about to wake.
-    clearTimeout(coming);
-    if (!label.classList.contains("on"))
-      coming = setTimeout(() => label.classList.add("on"), 150);
-  });
-  el.addEventListener("pointerleave", hideLabel);
-};
-addEventListener("scroll", hideLabel, { passive: true });
-for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
-  labelled(shot, "Open the demo");
-
 // The screens in the pictures work. As soon as the mouse moves onto a picture, it turns and moves
 // in until the site is face-on and fills it, and leaving the picture puts everything back. The demos
 // are the real pages. The two clients' sites are long pictures: The Sound Sculptor doesn't allow being
@@ -320,6 +293,8 @@ const demoPage = (screen, { demo, start }) => {
       const scale = box.width / frame.clientWidth;
       follow(box.left + event.clientX * scale, box.top + event.clientY * scale, event.pointerType);
     });
+    for (const type of ["pointerdown", "wheel"])
+      page.addEventListener(type, () => used(screen), { passive: true });
     // The painter's two phones show one visit, so what is tapped on one shows on the other.
     page.addEventListener("click", () => {
       for (const other of screen.parentElement.querySelectorAll("iframe"))
@@ -418,7 +393,69 @@ const follow = (x, y, type) => {
   mouse = { x, y, type };
   if (!parked || performance.now() - scrolled < 300) parked = mouse;
   if (strayed()) for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
+  tell();
 };
+// A message beside the mouse says what can be done with the picture under it. On a screen it goes
+// away at the first click or scroll, so it isn't in the way, and is back on the next visit.
+const label = document.createElement("div");
+label.className = "pointer";
+label.setAttribute("aria-hidden", "true");
+document.body.append(label);
+let coming = 0;
+let tried; // the picture whose screen has been used since the mouse came to it
+const hideLabel = () => {
+  clearTimeout(coming);
+  coming = 0;
+  label.classList.remove("on");
+};
+const message = () => {
+  if (mouse.type !== "mouse") return "";
+  const under = document.elementFromPoint(mouse.x, mouse.y);
+  const view = under?.closest(".view");
+  if (view !== tried) tried = undefined;
+  // Not while the picture is still moving in.
+  if (view?.querySelector(".waking")) return "";
+  const screen = under?.closest(".screen");
+  if (screen) return !tried && (calm.matches || screen.matches(".live")) ? screen.dataset.message : "";
+  const to = under?.closest(".shot")?.getAttribute("href") ?? "";
+  if (to.startsWith("/demos/")) return "Open the demo";
+  return to.startsWith("/work/") ? "Read the story" : "";
+};
+const tell = () => {
+  const text = message();
+  if (!text) return hideLabel();
+  if (label.textContent !== text) label.textContent = text;
+  const { x, y } = mouse;
+  const [width, height] = [label.offsetWidth, label.offsetHeight];
+  const left = x + 16 + width > document.documentElement.clientWidth - 8 ? x - 12 - width : x + 16;
+  const top = y + 22 + height > innerHeight - 8 ? y - 12 - height : y + 22;
+  label.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
+  // Not at once, so it doesn't flash up on the way to a screen that is about to wake.
+  coming ||= setTimeout(() => label.classList.add("on"), 150);
+};
+const used = (screen) => {
+  if (screen.matches(".waking, .held")) return;
+  tried = screen.closest(".view");
+  hideLabel();
+};
+const track = (event) => follow(event.clientX, event.clientY, event.pointerType);
+addEventListener("pointermove", track, { capture: true, passive: true });
+addEventListener("pointerover", track, { capture: true, passive: true });
+document.documentElement.addEventListener("pointerleave", () => {
+  mouse.type = "";
+  hideLabel();
+});
+// Out of the way while the page scrolls, and back once it has stopped.
+let stopping;
+addEventListener(
+  "scroll",
+  () => {
+    hideLabel();
+    clearTimeout(stopping);
+    stopping = setTimeout(tell, 200);
+  },
+  { passive: true },
+);
 const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
@@ -431,10 +468,6 @@ const sleep = (except) => {
 // On phones the screens would be too small to use, so there the pictures stay plain links.
 const wakers = new Map(); // for each picture, what wakes the screen under the mouse or nearest to it
 const setUpScreens = () => {
-  const track = (event) => follow(event.clientX, event.clientY, event.pointerType);
-  addEventListener("pointermove", track, { capture: true });
-  addEventListener("pointerover", track, { capture: true });
-  document.documentElement.addEventListener("pointerleave", () => (mouse.type = ""));
   // As the page scrolls, a picture wakes the moment it passes under the mouse and goes back once it
   // has gone past. The browser is slow to say what is under a still mouse, so work it out here.
   const scrolling = () => {
@@ -560,6 +593,7 @@ const setUpScreens = () => {
           spot.turned = () => spot.turn;
           screen.classList.remove("waking");
           hold(false);
+          tell();
         };
         if (calm.matches || start === spot.turn) return done();
         // The whole path is worked out first and handed to the browser, which can then play it on
@@ -587,9 +621,10 @@ const setUpScreens = () => {
       screen.addEventListener("click", () => {
         spot.wake();
         screen.classList.remove("held");
+        used(screen);
       });
-      // Moving onto a picture wakes its screen, so a screen only needs a label when it waits for a click.
-      if (calm.matches) labelled(screen, details.demo ? "Try it here" : "Scroll it here");
+      screen.addEventListener("wheel", () => used(screen), { passive: true });
+      screen.dataset.message = `Click and scroll to ${details.demo ? "try it" : "look around"}`;
       layer.append(screen, face);
       return spot;
     });
