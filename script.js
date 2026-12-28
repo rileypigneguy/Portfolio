@@ -162,9 +162,10 @@ addEventListener("scroll", hideLabel, { passive: true });
 for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
   labelled(shot, "Open the demo");
 
-// The screens in the pictures work. A click wakes one up and leaving it puts it back to sleep, so
-// scrolling down the page never gets caught in one. The demos are the real pages. The two clients'
-// sites are long pictures, because The Sound Sculptor doesn't allow being shown inside another site.
+// The screens in the pictures work. Resting the mouse on one, or clicking it, wakes it up and leaving
+// the picture puts it back to sleep, so scrolling down the page doesn't get caught in one. The demos
+// are the real pages. The two clients' sites are long pictures: The Sound Sculptor doesn't allow being
+// shown inside another site, and Danielle's has a contact form that would really send.
 // `corners` are the screen's corners in the picture, in percent, clockwise from the top left.
 // `bar` is the part of the screen above the page, which stays as it is in the picture.
 const screens = {
@@ -188,6 +189,16 @@ const screens = {
         "long-danielle3-1400-736dcef421.webp",
         "long-danielle4-1400-95729c6364.webp",
         "long-danielle5-1400-32d7f70e4a.webp",
+      ],
+      // Her menu: where each link sits in the header (left, width) and how far down it leads,
+      // or the page it opens. dan-nav.js, next to long.js, measures these.
+      menu: [
+        ["Work", 40, 35, 1326],
+        ["About", 95, 40, 7323],
+        ["Archive", 155, 49, 8762],
+        ["CV", 224, 19, "https://daniellethompson.au/documents/danielle-thompson-cv.pdf"],
+        ["Danielle Thompson", 547, 305, 0],
+        ["Contact", 1308, 52, "long-danielle-contact-1400-f42bc5480d.webp"],
       ],
     },
   ],
@@ -281,22 +292,50 @@ const demoPage = (screen, { demo, start }) => {
   frame.src = demo;
   return frame;
 };
-const longPicture = (screen, { header, pictures }) => {
+const longPicture = (screen, { header, pictures, menu = [] }) => {
   const page = document.createElement("div");
-  for (const name of header ? [header, ...pictures] : pictures) {
+  const add = (name, to = page) => {
     const image = new Image();
     image.alt = "";
-    image.className = name === header ? "head" : "";
     image.src = "/Assets/previews/" + name;
-    page.append(image);
+    to.append(image);
+    return image;
+  };
+  if (header) {
+    const head = document.createElement("div");
+    head.className = "head";
+    add(header, head);
+    page.append(head);
+    // Links over the words in the picture of the header.
+    for (const [name, left, width, to] of menu) {
+      const outside = /^https/.test(to);
+      const link = document.createElement(outside ? "a" : "button");
+      link.style.cssText = `left:${left - 8}px;width:${width + 16}px`;
+      link.setAttribute("aria-label", name);
+      link.tabIndex = -1;
+      if (outside) Object.assign(link, { href: to, target: "_blank", rel: "noreferrer" });
+      else
+        link.addEventListener("click", () => {
+          const elsewhere = typeof to === "string";
+          const moved = page.classList.contains("contact-page") !== elsewhere;
+          if (elsewhere && !page.querySelector(".page")) add(to).className = "page";
+          page.classList.toggle("contact-page", elsewhere);
+          const smooth = !moved && !calm.matches;
+          page.scrollTo({ top: elsewhere ? 0 : to, behavior: smooth ? "smooth" : "instant" });
+        });
+      head.append(link);
+    }
   }
-  page.children[header ? 1 : 0].decode().then(() => screen.classList.add("ready"));
+  const [first] = pictures.map((name) => add(name));
+  first.decode().then(() => screen.classList.add("ready"));
   return page;
 };
+let scrolled = 0;
+addEventListener("scroll", () => (scrolled = performance.now()), { passive: true });
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
-      screen.classList.remove("live");
+      screen.classList.remove("live", "waking");
       screen.closest(".has-screens").style.transform = "";
     }
 };
@@ -329,7 +368,8 @@ if (matchMedia("(min-width: 901px)").matches) {
           screen.append((details.demo ? demoPage : longPicture)(screen, details));
       };
       room.addEventListener("pointerenter", fill);
-      screen.addEventListener("click", () => {
+      const wake = () => {
+        if (screen.classList.contains("live")) return;
         fill();
         sleep(screen);
         screen.classList.add("live");
@@ -342,8 +382,36 @@ if (matchMedia("(min-width: 901px)").matches) {
         const move = (size, start, length) =>
           Math.min(0, Math.max(size - size * zoom, size / 2 - (start + length / 2) * zoom));
         room.style.transform = `translate(${move(box.width, x - box.x, across)}px, ${move(box.height, y - box.y, down)}px) scale(${zoom})`;
+      };
+      screen.addEventListener("click", wake);
+      // Without a click, the mouse has to stop on the screen first, and the page must not be
+      // scrolling. For a moment after that the cover stays on ("waking"), so someone who was only
+      // passing can scroll on, which sends the screen back to sleep.
+      let rest = 0;
+      let woken = 0;
+      screen.addEventListener("pointermove", (event) => {
+        clearTimeout(rest);
+        if (event.pointerType !== "mouse" || event.buttons || calm.matches) return;
+        if (!(event.movementX || event.movementY) || screen.classList.contains("live")) return;
+        if (performance.now() - scrolled < 400) return;
+        rest = setTimeout(() => {
+          screen.classList.add("waking");
+          wake();
+          clearTimeout(woken);
+          woken = setTimeout(() => screen.classList.remove("waking"), 700);
+        }, 220);
       });
-      labelled(screen, details.demo ? "Click to try it" : "Click to scroll");
+      screen.addEventListener("pointerleave", () => clearTimeout(rest));
+      screen.addEventListener("pointerdown", () => screen.classList.remove("waking"));
+      screen.addEventListener(
+        "wheel",
+        () => {
+          clearTimeout(rest);
+          if (screen.classList.contains("waking")) sleep();
+        },
+        { passive: true },
+      );
+      labelled(screen, details.demo ? "Try it here" : "Scroll it here");
       layer.append(screen);
       return { screen, w, h, corners: details.corners };
     });

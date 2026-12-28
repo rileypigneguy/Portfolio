@@ -418,6 +418,11 @@ main .wrap {
 .side > * {
   min-width: 0;
 }
+.side-head img {
+  width: clamp(130px, 74%, 200px);
+  margin-top: 26px;
+  border-radius: 6px;
+}
 .side-head p {
   text-wrap: balance;
   max-width: 44ch;
@@ -554,7 +559,7 @@ main .wrap {
   opacity: 1;
 }
 
-/* The screens in the pictures, laid over them by script.js. Until one is clicked, scrolling
+/* The screens in the pictures, laid over them by script.js. Until one is woken, scrolling
    passes straight over it. */
 .view {
   position: relative;
@@ -594,14 +599,14 @@ main .wrap {
 .screen.ready > * {
   opacity: 1;
 }
-/* A clear cover catches the mouse until the screen is clicked. */
+/* A clear cover catches the mouse until the screen is awake. */
 .screen::after {
   content: "";
   position: absolute;
   z-index: 2;
   inset: 0;
 }
-.screen.live::after {
+.screen.live:not(.waking)::after {
   display: none;
 }
 .screen img {
@@ -614,6 +619,24 @@ main .wrap {
   top: 0;
   height: 89px;
   margin-bottom: -89px;
+}
+.screen .head > :not(img) {
+  position: absolute;
+  top: 22px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.screen .head > :not(img):hover {
+  background: #ffffff80;
+}
+.screen .page,
+.contact-page > img {
+  display: none;
+}
+.contact-page > .page {
+  display: block;
 }
 
 /* A bit about me */
@@ -733,27 +756,32 @@ figcaption {
   border: 1px solid #b3b1ad;
   border-radius: 99px;
 }
+/* The way to the next story: a card with a button on it, all of it one link. */
 .next {
-  display: block;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  margin-block: clamp(50px, 6vw, 90px);
+  padding: 16px clamp(16px, 2.6vw, 36px) 16px 16px;
+  border: 1px solid #b3b1ad;
+  border-radius: 10px;
   text-decoration: none;
+  transition: border-color 0.25s;
 }
-.next .wrap {
-  display: block;
-  padding-block: clamp(50px, 6vw, 90px);
-}
-.next .wrap > span {
-  color: var(--soft);
+.next img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
 }
 .next b {
   display: block;
-  margin-top: 6px;
-  font: 400 clamp(46px, 6vw, 92px)/1 var(--serif);
+  font: 400 clamp(30px, 3vw, 42px)/1.05 var(--serif);
   letter-spacing: -0.03em;
-  transition: color 0.25s;
 }
-.next:hover b {
-  color: var(--ember);
-  font-style: italic;
+.next:hover {
+  border-color: var(--ink);
 }
 .real {
   padding-top: 0;
@@ -1061,6 +1089,15 @@ h2 + .year {
   .site-header .button {
     padding-inline: clamp(13px, 4.5vw, 18px);
   }
+  .next {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .next .button {
+    grid-column: 1 / -1;
+  }
+  .next img {
+    aspect-ratio: 1;
+  }
   .bio {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1097,10 +1134,12 @@ h2 + .year {
 }
 /* Buttons once the colour has spread. Last, so it wins over each section's resting colours. */
 @media (hover: hover) {
-  :is(.button, .copy-button):not(:disabled):hover {
+  :is(.button, .copy-button):not(:disabled):hover,
+  .next:hover .button {
     color: var(--over) !important;
   }
-  :is(.button, .copy-button):not(:disabled):hover::before {
+  :is(.button, .copy-button):not(:disabled):hover::before,
+  .next:hover .button::before {
     transform: translate(-50%, -50%);
   }
 }
