@@ -415,8 +415,9 @@
           }),
         );
         sent.hidden = false;
-        sent.focus();
-        sent.scrollIntoView({ block: "center" });
+        sent.focus({ preventScroll: true });
+        // Not scrollIntoView, which would also move the homepage when the demo is shown on a screen there.
+        scrollBy({ top: sent.getBoundingClientRect().top - (innerHeight - sent.offsetHeight) / 2 });
       });
     </script>
   </body>

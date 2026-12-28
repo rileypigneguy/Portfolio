@@ -125,22 +125,248 @@ swell(document.querySelector("[data-swell]"), (near) =>
 for (const host of document.querySelectorAll(".demos, .ebb, .contact"))
   swell(host, (near) => 0.06 + near ** 1.3 * 1.25);
 
-// With a mouse, a label follows the pointer over pictures that open a demo.
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const label = document.createElement("div");
-  label.className = "pointer";
-  label.textContent = "Open the demo";
-  label.setAttribute("aria-hidden", "true");
-  document.body.append(label);
-  const hide = () => label.classList.remove("on");
-  for (const shot of document.querySelectorAll('.shot[href^="/demos/"]')) {
-    shot.addEventListener("pointermove", (event) => {
-      label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
-      label.classList.add("on");
+// A label that follows the mouse: over pictures that open a demo, and over screens you can use.
+const label = document.createElement("div");
+label.className = "pointer";
+label.setAttribute("aria-hidden", "true");
+const hideLabel = () => label.classList.remove("on");
+const labelled = (el, text) => {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (!label.isConnected) document.body.append(label);
+  el.addEventListener("pointermove", (event) => {
+    if (el.classList.contains("live")) return;
+    label.textContent = text;
+    label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+    label.classList.add("on");
+  });
+  el.addEventListener("pointerleave", hideLabel);
+};
+addEventListener("scroll", hideLabel, { passive: true });
+for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
+  labelled(shot, "Open the demo");
+
+// The screens in the pictures work. A click wakes one up and leaving it puts it back to sleep, so
+// scrolling down the page never gets caught in one. The demos are the real pages. The two clients'
+// sites are long pictures, because The Sound Sculptor doesn't allow being shown inside another site.
+// `corners` are the screen's corners in the picture, in percent, clockwise from the top left.
+// `bar` is the part of the screen above the page, which stays as it is in the picture.
+const screens = {
+  sound: [
+    {
+      size: [1400, 814],
+      bar: 44,
+      corners: [[21.78, 17.79], [76.72, 15.89], [76.4, 77.47], [21.49, 74.34]],
+      pictures: ["long-sound-2100-42e3275510.webp"],
+    },
+  ],
+  danielle: [
+    {
+      size: [1400, 848],
+      bar: 44,
+      corners: [[18.8, 21.92], [59.02, 19.55], [64.31, 66.93], [24.16, 77.3]],
+      header: "long-danielle-head-2800-e7c23f0721.webp",
+      pictures: [
+        "long-danielle1-1400-6d1f859a73.webp",
+        "long-danielle2-1400-af326f52f5.webp",
+        "long-danielle3-1400-736dcef421.webp",
+        "long-danielle4-1400-95729c6364.webp",
+        "long-danielle5-1400-32d7f70e4a.webp",
+      ],
+    },
+  ],
+  cafe: [
+    {
+      size: [820, 1130],
+      bar: 28,
+      radius: 21,
+      corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
+      demo: "/demos/cafe/",
+    },
+  ],
+  barber: [
+    {
+      size: [390, 848],
+      bar: 46,
+      radius: 57,
+      corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
+      demo: "/demos/barber/",
+    },
+  ],
+  painter: [
+    {
+      size: [390, 848],
+      bar: 46,
+      radius: 57,
+      corners: [[30.13, 17.33], [46.5, 16.53], [48.84, 80.57], [32.39, 82.81]],
+      demo: "/demos/painter/",
+    },
+    {
+      size: [390, 848],
+      bar: 46,
+      radius: 57,
+      corners: [[53.17, 15.05], [69.23, 15.4], [68.33, 78.0], [52.18, 77.02]],
+      demo: "/demos/painter/",
+      start: ".guide h2",
+    },
+  ],
+};
+// The CSS transform that puts a flat w by h box onto four corners.
+const onto = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => {
+  const [ax, ay, bx, by] = [x1 - x2, y1 - y2, x3 - x2, y3 - y2];
+  const [sx, sy] = [x0 - x1 + x2 - x3, y0 - y1 + y2 - y3];
+  const det = ax * by - bx * ay;
+  const g = (sx * by - bx * sy) / det;
+  const k = (ax * sy - sx * ay) / det;
+  const across = [x1 - x0 + g * x1, y1 - y0 + g * y1, 0, g].map((n) => n / w);
+  const down = [x3 - x0 + k * x3, y3 - y0 + k * y3, 0, k].map((n) => n / h);
+  return `matrix3d(${[...across, ...down, 0, 0, 1, 0, x0, y0, 0, 1]})`;
+};
+const demoPage = (screen, { demo, start }) => {
+  const frame = document.createElement("iframe");
+  frame.title = "Demo website";
+  frame.tabIndex = -1;
+  const choices = (of) =>
+    of.contentDocument.querySelectorAll("button[aria-pressed], input[type=checkbox]");
+  const chosen = (el) => el.checked ?? el.getAttribute("aria-pressed") === "true";
+  frame.addEventListener("load", () => {
+    const page = frame.contentDocument;
+    const style = page.createElement("style");
+    style.textContent = ".demo-bar{display:none!important}html{scrollbar-width:none}";
+    page.head.append(style);
+    if (start) {
+      const { top } = page.querySelector(start).getBoundingClientRect();
+      frame.contentWindow.scrollTo({ top: top - 150, behavior: "instant" });
+    }
+    // Links that leave the demo open in the whole window, not on the little screen.
+    // Links within it are scrolled to by hand, or the browser would move the homepage as well.
+    for (const link of page.links) {
+      if (link.pathname !== demo) link.target = "_top";
+      else if (link.hash.length > 1)
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const { top } = page.querySelector(link.hash).getBoundingClientRect();
+          frame.contentWindow.scrollBy({ top: top - 20 });
+        });
+    }
+    page.addEventListener("keydown", (event) => event.key === "Escape" && sleep());
+    // The painter's two phones show one visit, so what is tapped on one shows on the other.
+    page.addEventListener("click", () => {
+      for (const other of screen.parentElement.querySelectorAll("iframe"))
+        if (other !== frame) {
+          const theirs = choices(other);
+          choices(frame).forEach((el, i) => {
+            if (theirs[i] && chosen(el) !== chosen(theirs[i])) theirs[i].click();
+          });
+        }
     });
-    shot.addEventListener("pointerleave", hide);
+    screen.classList.add("ready");
+  });
+  frame.src = demo;
+  return frame;
+};
+const longPicture = (screen, { header, pictures }) => {
+  const page = document.createElement("div");
+  for (const name of header ? [header, ...pictures] : pictures) {
+    const image = new Image();
+    image.alt = "";
+    image.className = name === header ? "head" : "";
+    image.src = "/Assets/previews/" + name;
+    page.append(image);
   }
-  addEventListener("scroll", hide, { passive: true });
+  page.children[header ? 1 : 0].decode().then(() => screen.classList.add("ready"));
+  return page;
+};
+const sleep = (except) => {
+  for (const screen of document.querySelectorAll(".screen.live"))
+    if (screen !== except) screen.classList.remove("live");
+};
+// On phones the screens would be too small to use, so there the pictures stay plain links.
+if (matchMedia("(min-width: 901px)").matches) {
+  for (const shot of document.querySelectorAll(".shot")) {
+    const picture = shot.querySelector("img");
+    const name = picture.getAttribute("src").match(/scene-(\w+?)-/)?.[1];
+    if (!screens[name]) continue;
+    const layer = document.createElement("div");
+    layer.className = "screens";
+    layer.setAttribute("aria-hidden", "true");
+    shot.after(layer);
+    layer.parentElement.classList.add("has-screens");
+    const placed = screens[name].map((details) => {
+      const screen = document.createElement("div");
+      const [w, h] = details.size;
+      screen.className = "screen";
+      screen.style.cssText = `width:${w}px;height:${h}px;--bar-height:${details.bar}px;border-radius:${details.radius ?? 0}px`;
+      const fill = () => {
+        if (!screen.firstChild)
+          screen.append((details.demo ? demoPage : longPicture)(screen, details));
+      };
+      layer.parentElement.addEventListener("pointerenter", fill);
+      screen.addEventListener("click", () => {
+        fill();
+        screen.classList.add("live");
+        hideLabel();
+      });
+      screen.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") sleep();
+      });
+      labelled(screen, details.demo ? "Click to try it" : "Click to scroll");
+      layer.append(screen);
+      return { screen, w, h, corners: details.corners };
+    });
+    // The picture is cropped to fit its box, so work out where the corners have ended up.
+    const place = () => {
+      const [boxW, boxH] = [picture.clientWidth, picture.clientHeight];
+      const scale = Math.max(boxW / 16, boxH / 9);
+      const [width, height] = [scale * 16, scale * 9];
+      const [px, py] = getComputedStyle(picture).objectPosition.split(" ").map(parseFloat);
+      const [left, top] = [((boxW - width) * px) / 100, ((boxH - height) * py) / 100];
+      layer.style.cssText = `left:${shot.offsetLeft}px;top:${shot.offsetTop}px;width:${boxW}px;height:${boxH}px`;
+      for (const { screen, w, h, corners } of placed)
+        screen.style.transform = onto(
+          w,
+          h,
+          corners.map(([x, y]) => [left + (x * width) / 100, top + (y * height) / 100]),
+        );
+    };
+    new ResizeObserver(place).observe(picture);
+  }
+  addEventListener("keydown", (event) => event.key === "Escape" && sleep());
+  addEventListener("pointerdown", (event) => sleep(event.target.closest(".screen")));
+}
+
+// Buttons answer the mouse: colour spreads from where it comes in, and the words ride a small wave.
+for (const button of document.querySelectorAll(".button, .copy-button")) {
+  const mark = (event) => {
+    const box = button.getBoundingClientRect();
+    button.style.setProperty("--x", `${event.clientX - box.left}px`);
+    button.style.setProperty("--y", `${event.clientY - box.top}px`);
+  };
+  button.addEventListener("pointerleave", mark);
+  button.addEventListener("pointerenter", (event) => {
+    mark(event);
+    if (event.pointerType !== "mouse" || calm.matches || button.disabled) return;
+    if (button.querySelector(".wave")) return;
+    const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+    const words = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (text.data.trim() && !text.parentElement.closest(".visually-hidden")) words.push(text);
+    }
+    let count = 0;
+    for (const text of words) {
+      const wave = document.createElement("span");
+      wave.className = "wave";
+      for (const letter of text.data.trim().replace(/\s+/g, " ")) {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        span.style.animationDelay = `${count++ * 22}ms`;
+        wave.append(span);
+      }
+      text.replaceWith(wave);
+      // Put the plain words back afterwards, unless the button has changed what it says.
+      setTimeout(() => wave.isConnected && wave.replaceWith(text), count * 22 + 520);
+    }
+  });
 }
 
 // Visitors who come from a demo get a head start on their message.

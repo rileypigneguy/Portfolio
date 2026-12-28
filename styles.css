@@ -151,6 +151,48 @@ button {
 .skip-link:focus {
   top: 12px;
 }
+.button,
+.copy-button {
+  --fill: var(--ember);
+  --over: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+/* The colour that spreads from the mouse. script.js sets --x and --y, and ripples the words. */
+.button::before,
+.copy-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.65s cubic-bezier(0.35, 0.5, 0.3, 1);
+}
+.button [aria-hidden] {
+  margin-left: 0.3em;
+}
+.wave {
+  white-space: pre;
+}
+.wave span {
+  position: relative;
+  animation: wave 0.5s ease-in-out both;
+}
+@keyframes wave {
+  35% {
+    top: -0.28em;
+  }
+  70% {
+    top: 0.1em;
+  }
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -164,10 +206,6 @@ button {
   font-weight: 550;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.25s;
-}
-.button:hover {
-  background: var(--ember);
 }
 .button:disabled {
   cursor: wait;
@@ -467,9 +505,6 @@ main .wrap {
   color: var(--ink);
   box-shadow: 0 0 0 1px #1d1b1b26;
 }
-.scene .button + .button:hover {
-  background: #fff;
-}
 @media (min-width: 901px) {
   .section-bar .wrap {
     flex-wrap: nowrap;
@@ -539,21 +574,16 @@ main .wrap {
   gap: 10px;
 }
 .demos .button {
+  --fill: var(--ink);
   background: #fff;
   color: var(--ink);
 }
-.demos .button:hover {
-  background: var(--ink);
-  color: #fff;
-}
 .demos .button + .button {
+  --fill: #fff;
+  --over: var(--ink);
   background: none;
   color: #fff;
   box-shadow: inset 0 0 0 1px #fff9;
-}
-.demos .button + .button:hover {
-  background: #fff;
-  color: var(--ink);
 }
 /* After the demos the solid colour thins back out into stripes, and the page is paper again. */
 .ebb {
@@ -584,6 +614,63 @@ main .wrap {
 }
 .pointer.on {
   opacity: 1;
+}
+
+/* The screens in the pictures, laid over them by script.js. Until one is clicked, scrolling
+   passes straight over it. */
+.has-screens {
+  position: relative;
+}
+.screens {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.screen > * {
+  position: absolute;
+  top: var(--bar-height);
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--bar-height));
+  border: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.screen.ready > * {
+  opacity: 1;
+}
+/* A clear cover catches the mouse until the screen is clicked. */
+.screen::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.screen.live::after {
+  display: none;
+}
+.screen img {
+  display: block;
+  width: 100%;
+}
+.screen .head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 89px;
+  margin-bottom: -89px;
 }
 
 /* A bit about me */
@@ -899,10 +986,8 @@ h2 + .year {
   border: 1px solid #ffffff8c;
   border-radius: 99px;
   background: none;
-  transition: background 0.25s;
-}
-.copy-button:hover {
-  background: #ffffff1f;
+  --fill: #fff;
+  --over: var(--ink);
 }
 .contact-form {
   position: relative;
@@ -940,11 +1025,9 @@ h2 + .year {
   outline: 3px solid #ffd9a8;
 }
 .contact .button {
+  --fill: var(--ink);
   background: #fff;
   color: var(--ink);
-}
-.contact .button:hover {
-  background: var(--panel);
 }
 .form-status {
   min-height: 28px;
@@ -1042,6 +1125,15 @@ h2 + .year {
       transform: translateY(0.25em);
       opacity: 0;
     }
+  }
+}
+/* Buttons once the colour has spread. Last, so it wins over each section's resting colours. */
+@media (hover: hover) {
+  :is(.button, .copy-button):not(:disabled):hover {
+    color: var(--over) !important;
+  }
+  :is(.button, .copy-button):not(:disabled):hover::before {
+    transform: translate(-50%, -50%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
