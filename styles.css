@@ -611,7 +611,7 @@ main .wrap {
 .screen .top,
 .face {
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.24s;
 }
 .screen.live .top,
 .screen.live + .face {
@@ -629,8 +629,8 @@ main .wrap {
 .face {
   z-index: 0;
   transition:
-    opacity 0.2s,
-    z-index 0s 0.2s;
+    opacity 0.24s,
+    z-index 0s 0.24s;
 }
 .screen.live,
 .screen.live + .face {
@@ -931,13 +931,16 @@ figcaption {
   border: 1px solid #b3b1ad;
   border-radius: 99px;
 }
+.story:has(.built) {
+  padding-bottom: 0;
+}
 /* The way to the next story: a card with a button on it, all of it one link. */
 .next {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(20px, 3vw, 44px);
-  margin-block: clamp(50px, 6vw, 90px);
+  margin-block: clamp(28px, 3vw, 44px) clamp(50px, 6vw, 90px);
   padding: 16px clamp(16px, 2.6vw, 36px) 16px 16px;
   border: 1px solid #b3b1ad;
   border-radius: 10px;

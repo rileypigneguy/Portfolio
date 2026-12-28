@@ -568,7 +568,7 @@ const setUpScreens = () => {
         path[0].transform = pose(start || 0.0001);
         path[24].transform = pose(spot.turn || 0.0001);
         hold(true);
-        const zoom = (glide = room.animate(path, 340));
+        const zoom = (glide = room.animate(path, 420));
         spot.turned = () => at(zoom.effect.getComputedTiming().progress ?? 1);
         zoom.onfinish = done;
       });
