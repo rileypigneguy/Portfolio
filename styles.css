@@ -313,98 +313,12 @@ main .wrap {
   max-width: 47ch;
   margin: 0 0 24px;
 }
-.section-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px 60px;
-}
-.section-top p {
-  max-width: 46ch;
-}
-
-/* Work */
-.sites,
-.demo-list {
-  display: grid;
-  gap: clamp(56px, 6vw, 96px);
-  margin-top: clamp(36px, 4vw, 60px);
-}
-.site,
-.demo {
-  display: grid;
-  grid-template-columns: var(--cols);
-  gap: 24px var(--split);
-  align-items: start;
-  padding-top: 22px;
-  border-top: 1px solid #b3b1ad;
-}
-.shot,
-.demo-shot {
+.shot {
   display: block;
 }
-.site .shot,
-.demo-shot {
-  grid-column: 2;
-}
-/* Each site is shown on one device, the same one wherever it appears. The picture's border is
-   the edge of the screen, and ::after is the keyboard half or the stand. */
-.laptop,
-.monitor {
-  container-type: inline-size;
-}
-.laptop img,
-.monitor img {
-  margin-inline: auto;
-  border: 1.2cqw solid var(--ink);
-  background: var(--ink);
-}
-.laptop img {
-  width: 88%;
-  border-bottom-width: 1.6cqw;
-  border-radius: 2cqw 2cqw 0 0;
-}
-.laptop::after {
-  content: "";
-  display: block;
-  height: 2.3cqw;
-  border-radius: 0.3cqw 0.3cqw 2.2cqw 2.2cqw / 0.3cqw 0.3cqw 1.9cqw 1.9cqw;
-  background:
-    linear-gradient(#8f8c88, #a5a29e) 50% 0 / 13% 0.8cqw no-repeat,
-    linear-gradient(#e2e0dc, #c9c6c1 45%, #96938e);
-}
-.monitor img {
-  width: 94%;
-  border-radius: 1.5cqw;
-}
-.monitor::after {
-  content: "";
-  display: block;
-  width: 27cqw;
-  height: 8cqw;
-  margin-inline: auto;
-  background: linear-gradient(#8a8783, #d3d0cb 55%, #a9a6a1);
-  clip-path: polygon(36% 0, 64% 0, 67% 86%, 100% 91%, 100% 100%, 0 100%, 0 91%, 33% 86%);
-}
-.site-copy,
-.demo-copy {
-  grid-area: 1 / 1;
-}
-.site h3,
-.demo h3 {
-  font-size: clamp(36px, 4vw, 60px);
-}
-.site h3 a,
-.demo h3 a {
-  text-decoration: none;
-}
-.site .kind,
-.demo .kind {
-  margin: 8px 0 12px;
-}
-.site-copy p:not(.kind) {
-  max-width: 50ch;
+.shot img {
+  width: 100%;
+  border-radius: 6px;
 }
 .links {
   display: flex;
@@ -413,93 +327,137 @@ main .wrap {
   margin-top: 8px;
 }
 
-/* Demos. Side by side, three very different sites fight each other, so on a wide screen the
-   list shows one at a time. Without JavaScript, and on phones, they simply follow on. */
+/* Work and demos. Every site is photographed, so to speak, in the same room: 3D renders with
+   the real site on the screen and the swell carved into the wall. They run edge to edge. The
+   section's heading stays under the menu while the scenes scroll past beneath it. */
+.work,
+.demos {
+  --head: clamp(84px, 13svh, 118px);
+  --side: max(var(--gutter), (100% - 1320px) / 2);
+  padding-bottom: 0;
+}
+.demos {
+  padding-top: 0;
+}
+.section-bar {
+  z-index: 2;
+  position: relative;
+  padding-block: 12px;
+  background: #f6f6f5d9;
+  backdrop-filter: blur(18px);
+}
+.section-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 60px;
+}
+.section-bar p {
+  max-width: 62ch;
+}
+.scene {
+  position: relative;
+}
+.scene .shot img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+.strip,
+.scene .links {
+  margin-inline: var(--gutter);
+}
+.strip {
+  padding: 20px 0 14px;
+}
+.scene h3 {
+  font-size: clamp(36px, 3.4vw, 52px);
+}
+.scene h3 a {
+  text-decoration: none;
+}
+.strip .kind {
+  margin: 4px 0 8px;
+}
+.scene .links {
+  gap: 10px;
+  margin-top: 0;
+  padding-bottom: 52px;
+}
 @media (min-width: 901px) {
-  .demo-list.picker {
-    grid-template-columns: var(--cols);
-    gap: 0 var(--split);
+  .scene .shot img {
+    aspect-ratio: auto;
+    height: min(56.25vw, max(100svh - var(--bar), 520px));
+    object-position: 50% 38%;
   }
-  .picker .demo {
-    display: contents;
+  .strip {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    min-height: 72px;
+    padding: 8px var(--side);
+    background: #f6f6f5b8;
+    backdrop-filter: blur(18px);
+    pointer-events: none;
   }
-  .picker .demo-copy {
-    grid-row: auto;
-    padding: 22px 0 28px;
-    border-top: 1px solid #b3b1ad;
+  .strip a {
+    pointer-events: auto;
   }
-  .picker .demo h3 {
-    color: #6d6865;
-    transition: color 0.3s;
+  .strip h3 {
+    flex: none;
   }
-  .picker .current h3 {
-    color: var(--ember);
-    font-style: italic;
+  .strip .kind {
+    flex: none;
+    margin: 0;
+    color: var(--ink);
+    font-weight: 550;
   }
-  .picker .demo-shot {
-    grid-row: 1 / span 3;
-    align-self: start;
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      opacity 0s 0.35s,
-      visibility 0s 0.35s;
+  .strip p:last-child {
+    margin-left: auto;
+    max-width: 54ch;
+    font-size: 16px;
+    line-height: 1.45;
   }
-  .picker .current .demo-shot {
-    z-index: 1;
-    visibility: visible;
-    opacity: 1;
-    transition: opacity 0.35s;
+  .scene .links {
+    position: absolute;
+    left: var(--side);
+    bottom: clamp(20px, 4svh, 40px);
+    margin: 0;
+    padding: 0;
   }
 }
-
-/* Where it all fits, the section holds still with its heading at the top, and scrolling steps
-   through the three demos. Shorter windows scroll past it as usual. */
-@media (min-width: 1100px) and (min-height: 640px), (min-width: 901px) and (min-height: 860px) {
-  .demos:has(.picker) {
-    height: calc(100svh - var(--bar) + 120svh);
-    padding-block: 0;
+.scene .button + .button {
+  background: #f6f6f5e6;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px #1d1b1b26;
+}
+.scene .button + .button:hover {
+  background: #fff;
+}
+@media (min-width: 901px) {
+  .section-bar .wrap {
+    flex-wrap: nowrap;
   }
-  .demos:has(.picker) > .wrap {
+  .section-bar h2 {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 901px) and (min-height: 600px) {
+  .section-bar {
     position: sticky;
     top: var(--bar);
-    height: calc(100svh - var(--bar));
-    padding-top: clamp(16px, 3.6svh, 64px);
+    height: var(--head);
+    padding-block: 0;
+    display: grid;
+    align-items: center;
   }
-  .demos h2 {
-    font-size: clamp(46px, min(6vw, 10svh), 92px);
-  }
-  .demos .section-top p {
-    max-width: 62ch;
-  }
-  .demo-list.picker {
-    margin-top: clamp(16px, 3.5svh, 48px);
-  }
-  .picker .demo-copy {
-    padding: clamp(10px, 1.8svh, 22px) 0 clamp(8px, 1.8svh, 28px);
-    line-height: 1.5;
-  }
-  .picker .demo h3 {
-    font-size: clamp(30px, min(4vw, 5.6svh), 60px);
-  }
-  .picker .demo .kind {
-    margin: 4px 0;
-  }
-  .picker .links {
-    margin-top: 2px;
-  }
-  .picker .demo img {
-    max-height: calc(100svh - var(--bar) - 25svh);
-    object-fit: cover;
-    object-position: 50% 0;
-  }
-}
-@media (min-width: 1100px) and (min-height: 640px) and (max-height: 829px) {
-  .picker .demo h3 {
-    margin-bottom: 5px;
-  }
-  .picker .demo .kind {
-    display: none;
+  .section-bar h2 {
+    font-size: clamp(44px, min(5.6vw, 9svh), 80px);
   }
 }
 
@@ -705,7 +663,6 @@ figcaption {
   padding-top: 22px;
   border-top: 1px solid #b3b1ad;
 }
-.section-top + .year,
 h2 + .year {
   margin-top: clamp(36px, 4vw, 60px);
 }
@@ -928,8 +885,6 @@ h2 + .year {
   .hero h1 {
     font-size: clamp(44px, 14.6vw, 130px);
   }
-  .site,
-  .demo,
   .hello-grid,
   .story > .wrap:first-child,
   .built .wrap,
@@ -942,11 +897,7 @@ h2 + .year {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .site .shot,
-  .site-copy,
-  .demo-shot,
-  .real .shot,
-  .demo-copy {
+  .real .shot {
     grid-column: 1;
     grid-row: auto;
   }
@@ -955,6 +906,12 @@ h2 + .year {
   }
 }
 @media (max-width: 640px) {
+  .demos .section-bar {
+    padding-top: 40px;
+  }
+  .scene .button {
+    padding-inline: 20px;
+  }
   .name {
     font-size: clamp(21px, 7vw, 28px);
   }

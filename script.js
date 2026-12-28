@@ -10,44 +10,6 @@ const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
-// The homepage shows one demo picture at a time, for whichever demo is reached, pointed at or focused.
-const demos = document.querySelector("[data-demos]");
-if (demos) {
-  const items = [...demos.querySelectorAll(".demo")];
-  const show = (item) =>
-    items.forEach((el) => el.classList.toggle("current", el === item));
-  items.forEach((item) => {
-    const copy = item.querySelector(".demo-copy");
-    copy.addEventListener("pointerenter", () => show(item));
-    copy.addEventListener("focusin", () => show(item));
-  });
-  show(items[0]);
-  demos.classList.add("picker");
-  // While the section holds still, scrolling moves on to the next demo.
-  const section = demos.closest("section");
-  let step = 0;
-  addEventListener(
-    "scroll",
-    () => {
-      const spare = section.offsetHeight - section.firstElementChild.offsetHeight;
-      if (getComputedStyle(section.firstElementChild).position !== "sticky") return;
-      const done = (header.offsetHeight - section.getBoundingClientRect().top) / spare;
-      const next = Math.min(Math.max(Math.floor(done * items.length), 0), items.length - 1);
-      if (next !== step) show(items[(step = next)]);
-    },
-    { passive: true },
-  );
-  // The hidden pictures never count as on screen, so ask for them when the list is close.
-  new IntersectionObserver(
-    ([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      for (const picture of demos.querySelectorAll("img")) picture.loading = "eager";
-      observer.disconnect();
-    },
-    { rootMargin: "600px" },
-  ).observe(demos);
-}
-
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
@@ -167,7 +129,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   label.setAttribute("aria-hidden", "true");
   document.body.append(label);
   const hide = () => label.classList.remove("on");
-  for (const shot of document.querySelectorAll('.demo-shot, .shot[href^="/demos/"]')) {
+  for (const shot of document.querySelectorAll('.shot[href^="/demos/"]')) {
     shot.addEventListener("pointermove", (event) => {
       label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
       label.classList.add("on");

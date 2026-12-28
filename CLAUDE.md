@@ -20,7 +20,7 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - The header is sticky; `--bar` in `styles.css` is its height.
 - Fonts are self-hosted in `Assets/fonts/`.
 - Riley's photo is on `/about/` only, never the homepage. The homepage tells the personal side in its own About section (`#about`); the full experience, skills and CV are on `/about/`.
-- Site screenshots sit in a CSS-drawn laptop or monitor (`.laptop`, `.monitor` in `styles.css`), always the same device for the same site: a monitor for The Sound Sculptor, a laptop for the rest. This is an experiment Riley asked to try.
+- Each real site and demo is shown on a screen in a realistic scene (`scene-<name>` in `Assets/previews/`), always a monitor for The Sound Sculptor and a laptop for the rest. Riley asked for realism like kynejang.com and rejected drawn outlines. The rooms are Blender renders (round oak table, a wall carved with the swell, window light) with a real screenshot laid onto the screen. The scripts are in the project's shared files, `redesign/scene-source/`; keep new scenes in the same room so they read as one set.
 - A label follows the mouse over pictures that open a demo. Riley asked for it back after it was removed, so keep it.
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
 - Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
@@ -32,8 +32,8 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - The pictures in `Assets/demo-images/` are computer-made 3D renders, not photos.
 - Keep the bar at the top that says it is a demo, the `noindex` tag, reserved phone numbers (08 5550 xxxx) and forms that send nothing.
 - The bar links to the homepage, to the demo's story in `work/<business>/`, and to the trade page with `?demo=<name>#contact`, which starts the visitor's message (`demoMessages` in `script.js`).
-- The homepage shows one demo picture at a time on wide screens (`data-demos` in `script.js`), because the three side by side clash. The section holds with its heading in view while scrolling steps through the demos (Riley asked for it to stop at the heading, not the first demo's name).
-- After changing how a demo looks, replace its screenshots in `Assets/previews/`: `demo-<name>-wide` (16:10) and the two details used on its story page.
+- On the homepage the scenes run edge to edge, with the name in a frosted strip. The section headings (`.section-bar`) stick under the menu while their scenes scroll past. Scrolling must never be held or stepped: Riley found that clunky, but does want the "Demo websites" heading to stay in view.
+- After changing how a demo looks, redo its scene and replace the two details used on its story page, all in `Assets/previews/`.
 
 ## Adding or removing a live site
 
