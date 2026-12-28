@@ -81,29 +81,37 @@ img {
 .demo-bar {
   position: relative;
   z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 20px;
-  padding: 6px 20px;
-  background: #211c22;
+  gap: 0 24px;
+  padding: 5px 20px;
+  background: #17475a;
   color: #fff;
   font: 500 14px/1.4 "Mona Sans", system-ui, sans-serif;
 }
 .demo-bar a {
-  display: inline-block;
+  justify-self: start;
   padding: 8px 0;
 }
-.demo-bar a:last-child {
-  color: #f4a9b8;
-  font-weight: 700;
+.demo-bar div {
+  display: flex;
+  justify-content: end;
+  gap: 24px;
 }
-@media (max-width: 600px) {
-  .demo-bar p {
+@media (max-width: 960px) {
+  .demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 18px;
+  }
+  .demo-bar div {
+    display: contents;
+  }
+  .demo-bar p,
+  .demo-bar div a:last-child {
     order: -1;
-    width: 100%;
-    padding-top: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

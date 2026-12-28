@@ -1,20 +1,6 @@
 "use strict";
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const EMAIL = "riley.pigneguy@gmail.com";
 
-// A local clock is a small reminder that there is a person behind the work.
-const perthClock = new Intl.DateTimeFormat("en-AU", {
-  timeZone: "Australia/Perth",
-  hour: "numeric",
-  minute: "2-digit",
-});
-function updateClock() {
-  document.querySelectorAll("[data-perth-time]").forEach((el) => {
-    el.textContent = perthClock.format(new Date());
-  });
-}
-updateClock();
-setInterval(updateClock, 60000);
 document
   .querySelectorAll("[data-year]")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -24,31 +10,19 @@ const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
-// Three words in the headline have a colour and a drawing. Pointing at a word (or its
-// drawing) brings them up. On load, each takes one turn, then the hero settles.
-const hero = document.querySelector("[data-hero]");
-if (hero) {
-  const words = [...hero.querySelectorAll("[data-word]")];
-  const show = (name) => {
-    if (name) hero.dataset.active = name;
-    else delete hero.dataset.active;
-    words.forEach((el) => el.classList.toggle("on", el.dataset.word === name));
-  };
-  let tour = [];
-  if (!motion.matches)
-    tour = ["design", "build", "perth", ""].map((name, index) =>
-      setTimeout(() => show(name), 1300 + index * 1500),
-    );
-  words.forEach((el) =>
-    el.addEventListener("pointerenter", () => {
-      tour.forEach(clearTimeout);
-      tour = [];
-      show(el.dataset.word);
-    }),
-  );
-  hero.addEventListener("pointerleave", () => {
-    if (!tour.length) show("");
+// The homepage shows one demo picture at a time, for whichever demo is pointed at or focused.
+const demos = document.querySelector("[data-demos]");
+if (demos) {
+  const items = [...demos.querySelectorAll(".demo")];
+  const show = (item) =>
+    items.forEach((el) => el.classList.toggle("current", el === item));
+  items.forEach((item) => {
+    const copy = item.querySelector(".demo-copy");
+    copy.addEventListener("pointerenter", () => show(item));
+    copy.addEventListener("focusin", () => show(item));
   });
+  show(items[0]);
+  demos.classList.add("picker");
 }
 
 // Visitors who come from a demo get a head start on their message.

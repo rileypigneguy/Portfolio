@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4a9b8" />
+    <meta name="theme-color" content="#f5f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="description" content="Riley Pigneguy designs and builds websites in Perth. See live sites for an artist and an online store, plus demo websites for a cafe, a barber and a painter." />
     <meta name="author" content="Riley Pigneguy" />
@@ -21,9 +21,10 @@
     <meta property="og:image" content="https://riley-pigneguy-portfolio.vercel.app/Assets/site-preview.jpg" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="810" />
-    <meta property="og:image:alt" content="Hi, I’m Riley. I design and build websites in Perth. Black lettering on pink with three drawings." />
+    <meta property="og:image:alt" content="Hi, I’m Riley. I design and build websites in Perth." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
       {
@@ -112,55 +113,47 @@
         <a href="#work">Work</a>
         <a href="#demos">Demos</a>
         <a href="/about/">About</a>
-        <a class="button" href="#contact">Say hello</a>
+        <a class="button" href="#contact">Contact</a>
       </nav>
     </header>
-    <div class="hero" data-hero>
-      <div class="hero-body">
+    <div class="hero">
+      <div class="wrap">
         <h1>
           <span class="line">Hi, I’m Riley.</span>
-          <span class="line">I <span data-word="design">design</span> &amp; <span data-word="build">build</span></span>
-          <span class="line">websites in <span data-word="perth">Perth</span>.</span>
+          <span class="line">I design <span class="amp">&amp;</span> build</span>
+          <span class="line">websites in Perth.</span>
         </h1>
         <div class="hero-note">
-          <p>I study computer science at UWA, and I make websites for people with something to show. So far that’s a photo artist and a shop full of classroom music.</p>
-          <a class="button" href="#work">See the work</a>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <img data-word="design" src="/Assets/art/house.svg" width="860" height="440" alt="" />
-          <img data-word="build" src="/Assets/art/blocks.svg" width="460" height="600" alt="" />
-          <img data-word="perth" src="/Assets/art/tern.svg" width="570" height="670" alt="" />
+          <p class="lead">I study computer science at UWA and make websites for small businesses and artists. I do the design and the code, so you deal with one person from start to finish.</p>
+          <div class="actions"><a class="button" href="#work">See my work</a><a class="link" href="/about/">About me</a></div>
         </div>
       </div>
     </div>
-
     <main id="main">
-      <section class="band work" id="work" aria-labelledby="work-title">
+      <section class="band" id="work" aria-labelledby="work-title">
         <div class="wrap">
-          <h2 id="work-title">Out in the world</h2>
+          <h2 id="work-title">Selected work</h2>
           <div class="sites">
-            <article class="site wide">
-              <a class="site-shot" href="/work/sound-sculptor/" tabindex="-1" aria-hidden="true">
-                <img src="/Assets/previews/soundsculptor1-1200-8d3cf858c7.webp" srcset="/Assets/previews/soundsculptor1-640-05ccbc6fd5.webp 640w, /Assets/previews/soundsculptor1-1200-8d3cf858c7.webp 1200w" sizes="(max-width: 900px) 100vw, 760px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
+            <article class="site">
+              <a class="shot" href="/work/sound-sculptor/" tabindex="-1" aria-hidden="true">
+                <img src="/Assets/previews/soundsculptor1-1200-8d3cf858c7.webp" srcset="/Assets/previews/soundsculptor1-640-05ccbc6fd5.webp 640w, /Assets/previews/soundsculptor1-1200-8d3cf858c7.webp 1200w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
               </a>
               <div class="site-copy">
                 <h3><a href="/work/sound-sculptor/">The Sound Sculptor</a></h3>
                 <p class="kind">Online store, Perth</p>
-                <p>Michael Pignéguy writes music for little kids to stomp, clap and sing to. This is where teachers hear it, buy it and take it back to class.</p>
-                <a class="link" href="/work/sound-sculptor/">Read the story<span class="visually-hidden">: The Sound Sculptor</span></a>
-                <a class="link" href="https://thesoundsculptor.com.au/" target="_blank" rel="noreferrer">See it live<span class="visually-hidden">: The Sound Sculptor</span><span aria-hidden="true"> ↗</span></a>
+                <p>Classroom music for junior primary. Teachers can listen to each piece, buy it and download it straight away.</p>
+                <div class="links"><a class="link" href="/work/sound-sculptor/">Read the story<span class="visually-hidden">: The Sound Sculptor</span></a><a class="link" href="https://thesoundsculptor.com.au/" target="_blank" rel="noreferrer">Visit the site<span class="visually-hidden">: The Sound Sculptor</span><span aria-hidden="true"> ↗</span></a></div>
               </div>
             </article>
-            <article class="site wide flip">
-              <a class="site-shot" href="/work/danielle-thompson/" tabindex="-1" aria-hidden="true">
-                <img src="/Assets/previews/daniellethompson1-1200-960e75f063.webp" srcset="/Assets/previews/daniellethompson1-640-5932deb8a1.webp 640w, /Assets/previews/daniellethompson1-1200-960e75f063.webp 1200w" sizes="(max-width: 900px) 100vw, 760px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
+            <article class="site">
+              <a class="shot" href="/work/danielle-thompson/" tabindex="-1" aria-hidden="true">
+                <img src="/Assets/previews/daniellethompson1-1200-960e75f063.webp" srcset="/Assets/previews/daniellethompson1-640-5932deb8a1.webp 640w, /Assets/previews/daniellethompson1-1200-960e75f063.webp 1200w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
               </a>
               <div class="site-copy">
                 <h3><a href="/work/danielle-thompson/">Danielle Thompson</a></h3>
                 <p class="kind">Artist’s portfolio, Tasmania</p>
-                <p>Danielle’s photographs come first here, big and quiet, with an exhibition history that goes back to 1988.</p>
-                <a class="link" href="/work/danielle-thompson/">Read the story<span class="visually-hidden">: Danielle Thompson</span></a>
-                <a class="link" href="https://daniellethompson.au/" target="_blank" rel="noreferrer">See it live<span class="visually-hidden">: Danielle Thompson</span><span aria-hidden="true"> ↗</span></a>
+                <p>A quiet site that puts the photographs first, with an exhibition history that goes back to 1988.</p>
+                <div class="links"><a class="link" href="/work/danielle-thompson/">Read the story<span class="visually-hidden">: Danielle Thompson</span></a><a class="link" href="https://daniellethompson.au/" target="_blank" rel="noreferrer">Visit the site<span class="visually-hidden">: Danielle Thompson</span><span aria-hidden="true"> ↗</span></a></div>
               </div>
             </article>
           </div>
@@ -169,40 +162,49 @@
 
       <section class="band demos" id="demos" aria-labelledby="demos-title">
         <div class="wrap">
-          <h2 id="demos-title">Places I made up</h2>
-          <p class="lead">Three businesses that don’t exist, with websites that do. Each has its own look, because yours should too. Go and click on things.</p>
-          <div class="demo-grid">
+          <div class="section-top">
+            <h2 id="demos-title">Demo websites</h2>
+            <p>Three fictional businesses, each with a working website. They show what a site could do for you, and how different one can look from the next.</p>
+          </div>
+          <div class="demo-list" data-demos>
             <article class="demo">
-              <img src="/Assets/previews/demo-cafe-1200-d2bbb28320.webp" srcset="/Assets/previews/demo-cafe-640-e515e277ca.webp 640w, /Assets/previews/demo-cafe-1200-d2bbb28320.webp 1200w" sizes="(max-width: 900px) 100vw, 430px" width="1200" height="1500" alt="" decoding="async" loading="lazy" />
-              <h3><a href="/demos/cafe/">Early Tern</a></h3>
-              <p class="kind">A cafe</p>
-              <p>Slow, sunny and led by pictures. The menu filters by diet, and the page knows if they’re open.</p>
+              <img src="/Assets/previews/demo-cafe-wide-1200-2e926d33b8.webp" srcset="/Assets/previews/demo-cafe-wide-640-bb9801f5df.webp 640w, /Assets/previews/demo-cafe-wide-1200-2e926d33b8.webp 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="750" alt="" decoding="async" loading="lazy" />
+              <div class="demo-copy">
+                <h3><a href="/demos/cafe/">Early Tern</a></h3>
+                <p class="kind">A cafe</p>
+                <p>Quiet and led by pictures. The menu filters by diet, and the page shows whether the cafe is open.</p>
+                <div class="links"><a class="link" href="/demos/cafe/">Open the demo<span class="visually-hidden">: Early Tern</span></a><a class="link" href="/work/early-tern/">Read the story<span class="visually-hidden">: Early Tern</span></a></div>
+              </div>
             </article>
             <article class="demo">
-              <img src="/Assets/previews/demo-barber-1200-ce70d76ca9.webp" srcset="/Assets/previews/demo-barber-640-bfe872441b.webp 640w, /Assets/previews/demo-barber-1200-ce70d76ca9.webp 1200w" sizes="(max-width: 900px) 100vw, 430px" width="1200" height="1500" alt="" decoding="async" loading="lazy" />
-              <h3><a href="/demos/barber/">Nightjar</a></h3>
-              <p class="kind">A barber</p>
-              <p>Dark and loud. Customers pick a cut, a chair and a time, and book themselves in.</p>
+              <img src="/Assets/previews/demo-barber-wide-1200-a0fcca20e6.webp" srcset="/Assets/previews/demo-barber-wide-640-146439635d.webp 640w, /Assets/previews/demo-barber-wide-1200-a0fcca20e6.webp 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="750" alt="" decoding="async" loading="lazy" />
+              <div class="demo-copy">
+                <h3><a href="/demos/barber/">Nightjar</a></h3>
+                <p class="kind">A barber</p>
+                <p>Dark and bold. Customers choose a cut, a barber and a time, and book themselves in.</p>
+                <div class="links"><a class="link" href="/demos/barber/">Open the demo<span class="visually-hidden">: Nightjar</span></a><a class="link" href="/work/nightjar/">Read the story<span class="visually-hidden">: Nightjar</span></a></div>
+              </div>
             </article>
             <article class="demo">
-              <img src="/Assets/previews/demo-painter-1200-073ad94eb5.webp" srcset="/Assets/previews/demo-painter-640-132edfc002.webp 640w, /Assets/previews/demo-painter-1200-073ad94eb5.webp 1200w" sizes="(max-width: 900px) 100vw, 430px" width="1200" height="1500" alt="" decoding="async" loading="lazy" />
-              <h3><a href="/demos/painter/">Second Coat</a></h3>
-              <p class="kind">A house painter</p>
-              <p>Plain and useful. Tap the rooms that need painting and get a guide price.</p>
+              <img src="/Assets/previews/demo-painter-wide-1200-64c369cd03.webp" srcset="/Assets/previews/demo-painter-wide-640-8f204b5d9c.webp 640w, /Assets/previews/demo-painter-wide-1200-64c369cd03.webp 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="750" alt="" decoding="async" loading="lazy" />
+              <div class="demo-copy">
+                <h3><a href="/demos/painter/">Second Coat</a></h3>
+                <p class="kind">A house painter</p>
+                <p>Plain and practical. Customers tap the rooms that need painting and get a guide price.</p>
+                <div class="links"><a class="link" href="/demos/painter/">Open the demo<span class="visually-hidden">: Second Coat</span></a><a class="link" href="/work/second-coat/">Read the story<span class="visually-hidden">: Second Coat</span></a></div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="band hello" aria-labelledby="hello-title">
-        <div class="wrap">
-          <h2 id="hello-title">Also me</h2>
-          <div class="hello-grid">
-            <p class="big">I’m in my third year of Advanced Computer Science at UWA, majoring in AI. I like useful things that are also nice to look at.</p>
-            <div>
-              <p>Some of what I build isn’t for anyone in particular. <a href="/about/#projects">Graph.fm</a> turns your Last.fm history into charts. Networth Tracker does what it says, and is in private beta.</p>
-              <a class="link" href="/about/">More about me</a>
-            </div>
+      <section class="band panel" aria-labelledby="hello-title">
+        <div class="wrap hello-grid">
+          <h2 id="hello-title">About</h2>
+          <div>
+            <p class="big">I’m in my third year of Advanced Computer Science at UWA, majoring in AI.</p>
+            <p>Alongside websites, I build my own projects. <a href="/about/#projects">Graph.fm</a> turns your Last.fm history into charts, and Networth Tracker follows assets and net worth over time.</p>
+            <a class="link" href="/about/">More about me</a>
           </div>
         </div>
       </section>
@@ -211,11 +213,11 @@
         <div class="wrap contact-grid">
           <div class="contact-copy">
             <h2 id="contact-title">Working with me</h2>
-            <p>If you’ve got a small business, or anything else that deserves a good website, tell me about it. We talk it through, I tell you what it’ll cost, and nothing starts until you’re happy with that.</p>
+            <p>Tell me about your business or project. We’ll talk it through, I’ll give you a price, and nothing starts until you’re happy with it.</p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
-            <p class="small">There’s a bit more detail for <a href="/cafes/">cafes</a>, <a href="/barbers/">barbers</a> and <a href="/tradies/">tradies</a>. It’s <time data-perth-time>some time or other</time> here in Perth.</p>
+            <p class="small">I have more detail for <a href="/cafes/">cafes</a>, <a href="/barbers/">barbers</a> and <a href="/tradies/">tradies</a>.</p>
           </div>
           <form class="contact-form" data-endpoint="/api/contact" novalidate>
               <div class="form-field">
@@ -285,7 +287,6 @@
               >
             </form>
         </div>
-        <p class="sign-off" aria-hidden="true"><span>Riley Pigneguy, Perth. Riley Pigneguy, Perth.</span></p>
       </section>
     </main>
     <footer class="site-footer">

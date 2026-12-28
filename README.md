@@ -9,7 +9,7 @@ My personal portfolio site, with websites I've built, three demo sites, a bit ab
 ## How it's built
 
 - Plain HTML, CSS and JavaScript, with no framework and no build step
-- Bold type on flat colour, with three demo sites in `demos/` for made-up businesses: a cafe, a barber and a painter
+- Large serif headings on a neutral background, with three demo sites in `demos/` for made-up businesses: a cafe, a barber and a painter
 - Respects reduced-motion settings, and the content reads fine without JavaScript
 - The contact form has validation, a spam honeypot and loading and error states. It posts to a Vercel Function that forwards to a Cloudflare Worker, which sends the email, so no email key lives in this repo
 
