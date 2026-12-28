@@ -2,6 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://riley-pigneguy-portfolio.vercel.app/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/about/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/work/sound-sculptor/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/work/danielle-thompson/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/work/michael-pigneguy/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/cafes/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/barbers/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://riley-pigneguy-portfolio.vercel.app/tradies/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

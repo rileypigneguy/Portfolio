@@ -1,8 +1,9 @@
-/* Shared by the three demo sites: fonts, reset and the "this is a demo" bar. */
+/* Shared by the three demo sites: reset and the "this is a demo" bar. */
 @font-face {
-  font-family: "Figtree";
-  src: url("/Assets/fonts/figtree.woff2") format("woff2");
-  font-weight: 300 900;
+  font-family: "Mona Sans";
+  src: url("/Assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
 }
 *,
@@ -12,11 +13,10 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 30px;
 }
 body {
   margin: 0;
-  font: 17px/1.55 "Figtree", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -51,7 +51,8 @@ textarea {
 button {
   cursor: pointer;
 }
-svg {
+svg,
+img {
   display: block;
   max-width: 100%;
 }
@@ -75,6 +76,8 @@ svg {
   white-space: nowrap;
 }
 .demo-bar {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -83,14 +86,14 @@ svg {
   padding: 6px 20px;
   background: #211c22;
   color: #fff;
-  font: 500 14px/1.4 "Figtree", system-ui, sans-serif;
+  font: 500 14px/1.4 "Mona Sans", system-ui, sans-serif;
 }
 .demo-bar a {
   display: inline-block;
   padding: 8px 0;
 }
 .demo-bar a:last-child {
-  color: #f6adbb;
+  color: #f4a9b8;
   font-weight: 700;
 }
 @media (max-width: 600px) {

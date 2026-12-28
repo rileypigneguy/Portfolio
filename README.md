@@ -1,6 +1,6 @@
 # Riley Pigneguy, portfolio
 
-My personal portfolio site, where small business owners can see sites I've built, try three demo sites and get in touch.
+My personal portfolio site, with websites I've built, three demo sites, a bit about me and a way to get in touch.
 
 **Live:** [riley-pigneguy-portfolio.vercel.app](https://riley-pigneguy-portfolio.vercel.app/)
 

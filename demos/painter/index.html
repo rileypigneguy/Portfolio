@@ -4,593 +4,380 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ffd21f" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Second Coat Painting | Demo tradie website by Riley Pigneguy</title>
-    <meta
-      name="description"
-      content="A demo painter’s website with a colour picker and quote form. Second Coat Painting is a made-up business."
-    />
+    <meta name="description" content="A demo painter’s website where customers tap rooms on a floor plan to get a quote. Second Coat Painting is a made-up business." />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <style>
       @font-face {
-        font-family: "Gabarito";
-        src: url("/Assets/fonts/gabarito.woff2") format("woff2");
-        font-weight: 400 900;
+        font-family: "Atkinson Hyperlegible Next";
+        src: url("/Assets/fonts/atkinson.woff2") format("woff2");
+        font-weight: 200 800;
         font-display: swap;
       }
       :root {
-        --wall: #e8785a;
-        --door: #1f4d4a;
-        --ink: #1e2422;
-        --vis: #ffd21f;
+        --blue: #0a5fd0;
+        --pale: #e8f0fc;
+        --yellow: #ffe24a;
+        --text: #14181f;
       }
       body {
-        color: var(--ink);
         background: #fff;
+        color: var(--text);
+        font: 19px/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+      }
+      .wrap {
+        width: min(1080px, 100% - 40px);
       }
       h1,
       h2,
-      h3,
-      .logo {
-        font-family: "Gabarito", system-ui, sans-serif;
-        font-weight: 850;
-        line-height: 0.98;
-        letter-spacing: -0.03em;
-      }
-      h2 {
-        font-size: clamp(38px, 5.6vw, 72px);
-      }
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 54px;
-        padding: 10px 28px;
-        border: 0;
-        border-radius: 12px;
-        background: var(--ink);
-        color: #fff;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .button:hover {
-        background: #46504c;
-      }
-      .top {
-        background: var(--vis);
-      }
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding-block: 18px;
-      }
-      .logo {
-        font-size: 27px;
-        text-decoration: none;
-      }
-      nav {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-        font-weight: 600;
-      }
-      nav a {
-        text-decoration: none;
-      }
-      .intro {
-        display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-        gap: 20px 50px;
-        align-items: end;
-        padding-block: clamp(26px, 4vw, 54px) clamp(30px, 4vw, 50px);
+      h3 {
+        font-weight: 750;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
       }
       h1 {
-        font-size: clamp(52px, 8.4vw, 118px);
-        line-height: 0.9;
+        font-size: clamp(36px, 5vw, 56px);
       }
-      .intro p {
-        font-size: 20px;
-        max-width: 34ch;
-        margin-bottom: 20px;
+      h2 {
+        font-size: 30px;
       }
-      .street {
-        position: relative;
-        background: #cfe8f2;
+      h3 {
+        font-size: 21px;
       }
-      .street svg {
-        width: 100%;
-        height: clamp(330px, 44vw, 600px);
+      header {
+        border-bottom: 6px solid var(--blue);
       }
-      .wall {
-        fill: var(--wall);
-        transition: fill 0.45s;
-      }
-      .door {
-        fill: var(--door);
-        transition: fill 0.45s;
-      }
-      .picker {
-        background: var(--ink);
-        color: #fff;
-        padding-block: 22px;
-      }
-      .picker .wrap {
+      header .wrap {
         display: flex;
-        flex-wrap: wrap;
+        justify-content: space-between;
         align-items: center;
-        gap: 16px 28px;
+        gap: 20px;
+        padding-block: 16px;
       }
-      .part {
-        display: flex;
-        gap: 6px;
+      header b {
+        font-size: 23px;
+        line-height: 1.15;
       }
-      .part button {
-        min-height: 46px;
-        padding: 8px 18px;
-        border: 2px solid #fff;
-        border-radius: 12px;
-        background: none;
-        font-weight: 700;
+      .call {
+        padding: 10px 20px;
+        border-radius: 6px;
+        background: var(--yellow);
+        font-size: 21px;
+        font-weight: 750;
+        text-decoration: none;
+        white-space: nowrap;
       }
-      .part button[aria-pressed="true"] {
-        background: #fff;
-        color: var(--ink);
+      .call:hover {
+        background: #ffd400;
       }
-      .swatches {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+      .top {
+        padding-block: 44px 30px;
       }
-      .swatches button {
-        width: 46px;
-        height: 46px;
-        border: 3px solid var(--ink);
-        border-radius: 50%;
-        outline: 2px solid transparent;
-        background: var(--c);
+      .top p {
+        max-width: 56ch;
+        margin-top: 12px;
       }
-      .swatches button[aria-pressed="true"] {
-        outline-color: #fff;
-      }
-      .swatches button:focus-visible {
-        outline: 3px solid var(--vis);
-      }
-      .picker p {
-        margin-left: auto;
-        font-weight: 600;
-      }
-
-      .jobs {
-        padding-block: clamp(60px, 8vw, 110px);
-      }
-      .jobs ul {
-        margin-top: 36px;
-      }
-      .jobs li {
+      form {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-        gap: 8px 50px;
-        align-items: baseline;
-        padding: 22px 0;
-        border-top: 3px solid var(--ink);
-      }
-      .jobs h3 {
-        font-size: clamp(27px, 3.4vw, 42px);
-      }
-      .jobs p {
-        font-size: 19px;
-        max-width: 48ch;
-      }
-
-      .quote {
-        background: #e3efe9;
-        padding-block: clamp(60px, 8vw, 110px);
-      }
-      .quote-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-        gap: clamp(30px, 5vw, 70px);
-        margin-top: 36px;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 40px;
         align-items: start;
+        padding-bottom: 80px;
+      }
+      .plan {
+        display: grid;
+        grid-template: "bed1 bath kitchen kitchen" 1.1fr "bed2 hall living living" 1fr "bed3 hall living living" 1fr "fence fence deck deck" 0.55fr / 1.2fr 1.05fr 0.95fr 0.95fr;
+        aspect-ratio: 1.2;
+        margin-top: 16px;
+        border: 6px solid var(--text);
+      }
+      .plan button {
+        position: relative;
+        min-width: 0;
+        padding: 12px;
+        border: 3px solid var(--text);
+        border-radius: 0;
+        background: #fff;
+        font-weight: 700;
+        line-height: 1.15;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      .plan button:hover {
+        background: var(--pale);
+      }
+      .plan button[aria-pressed="true"] {
+        background: var(--blue);
+        color: #fff;
+      }
+      .plan button[aria-pressed="true"]::after {
+        content: "✓";
+        position: absolute;
+        right: 10px;
+        bottom: 6px;
+        font-size: 24px;
+      }
+      .plan button:focus-visible {
+        z-index: 1;
+        outline: 4px solid var(--yellow);
+        outline-offset: -8px;
+      }
+      .plan [style*="fence"],
+      .plan [style*="deck"] {
+        border-style: dashed;
+      }
+      .checks {
+        margin-top: 20px;
+        border: 0;
+      }
+      .checks label {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 46px;
+      }
+      .checks input {
+        width: 24px;
+        height: 24px;
+        accent-color: var(--blue);
       }
       .field {
-        margin-bottom: 26px;
-      }
-      .field > label,
-      legend {
         display: block;
-        padding: 0 0 8px;
+        margin-top: 16px;
         font-weight: 700;
-        font-size: 18px;
       }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .chips label {
-        position: relative;
-        display: flex;
-        align-items: center;
-        min-height: 48px;
-        padding: 8px 18px;
-        border-radius: 12px;
-        background: #fff;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .chips input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-      }
-      .chips label:has(:checked) {
-        background: var(--ink);
-        color: #fff;
-      }
-      .chips label:has(:focus-visible) {
-        outline: 3px solid var(--ink);
-        outline-offset: 3px;
-      }
-      .field input:not([type="radio"], [type="checkbox"]),
-      .field textarea {
+      .field input,
+      .field select {
         display: block;
         width: 100%;
         min-height: 52px;
-        padding: 12px 14px;
-        border: 2px solid var(--ink);
-        border-radius: 12px;
+        margin-top: 4px;
+        padding: 8px 12px;
+        border: 2px solid var(--text);
+        border-radius: 6px;
         background: #fff;
       }
-      .pair {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0 14px;
+      .send {
+        width: 100%;
+        min-height: 58px;
+        margin-top: 22px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 21px;
+        font-weight: 750;
+      }
+      .send:hover {
+        background: #074aa5;
+      }
+      .guide {
+        position: sticky;
+        top: 20px;
+        padding: 24px;
+        border-radius: 6px;
+        background: var(--pale);
+      }
+      .guide output {
+        display: block;
+        margin: 6px 0 4px;
+        font-size: 37px;
+        font-weight: 750;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .guide small {
+        font-size: 16px;
       }
       .error {
-        min-height: 26px;
-        margin-top: 10px;
+        margin-top: 12px;
         font-weight: 700;
+        color: #a3120a;
       }
-      .inbox {
-        position: sticky;
-        top: 24px;
+      .sent {
+        margin-bottom: 80px;
+        padding: 28px;
+        border: 3px solid var(--text);
+        border-radius: 6px;
       }
-      .inbox > p {
-        margin-bottom: 12px;
-        font-weight: 700;
-        font-size: 18px;
+      .sent dl {
+        margin-top: 18px;
       }
-      .mail {
-        background: #fff;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 18px 40px -20px #1e242266;
-      }
-      .mail-top {
-        padding: 18px 22px;
-        background: var(--vis);
-      }
-      .mail-top b {
-        display: block;
-        font: 800 23px/1.15 "Gabarito", system-ui, sans-serif;
-        overflow-wrap: anywhere;
-      }
-      .mail dl {
-        padding: 10px 22px 20px;
-      }
-      .mail dl div {
+      .sent dl div {
         display: grid;
-        grid-template-columns: 100px minmax(0, 1fr);
-        gap: 12px;
-        padding: 10px 0;
-        border-bottom: 1px solid #d5dedb;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 16px;
+        padding: 9px 0;
+        border-top: 1px solid #c5ccd6;
       }
-      .mail dl div:last-child {
-        border: 0;
-      }
-      .mail dd {
-        font-weight: 600;
+      .sent dd {
+        font-weight: 700;
         overflow-wrap: anywhere;
       }
-      .dot {
+      .facts {
+        padding-block: 60px;
+        background: #f3f4f6;
+      }
+      .facts .wrap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+      }
+      .facts h2 {
+        margin-bottom: 12px;
+      }
+      .facts li {
+        padding: 6px 0 6px 28px;
+        text-indent: -28px;
+      }
+      .facts li::before {
+        content: "✓";
         display: inline-block;
-        width: 15px;
-        height: 15px;
-        margin-right: 6px;
-        border-radius: 50%;
-        background: var(--c);
-        vertical-align: -2px;
+        width: 28px;
+        text-indent: 0;
+        color: var(--blue);
+        font-weight: 800;
       }
       footer {
-        background: var(--ink);
-        color: #fff;
-        padding-block: 30px;
-      }
-      footer .wrap {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px 30px;
+        padding-block: 26px;
       }
       @media (max-width: 820px) {
-        nav a:not(.button) {
-          display: none;
-        }
-        nav .button {
-          min-height: 46px;
-          padding-inline: 18px;
-        }
-        .intro,
-        .quote-grid,
-        .jobs li {
+        form,
+        .facts .wrap {
           grid-template-columns: minmax(0, 1fr);
         }
-        .inbox {
+        .guide {
           position: static;
         }
-        .picker p {
-          margin: 0;
+        header b {
+          font-size: 19px;
         }
-      }
-      @media (max-width: 480px) {
-        .logo {
-          font-size: 22px;
+        .call {
+          padding: 10px 12px;
+          font-size: 17px;
         }
-        .pair {
-          grid-template-columns: minmax(0, 1fr);
+        .plan {
+          grid-template-columns: 1.15fr 1.1fr 0.9fr 0.9fr;
+          aspect-ratio: 0.98;
+        }
+        .plan button {
+          padding: 7px 5px;
+          font-size: 14px;
+        }
+        .plan button[aria-pressed="true"]::after {
+          right: 6px;
+          bottom: 2px;
         }
       }
     </style>
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/#demos">← Riley’s portfolio</a>
-      <p>This is a demo. Second Coat isn’t a real painter.</p>
-      <a href="/?demo=painter#contact">Want one like this?</a>
+      <a href="/tradies/">← Riley’s website</a>
+      <p>This is a demo. Second Coat isn’t a real business.</p>
+      <a href="/tradies/?demo=painter#contact">Want one like this?</a>
     </aside>
-
+    <header>
+      <div class="wrap">
+        <b>Second Coat Painting</b>
+        <a class="call" href="tel:+61855500119">Call (08) 5550 0119</a>
+      </div>
+    </header>
     <main>
-      <div class="top" id="top">
-        <div class="wrap">
-          <header>
-            <a class="logo" href="#top">Second Coat</a>
-            <nav aria-label="Main">
-              <a href="#jobs">What we paint</a>
-              <a href="tel:+61855500119">(08) 5550 0119</a>
-              <a class="button" href="#quote">Get a quote</a>
-            </nav>
-          </header>
-          <div class="intro">
-            <h1>Pick a colour. We’ll do the ladder bit.</h1>
-            <div>
-              <p>House painters working across Perth. Try a few colours on this place, then tell us about yours.</p>
-              <a class="button" href="#quote">Get a quote</a>
-            </div>
+      <div class="wrap top">
+        <h1>Tap the rooms that need painting</h1>
+        <p>You’ll get a guide price straight away. Send it to us and we’ll come and have a look, then give you a fixed quote.</p>
+      </div>
+      <form class="wrap" data-quote novalidate>
+        <div>
+          <h2 id="plan-title">Your place</h2>
+          <div class="plan" role="group" aria-labelledby="plan-title" data-plan>
+                <button type="button" aria-pressed="true" style="grid-area: bed1" data-low="520" data-high="680">Bedroom 1</button>
+                <button type="button" aria-pressed="false" style="grid-area: bath" data-low="280" data-high="390">Bathroom</button>
+                <button type="button" aria-pressed="false" style="grid-area: kitchen" data-low="450" data-high="620">Kitchen</button>
+                <button type="button" aria-pressed="false" style="grid-area: bed2" data-low="460" data-high="600">Bedroom 2</button>
+                <button type="button" aria-pressed="false" style="grid-area: hall" data-low="300" data-high="420">Hall</button>
+                <button type="button" aria-pressed="true" style="grid-area: living" data-low="850" data-high="1150">Living and dining</button>
+                <button type="button" aria-pressed="false" style="grid-area: bed3" data-low="430" data-high="570">Bedroom 3</button>
+                <button type="button" aria-pressed="false" style="grid-area: fence" data-low="700" data-high="1100">Fence</button>
+                <button type="button" aria-pressed="false" style="grid-area: deck" data-low="480" data-high="720">Deck</button>
           </div>
+          <fieldset class="checks">
+            <legend class="sr">Extras</legend>
+            <label><input type="checkbox" name="ceilings" />Do the ceilings too</label>
+            <label><input type="checkbox" name="rough" />The walls have cracks or flaking paint</label>
+          </fieldset>
         </div>
-      </div>
-
-      <div class="street">
-        <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a weatherboard house in the colours you pick">
-          <circle cx="1130" cy="120" r="62" fill="#fff6cf" />
-          <path d="M0 430c160-70 300-60 460-20s360-50 540-20 300 0 440-30v240H0z" fill="#a9d0c0" />
-          <path d="M0 520h1440v80H0z" fill="#6fa77f" />
-          <path d="M640 520h170l60 80H590z" fill="#e6ddd0" />
-          <!-- gum tree -->
-          <path d="M1130 530c10-90-6-140 10-240l22 4c-10 90 8 140 6 236z" fill="#efe6dc" />
-          <path d="M1150 400l60-70M1146 360l-44-60" stroke="#efe6dc" stroke-width="13" stroke-linecap="round" />
-          <path d="M1046 290c-30-60 20-110 70-96 20-50 110-50 126 4 50-4 76 60 40 100-20 40-70 40-96 20-40 26-110 20-140-28z" fill="#47856a" />
-          <path d="M1120 318c40 14 90 0 110-30 30 14 50 6 62-10-6 60-66 62-106 40-24 14-46 12-66 0z" fill="#336b53" />
-          <!-- house body -->
-          <path class="wall" d="M420 250h600v280H420z" />
-          <path class="wall" d="M420 250l170-120 170 120z" />
-          <path d="M420 282h600M420 314h600M420 346h600M420 378h600M420 410h600M420 442h600M420 474h600M420 506h600M465 218h250M510 186h160M555 154h70" stroke="#000" stroke-opacity=".13" stroke-width="3" />
-          <path d="M760 250h260v34H760z" fill="#000" opacity=".16" />
-          <!-- roofs -->
-          <path d="M392 262l198-146 198 146-16 20-182-134-182 134z" fill="#f7f7f2" />
-          <path d="M700 172h270l84 88H788l-90-66z" fill="#7b8b8f" />
-          <path d="M770 176l56 82M840 176l50 82M910 176l50 82" stroke="#65757a" stroke-width="5" />
-          <path d="M930 120h44v70h-44z" fill="#a4533f" />
-          <!-- windows -->
-          <g>
-            <path d="M478 316h160v130H478z" fill="#f7f7f2" />
-            <path d="M490 328h62v106h-62zM564 328h62v106h-62z" fill="#3d5c68" />
-            <path d="M490 328h62l-62 70zM564 328h62l-62 70z" fill="#6e909d" />
-            <path d="M468 446h180v14H468z" fill="#f7f7f2" />
-            <path d="M860 316h110v130H860z" fill="#f7f7f2" />
-            <path d="M872 328h86v106h-86z" fill="#3d5c68" />
-            <path d="M872 328h86l-86 80z" fill="#6e909d" />
-            <path d="M850 446h130v14H850z" fill="#f7f7f2" />
-          </g>
-          <!-- door -->
-          <path d="M688 330h100v200H688z" fill="#f7f7f2" />
-          <path class="door" d="M700 342h76v188h-76z" />
-          <path d="M714 358h48v50h-48zM714 424h48v84h-48z" fill="#000" opacity=".16" />
-          <circle cx="766" cy="440" r="5" fill="#ffd21f" />
-          <path d="M668 520h140v14H668z" fill="#cfc6b8" />
-          <!-- ladder and paint -->
-          <path d="M330 540l78-330M374 540l70-322" stroke="#d99a2b" stroke-width="11" stroke-linecap="round" />
-          <path d="M342 490h42M352 446h42M362 402h42M373 358h41M383 314h41M394 270h40" stroke="#d99a2b" stroke-width="8" />
-          <path d="M240 486h68l-6 58h-56z" fill="#f7f7f2" />
-          <path class="wall" d="M236 478h76v14h-10v18q-6 8-12 0v-18h-54z" />
-          <path d="M244 480q30-56 60 0" stroke="#7b8b8f" stroke-width="4" fill="none" />
-          <!-- bushes -->
-          <path d="M850 534c-6-34 26-50 50-36 14-26 60-24 68 4 30-8 56 8 52 32z" fill="#47856a" />
-          <path d="M440 534c0-30 28-40 48-26 18-20 58-14 60 26z" fill="#47856a" />
-        </svg>
-      </div>
-      <div class="picker" data-picker hidden>
-        <div class="wrap">
-          <div class="part" role="group" aria-label="Part of the house">
-            <button type="button" data-part="wall" aria-pressed="true">Walls</button>
-            <button type="button" data-part="door" aria-pressed="false">Front door</button>
-          </div>
-          <div class="swatches" role="group" aria-label="Colours" data-swatches></div>
-          <p role="status" data-colour-name></p>
+        <div class="guide">
+          <h2>Guide price</h2>
+          <output data-price>$1,370 to $1,830</output>
+          <small data-rooms>Bedroom 1, Living and dining</small>
+          <label class="field" for="q-name">Name<input id="q-name" name="name" maxlength="60" autocomplete="off" /></label>
+          <label class="field" for="q-phone">Phone<input id="q-phone" name="phone" type="tel" maxlength="20" autocomplete="off" /></label>
+          <label class="field" for="q-suburb">Suburb<input id="q-suburb" name="suburb" maxlength="60" autocomplete="off" /></label>
+          <label class="field" for="q-when">When
+            <select id="q-when" name="when"><option>As soon as you can</option><option>In the next month or two</option><option>Just getting an idea</option></select>
+          </label>
+          <button class="send" type="submit">Ask for a quote</button>
+          <p class="error" role="alert" data-error></p>
+          <small>Demo only. Prices are samples and nothing is sent.</small>
         </div>
-      </div>
-
-      <section class="jobs" id="jobs" aria-labelledby="jobs-title">
-        <div class="wrap">
-          <h2 id="jobs-title">What we paint</h2>
-          <ul>
-            <li><h3>Outsides</h3><p>Washed, sanded, primed, then two coats. Weatherboard, render, brick, eaves and gutters.</p></li>
-            <li><h3>Insides</h3><p>One room or the lot. We cover the floors, move the couch and put it back.</p></li>
-            <li><h3>Fences and decks</h3><p>Paint, stain or oil, so it gets through another summer.</p></li>
-          </ul>
-        </div>
+      </form>
+      <section class="wrap sent" data-sent hidden tabindex="-1" aria-labelledby="sent-title">
+        <h2 id="sent-title">Here’s the email the painter would get</h2>
+        <dl data-mail></dl>
+        <p>This is a demo, so nothing was sent.</p>
       </section>
-
-      <section class="quote" id="quote" aria-labelledby="quote-title">
+      <section class="facts" aria-label="Good to know">
         <div class="wrap">
-          <h2 id="quote-title">Get a quote</h2>
-          <div class="quote-grid">
-            <form data-quote novalidate>
-              <fieldset class="field">
-                <legend>What needs painting?</legend>
-                <div class="chips">
-                  <label><input type="checkbox" name="job" value="Outside" checked />Outside</label>
-                  <label><input type="checkbox" name="job" value="Inside" />Inside</label>
-                  <label><input type="checkbox" name="job" value="Fence or deck" />Fence or deck</label>
-                </div>
-              </fieldset>
-              <fieldset class="field">
-                <legend>How big is the place?</legend>
-                <div class="chips">
-                  <label><input type="radio" name="size" value="1 to 2 bedrooms" />1 to 2 bedrooms</label>
-                  <label><input type="radio" name="size" value="3 bedrooms" checked />3 bedrooms</label>
-                  <label><input type="radio" name="size" value="4 or more" />4 or more</label>
-                </div>
-              </fieldset>
-              <fieldset class="field">
-                <legend>When would you like it done?</legend>
-                <div class="chips">
-                  <label><input type="radio" name="when" value="As soon as possible" />As soon as possible</label>
-                  <label><input type="radio" name="when" value="In a month or two" checked />In a month or two</label>
-                  <label><input type="radio" name="when" value="Just looking" />Just looking</label>
-                </div>
-              </fieldset>
-              <div class="pair">
-                <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" maxlength="60" autocomplete="off" /></div>
-                <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" maxlength="20" autocomplete="off" /></div>
-              </div>
-              <div class="field"><label for="q-suburb">Suburb</label><input id="q-suburb" name="suburb" maxlength="60" autocomplete="off" /></div>
-              <div class="field"><label for="q-notes">Anything else?</label><textarea id="q-notes" name="notes" rows="3" maxlength="400"></textarea></div>
-              <button class="button" type="submit">Send it</button>
-              <p class="error" role="status" data-error></p>
-            </form>
-            <aside class="inbox" aria-labelledby="inbox-title">
-              <p id="inbox-title">What lands in the painter’s inbox</p>
-              <div class="mail">
-                <div class="mail-top"><span>New quote request</span><b data-mail="subject">Outside, 3 bedrooms</b></div>
-                <dl>
-                  <div><dt>Name</dt><dd data-mail="name">Waiting for a name</dd></div>
-                  <div><dt>Phone</dt><dd data-mail="phone">Waiting for a number</dd></div>
-                  <div><dt>Suburb</dt><dd data-mail="suburb">Waiting for a suburb</dd></div>
-                  <div><dt>When</dt><dd data-mail="when">In a month or two</dd></div>
-                  <div><dt>Walls</dt><dd data-mail="wall">Terracotta</dd></div>
-                  <div><dt>Door</dt><dd data-mail="door">Bottle green</dd></div>
-                  <div><dt>Notes</dt><dd data-mail="notes">None</dd></div>
-                </dl>
-              </div>
-            </aside>
-          </div>
+          <div><h2>Every job includes</h2><ul><li>Filling and sanding</li><li>Two coats, minimum</li><li>Moving furniture and putting it back</li><li>Taking the rubbish with us</li></ul></div>
+          <div><h2>Where we work</h2><p>Bayswater, Bassendean, Morley, Inglewood, Maylands, Guildford and nearby. Not sure? Just ask.</p></div>
+          <div><h2>When we work</h2><p>Monday to Friday, 7 am to 4 pm. We start when we say we will, and text you if anything changes.</p></div>
         </div>
       </section>
     </main>
-    <footer>
-      <div class="wrap">
-        <span class="logo">Second Coat</span>
-        <span>A made-up painter. Website by <a href="/">Riley Pigneguy</a>.</span>
-      </div>
-    </footer>
+    <footer class="wrap">A made-up painter. Website by <a href="/">Riley Pigneguy</a>.</footer>
 
     <script>
       "use strict";
-      const COLOURS = [
-        ["Terracotta", "#e8785a"],
-        ["Galah", "#ee9fae"],
-        ["Wattle", "#f2c230"],
-        ["Limestone", "#e9dfc9"],
-        ["Saltbush", "#9db5a0"],
-        ["Bottle green", "#1f4d4a"],
-        ["Rottnest", "#3f9fc0"],
-        ["Midnight", "#27345c"],
-        ["Fresh white", "#fbfaf5"],
-      ];
-      const chosen = { wall: 0, door: 5 };
-      let part = "wall";
-      const picker = document.querySelector("[data-picker]");
-      const swatches = picker.querySelector("[data-swatches]");
-      const mail = (name) => document.querySelector(`[data-mail="${name}"]`);
-
-      COLOURS.forEach(([name, value], index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.title = name;
-        button.setAttribute("aria-label", name);
-        button.style.setProperty("--c", value);
-        button.addEventListener("click", () => {
-          chosen[part] = index;
-          paint();
-        });
-        swatches.append(button);
-      });
-
-      function paint() {
-        for (const key of ["wall", "door"]) {
-          const [name, value] = COLOURS[chosen[key]];
-          document.documentElement.style.setProperty(`--${key}`, value);
-          const dot = document.createElement("span");
-          dot.className = "dot";
-          dot.style.setProperty("--c", value);
-          mail(key).replaceChildren(dot, name);
-        }
-        [...swatches.children].forEach((button, index) =>
-          button.setAttribute("aria-pressed", String(index === chosen[part])),
-        );
-        picker.querySelector("[data-colour-name]").textContent =
-          `${COLOURS[chosen.wall][0]} walls, ${COLOURS[chosen.door][0].toLowerCase()} door`;
-      }
-      picker.querySelectorAll("[data-part]").forEach((button) =>
-        button.addEventListener("click", () => {
-          part = button.dataset.part;
-          picker.querySelectorAll("[data-part]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-          paint();
-        }),
-      );
-      picker.hidden = false;
-      paint();
-
       const form = document.querySelector("[data-quote]");
+      const plan = form.querySelector("[data-plan]");
       const error = form.querySelector("[data-error]");
-      const jobs = () => [...form.querySelectorAll('[name="job"]:checked')].map((input) => input.value);
-      function preview() {
-        const data = form.elements;
-        mail("subject").textContent = `${jobs().join(" + ") || "Not sure yet"}, ${data.size.value}`;
-        mail("name").textContent = data.name.value.trim() || "Waiting for a name";
-        mail("phone").textContent = data.phone.value.trim() || "Waiting for a number";
-        mail("suburb").textContent = data.suburb.value.trim() || "Waiting for a suburb";
-        mail("notes").textContent = data.notes.value.trim() || "None";
-        mail("when").textContent = data.when.value;
+      const sent = document.querySelector("[data-sent]");
+      const dollars = (n) => "$" + (Math.round(n / 10) * 10).toLocaleString("en-AU");
+      const chosen = () => [...plan.querySelectorAll('[aria-pressed="true"]')];
+
+      function price() {
+        const extra = 1 + (form.elements.ceilings.checked ? 0.25 : 0) + (form.elements.rough.checked ? 0.15 : 0);
+        const sum = (key) => chosen().reduce((total, room) => total + Number(room.dataset[key]), 0) * extra;
+        return chosen().length ? `${dollars(sum("low"))} to ${dollars(sum("high"))}` : "Tap a room";
       }
-      form.addEventListener("input", () => {
+      const roomNames = () => chosen().map((room) => room.textContent).join(", ");
+      function update() {
+        form.querySelector("[data-price]").textContent = price();
+        form.querySelector("[data-rooms]").textContent = roomNames() || "Nothing picked yet";
         error.textContent = "";
-        preview();
+        sent.hidden = true;
+      }
+      plan.addEventListener("click", (event) => {
+        const room = event.target.closest("button");
+        if (!room) return;
+        room.setAttribute("aria-pressed", String(room.getAttribute("aria-pressed") !== "true"));
+        update();
       });
+      form.addEventListener("input", update);
       form.addEventListener("submit", (event) => {
         event.preventDefault();
+        if (!chosen().length) {
+          error.textContent = "Tap at least one room.";
+          plan.querySelector("button").focus();
+          return;
+        }
         for (const [field, text] of [
-          ["name", "Add your name first."],
+          ["name", "Add your name."],
           ["phone", "Add a phone number so we can call you back."],
           ["suburb", "Add your suburb so we know where to go."],
         ]) {
@@ -600,10 +387,34 @@
             return;
           }
         }
-        error.textContent =
-          "That’s all a customer has to do. This is a demo, so nothing was sent. On a real site, the email shown here goes straight to the painter.";
+        error.textContent = "";
+        const extras = [
+          form.elements.ceilings.checked && "Ceilings too",
+          form.elements.rough.checked && "Cracks or flaking paint",
+        ].filter(Boolean);
+        const rows = [
+          ["Name", form.elements.name.value],
+          ["Phone", form.elements.phone.value],
+          ["Suburb", form.elements.suburb.value],
+          ["Rooms", roomNames()],
+          ["Extras", extras.join(", ") || "None"],
+          ["When", form.elements.when.value],
+          ["Guide price", price()],
+        ];
+        sent.querySelector("[data-mail]").replaceChildren(
+          ...rows.map(([label, value]) => {
+            const row = document.createElement("div");
+            row.append(
+              Object.assign(document.createElement("dt"), { textContent: label }),
+              Object.assign(document.createElement("dd"), { textContent: value }),
+            );
+            return row;
+          }),
+        );
+        sent.hidden = false;
+        sent.focus();
+        sent.scrollIntoView({ block: "center" });
       });
-      preview();
     </script>
   </body>
 </html>

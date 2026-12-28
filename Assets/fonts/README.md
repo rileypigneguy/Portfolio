@@ -1,2 +1,2 @@
-Mona Sans, Anybody, Gabarito, Figtree and Caprasimo, all under the SIL Open Font License 1.1
+Mona Sans, Newsreader, Grenze Gotisch, Barlow and Atkinson Hyperlegible Next, all under the SIL Open Font License 1.1
 (https://openfontlicense.org). Latin subsets, taken from the Fontsource packages.

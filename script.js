@@ -19,37 +19,32 @@ document
   .querySelectorAll("[data-year]")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// Each trade in the headline has a colour and a drawing. Pointing at a word (or its
+// Three words in the headline have a colour and a drawing. Pointing at a word (or its
 // drawing) brings them up. On load, each takes one turn, then the hero settles.
 const hero = document.querySelector("[data-hero]");
-const trades = [...hero.querySelectorAll("[data-trade]")];
-function showTrade(name) {
-  if (name) hero.dataset.active = name;
-  else delete hero.dataset.active;
-  trades.forEach((el) => el.classList.toggle("on", el.dataset.trade === name));
-}
-let tour = [];
-const stopTour = () => {
-  tour.forEach(clearTimeout);
-  tour = [];
-};
-if (!motion.matches)
-  tour = ["cafe", "barber", "painter", ""].map((name, index) =>
-    setTimeout(() => showTrade(name), 1500 + index * 1700),
+if (hero) {
+  const words = [...hero.querySelectorAll("[data-word]")];
+  const show = (name) => {
+    if (name) hero.dataset.active = name;
+    else delete hero.dataset.active;
+    words.forEach((el) => el.classList.toggle("on", el.dataset.word === name));
+  };
+  let tour = [];
+  if (!motion.matches)
+    tour = ["design", "build", "perth", ""].map((name, index) =>
+      setTimeout(() => show(name), 1300 + index * 1500),
+    );
+  words.forEach((el) =>
+    el.addEventListener("pointerenter", () => {
+      tour.forEach(clearTimeout);
+      tour = [];
+      show(el.dataset.word);
+    }),
   );
-trades.forEach((el) => {
-  for (const type of ["pointerenter", "focus"])
-    el.addEventListener(type, () => {
-      stopTour();
-      showTrade(el.dataset.trade);
-    });
-});
-hero.querySelectorAll("h1 a").forEach((el) =>
-  el.addEventListener("blur", () => showTrade("")),
-);
-hero.addEventListener("pointerleave", () => {
-  if (!tour.length) showTrade("");
-});
+  hero.addEventListener("pointerleave", () => {
+    if (!tour.length) show("");
+  });
+}
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {

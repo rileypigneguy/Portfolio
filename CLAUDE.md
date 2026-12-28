@@ -10,22 +10,25 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 
 ## Conventions
 
-- The site sells websites to non-technical small business owners. Keep it a person's portfolio, in plain words, not an agency's.
-- Design: bold Mona Sans on flat colour. Pink is the base; the cafe (light blue), barber (blue) and painter (yellow) each own a colour, set in `:root` in `styles.css`.
-- Fonts are self-hosted in `Assets/fonts/`. Drawings for the hero are in `Assets/art/` and match the ones in the demos.
+- The homepage is a person's portfolio first and sells quietly, in one "Working with me" section. Direct selling to a trade lives on `/cafes/`, `/barbers/` and `/tradies/`, which Riley links to from emails. `/about/` is for employers. `/work/<name>/` tells the story first and the technical part last.
+- Plain words, for people who don't build websites.
+- Design of everything except the demos: bold Mona Sans on flat pink, sky, blue and yellow, set in `:root` in `styles.css`. All pages share `styles.css` and `script.js`, but the header, contact form and footer are repeated in each page's HTML, so change them everywhere.
+- Fonts are self-hosted in `Assets/fonts/`. Drawings for the hero are in `Assets/art/`.
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
-- Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in `index.html`.
+- Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
 
 ## Demos
 
-- `demos/cafe`, `demos/barber` and `demos/painter` are made-up businesses. Each is one HTML file with its own styles and script, plus `demos/shared.css`.
+- `demos/cafe`, `demos/barber` and `demos/painter` are made-up businesses. Each is one HTML file with its own styles and script, plus `demos/shared.css` for the reset and the demo bar.
+- They exist to show range, so they must not look like each other or like the rest of the site. Cafe: quiet, serif, led by pictures. Barber: black, blackletter, a timetable. Painter: plain, practical, a quote form.
+- The pictures in `Assets/demo-images/` are computer-made 3D renders, not photos.
 - Keep the bar at the top that says it is a demo, the `noindex` tag, reserved phone numbers (08 5550 xxxx) and forms that send nothing.
-- "Want one like this?" links to `/?demo=<name>#contact`, which starts the visitor's message (`demoMessages` in `script.js`).
-- After changing how a demo looks, replace its `demo-<name>` screenshots in `Assets/previews/`.
+- "Want one like this?" links to the trade page with `?demo=<name>#contact`, which starts the visitor's message (`demoMessages` in `script.js`).
+- After changing how a demo looks, replace its `demo-<name>` (4:5) and `demo-<name>-wide` (16:10) screenshots in `Assets/previews/`.
 
 ## Adding or removing a live site
 
-In `index.html`, also update the "Three sites I’ve built" line.
+Add a card in `index.html` and a page in `work/`, keep the "Next" links in a loop, and update "Three websites live" in `about/index.html` and `sitemap.xml`.
 
 ## Contact form
 
@@ -35,4 +38,4 @@ In `index.html`, also update the "Three sites I’ve built" line.
 
 ## Checking changes
 
-Run `python3 -m http.server 4173`, then check http://localhost:4173 and the pages under `/demos/` at desktop and mobile widths. The contact form only works when deployed to Vercel.
+Run `python3 -m http.server 4173`, then check http://localhost:4173 and the other pages at desktop and mobile widths. The contact form only works when deployed to Vercel.
