@@ -1,6 +1,6 @@
 # Portfolio
 
-Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfolio.vercel.app/
+Riley Pigneguy's personal portfolio site. Live at https://rileypigneguy.com/ (https://riley-pigneguy-portfolio.vercel.app/ also works and must stay up; it is on CVs)
 
 ## Stack
 
