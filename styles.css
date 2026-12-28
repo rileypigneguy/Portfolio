@@ -348,25 +348,44 @@ main .wrap {
 .demo-shot {
   grid-column: 2;
 }
-.shot img,
-.demo img {
-  width: 100%;
-  border-radius: 6px;
+/* Each site is shown on one device, the same one wherever it appears. The picture's border is
+   the edge of the screen, and ::after is the keyboard half or the stand. */
+.laptop,
+.monitor {
+  container-type: inline-size;
 }
-.site .shot,
-.real .shot,
-.demo-shot {
-  overflow: hidden;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px var(--line);
+.laptop img,
+.monitor img {
+  margin-inline: auto;
+  border: 1.2cqw solid var(--ink);
+  background: var(--ink);
 }
-.site .shot img,
-.real .shot img {
-  transition: transform 0.7s var(--ease);
+.laptop img {
+  width: 88%;
+  border-bottom-width: 1.6cqw;
+  border-radius: 2cqw 2cqw 0 0;
 }
-.site .shot:hover img,
-.real .shot:hover img {
-  transform: scale(1.02);
+.laptop::after {
+  content: "";
+  display: block;
+  height: 2.3cqw;
+  border-radius: 0.3cqw 0.3cqw 2.2cqw 2.2cqw / 0.3cqw 0.3cqw 1.9cqw 1.9cqw;
+  background:
+    linear-gradient(#8f8c88, #a5a29e) 50% 0 / 13% 0.8cqw no-repeat,
+    linear-gradient(#e2e0dc, #c9c6c1 45%, #96938e);
+}
+.monitor img {
+  width: 94%;
+  border-radius: 1.5cqw;
+}
+.monitor::after {
+  content: "";
+  display: block;
+  width: 27cqw;
+  height: 8cqw;
+  margin-inline: auto;
+  background: linear-gradient(#8a8783, #d3d0cb 55%, #a9a6a1);
+  clip-path: polygon(36% 0, 64% 0, 67% 86%, 100% 91%, 100% 100%, 0 100%, 0 91%, 33% 86%);
 }
 .site-copy,
 .demo-copy {
@@ -423,10 +442,11 @@ main .wrap {
     visibility: hidden;
     opacity: 0;
     transition:
-      opacity 0.35s,
+      opacity 0s 0.35s,
       visibility 0s 0.35s;
   }
   .picker .current .demo-shot {
+    z-index: 1;
     visibility: visible;
     opacity: 1;
     transition: opacity 0.35s;

@@ -20,6 +20,7 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - The header is sticky; `--bar` in `styles.css` is its height.
 - Fonts are self-hosted in `Assets/fonts/`.
 - Riley's photo is on `/about/` only, never the homepage. The homepage tells the personal side in its own About section (`#about`); the full experience, skills and CV are on `/about/`.
+- Site screenshots sit in a CSS-drawn laptop or monitor (`.laptop`, `.monitor` in `styles.css`), always the same device for the same site: a monitor for The Sound Sculptor, a laptop for the rest. This is an experiment Riley asked to try.
 - A label follows the mouse over pictures that open a demo. Riley asked for it back after it was removed, so keep it.
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
 - Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
@@ -43,6 +44,10 @@ Add a card in `index.html` and a page in `work/`, keep the "Next project" links 
 - Never commit keys. The Resend key is a Cloudflare secret, set with `npx wrangler secret put RESEND_API_KEY`.
 - `api/contact.mjs` deliberately sends the old `https://rileypigneguy.github.io` origin, because the Worker's allowlist expects it. Change both sides together.
 - The Worker is deployed separately, with `npx wrangler deploy` from `contact-worker/`.
+
+## Versions
+
+Each design version Riley is shown is kept on its own branch, `redesign-v1` onwards. Don't change those branches. When a new version is ready to show, push it to the next number as well as the working branch.
 
 ## Checking changes
 
