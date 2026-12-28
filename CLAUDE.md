@@ -35,7 +35,8 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - Keep the bar at the top that says it is a demo, the `noindex` tag, reserved phone numbers (08 5550 xxxx) and forms that send nothing.
 - The bar links to the homepage, to the demo's story in `work/<business>/`, and to the trade page with `?demo=<name>#contact`, which starts the visitor's message (`demoMessages` in `script.js`).
 - On the homepage, real work and demos must never look like one list. The two real projects run edge to edge on paper, with the name in a frosted strip. Straight after them (Riley doesn't want the demos further down) the swell rises into solid colour, where the three demos stand in a row as tall tiles (`.tiles`). In `.ebb` the colour thins back out to paper for About. The section headings (`.section-bar`) stick under the menu while their pictures scroll past. Scrolling must never be held or stepped: Riley found that clunky, but does want the "Demo websites" heading to stay in view.
-- After changing how a demo looks, redo its scene and replace the two details used on its story page, all in `Assets/previews/`.
+- Early Tern's story page has a film (`[data-film]`), the sample for Riley to judge before the other two demos get one. It is 20 seconds, silent and looping: the real demo used on a phone and a tablet, seen from above, with the camera moving over one still render. It is filmed frame by frame from a web page; the scripts are in the project's shared files, `redesign/film-source/`. It plays only while on screen and needs its Pause button.
+- After changing how a demo looks, redo its scene, its film, and any details used on its story page, all in `Assets/previews/`.
 
 ## Adding or removing a live site
 

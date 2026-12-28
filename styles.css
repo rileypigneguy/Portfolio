@@ -738,13 +738,41 @@ main .wrap {
 .shots figure:only-child {
   grid-column: 1 / -1;
 }
-.shots img {
+.shots video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shots img,
+.shots video {
   border-radius: 6px;
   box-shadow: 0 0 0 1px var(--line);
 }
 figcaption {
   margin-top: 14px;
   color: var(--soft);
+}
+[data-film] figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.film-toggle {
+  min-width: 5ch;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  cursor: pointer;
+}
+.film-toggle:hover {
+  color: var(--ember);
 }
 .built p {
   max-width: 60ch;

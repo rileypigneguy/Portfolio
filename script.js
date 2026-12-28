@@ -334,6 +334,46 @@ if (matchMedia("(min-width: 901px)").matches) {
   addEventListener("pointerdown", (event) => sleep(event.target.closest(".screen")));
 }
 
+// The films on the story pages play by themselves while they are on screen, and only load then.
+// With reduced motion, or if the browser won't start them, they keep the normal video controls.
+for (const figure of document.querySelectorAll("[data-film]")) {
+  if (calm.matches) continue;
+  const film = figure.querySelector("video");
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "film-toggle";
+  const show = () => {
+    toggle.textContent = film.paused ? "Play" : "Pause";
+    toggle.setAttribute("aria-label", `${toggle.textContent} the film`);
+  };
+  let stopped = false; // by the visitor, so scrolling back doesn't start it again
+  const press = () => {
+    stopped = !film.paused;
+    if (stopped) film.pause();
+    else film.play();
+  };
+  film.controls = false;
+  film.addEventListener("play", show);
+  film.addEventListener("pause", show);
+  film.addEventListener("click", press);
+  toggle.addEventListener("click", press);
+  show();
+  figure.querySelector("figcaption").append(toggle);
+  new IntersectionObserver(
+    ([{ isIntersecting }]) => {
+      if (!isIntersecting) film.pause();
+      else if (!stopped)
+        film.play().catch((error) => {
+          if (error.name !== "NotAllowedError") return;
+          film.controls = true;
+          film.removeEventListener("click", press);
+          toggle.remove();
+        });
+    },
+    { threshold: 0.35 },
+  ).observe(film);
+}
+
 // Buttons answer the mouse: colour spreads from where it comes in, and the words ride a small wave.
 for (const button of document.querySelectorAll(".button, .copy-button")) {
   const mark = (event) => {

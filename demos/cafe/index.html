@@ -135,6 +135,7 @@
         color: #6a5346;
       }
       .filters button {
+        display: inline-grid;
         padding: 8px 5px;
         border: 0;
         background: none;
@@ -143,6 +144,14 @@
         text-decoration-thickness: 1px;
         text-decoration-skip-ink: none;
         text-underline-offset: 0.32em;
+      }
+      /* Hold the width of the upright word, so the row doesn't shift when one turns italic. */
+      .filters button::after {
+        content: attr(data-label) / "";
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-style: normal;
       }
       .filters button[aria-pressed="true"] {
         font-style: italic;
@@ -294,10 +303,10 @@
         <div class="card">
           <h2 id="menu-title">The menu</h2>
           <div class="filters" role="group" aria-label="Filter the menu" data-filters hidden>
-            Show me <button type="button" aria-pressed="true" data-diet="">everything</button>
-            <button type="button" aria-pressed="false" data-diet="v">vegetarian</button>
-            <button type="button" aria-pressed="false" data-diet="vg">vegan</button>
-            <button type="button" aria-pressed="false" data-diet="gf">gluten free</button>
+            Show me <button type="button" aria-pressed="true" data-diet="" data-label="everything">everything</button>
+            <button type="button" aria-pressed="false" data-diet="v" data-label="vegetarian">vegetarian</button>
+            <button type="button" aria-pressed="false" data-diet="vg" data-label="vegan">vegan</button>
+            <button type="button" aria-pressed="false" data-diet="gf" data-label="gluten free">gluten free</button>
           </div>
           <h3>Breakfast, all day</h3>
           <ul>
