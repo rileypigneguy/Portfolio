@@ -119,7 +119,8 @@ const swell = (host, fill) => {
 swell(document.querySelector("[data-swell]"), (near) =>
   near < 0.7 ? 0.1 + near * 0.7 : 0.59 - ((near - 0.7) / 0.3) * 0.5,
 );
-swell(document.querySelector(".contact"), (near) => 0.06 + near ** 1.3 * 1.1);
+// The stripes thicken into the solid colour under the demos, or under the form where there are none.
+swell(document.querySelector(".demos") ?? document.querySelector(".contact"), (near) => 0.06 + near ** 1.3 * 1.1);
 
 // With a mouse, a label follows the pointer over pictures that open a demo.
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
