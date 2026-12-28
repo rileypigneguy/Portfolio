@@ -9,9 +9,9 @@
     <meta name="author" content="Riley Pigneguy" />
     <title>The Sound Sculptor | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/sound-sculptor/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="The Sound Sculptor | Riley Pigneguy" />
     <meta property="og:description" content="Original classroom music, sold directly to the teachers who’ll use it. A website by Riley Pigneguy in Perth." />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-sound-poster-689d566344.webp" as="image" fetchpriority="high" />
     <script defer src="/script.js"></script>
   </head>
 
@@ -49,30 +50,36 @@
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell><div class="wrap"><div class="shot"><img src="/Assets/previews/scene-sound-2000-285f82f6a0.webp" srcset="/Assets/previews/scene-sound-960-ede3e1bc55.webp 960w, /Assets/previews/scene-sound-2000-285f82f6a0.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Sound Sculptor store, showing a set of three pieces of classroom music and its price" decoding="async" fetchpriority="high" /></div></div></div>
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-sound-poster-689d566344.webp" aria-label="The Sound Sculptor being used on a tablet and a phone, on a table with sheet music and a small drum. Someone plays an audio demo, then buys the collection. No sound.">
+              <source src="/Assets/previews/film-sound-960-9da63ca9d9.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-sound-1600-e4126a4764.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap note"><p>Finding a piece, hearing it, then buying the whole set.</p></div>
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
           <div><p>The Sound Sculptor sells original classroom music for junior primary: printable scores with original recordings, from a percussion piece about a camel to a funky saxophone number.</p><p>A teacher deciding what to buy wants to hear it first, so there’s an audio demo right beside the price. They can buy one piece or the whole set, pay by card, and download it straight away.</p><p>If someone loses their files later, they can get them back themselves, without sending an email and waiting for a reply.</p></div>
         </div>
         <div class="wrap shots">
-          <figure data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-sound-poster-689d566344.webp" aria-label="The Sound Sculptor being used on a tablet and a phone, on a table with sheet music and a small drum. Someone plays an audio demo, then buys the collection. No sound.">
-              <source src="/Assets/previews/film-sound-960-9da63ca9d9.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-sound-1600-e4126a4764.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Finding a piece, hearing it, then buying the whole set</figcaption>
-          </figure>
+          <figure><div class="shot"><img src="/Assets/previews/scene-sound-2000-285f82f6a0.webp" srcset="/Assets/previews/scene-sound-960-ede3e1bc55.webp 960w, /Assets/previews/scene-sound-2000-285f82f6a0.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Sound Sculptor store, showing a set of three pieces of classroom music and its price" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
       </section>
-      <section class="band built panel" aria-labelledby="built-title">
-        <div class="wrap">
-          <h2 id="built-title">How I <em>built it</em></h2>
-          <div>
-            <p>Checkout runs through Stripe, so card details never touch the site. After payment, the site delivers the digital files, and returning customers can recover past downloads. It’s hosted on Cloudflare.</p>
-            <ul class="tags" aria-label="Tools"><li>Stripe</li><li>Cloudflare</li></ul>
-          </div>
-        </div>
+      <section class="band built panel" id="built" aria-labelledby="built-title">
+        <details class="wrap">
+          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How a payment turns into the right download, even when something goes wrong. For anyone curious about the technical side.</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>The music is downloaded, so there’s nobody packing a parcel who would notice a missed order. Every payment has to lead to the right files, once, even if the buyer closes the page early or an email doesn’t send.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>The pages are plain HTML, and a small program on Cloudflare handles the orders. Payment happens on Stripe’s own checkout page, so card details never touch the site.</p><p>Orders are kept in a database and the music in private storage. Each buyer gets a signed link to their files that stops working after a set time.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The site can hear about a payment twice: once from Stripe, and once when the buyer lands on the thank-you page. Either can come first. So it asks Stripe directly whether the order is paid, and keeps one record per checkout, so nobody ends up with two orders or two emails.</p><p>Emails wait in a queue. If one fails, it’s tried again, with a longer gap each time. If an order is refunded in full, its link stops working.</p><p>The page for recovering lost files gives the same answer whether or not an email address has bought anything, so it can’t be used to find out who has.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1 database</li><li>R2 storage</li><li>Stripe</li><li>Resend</li></ul></dd></div>
+          </dl>
+        </details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/danielle-thompson/"><img src="/Assets/previews/scene-danielle-960-4f630b5f77.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next project</span><b>Danielle Thompson</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

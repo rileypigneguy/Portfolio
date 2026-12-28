@@ -9,9 +9,9 @@
     <meta name="author" content="Riley Pigneguy" />
     <title>Second Coat, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/second-coat/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Second Coat, a demo website | Riley Pigneguy" />
     <meta property="og:description" content="The story behind Second Coat, a demo website by Riley Pigneguy in Perth. Plain and practical. Customers tap the rooms that need painting and get a guide price." />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-painter-poster-a86a7e16ce.webp" as="image" fetchpriority="high" />
     <script defer src="/script.js"></script>
   </head>
 
@@ -49,30 +50,36 @@
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell><div class="wrap"><a class="shot" href="/demos/painter/"><img src="/Assets/previews/scene-painter-2000-17af5766ca.webp" srcset="/Assets/previews/scene-painter-960-41156b2ac2.webp 960w, /Assets/previews/scene-painter-2000-17af5766ca.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" fetchpriority="high" /></a></div></div>
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-a86a7e16ce.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone taps the rooms to paint, watches the price change and asks for a quote. No sound.">
+              <source src="/Assets/previews/film-painter-960-b4da81c568.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-painter-1600-0f088a0613.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap note"><p>Tapping rooms, watching the price change and asking for a quote.</p></div>
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
           <div><p>People often ask a few painters for a quote and go with whoever makes it easy. This site starts with the quote instead of a welcome message.</p><p>Customers tap the rooms on a floor plan and see a guide price straight away. When they send it, the painter gets the rooms, the suburb, the timing and the price they saw, which is enough to decide whether it’s worth a visit.</p><p>It’s deliberately plain, with large type, big buttons and the phone number always at the top.</p></div>
         </div>
         <div class="wrap shots">
-          <figure data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-a86a7e16ce.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone taps the rooms to paint, watches the price change and asks for a quote. No sound.">
-              <source src="/Assets/previews/film-painter-960-b4da81c568.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-painter-1600-0f088a0613.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Tapping rooms, watching the price change and asking for a quote</figcaption>
-          </figure>
+          <figure><a class="shot" href="/demos/painter/"><img src="/Assets/previews/scene-painter-2000-17af5766ca.webp" srcset="/Assets/previews/scene-painter-960-41156b2ac2.webp 960w, /Assets/previews/scene-painter-2000-17af5766ca.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
       </section>
-      <section class="band built panel" aria-labelledby="built-title">
-        <div class="wrap">
-          <h2 id="built-title">How I <em>built it</em></h2>
-          <div>
-            <p>One page of HTML with its own CSS and JavaScript, and no framework. The rooms are ordinary buttons on a CSS grid. The prices are samples, and nothing is sent.</p>
-            <ul class="tags" aria-label="Tools"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          </div>
-        </div>
+      <section class="band built panel" id="built" aria-labelledby="built-title">
+        <details class="wrap">
+          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How a floor plan turns into a guide price. For anyone curious about the technical side.</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>People know which rooms they want painted, but probably not how many square metres that is. The form had to work from what they do know.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>The floor plan isn’t a picture. Each room is an ordinary button placed on a grid, so it fits any screen and works with a keyboard.</p><p>Each room holds its own low and high price, so changing a price means changing two numbers. It’s one page of HTML, CSS and JavaScript, with no framework.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The price is a range on purpose, because nobody can give a fixed one before seeing the walls. It adds up the rooms, adds a share for ceilings or flaking paint, rounds to the nearest $10, and updates with every tap.</p><p>If something is missing when the form is sent, the page says what it is and goes to it. Then it shows exactly what the painter would receive, including the price the customer saw.</p><p>The prices are samples, and nothing is sent, because it’s a demo.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+        </details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/early-tern/"><img src="/Assets/previews/scene-cafe-960-75ed95730c.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Early Tern</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

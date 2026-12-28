@@ -713,7 +713,7 @@ main .wrap {
   z-index: 2;
   inset: 0;
 }
-.screen.live:not(.waking)::after {
+.screen.live:not(.waking, .held)::after {
   display: none;
 }
 .screen img {
@@ -748,7 +748,8 @@ main .wrap {
 
 /* A bit about me */
 .story > .wrap:first-child,
-.built .wrap,
+.built summary,
+.built dl div,
 .faq .wrap {
   display: grid;
   grid-template-columns: var(--cols);
@@ -813,13 +814,7 @@ main .wrap {
 .shots figure:only-child {
   grid-column: 1 / -1;
 }
-.shots video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.shots img,
-.shots video {
+.shots figure > img {
   border-radius: 6px;
   box-shadow: 0 0 0 1px var(--line);
 }
@@ -827,36 +822,97 @@ figcaption {
   margin-top: 14px;
   color: var(--soft);
 }
-[data-film] figcaption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
+/* On wide screens the mockups work, on phones they are links, so their captions differ. */
+@media (min-width: 901px) {
+  .narrow {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .wide {
+    display: none;
+  }
+}
+/* The film opens the page, as large as the window can show in one go. */
+.swell .wrap:has([data-film]) {
+  max-width: min(1320px, (100svh - var(--bar) - 40px) * 16 / 9);
+}
+[data-film] {
+  position: relative;
+  scroll-margin-top: 20px;
+}
+[data-film] video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 .film-toggle {
-  min-width: 5ch;
-  padding: 8px 0;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  min-width: 78px;
+  min-height: 44px;
   border: 0;
-  background: none;
+  border-radius: 99px;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
-  text-align: right;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.32em;
   cursor: pointer;
+}
+@media (max-width: 900px) {
+  .film-toggle {
+    right: 8px;
+    bottom: 8px;
+    min-width: 62px;
+    min-height: 32px;
+    font-size: 14px;
+  }
 }
 .film-toggle:hover {
   color: var(--ember);
 }
+/* The way to a film from the homepage. */
+.play::before {
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.72em;
+  margin-right: 0.45em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.built details {
+  interpolate-size: allow-keywords;
+}
+.built summary {
+  position: relative;
+  align-items: baseline;
+  padding-right: 64px;
+  list-style: none;
+  cursor: pointer;
+}
+.built dl {
+  padding-top: clamp(36px, 4vw, 60px);
+}
+.built dl div {
+  gap: 4px var(--split);
+  padding: 24px 0;
+  border-top: 1px solid #b3b1ad;
+}
+.built dt {
+  font-weight: 600;
+}
 .built p {
   max-width: 60ch;
+}
+.built p + p {
+  margin-top: 14px;
 }
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 24px;
 }
 .tags li {
   padding: 5px 16px;
@@ -1003,14 +1059,16 @@ h2 + .year {
 .own details {
   border-top: 1px solid #b3b1ad;
 }
-.own details::details-content {
+.own details::details-content,
+.built details::details-content {
   height: 0;
   overflow: clip;
   transition:
     height 0.35s ease,
     content-visibility 0.35s allow-discrete;
 }
-.own details[open]::details-content {
+.own details[open]::details-content,
+.built details[open]::details-content {
   height: auto;
 }
 .own summary {
@@ -1019,10 +1077,12 @@ h2 + .year {
   list-style: none;
   cursor: pointer;
 }
-.own summary::-webkit-details-marker {
+.own summary::-webkit-details-marker,
+.built summary::-webkit-details-marker {
   display: none;
 }
-.own summary::after {
+.own summary::after,
+.built summary::after {
   content: "+";
   position: absolute;
   top: 18px;
@@ -1032,11 +1092,13 @@ h2 + .year {
   line-height: 1;
   transition: rotate 0.2s;
 }
-.own [open] summary::after {
+.own [open] summary::after,
+.built [open] summary::after {
   rotate: 45deg;
 }
 .own summary:hover h3,
-.own summary:hover::after {
+.own summary:hover::after,
+.built summary:hover::after {
   color: var(--ember);
 }
 .own h3 {
@@ -1207,7 +1269,8 @@ h2 + .year {
     font-size: clamp(44px, 14.6vw, 130px);
   }
   .story > .wrap:first-child,
-  .built .wrap,
+  .built summary,
+  .built dl div,
   .shots,
   .real .wrap,
   .year,

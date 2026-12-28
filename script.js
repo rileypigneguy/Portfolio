@@ -401,35 +401,44 @@ const hold = (on) => {
   zooming = on;
   dispatchEvent(new Event("zooming"));
 };
-let scrolled = 0;
-// Where the mouse is, and where it was when the page last scrolled. A picture only wakes for a real
-// move, not for the page sliding along under the mouse or a hand trembling on the wheel.
-let mouse = [0, 0];
-let parked = mouse;
-addEventListener(
-  "scroll",
-  () => {
-    scrolled = performance.now();
-    parked = mouse;
-  },
-  { passive: true },
-);
-const moved = (event) => {
-  mouse = [event.screenX, event.screenY];
-  return Math.hypot(mouse[0] - parked[0], mouse[1] - parked[1]) > 12;
-};
+// When the page last scrolled, where the mouse is, and where it first was after that scroll. A hand
+// trembling on the wheel isn't a move, so `strayed` only counts more than 12 pixels.
+let scrolled = -1000;
+let mouse = { x: 0, y: 0, type: "" };
+let parked;
+const strayed = () => parked && Math.hypot(mouse.x - parked.x, mouse.y - parked.y) > 12;
 const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
-      screen.classList.remove("live", "waking");
+      screen.classList.remove("live", "waking", "held");
       screen.querySelector(".ask")?.remove();
       aims.get(screen)(false);
     }
 };
-addEventListener("pointermove", moved);
 // On phones the screens would be too small to use, so there the pictures stay plain links.
-if (matchMedia("(min-width: 901px)").matches) {
+const wakers = new Map(); // for each picture, what wakes the screen under the mouse or nearest to it
+const setUpScreens = () => {
+  const follow = (event) => {
+    mouse = { x: event.clientX, y: event.clientY, type: event.pointerType };
+    parked ??= mouse;
+    if (strayed()) for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
+  };
+  addEventListener("pointermove", follow, { capture: true });
+  addEventListener("pointerover", follow, { capture: true });
+  // When scrolling comes to rest with the mouse over a picture, that picture wakes too.
+  let rest = 0;
+  const settle = () => {
+    clearTimeout(rest);
+    rest = setTimeout(() => wakers.get(document.querySelector(".view:hover"))?.(), 250);
+  };
+  const scrolling = () => {
+    scrolled = performance.now();
+    parked = undefined;
+    settle();
+  };
+  addEventListener("scroll", scrolling, { passive: true });
+  addEventListener("wheel", scrolling, { passive: true, capture: true });
   for (const shot of document.querySelectorAll(".shot")) {
     const picture = shot.querySelector("img");
     const name = picture.getAttribute("src").match(/scene-(\w+?)-/)?.[1];
@@ -549,45 +558,48 @@ if (matchMedia("(min-width: 901px)").matches) {
         fill();
         sleep(screen);
         screen.classList.add("live", "waking");
+        // Woken by the page stopping under the mouse. The cover stays on until the mouse moves, so
+        // that scrolling on moves the page and not the site on the screen.
+        screen.classList.toggle("held", !calm.matches && !strayed());
         hideLabel();
         aims.get(screen)(true);
       };
-      screen.addEventListener("click", spot.wake);
+      screen.addEventListener("click", () => {
+        spot.wake();
+        screen.classList.remove("held");
+      });
       // Moving onto a picture wakes its screen, so a screen only needs a label when it waits for a click.
       if (calm.matches) labelled(screen, details.demo ? "Try it here" : "Scroll it here");
       layer.append(screen, face);
       return spot;
     });
-    // The mouse wakes the screen from anywhere on the picture, by moving, not by the page scrolling
-    // along underneath. If the page has only just stopped, wait that moment out. The cover stays on
-    // while the picture moves in ("waking"), so someone who was only passing can scroll on, which
-    // sends it back to sleep.
-    let soon = 0;
-    const over = (event) => {
-      if (event.pointerType !== "mouse" || !moved(event) || event.buttons || calm.matches) return;
+    // The mouse wakes the screen from anywhere on the picture. While the page is scrolling, that waits
+    // until it stops. Scrolling on during the zoom, or before the mouse has moved, puts the picture
+    // back, so nobody gets stuck on their way down the page.
+    const wake = (target) => {
+      if (mouse.type !== "mouse" || calm.matches) return;
       // The screen under the mouse, or else the nearest one, unless one is awake already.
-      let spot = placed.find(({ screen }) => screen.contains(event.target));
+      let spot = placed.find(({ screen }) => screen.contains(target));
       if (!spot) {
         if (view.querySelector(".live")) return;
         const off = ({ screen }) => {
           const box = screen.getBoundingClientRect();
-          return Math.abs(event.clientX - box.left - box.width / 2);
+          return Math.abs(mouse.x - box.left - box.width / 2);
         };
         spot = placed.reduce((best, next) => (off(next) < off(best) ? next : best));
       }
-      clearTimeout(soon);
-      const wait = 200 - (performance.now() - scrolled);
-      if (wait <= 0) spot.wake();
-      else soon = setTimeout(spot.wake, wait);
+      spot.wake();
     };
+    const over = (event) => {
+      if (!event.buttons && performance.now() - scrolled > 200) wake(event.target);
+    };
+    wakers.set(view, wake);
     view.addEventListener("pointerover", over);
     view.addEventListener("pointermove", over);
-    view.addEventListener("pointerleave", () => clearTimeout(soon));
     view.addEventListener(
       "wheel",
       () => {
-        clearTimeout(soon);
-        if (view.querySelector(".waking")) sleep();
+        if (view.querySelector(".waking, .held")) sleep();
       },
       { passive: true },
     );
@@ -624,9 +636,13 @@ if (matchMedia("(min-width: 901px)").matches) {
   }
   addEventListener("keydown", (event) => event.key === "Escape" && sleep());
   addEventListener("pointerdown", (event) => sleep(event.target.closest(".screen")));
-}
+};
+// A window that starts out narrow gets them when it's made wider.
+const roomy = matchMedia("(min-width: 901px)");
+if (roomy.matches) setUpScreens();
+else roomy.addEventListener("change", setUpScreens, { once: true });
 
-// The films on the story pages play by themselves while they are on screen, and only load then.
+// The films on the story and trade pages play by themselves while they are on screen, and only load then.
 // With reduced motion, or if the browser won't start them, they keep the normal video controls.
 for (const figure of document.querySelectorAll("[data-film]")) {
   if (calm.matches) continue;
@@ -638,7 +654,8 @@ for (const figure of document.querySelectorAll("[data-film]")) {
     toggle.textContent = film.paused ? "Play" : "Pause";
     toggle.setAttribute("aria-label", `${toggle.textContent} the film`);
   };
-  let stopped = false; // by the visitor, so scrolling back doesn't start it again
+  // By the visitor, so scrolling back doesn't start it again. Someone saving data starts it themselves.
+  let stopped = Boolean(navigator.connection?.saveData);
   const press = () => {
     stopped = !film.paused;
     if (stopped) film.pause();
@@ -650,7 +667,7 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   film.addEventListener("click", press);
   toggle.addEventListener("click", press);
   show();
-  figure.querySelector("figcaption").append(toggle);
+  figure.append(toggle);
   new IntersectionObserver(
     ([{ isIntersecting }]) => {
       if (!isIntersecting) film.pause();

@@ -9,9 +9,9 @@
     <meta name="author" content="Riley Pigneguy" />
     <title>Danielle Thompson | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/danielle-thompson/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Danielle Thompson | Riley Pigneguy" />
     <meta property="og:description" content="A quiet site for an artist whose photographs come first. A website by Riley Pigneguy in Perth." />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-danielle-poster-73013a5e0d.webp" as="image" fetchpriority="high" />
     <script defer src="/script.js"></script>
   </head>
 
@@ -49,30 +50,36 @@
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell><div class="wrap"><div class="shot"><img src="/Assets/previews/scene-danielle-2000-ee1d01b929.webp" srcset="/Assets/previews/scene-danielle-960-4f630b5f77.webp 960w, /Assets/previews/scene-danielle-2000-ee1d01b929.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Danielle Thompson homepage" decoding="async" fetchpriority="high" /></div></div></div>
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-danielle-poster-73013a5e0d.webp" aria-label="Danielle Thompson’s site being used on a tablet and a phone, on a table with a camera. Someone looks through two series of photographs, the archive and the About section. No sound.">
+              <source src="/Assets/previews/film-danielle-960-9e0af11749.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-danielle-1600-54985e732d.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap note"><p>Two series of photographs, then the archive, starting in 1988.</p></div>
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
           <div><p>Danielle Thompson is a photomedia artist who was born in Western Australia and lives in Launceston. Her first exhibitions listed here are from 1988.</p><p>She had a draft on Squarespace. I replaced it with a site that opens on a single photograph and then stays out of the way: four recent series, each shown as a set, with nothing competing for attention.</p><p>Below the photographs, a timeline collects her exhibitions, commissions and catalogues. Curators can download her CV or write to her from the site.</p></div>
         </div>
         <div class="wrap shots">
-          <figure data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-danielle-poster-73013a5e0d.webp" aria-label="Danielle Thompson’s site being used on a tablet and a phone, on a table with a camera. Someone looks through two series of photographs, the archive and the About section. No sound.">
-              <source src="/Assets/previews/film-danielle-960-9e0af11749.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-danielle-1600-54985e732d.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Two series of photographs, then the archive, starting in 1988</figcaption>
-          </figure>
+          <figure><div class="shot"><img src="/Assets/previews/scene-danielle-2000-ee1d01b929.webp" srcset="/Assets/previews/scene-danielle-960-4f630b5f77.webp 960w, /Assets/previews/scene-danielle-2000-ee1d01b929.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Danielle Thompson homepage" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
       </section>
-      <section class="band built panel" aria-labelledby="built-title">
-        <div class="wrap">
-          <h2 id="built-title">How I <em>built it</em></h2>
-          <div>
-            <p>Built with Next.js and styled with Tailwind. The contact form sends through Resend.</p>
-            <ul class="tags" aria-label="Tools"><li>Next.js</li><li>Tailwind</li><li>Resend</li></ul>
-          </div>
-        </div>
+      <section class="band built panel" id="built" aria-labelledby="built-title">
+        <details class="wrap">
+          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How 41 pictures load without a long wait, and a timeline that also works on a phone. For anyone curious about the technical side.</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>The site is almost all photographs, with 41 pictures on one page. They need to look sharp on a large screen without making someone on a phone wait for them.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>I used Next.js, which makes a smaller copy of each picture to suit the screen and loads the rest as you scroll. At phone size, the page starts with eight pictures, a little under 1 MB in total.</p><p>All the words, dates and pictures are listed in one file, separate from the layout. Adding an exhibition means adding it to a list, not redesigning a page.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The archive runs down a centre line on a computer, with entries on alternating sides. That would be too cramped on a phone, so there it becomes one column with the line at the left, and each date comes before its pictures. It’s the same page in both cases, only rearranged.</p><p>The contact form has a hidden field that people never see but spam programs tend to fill in, so those messages are dropped. Real ones reach Danielle’s inbox set up so that she can just press reply.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Resend</li></ul></dd></div>
+          </dl>
+        </details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/sound-sculptor/"><img src="/Assets/previews/scene-sound-960-ede3e1bc55.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next project</span><b>The Sound Sculptor</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

@@ -9,9 +9,9 @@
     <meta name="author" content="Riley Pigneguy" />
     <title>Early Tern, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/early-tern/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Early Tern, a demo website | Riley Pigneguy" />
     <meta property="og:description" content="The story behind Early Tern, a demo website by Riley Pigneguy in Perth. Quiet and led by pictures. The menu filters by diet, and the page shows whether the cafe is open." />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-cafe-poster-8f86528c68.webp" as="image" fetchpriority="high" />
     <script defer src="/script.js"></script>
   </head>
 
@@ -49,30 +50,36 @@
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell><div class="wrap"><a class="shot" href="/demos/cafe/"><img src="/Assets/previews/scene-cafe-2000-bc014c3d87.webp" srcset="/Assets/previews/scene-cafe-960-75ed95730c.webp 960w, /Assets/previews/scene-cafe-2000-bc014c3d87.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" fetchpriority="high" /></a></div></div>
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-8f86528c68.webp" aria-label="Early Tern being used on a phone and a tablet on a breakfast table. No sound.">
+              <source src="/Assets/previews/film-cafe-960-09b41eb508.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-cafe-1600-809548cd5d.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap note"><p>Is it open, what’s on the menu, and what can I eat if I’m gluten free?</p></div>
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
           <div><p>Most people looking up a cafe are on their phone and thinking about food. They want to see the menu, check it’s open and get a feel for the place, so those three things come first and there isn’t much else to get through.</p><p>The menu is real text, not a PDF, so it’s easy to read on a phone and can be narrowed down to vegetarian, vegan or gluten free. The page also checks the time in Perth and says whether the cafe is open right now.</p><p>The look is slow on purpose, with a light serif, soft morning colours and large pictures. The pictures here are computer-made. On a real site, they’d be photos of your cafe.</p></div>
         </div>
         <div class="wrap shots">
-          <figure data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-8f86528c68.webp" aria-label="Early Tern being used on a phone and a tablet on a breakfast table. No sound.">
-              <source src="/Assets/previews/film-cafe-960-09b41eb508.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-cafe-1600-809548cd5d.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Is it open, what’s on the menu, and what can I eat if I’m gluten free?</figcaption>
-          </figure>
+          <figure><a class="shot" href="/demos/cafe/"><img src="/Assets/previews/scene-cafe-2000-bc014c3d87.webp" srcset="/Assets/previews/scene-cafe-960-75ed95730c.webp 960w, /Assets/previews/scene-cafe-2000-bc014c3d87.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
       </section>
-      <section class="band built panel" aria-labelledby="built-title">
-        <div class="wrap">
-          <h2 id="built-title">How I <em>built it</em></h2>
-          <div>
-            <p>One page of HTML with its own CSS and a little JavaScript, and no framework, so it loads quickly. The menu is still there if JavaScript doesn’t load.</p>
-            <ul class="tags" aria-label="Tools"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          </div>
-        </div>
+      <section class="band built panel" id="built" aria-labelledby="built-title">
+        <details class="wrap">
+          <summary><h2 id="built-title">How I <em>built it</em></h2><p>Getting “open now” right, wherever the visitor is. For anyone curious about the technical side.</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>“Open now” sounds simple, but a page normally goes by the visitor’s own clock. Someone planning a trip from Sydney would be told the wrong thing.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and a little JavaScript. There’s no framework, so there’s very little to download and nothing to keep updated.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The diet buttons only appear once they can work.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The page works out the time in Perth, checks it against the week’s hours, and checks again every minute. When the cafe is shut, it looks ahead for the next day it opens and says so, skipping the Monday it’s closed.</p><p>Choosing a diet fades the other dishes instead of removing them, so the menu doesn’t jump around. A screen reader is told how many dishes match and skips the rest.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+        </details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/three-chairs/"><img src="/Assets/previews/scene-barber-960-d90709b8a3.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Three Chairs Barbers</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

@@ -9,9 +9,9 @@
     <meta name="author" content="Riley Pigneguy" />
     <title>Three Chairs Barbers, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/three-chairs/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Three Chairs Barbers, a demo website | Riley Pigneguy" />
     <meta property="og:description" content="The story behind Three Chairs Barbers, a demo website by Riley Pigneguy in Perth. Dark and bold. Customers choose a cut, a barber and a time, and book themselves in." />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-barber-poster-dfa89bcccd.webp" as="image" fetchpriority="high" />
     <script defer src="/script.js"></script>
   </head>
 
@@ -49,30 +50,36 @@
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell><div class="wrap"><a class="shot" href="/demos/barber/"><img src="/Assets/previews/scene-barber-2000-f5ca4fec1d.webp" srcset="/Assets/previews/scene-barber-960-d90709b8a3.webp 960w, /Assets/previews/scene-barber-2000-f5ca4fec1d.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" fetchpriority="high" /></a></div></div>
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-dfa89bcccd.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut, a day and a time, and books it. No sound.">
+              <source src="/Assets/previews/film-barber-960-5722b3ed24.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-barber-1600-56242a3051.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap note"><p>Picking a cut, a barber and a time, then booking it.</p></div>
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
           <div><p>A barber can’t answer the phone halfway through a cut. This site takes the booking instead: choose a cut, choose a barber, and choose a time that’s free.</p><p>Everything happens on one page. Each cut shows its price and how long it takes. Then you see the shop’s three chairs, with each barber’s free times underneath, so nobody has to click through a calendar to find a gap. Pick a time and the light goes to that chair.</p><p>It’s black, red and cream like a barber’s pole, with old blackletter type, because a barbershop has a character of its own and the site should too. The pole turns the way a real one does. The pole and the chairs are computer-made.</p></div>
         </div>
         <div class="wrap shots">
-          <figure data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-dfa89bcccd.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut, a day and a time, and books it. No sound.">
-              <source src="/Assets/previews/film-barber-960-5722b3ed24.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-barber-1600-56242a3051.mp4" type="video/mp4" />
-            </video>
-            <figcaption>Picking a cut, a barber and a time, then booking it</figcaption>
-          </figure>
+          <figure><a class="shot" href="/demos/barber/"><img src="/Assets/previews/scene-barber-2000-f5ca4fec1d.webp" srcset="/Assets/previews/scene-barber-960-d90709b8a3.webp 960w, /Assets/previews/scene-barber-2000-f5ca4fec1d.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
       </section>
-      <section class="band built panel" aria-labelledby="built-title">
-        <div class="wrap">
-          <h2 id="built-title">How I <em>built it</em></h2>
-          <div>
-            <p>One page of HTML with its own CSS and JavaScript, and no framework. The times are ordinary buttons, so booking also works with a keyboard and a screen reader. The pole is two pictures, stripes sliding behind the light on the glass, so it turns smoothly without a video. Bookings aren’t saved, because it’s a demo.</p>
-            <ul class="tags" aria-label="Tools"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          </div>
-        </div>
+      <section class="band built panel" id="built" aria-labelledby="built-title">
+        <details class="wrap">
+          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How to show three barbers’ free times at once, without a calendar. For anyone curious about the technical side.</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>Each barber has their own free times, and they change from day to day. A calendar for each one would be a lot of tapping on a phone.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Tess” and not just “10 am”.</p><p>Pressing a chair in the picture picks that barber’s first free time.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The days on offer are the next seven the shop is open, going by the date in Perth, with shorter hours on Saturdays. Changing the day clears the time you picked, so you can’t book one that belonged to a different day.</p><p>If something is missing, the page says what it is and takes you to it.</p><p>The pole is two pictures: stripes sliding behind the light on the glass. That keeps it smooth without a video, and it stays still for people who’ve asked their device for less movement.</p><p>The free times are a sample, and bookings aren’t saved, because it’s a demo.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+        </details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/second-coat/"><img src="/Assets/previews/scene-painter-960-41156b2ac2.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Second Coat</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
