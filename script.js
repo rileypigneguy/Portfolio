@@ -10,6 +10,23 @@ const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
+// On the homepage, mark the section you are in on the menu: the last one to have passed a line
+// a little above the middle of the window.
+const places = [...header.querySelectorAll('nav a[href^="#"]')]
+  .map((link) => [link, document.querySelector(link.hash)])
+  .filter(([, section]) => section);
+if (places.length > 1) {
+  const mark = () => {
+    const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
+    for (const [link] of places)
+      if (link === here) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+  };
+  mark();
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+}
+
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
@@ -278,7 +295,10 @@ const longPicture = (screen, { header, pictures }) => {
 };
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
-    if (screen !== except) screen.classList.remove("live");
+    if (screen !== except) {
+      screen.classList.remove("live");
+      screen.closest(".has-screens").style.transform = "";
+    }
 };
 // On phones the screens would be too small to use, so there the pictures stay plain links.
 if (matchMedia("(min-width: 901px)").matches) {
@@ -289,8 +309,16 @@ if (matchMedia("(min-width: 901px)").matches) {
     const layer = document.createElement("div");
     layer.className = "screens";
     layer.setAttribute("aria-hidden", "true");
-    shot.after(layer);
-    layer.parentElement.classList.add("has-screens");
+    const view = document.createElement("div");
+    const room = document.createElement("div");
+    view.className = "view";
+    room.className = "has-screens";
+    shot.replaceWith(view);
+    view.append(room);
+    room.append(shot, layer);
+    view.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") sleep();
+    });
     const placed = screens[name].map((details) => {
       const screen = document.createElement("div");
       const [w, h] = details.size;
@@ -300,14 +328,20 @@ if (matchMedia("(min-width: 901px)").matches) {
         if (!screen.firstChild)
           screen.append((details.demo ? demoPage : longPicture)(screen, details));
       };
-      layer.parentElement.addEventListener("pointerenter", fill);
+      room.addEventListener("pointerenter", fill);
       screen.addEventListener("click", () => {
         fill();
+        sleep(screen);
         screen.classList.add("live");
         hideLabel();
-      });
-      screen.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse") sleep();
+        // Move in, so the site is big enough to use, without leaving the edge of the picture.
+        const { x, y, width: across, height: down } = screen.getBoundingClientRect();
+        const box = view.getBoundingClientRect();
+        const zoom = Math.min((box.width * 0.96) / across, (box.height * 0.96) / down, 1.8);
+        if (zoom < 1.05) return;
+        const move = (size, start, length) =>
+          Math.min(0, Math.max(size - size * zoom, size / 2 - (start + length / 2) * zoom));
+        room.style.transform = `translate(${move(box.width, x - box.x, across)}px, ${move(box.height, y - box.y, down)}px) scale(${zoom})`;
       });
       labelled(screen, details.demo ? "Click to try it" : "Click to scroll");
       layer.append(screen);
