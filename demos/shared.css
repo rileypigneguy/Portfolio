@@ -40,6 +40,9 @@ ol {
 }
 a {
   color: inherit;
+  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.32em;
 }
 button,
 input,

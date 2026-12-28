@@ -59,8 +59,12 @@ h2 {
   font-size: clamp(56px, 9.5vw, 144px);
   line-height: 0.88;
 }
+/* Thin, and low enough to clear letters like p and y, so the line never breaks. */
 a {
   color: inherit;
+  text-decoration-thickness: max(1px, 0.06em);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.32em;
 }
 img {
   display: block;
@@ -135,11 +139,9 @@ button {
   display: inline-block;
   padding: 6px 0;
   font-weight: 700;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
 }
 .link:hover {
-  text-decoration-thickness: 4px;
+  text-decoration-thickness: 2px;
 }
 .lead {
   max-width: 32ch;
@@ -243,8 +245,7 @@ button {
 }
 .site-header nav a:not(.button):hover {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  text-decoration-thickness: max(1px, 0.06em);
 }
 .site-header .button {
   min-height: 48px;
@@ -486,12 +487,6 @@ figcaption {
 .demo h3 a {
   text-decoration: none;
 }
-.site h3 a:hover,
-.demo h3 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
-}
 .site .kind {
   margin: 12px 0 10px;
 }
@@ -688,8 +683,8 @@ figcaption {
   font-size: clamp(32px, 3.6vw, 52px);
 }
 .project-grid h3 a {
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.24em;
 }
 .toolkit dl {
   margin: clamp(30px, 4vw, 60px) 0 0;
