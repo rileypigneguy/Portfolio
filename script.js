@@ -313,6 +313,12 @@ const demoPage = (screen, { demo, start }) => {
         });
     }
     page.addEventListener("keydown", (event) => event.key === "Escape" && sleep());
+    // The window doesn't hear the mouse while it is in here.
+    page.addEventListener("pointermove", (event) => {
+      const box = frame.getBoundingClientRect();
+      const scale = box.width / frame.clientWidth;
+      follow(box.left + event.clientX * scale, box.top + event.clientY * scale, event.pointerType);
+    });
     // The painter's two phones show one visit, so what is tapped on one shows on the other.
     page.addEventListener("click", () => {
       for (const other of screen.parentElement.querySelectorAll("iframe"))
@@ -401,12 +407,17 @@ const hold = (on) => {
   zooming = on;
   dispatchEvent(new Event("zooming"));
 };
-// When the page last scrolled, where the mouse is, and where it first was after that scroll. A hand
-// trembling on the wheel isn't a move, so `strayed` only counts more than 12 pixels.
+// When the page last scrolled, where the mouse is, and where it settled after that scroll. A hand
+// trembling on the wheel isn't a move, so `strayed` only counts more than 12 pixels after a pause.
 let scrolled = -1000;
 let mouse = { x: 0, y: 0, type: "" };
 let parked;
 const strayed = () => parked && Math.hypot(mouse.x - parked.x, mouse.y - parked.y) > 12;
+const follow = (x, y, type) => {
+  mouse = { x, y, type };
+  if (!parked || performance.now() - scrolled < 300) parked = mouse;
+  if (strayed()) for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
+};
 const aims = new Map(); // for each screen, what moves its picture in (true) and out (false)
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
@@ -419,26 +430,34 @@ const sleep = (except) => {
 // On phones the screens would be too small to use, so there the pictures stay plain links.
 const wakers = new Map(); // for each picture, what wakes the screen under the mouse or nearest to it
 const setUpScreens = () => {
-  const follow = (event) => {
-    mouse = { x: event.clientX, y: event.clientY, type: event.pointerType };
-    parked ??= mouse;
-    if (strayed()) for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
-  };
-  addEventListener("pointermove", follow, { capture: true });
-  addEventListener("pointerover", follow, { capture: true });
-  // When scrolling comes to rest with the mouse over a picture, that picture wakes too.
-  let rest = 0;
-  const settle = () => {
-    clearTimeout(rest);
-    rest = setTimeout(() => wakers.get(document.querySelector(".view:hover"))?.(), 250);
-  };
+  const track = (event) => follow(event.clientX, event.clientY, event.pointerType);
+  addEventListener("pointermove", track, { capture: true });
+  addEventListener("pointerover", track, { capture: true });
+  document.documentElement.addEventListener("pointerleave", () => (mouse.type = ""));
+  // As the page scrolls, a picture wakes the moment it passes under the mouse and goes back once it
+  // has gone past. The browser is slow to say what is under a still mouse, so work it out here.
   const scrolling = () => {
     scrolled = performance.now();
     parked = undefined;
-    settle();
   };
-  addEventListener("scroll", scrolling, { passive: true });
   addEventListener("wheel", scrolling, { passive: true, capture: true });
+  addEventListener(
+    "scroll",
+    () => {
+      scrolling();
+      if (mouse.type !== "mouse") return;
+      const { x, y } = mouse;
+      let found;
+      for (const [view, wake] of wakers) {
+        const box = view.getBoundingClientRect();
+        if (x < box.left || x >= box.right || y < box.top || y >= box.bottom) continue;
+        found = true;
+        wake();
+      }
+      if (!found) sleep();
+    },
+    { passive: true },
+  );
   for (const shot of document.querySelectorAll(".shot")) {
     const picture = shot.querySelector("img");
     const name = picture.getAttribute("src").match(/scene-(\w+?)-/)?.[1];
@@ -558,8 +577,8 @@ const setUpScreens = () => {
         fill();
         sleep(screen);
         screen.classList.add("live", "waking");
-        // Woken by the page stopping under the mouse. The cover stays on until the mouse moves, so
-        // that scrolling on moves the page and not the site on the screen.
+        // Woken by the page scrolling. The cover stays on until the scrolling has paused and the mouse
+        // moves, so that scrolling on moves the page and not the site on the screen.
         screen.classList.toggle("held", !calm.matches && !strayed());
         hideLabel();
         aims.get(screen)(true);
@@ -573,9 +592,8 @@ const setUpScreens = () => {
       layer.append(screen, face);
       return spot;
     });
-    // The mouse wakes the screen from anywhere on the picture. While the page is scrolling, that waits
-    // until it stops. Scrolling on during the zoom, or before the mouse has moved, puts the picture
-    // back, so nobody gets stuck on their way down the page.
+    // The mouse wakes the screen from anywhere on the picture, whether it moves there or the page
+    // brings the picture to it.
     const wake = (target) => {
       if (mouse.type !== "mouse" || calm.matches) return;
       // The screen under the mouse, or else the nearest one, unless one is awake already.
@@ -591,18 +609,13 @@ const setUpScreens = () => {
       spot.wake();
     };
     const over = (event) => {
-      if (!event.buttons && performance.now() - scrolled > 200) wake(event.target);
+      if (!event.buttons) wake(event.target);
     };
     wakers.set(view, wake);
     view.addEventListener("pointerover", over);
     view.addEventListener("pointermove", over);
-    view.addEventListener(
-      "wheel",
-      () => {
-        if (view.querySelector(".waking, .held")) sleep();
-      },
-      { passive: true },
-    );
+    // Someone who scrolls while it is still moving in is on their way down the page.
+    view.addEventListener("wheel", () => view.querySelector(".waking")?.classList.add("held"), { passive: true });
     // The picture is cropped to fit its box, so work out where the corners have ended up.
     const place = () => {
       const [boxW, boxH] = [picture.clientWidth, picture.clientHeight];
