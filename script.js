@@ -19,6 +19,11 @@ document
   .querySelectorAll("[data-year]")
   .forEach((el) => (el.textContent = new Date().getFullYear()));
 
+const header = document.querySelector(".site-header");
+const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
+updateHeader();
+addEventListener("scroll", updateHeader, { passive: true });
+
 // Three words in the headline have a colour and a drawing. Pointing at a word (or its
 // drawing) brings them up. On load, each takes one turn, then the hero settles.
 const hero = document.querySelector("[data-hero]");

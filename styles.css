@@ -13,6 +13,7 @@
   --blue: #2440c9;
   --yellow: #ffd21f;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bar: 76px;
 }
 *,
 *::before,
@@ -21,6 +22,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
 }
 body {
   margin: 0;
@@ -197,14 +199,31 @@ button {
 .hero[data-active="perth"] {
   background: var(--sky);
 }
+/* The menu stays in view. At the top of a page it sits see-through on the page's colour. */
 .site-header {
-  position: relative;
-  z-index: 3;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--bar);
+  background: #fff;
+  box-shadow: 0 2px var(--ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px clamp(20px, 4vw, 60px);
+  padding-inline: clamp(20px, 4vw, 60px);
+}
+.site-header + * {
+  margin-top: calc(-1 * var(--bar));
+  padding-top: calc(var(--bar) + 12px);
+}
+.site-header.at-top {
+  background: none;
+  box-shadow: none;
+  transition: color 0.3s;
+}
+.site-header.at-top:has(+ .blue, + [data-active="build"]) {
+  color: #fff;
 }
 .name {
   font-size: 20px;
@@ -230,6 +249,7 @@ button {
 .site-header .button {
   min-height: 48px;
 }
+.site-header.at-top:has(+ .blue, + [data-active="build"]) .button,
 .hero[data-active="build"] .button,
 .blue .button {
   background: #fff;
@@ -488,6 +508,14 @@ figcaption {
 }
 .site.wide .site-copy {
   margin: 0;
+}
+@media (min-width: 901px) {
+  .site.flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  }
+  .site.flip .site-shot {
+    order: 1;
+  }
 }
 .site.wide h3 {
   font-size: clamp(44px, 6.6vw, 100px);

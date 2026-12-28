@@ -13,6 +13,7 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - The homepage is a person's portfolio first and sells quietly, in one "Working with me" section. Direct selling to a trade lives on `/cafes/`, `/barbers/` and `/tradies/`, which Riley links to from emails. `/about/` is for employers. `/work/<name>/` tells the story first and the technical part last.
 - Plain words, for people who don't build websites.
 - Design of everything except the demos: bold Mona Sans on flat pink, sky, blue and yellow, set in `:root` in `styles.css`. All pages share `styles.css` and `script.js`, but the header, contact form and footer are repeated in each page's HTML, so change them everywhere.
+- The header is sticky and must sit directly before the page's coloured top section; `--bar` in `styles.css` is its height.
 - Fonts are self-hosted in `Assets/fonts/`. Drawings for the hero are in `Assets/art/`.
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
 - Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
@@ -28,7 +29,7 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 
 ## Adding or removing a live site
 
-Add a card in `index.html` and a page in `work/`, keep the "Next" links in a loop, and update "Three websites live" in `about/index.html` and `sitemap.xml`.
+Add a card in `index.html` and a page in `work/`, keep the "Next" links in a loop, and update "Two websites live" in `about/index.html` and `sitemap.xml`.
 
 ## Contact form
 
