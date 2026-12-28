@@ -69,10 +69,8 @@
         <div class="wrap shots">
           <figure><a class="shot" href="/demos/painter/"><img src="/Assets/previews/scene-painter-2000-17af5766ca.webp" srcset="/Assets/previews/scene-painter-960-41156b2ac2.webp 960w, /Assets/previews/scene-painter-2000-17af5766ca.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-      </section>
-      <section class="band built panel" id="built" aria-labelledby="built-title">
-        <details class="wrap">
-          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How a floor plan turns into a guide price. For anyone curious about the technical side.</p></summary>
+        <details class="wrap built" id="built">
+          <summary><h3>How I built it</h3><p>Turning a floor plan into a guide price</p></summary>
           <dl>
             <div><dt>The problem</dt><dd><p>People know which rooms they want painted, but probably not how many square metres that is. The form had to work from what they do know.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>The floor plan isn’t a picture. Each room is an ordinary button placed on a grid, so it fits any screen and works with a keyboard.</p><p>Each room holds its own low and high price, so changing a price means changing two numbers. It’s one page of HTML, CSS and JavaScript, with no framework.</p></dd></div>

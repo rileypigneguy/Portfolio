@@ -69,10 +69,8 @@
         <div class="wrap shots">
           <figure><a class="shot" href="/demos/barber/"><img src="/Assets/previews/scene-barber-2000-f5ca4fec1d.webp" srcset="/Assets/previews/scene-barber-960-d90709b8a3.webp 960w, /Assets/previews/scene-barber-2000-f5ca4fec1d.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-      </section>
-      <section class="band built panel" id="built" aria-labelledby="built-title">
-        <details class="wrap">
-          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How to show three barbers’ free times at once, without a calendar. For anyone curious about the technical side.</p></summary>
+        <details class="wrap built" id="built">
+          <summary><h3>How I built it</h3><p>Showing three barbers’ free times at once, without a calendar</p></summary>
           <dl>
             <div><dt>The problem</dt><dd><p>Each barber has their own free times, and they change from day to day. A calendar for each one would be a lot of tapping on a phone.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Tess” and not just “10 am”.</p><p>Pressing a chair in the picture picks that barber’s first free time.</p></dd></div>

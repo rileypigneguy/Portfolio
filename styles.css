@@ -748,7 +748,6 @@ main .wrap {
 
 /* A bit about me */
 .story > .wrap:first-child,
-.built summary,
 .built dl div,
 .faq .wrap {
   display: grid;
@@ -882,29 +881,42 @@ figcaption {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.built details {
+/* How I built it: one quiet row at the end of a story, for those who want to look inside. */
+.built {
+  margin-top: clamp(44px, 5vw, 72px);
+  border-block: 1px solid #b3b1ad;
   interpolate-size: allow-keywords;
 }
 .built summary {
   position: relative;
-  align-items: baseline;
-  padding-right: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  padding: 18px 64px 18px 0;
   list-style: none;
   cursor: pointer;
 }
-.built dl {
-  padding-top: clamp(36px, 4vw, 60px);
+.built h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.built summary p {
+  max-width: none;
+  color: var(--soft);
 }
 .built dl div {
   gap: 4px var(--split);
   padding: 24px 0;
-  border-top: 1px solid #b3b1ad;
+  border-top: 1px solid var(--line);
 }
 .built dt {
   font-weight: 600;
 }
 .built p {
   max-width: 60ch;
+  font-size: inherit;
 }
 .built p + p {
   margin-top: 14px;
@@ -1060,7 +1072,7 @@ h2 + .year {
   border-top: 1px solid #b3b1ad;
 }
 .own details::details-content,
-.built details::details-content {
+.built::details-content {
   height: 0;
   overflow: clip;
   transition:
@@ -1068,7 +1080,7 @@ h2 + .year {
     content-visibility 0.35s allow-discrete;
 }
 .own details[open]::details-content,
-.built details[open]::details-content {
+.built[open]::details-content {
   height: auto;
 }
 .own summary {
@@ -1093,11 +1105,12 @@ h2 + .year {
   transition: rotate 0.2s;
 }
 .own [open] summary::after,
-.built [open] summary::after {
+.built[open] summary::after {
   rotate: 45deg;
 }
 .own summary:hover h3,
 .own summary:hover::after,
+.built summary:hover h3,
 .built summary:hover::after {
   color: var(--ember);
 }
@@ -1269,7 +1282,6 @@ h2 + .year {
     font-size: clamp(44px, 14.6vw, 130px);
   }
   .story > .wrap:first-child,
-  .built summary,
   .built dl div,
   .shots,
   .real .wrap,

@@ -69,10 +69,8 @@
         <div class="wrap shots">
           <figure><div class="shot"><img src="/Assets/previews/scene-danielle-2000-ee1d01b929.webp" srcset="/Assets/previews/scene-danielle-960-4f630b5f77.webp 960w, /Assets/previews/scene-danielle-2000-ee1d01b929.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Danielle Thompson homepage" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
-      </section>
-      <section class="band built panel" id="built" aria-labelledby="built-title">
-        <details class="wrap">
-          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How 41 pictures load without a long wait, and a timeline that also works on a phone. For anyone curious about the technical side.</p></summary>
+        <details class="wrap built" id="built">
+          <summary><h3>How I built it</h3><p>Loading 41 pictures without a long wait, and a timeline that works on a phone</p></summary>
           <dl>
             <div><dt>The problem</dt><dd><p>The site is almost all photographs, with 41 pictures on one page. They need to look sharp on a large screen without making someone on a phone wait for them.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>I used Next.js, which makes a smaller copy of each picture to suit the screen and loads the rest as you scroll. At phone size, the page starts with eight pictures, a little under 1 MB in total.</p><p>All the words, dates and pictures are listed in one file, separate from the layout. Adding an exhibition means adding it to a list, not redesigning a page.</p></dd></div>

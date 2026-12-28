@@ -69,10 +69,8 @@
         <div class="wrap shots">
           <figure><div class="shot"><img src="/Assets/previews/scene-sound-2000-285f82f6a0.webp" srcset="/Assets/previews/scene-sound-960-ede3e1bc55.webp 960w, /Assets/previews/scene-sound-2000-285f82f6a0.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Sound Sculptor store, showing a set of three pieces of classroom music and its price" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
-      </section>
-      <section class="band built panel" id="built" aria-labelledby="built-title">
-        <details class="wrap">
-          <summary><h2 id="built-title">How I <em>built it</em></h2><p>How a payment turns into the right download, even when something goes wrong. For anyone curious about the technical side.</p></summary>
+        <details class="wrap built" id="built">
+          <summary><h3>How I built it</h3><p>Turning each payment into the right download, even when something goes wrong</p></summary>
           <dl>
             <div><dt>The problem</dt><dd><p>The music is downloaded, so there’s nobody packing a parcel who would notice a missed order. Every payment has to lead to the right files, once, even if the buyer closes the page early or an email doesn’t send.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>The pages are plain HTML, and a small program on Cloudflare handles the orders. Payment happens on Stripe’s own checkout page, so card details never touch the site.</p><p>Orders are kept in a database and the music in private storage. Each buyer gets a signed link to their files that stops working after a set time.</p></dd></div>
