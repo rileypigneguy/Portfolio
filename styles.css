@@ -662,14 +662,19 @@ main .wrap {
   cursor: default;
 }
 .ask > div {
-  width: 660px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+  box-sizing: border-box;
+  width: 760px;
   padding: 48px 52px 52px;
   border-radius: 12px;
   background: var(--paper);
   color: var(--ink);
 }
 .ask p {
-  margin: 0 0 32px;
+  grid-column: 1 / -1;
+  margin: 0 0 36px;
   font-size: 28px;
   line-height: 1.4;
 }
@@ -679,9 +684,7 @@ main .wrap {
   letter-spacing: -0.03em;
 }
 .ask :is(a, button) {
-  display: inline-block;
-  margin-right: 14px;
-  padding: 18px 32px;
+  padding: 20px 12px;
   border: 0;
   border-radius: 99px;
   background: var(--ink);
@@ -690,6 +693,8 @@ main .wrap {
   font-size: 26px;
   font-weight: 550;
   line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
 }
