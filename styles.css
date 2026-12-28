@@ -569,6 +569,8 @@ main .wrap {
 .has-screens {
   position: relative;
   transform-origin: 0 0;
+  /* Keeps the picture ready on the graphics card, so a zoom starts without a hitch. */
+  backface-visibility: hidden;
 }
 .screens {
   position: absolute;
@@ -583,7 +585,7 @@ main .wrap {
   pointer-events: auto;
   cursor: pointer;
 }
-.screen > * {
+.screen > :not(.top) {
   position: absolute;
   top: var(--bar-height);
   left: 0;
@@ -597,6 +599,30 @@ main .wrap {
 }
 .screen.ready > * {
   opacity: 1;
+}
+/* The address bar or clock, and the edge of the device, both sharper than in the picture. They
+   appear as the picture moves in. */
+.screen .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--bar-height);
+}
+.screen .top,
+.rim {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.screen.live .top,
+.screen.live + .rim {
+  opacity: 1;
+}
+.rim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: content-box;
+  border: solid #131314;
 }
 /* A clear cover catches the mouse until the screen is awake. */
 .screen::after {

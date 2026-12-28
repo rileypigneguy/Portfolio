@@ -29,6 +29,7 @@ if (places.length > 1) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+let zooming = false; // true while a screen's picture moves in or out (see `hold`)
 // Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
 // with scrolling, and rise around the pointer. With reduced motion they are drawn once.
 // `fill` says how much of its lane each stripe covers, from the far edge (0) to the near one (1).
@@ -99,7 +100,7 @@ const swell = (host, fill) => {
   const run = () => {
     cancelAnimationFrame(frame);
     if (calm.matches) draw(0);
-    else if (visible) frame = requestAnimationFrame(tick);
+    else if (visible && !zooming) frame = requestAnimationFrame(tick);
   };
 
   new ResizeObserver(() => {
@@ -122,6 +123,7 @@ const swell = (host, fill) => {
     run();
   }).observe(canvas);
   calm.addEventListener("change", run);
+  addEventListener("zooming", run);
   addEventListener("pointermove", (event) => {
     const box = canvas.getBoundingClientRect();
     pointer.toX = event.clientX - box.left;
@@ -167,12 +169,14 @@ for (const shot of document.querySelectorAll('.shot[href^="/demos/"]'))
 // are the real pages. The two clients' sites are long pictures: The Sound Sculptor doesn't allow being
 // shown inside another site, and Danielle's has a contact form that would really send.
 // `corners` are the screen's corners in the picture, in percent, clockwise from the top left.
-// `bar` is the part of the screen above the page, which stays as it is in the picture.
+// `bar` is the height of the part above the page (the address bar, or the phone's clock), and `top`
+// a sharp picture of it, since the one in the scene blurs when it is enlarged.
 const screens = {
   sound: [
     {
       size: [1400, 814],
       bar: 44,
+      top: "bar-sound-2800-2d0b849768.webp",
       corners: [[21.78, 17.79], [76.72, 15.89], [76.4, 77.47], [21.49, 74.34]],
       pictures: ["long-sound-2100-42e3275510.webp"],
     },
@@ -181,6 +185,7 @@ const screens = {
     {
       size: [1400, 848],
       bar: 44,
+      top: "bar-danielle-2800-edc29a2f88.webp",
       corners: [[18.8, 21.92], [59.02, 19.55], [64.31, 66.93], [24.16, 77.3]],
       header: "long-danielle-head-2800-e7c23f0721.webp",
       pictures: [
@@ -206,6 +211,7 @@ const screens = {
     {
       size: [820, 1130],
       bar: 28,
+      top: "bar-cafe-2460-fa75f2a6f5.webp",
       radius: 21,
       corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
       demo: "/demos/cafe/",
@@ -215,6 +221,7 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
+      top: "bar-barber-1170-1dd982b475.webp",
       radius: 57,
       corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
       demo: "/demos/barber/",
@@ -224,6 +231,7 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
+      top: "bar-painter-1170-04b80ab3fe.webp",
       radius: 57,
       corners: [[30.13, 17.33], [46.5, 16.53], [48.84, 80.57], [32.39, 82.81]],
       demo: "/demos/painter/",
@@ -231,6 +239,7 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
+      top: "bar-painter-1170-04b80ab3fe.webp",
       radius: 57,
       corners: [[53.17, 15.05], [69.23, 15.4], [68.33, 78.0], [52.18, 77.02]],
       demo: "/demos/painter/",
@@ -330,6 +339,11 @@ const longPicture = (screen, { header, pictures, menu = [] }) => {
   first.decode().then(() => screen.classList.add("ready"));
   return page;
 };
+// While a picture zooms, the stripes hold still, so the computer has only one thing to draw.
+const hold = (on) => {
+  zooming = on;
+  dispatchEvent(new Event("zooming"));
+};
 let scrolled = 0;
 addEventListener("scroll", () => (scrolled = performance.now()), { passive: true });
 // Where the mouse last was, to tell a real move from the page sliding along under a still mouse.
@@ -368,16 +382,23 @@ if (matchMedia("(min-width: 901px)").matches) {
       if (event.pointerType === "mouse") sleep();
     });
     const near = [];
-    let frame = 0;
+    let glide; // the zoom that is running, if any
     const placed = screens[name].map((details) => {
       const screen = document.createElement("div");
       const [w, h] = details.size;
       screen.className = "screen";
       screen.style.cssText = `width:${w}px;height:${h}px;--bar-height:${details.bar}px;border-radius:${details.radius ?? 0}px`;
       const fill = () => {
-        if (!screen.firstChild)
-          screen.append((details.demo ? demoPage : longPicture)(screen, details));
+        if (screen.firstChild) return;
+        const top = new Image();
+        top.className = "top";
+        top.alt = "";
+        top.src = "/Assets/previews/" + details.top;
+        screen.append((details.demo ? demoPage : longPicture)(screen, details), top);
       };
+      // The edge of the device, drawn afresh over the one in the scene, which blurs when enlarged.
+      const rim = document.createElement("div");
+      rim.className = "rim";
       near.push(fill);
       // Move the room so that the screen's own corners glide to a flat rectangle that fills the
       // picture. `turn` runs from 0, at rest, to 1, face-on.
@@ -387,39 +408,69 @@ if (matchMedia("(min-width: 901px)").matches) {
         const gap = across * 0.02;
         let scale = (across - 2 * gap) / w;
         // A phone in a wide picture would lose most of its height, so there it is shown whole.
-        if (h * scale > down * 1.7) scale = (down - 2 * gap) / h;
+        const whole = h * scale > down * 1.7;
+        if (whole) scale = (down - 2 * gap) / h;
         const edge = (across - w * scale) / 2;
         const top = Math.max(gap, (down - h * scale) / 2);
         const [right, bottom] = [across - edge, top + h * scale];
         // A tall screen runs off the bottom of the picture, so leave room to scroll to its end.
         const hidden = Math.max(0, (bottom - down) / scale);
-        return { hidden, to: [[edge, top], [right, top], [right, bottom], [edge, bottom]] };
+        // Around a phone shown whole, the rim is as thick as a phone's. Otherwise it covers the
+        // picture right into the corners, so nothing of the room shows around it.
+        const round = details.radius ?? 0;
+        const thick = whole ? w * 0.05 : (round + gap / scale) * Math.SQRT2 - round + 1;
+        return { hidden, thick, to: [[edge, top], [right, top], [right, bottom], [edge, bottom]] };
       };
-      spot.pose = () => {
-        if (!spot.turn) return (room.style.transform = "");
+      // The room's transform at a given turn.
+      const pose = (turn) => {
+        if (!turn) return "none";
         const { to } = flat();
         const now = spot.from.map(([x, y], i) => [
-          x + (to[i][0] - x) * spot.turn,
-          y + (to[i][1] - y) * spot.turn,
+          x + (to[i][0] - x) * turn,
+          y + (to[i][1] - y) * turn,
         ]);
         const rest = new DOMMatrix(onto(w, h, spot.from));
-        room.style.transform = new DOMMatrix(onto(w, h, now)).multiply(rest.inverse()).toString();
+        return new DOMMatrix(onto(w, h, now)).multiply(rest.inverse()).toString();
       };
-      aims.set(screen, (goal) => {
+      spot.pose = () => (room.style.transform = pose(spot.turn));
+      // Size the rim, and leave room to scroll to the end of a tall screen. Done ahead of time, because laying the
+      // site out again as the zoom starts would make it stutter.
+      spot.pad = () => {
+        const { hidden, thick } = flat();
+        rim.style.cssText = `width:${w}px;height:${h}px;border-width:${thick}px;margin:${-thick}px;border-radius:${details.radius ? details.radius + thick : 0}px;transform-origin:${thick}px ${thick}px;transform:${screen.style.transform}`;
         const inside = screen.firstChild?.contentDocument?.documentElement ?? screen.firstChild;
-        if (goal && inside) inside.style.paddingBottom = `${flat().hidden}px`;
+        if (inside) inside.style.paddingBottom = `${hidden}px`;
+      };
+      // Where it is at this instant, even halfway through a zoom.
+      spot.turned = () => spot.turn;
+      aims.set(screen, (goal) => {
         // Two screens can share a room, so whichever moved last takes over from the other.
-        for (const other of placed) if (other !== spot && goal) other.turn = 0;
-        cancelAnimationFrame(frame);
-        const [start, began] = [spot.turn, performance.now()];
-        const step = (now) => {
-          const u = calm.matches ? 1 : Math.min(Math.max((now - began) / 450, 0), 1);
-          spot.turn = start + ((goal ? 1 : 0) - start) * (1 - (1 - u) ** 3);
-          spot.pose();
-          if (u < 1) frame = requestAnimationFrame(step);
-          else screen.classList.remove("waking");
+        const start = spot.turned();
+        for (const other of placed) {
+          if (other !== spot && goal) other.turn = 0;
+          other.turned = () => other.turn;
+        }
+        glide?.cancel();
+        glide = undefined;
+        spot.turn = goal ? 1 : 0;
+        spot.pose();
+        const done = () => {
+          glide = undefined;
+          spot.turned = () => spot.turn;
+          screen.classList.remove("waking");
+          hold(false);
         };
-        step(began);
+        if (calm.matches || start === spot.turn) return done();
+        // The whole path is worked out first and handed to the browser, which can then play it on
+        // the graphics card at the screen's full framerate, however busy the page is.
+        const at = (u) => start + (spot.turn - start) * (1 - (1 - u) ** 3);
+        const path = Array.from({ length: 25 }, (_, i) => ({ transform: pose(at(i / 24)) }));
+        path[0].transform = pose(start || 0.0001);
+        path[24].transform = pose(spot.turn || 0.0001);
+        hold(true);
+        const zoom = (glide = room.animate(path, 260));
+        spot.turned = () => at(zoom.effect.getComputedTiming().progress ?? 1);
+        zoom.onfinish = done;
       });
       const wake = () => {
         if (screen.classList.contains("live")) return;
@@ -454,7 +505,7 @@ if (matchMedia("(min-width: 901px)").matches) {
         { passive: true },
       );
       labelled(screen, details.demo ? "Try it here" : "Scroll it here");
-      layer.append(screen);
+      layer.append(screen, rim);
       return spot;
     });
     // The picture is cropped to fit its box, so work out where the corners have ended up.
@@ -469,6 +520,7 @@ if (matchMedia("(min-width: 901px)").matches) {
         spot.from = spot.corners.map(([x, y]) => [left + (x * width) / 100, top + (y * height) / 100]);
         spot.screen.style.transform = onto(spot.w, spot.h, spot.from);
         if (spot.turn) spot.pose();
+        spot.pad();
       }
     };
     new ResizeObserver(place).observe(picture);
@@ -478,6 +530,10 @@ if (matchMedia("(min-width: 901px)").matches) {
         if (!isIntersecting) return;
         observer.disconnect();
         for (const fill of near) fill();
+        for (const spot of placed) {
+          spot.pad();
+          spot.screen.firstChild.addEventListener("load", spot.pad);
+        }
       },
       { rootMargin: "300px" },
     ).observe(view);
