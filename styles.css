@@ -1,5 +1,7 @@
-/* Neutral paper, dark ink and one sea blue. The character comes from big serif headings that
-   slip into italics, moving water (drawn in script.js) and tints taken from the work itself. The demos in /demos/ each have their own look. */
+/* One idea runs through every page: swell. Each page opens over it and it closes over the
+   contact section, drawn in script.js in the colour of a west coast sunset. Everything between
+   is quiet: neutral paper, dark ink, thin rules and big serif headings that slip into italics.
+   The demos in /demos/ each have their own look. */
 @font-face {
   font-family: "Mona Sans";
   src: url("/Assets/fonts/mona-sans.woff2") format("woff2");
@@ -19,12 +21,15 @@
   font-display: swap;
 }
 :root {
-  --paper: #f5f6f5;
-  --panel: #e6e9e8;
-  --line: #cdd2d1;
-  --ink: #1b1f20;
-  --soft: #535b5d;
-  --sea: #17475a;
+  --paper: #f6f6f5;
+  --panel: #ececea;
+  --line: #cfcfcc;
+  --ink: #1d1b1b;
+  --soft: #5c5755;
+  --ember: #c5361a;
+  --glow: #ee7a35;
+  --cols: minmax(0, 1fr) minmax(0, 2fr);
+  --split: clamp(28px, 5vw, 80px);
   --gutter: clamp(20px, 4vw, 60px);
   --serif: "Libre Caslon Condensed", "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,6 +83,9 @@ h1 em,
 h2 em {
   letter-spacing: -0.02em;
 }
+h1 em {
+  color: var(--ember);
+}
 h1 {
   font-size: clamp(60px, 10vw, 156px);
   line-height: 0.9;
@@ -111,7 +119,7 @@ button {
   cursor: pointer;
 }
 ::selection {
-  background: var(--sea);
+  background: var(--ember);
   color: #fff;
 }
 :focus-visible {
@@ -159,7 +167,7 @@ button {
   transition: background 0.25s;
 }
 .button:hover {
-  background: var(--sea);
+  background: var(--ember);
 }
 .button:disabled {
   cursor: wait;
@@ -230,66 +238,69 @@ button {
   padding-inline: 22px;
 }
 
-/* Home */
+/* Swell. script.js draws it; without JavaScript it is plain stripes. */
+.swell {
+  position: relative;
+  min-height: clamp(280px, 48svh, 520px);
+  background: repeating-linear-gradient(var(--glow) 0 7px, transparent 7px 20px);
+}
+.swell.drawn {
+  background: none;
+}
+.swell canvas,
+.contact canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.swell .wrap {
+  position: relative;
+  max-width: 1060px;
+  padding-block: 0 clamp(60px, 9vw, 130px);
+}
+
+/* Home. On a wide screen the swell climbs up beside the words; --climb is how far. */
 .hero {
   position: relative;
-  display: grid;
-  min-height: calc(100svh - var(--bar));
-  padding-block: clamp(24px, 5svh, 64px) clamp(170px, 27svh, 300px);
-  background: radial-gradient(
-    130% 78% at 50% 108%,
-    var(--sea) 0%,
-    #3d7888 24%,
-    #8fb7bf 48%,
-    #d5e3e4 72%,
-    #f5f6f500 100%
-  );
+  z-index: 1;
 }
-.hero .wrap {
-  position: relative;
+.page-top.hero .wrap {
+  padding-block: clamp(20px, 4.5svh, 60px) clamp(28px, 4svh, 48px);
+}
+@media (min-width: 901px) {
+  .hero + main .swell {
+    --climb: 72svh;
+  }
+  .hero + main .swell canvas {
+    top: calc(-1 * var(--climb));
+    height: calc(100% + var(--climb));
+  }
 }
 .hero h1 {
-  width: fit-content;
-  margin-inline: auto;
-  font-size: clamp(56px, min(11.4vw, 17.5svh), 190px);
+  font-size: clamp(56px, min(11.4vw, 17svh), 190px);
   line-height: 0.93;
 }
 .line {
   display: block;
   white-space: nowrap;
 }
+/* Tucks the ampersand under the tail of the y above it. */
 .line:nth-child(2) {
-  margin-left: 1.15em;
-}
-.line:nth-child(3) {
-  margin-left: 0.3em;
-}
-.line em,
-.amp {
-  color: var(--sea);
+  margin-left: 0.34em;
 }
 .amp {
   margin-right: 0.07em;
+  color: var(--ember);
   font-style: italic;
 }
 .hero-note {
-  max-width: 760px;
-  margin: clamp(24px, 4.5svh, 54px) auto 0;
+  margin-top: clamp(24px, 4svh, 44px);
 }
-.hero-note .lead {
-  max-width: none;
-}
-.hero-note .actions {
-  margin-top: 20px;
-}
-
-/* Lines of swell that move around the pointer. script.js adds and draws them. */
-.swell {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+.page-top .hero-note .lead {
+  max-width: 47ch;
+  margin: 0 0 24px;
 }
 .section-top {
   display: flex;
@@ -302,83 +313,57 @@ button {
   max-width: 46ch;
 }
 
-/* Work. Each project fills the screen in a tint of its own, and the next one slides over it. */
-.work {
-  padding-bottom: 0;
-}
-.work h2,
-.demos h2,
-#hello-title {
-  font-size: clamp(52px, 8.4vw, 132px);
-  line-height: 0.92;
-}
-.work h2 em,
-.demos h2 em,
-.hello-grid h2 em {
-  display: block;
-  margin-left: 0.7em;
-  white-space: nowrap;
-}
-.tint-sound {
-  background: radial-gradient(90% 120% at 85% 100%, #e3a585 0%, #eccdb9 45%, #efe5da 100%);
-}
-.tint-danielle {
-  background: radial-gradient(90% 120% at 85% 0%, #6f8fae 0%, #b3c0c8 45%, #dcd3bd 100%);
-}
-.tint-cafe {
-  background: linear-gradient(200deg, #c9d2c4, #ebe6da);
-}
-.tint-barber {
-  background: linear-gradient(200deg, #57504c, #26211f);
-}
-.tint-painter {
-  background: linear-gradient(200deg, #b9c9d6, #e6e8e4);
-}
-.sites {
-  margin-top: clamp(40px, 5vw, 80px);
-}
-.site {
+/* Work */
+.sites,
+.demo-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 32px clamp(28px, 5vw, 80px);
-  align-items: center;
-  padding: clamp(48px, 7svh, 90px) var(--gutter);
+  gap: clamp(56px, 6vw, 96px);
+  margin-top: clamp(36px, 4vw, 60px);
 }
-.shot {
+.site,
+.demo {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 24px var(--split);
+  align-items: start;
+  padding-top: 22px;
+  border-top: 1px solid #b3b1ad;
+}
+.shot,
+.demo-shot {
   display: block;
-  padding: clamp(20px, 4vw, 56px) clamp(16px, 3vw, 44px);
 }
-.site .shot {
+.site .shot,
+.demo-shot {
   grid-column: 2;
-  padding: 0;
-  background: none;
 }
-.shot img {
+.shot img,
+.demo img {
   width: 100%;
   border-radius: 6px;
+}
+.site .shot,
+.real .shot,
+.demo-shot {
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.site .shot img,
+.real .shot img {
   transition: transform 0.7s var(--ease);
 }
-.site .shot img {
-  box-shadow: 0 30px 70px -30px #1b1f2073;
+.site .shot:hover img,
+.real .shot:hover img {
+  transform: scale(1.02);
 }
-a.shot:hover img {
-  transform: scale(1.015);
-}
-.site-copy {
+.site-copy,
+.demo-copy {
   grid-area: 1 / 1;
 }
-.site h3 {
-  font-size: clamp(44px, 5vw, 84px);
-}
-.site .kind {
-  color: var(--ink);
-}
-@media (min-width: 901px) and (min-height: 600px) {
-  .site {
-    position: sticky;
-    top: var(--bar);
-    min-height: calc(100svh - var(--bar));
-  }
+.site h3,
+.demo h3 {
+  font-size: clamp(36px, 4vw, 60px);
 }
 .site h3 a,
 .demo h3 a {
@@ -400,92 +385,53 @@ a.shot:hover img {
 
 /* Demos. Side by side, three very different sites fight each other, so on a wide screen the
    list shows one at a time. Without JavaScript, and on phones, they simply follow on. */
-.demo-list {
-  display: grid;
-  gap: 60px;
-  margin-top: clamp(36px, 4vw, 60px);
-}
-.demo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: 24px clamp(28px, 5vw, 80px);
-  align-items: center;
-}
-.demo-shot {
-  display: block;
-  grid-column: 2;
-}
-.demo img {
-  box-shadow: 0 0 0 1px var(--line);
-  width: 100%;
-  border-radius: 6px;
-}
-.demo-copy {
-  grid-column: 1;
-  grid-row: 1;
-}
-.demo h3 {
-  font-size: clamp(36px, 4.4vw, 64px);
-}
 @media (min-width: 901px) {
   .demo-list.picker {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-    gap: 0 clamp(28px, 5vw, 80px);
+    grid-template-columns: var(--cols);
+    gap: 0 var(--split);
   }
   .picker .demo {
     display: contents;
   }
   .picker .demo-copy {
     grid-row: auto;
-    padding: 26px 0 24px;
-    border-top: 1px solid var(--line);
-    transition: border-color 0.3s;
+    padding: 22px 0 28px;
+    border-top: 1px solid #b3b1ad;
   }
   .picker .demo h3 {
-    color: #6a7274;
-    transition:
-      color 0.3s,
-      transform 0.6s var(--ease);
+    color: #6d6865;
+    transition: color 0.3s;
   }
   .picker .current h3 {
-    color: var(--sea);
+    color: var(--ember);
     font-style: italic;
-    transform: translateX(0.35em);
   }
-  .picker .current .demo-copy {
-    border-color: var(--ink);
-  }
-  /* The new picture wipes in over the old one, which waits underneath before it goes. */
   .picker .demo-shot {
     grid-row: 1 / span 3;
     position: sticky;
     top: calc(var(--bar) + 40px);
     align-self: start;
     visibility: hidden;
-    clip-path: inset(100% 0 0);
+    opacity: 0;
     transition:
-      clip-path 0s 0.7s,
-      visibility 0s 0.7s;
+      opacity 0.35s,
+      visibility 0s 0.35s;
   }
   .picker .current .demo-shot {
-    z-index: 1;
     visibility: visible;
-    clip-path: inset(0);
-    transition: clip-path 0.7s var(--ease);
+    opacity: 1;
+    transition: opacity 0.35s;
   }
 }
 
 /* A short word about me */
-#hello-title {
-  font-size: clamp(52px, 6.8vw, 108px);
-}
 .hello-grid,
 .story > .wrap:first-child,
 .built .wrap,
 .faq .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: 30px clamp(28px, 5vw, 80px);
+  grid-template-columns: var(--cols);
+  gap: 30px var(--split);
 }
 .big {
   max-width: 24ch;
@@ -500,9 +446,6 @@ a.shot:hover img {
 }
 
 /* Inner pages */
-.page-top {
-  background: radial-gradient(60% 110% at 100% 0%, #b9d2d6 0%, #dfe9e9 45%, #f5f6f500 100%);
-}
 .page-top .wrap {
   padding-block: clamp(36px, 6vw, 90px) clamp(40px, 5vw, 76px);
 }
@@ -518,12 +461,12 @@ a.shot:hover img {
   align-items: center;
   gap: 14px 30px;
 }
-.top-shot .note {
+.note {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 30px;
-  padding-top: 16px;
+  padding-top: 24px;
 }
 .story p {
   max-width: 60ch;
@@ -560,7 +503,7 @@ figcaption {
 }
 .tags li {
   padding: 5px 16px;
-  border: 1px solid #aab1b0;
+  border: 1px solid #b3b1ad;
   border-radius: 99px;
 }
 .next {
@@ -579,23 +522,23 @@ figcaption {
   margin-top: 6px;
   font: 400 clamp(46px, 6vw, 92px)/1 var(--serif);
   letter-spacing: -0.03em;
-  transition:
-    color 0.25s,
-    transform 0.6s var(--ease);
+  transition: color 0.25s;
 }
 .next:hover b {
-  color: var(--sea);
+  color: var(--ember);
   font-style: italic;
-  transform: translateX(0.2em);
 }
 .real {
   padding-top: 0;
 }
 .real .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: var(--cols);
+  gap: 24px var(--split);
+  align-items: start;
+}
+.real .shot {
+  grid-area: 1 / 2;
 }
 .real p {
   margin: 18px 0 10px;
@@ -609,7 +552,7 @@ figcaption {
 }
 .rows li {
   padding-top: 20px;
-  border-top: 1px solid #aab1b0;
+  border-top: 1px solid #b3b1ad;
 }
 .how ol {
   counter-reset: step;
@@ -621,7 +564,7 @@ figcaption {
   content: counter(step);
   display: block;
   margin-bottom: 22px;
-  color: var(--sea);
+  color: var(--ember);
   font: italic 30px/1 var(--serif);
 }
 .rows p {
@@ -653,11 +596,11 @@ figcaption {
 }
 .year {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: 10px 40px;
+  grid-template-columns: var(--cols);
+  gap: 10px var(--split);
   margin-top: 40px;
   padding-top: 22px;
-  border-top: 1px solid #aab1b0;
+  border-top: 1px solid #b3b1ad;
 }
 .section-top + .year,
 h2 + .year {
@@ -718,10 +661,10 @@ h2 + .year {
 }
 .toolkit dl div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: 4px 40px;
+  grid-template-columns: var(--cols);
+  gap: 4px var(--split);
   padding: 18px 0;
-  border-top: 1px solid #aab1b0;
+  border-top: 1px solid #b3b1ad;
 }
 .toolkit dt {
   font-weight: 600;
@@ -729,10 +672,10 @@ h2 + .year {
 
 /* Questions */
 .faq details {
-  border-top: 1px solid #aab1b0;
+  border-top: 1px solid #b3b1ad;
 }
 .faq details:last-child {
-  border-bottom: 1px solid #aab1b0;
+  border-bottom: 1px solid #b3b1ad;
 }
 .faq summary {
   display: flex;
@@ -766,13 +709,23 @@ h2 + .year {
 /* Contact */
 .contact {
   position: relative;
+  --rise: clamp(300px, 50svh, 520px);
   padding-block: clamp(76px, 9vw, 140px);
-  background: var(--sea);
+  background: var(--ember);
   color: #fff;
+}
+/* The stripes thicken until they are the solid colour the form sits on. */
+.contact.drawn {
+  padding-top: calc(var(--rise) + 24px);
+}
+.contact canvas {
+  bottom: auto;
+  height: var(--rise);
+  background: var(--paper);
 }
 .contact ::selection {
   background: #fff;
-  color: var(--sea);
+  color: var(--ember);
 }
 .contact-grid {
   position: relative;
@@ -801,10 +754,6 @@ h2 + .year {
   border-radius: 99px;
   background: none;
   transition: background 0.25s;
-}
-.contact-copy > .clock {
-  margin: 34px 0 0;
-  font: italic clamp(26px, 2.4vw, 34px)/1.2 var(--serif);
 }
 .copy-button:hover {
   background: #ffffff1f;
@@ -842,7 +791,7 @@ h2 + .year {
   opacity: 1;
 }
 .form-field [aria-invalid="true"] {
-  outline: 3px solid #ffc9b0;
+  outline: 3px solid #ffd9a8;
 }
 .contact .button {
   background: #fff;
@@ -874,7 +823,7 @@ h2 + .year {
     gap: 18px;
   }
   .hero h1 {
-    font-size: clamp(42px, 13.4vw, 124px);
+    font-size: clamp(44px, 14.6vw, 130px);
   }
   .site,
   .demo,
@@ -893,6 +842,7 @@ h2 + .year {
   .site .shot,
   .site-copy,
   .demo-shot,
+  .real .shot,
   .demo-copy {
     grid-column: 1;
     grid-row: auto;
@@ -902,9 +852,6 @@ h2 + .year {
   }
 }
 @media (max-width: 640px) {
-  .line:nth-child(2) {
-    margin-left: 0.7em;
-  }
   .name {
     font-size: clamp(21px, 7vw, 28px);
   }
@@ -924,25 +871,6 @@ h2 + .year {
   }
 }
 
-/* A label that follows the mouse over a picture you can open. */
-.pointer {
-  position: fixed;
-  z-index: 4;
-  left: 0;
-  top: 0;
-  padding: 10px 20px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 550;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.pointer.on {
-  opacity: 1;
-}
-
 /* Motion is extra. Everything above reads the same without it. */
 @media (prefers-reduced-motion: no-preference) {
   .line {
@@ -953,27 +881,6 @@ h2 + .year {
   }
   .line:nth-child(3) {
     animation-delay: 0.16s;
-  }
-  .wait {
-    opacity: 0;
-    transform: translateY(0.35em);
-  }
-  .arrive {
-    transition:
-      opacity 0.9s var(--ease),
-      transform 0.9s var(--ease);
-  }
-  @supports (animation-timeline: view()) {
-    .site .shot {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-  }
-  @keyframes lift {
-    from {
-      transform: translateY(70px);
-    }
   }
   /* A soft fade from one page to the next, with the menu holding still. */
   @view-transition {

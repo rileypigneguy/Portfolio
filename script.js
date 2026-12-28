@@ -36,46 +36,59 @@ if (demos) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Lines of swell across the bottom of the homepage opening and every contact section. They
-// rise around the pointer. With reduced motion they are drawn once and stay still.
-const swell = (host, below, colour) => {
+// Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
+// with scrolling, and rise around the pointer. With reduced motion they are drawn once.
+// `fill` says how much of its lane each stripe covers, from the far edge (0) to the near one (1).
+const swell = (host, fill, climbs = 0) => {
   const canvas = document.createElement("canvas");
-  canvas.className = "swell";
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
+  host.classList.add("drawn");
   const ctx = canvas.getContext("2d");
-  const LINES = 24;
+  const colours = getComputedStyle(document.documentElement);
   const pointer = { x: 0, y: 0, toX: 0, toY: 0, force: 0, until: 0 };
   let width = 0,
     height = 0,
-    top = 0,
+    lanes = 0,
+    climb = 0,
+    paint,
+    visible = false,
     frame = 0;
 
   const draw = (now) => {
-    const t = now / 1000;
+    const t = now / 1000 + scrollY / 500;
+    const size = Math.min(36, 20 + width / 70);
+    const narrow = Math.max(1, 700 / width);
     ctx.clearRect(0, 0, width, height);
-    for (let i = 0; i < LINES; i++) {
-      const near = i / (LINES - 1);
-      const base = top + (height - top) * near ** 1.7;
-      const size = 2 + near * 15;
-      ctx.beginPath();
-      for (let x = 0; x <= width + 8; x += 8) {
-        let y =
-          base +
-          Math.sin(x * (0.0062 - near * 0.003) + t * 0.55 + i * 0.5) * size +
-          Math.sin(x * 0.012 - t * 0.35 + i * 1.3) * size * 0.35;
-        if (pointer.force > 0.01) {
-          const away = Math.hypot(x - pointer.x, (base - pointer.y) * 1.6);
-          y -=
-            pointer.force *
-            (34 * Math.exp(-((away / 130) ** 2)) +
-              7 * Math.sin(away * 0.045 - t * 5) * Math.exp(-away / 200));
-        }
-        ctx.lineTo(x, y);
+    ctx.fillStyle = paint;
+    // Where the edge of a lane sits at x. Neighbouring lanes are slightly out of step, which
+    // is what bunches the stripes together and opens them out again.
+    const edge = (lane, x) => {
+      const near = lane / lanes;
+      const across = Math.min(Math.max((x / width - 0.52) / 0.48, 0), 1);
+      const far = size * 1.5 + climb * (1 - across * across * (3 - 2 * across));
+      const flat = far + (height - far) * near ** 1.45;
+      let y =
+        flat +
+        (0.35 + near * 0.65) *
+          size *
+          (Math.sin(x * 0.0052 * narrow + lane * 0.34 - t * 0.5) +
+            0.45 * Math.sin(x * 0.0113 * narrow - lane * 0.21 + t * 0.33));
+      if (pointer.force > 0.01) {
+        const away = Math.hypot(x - pointer.x, (flat - pointer.y) * 1.3);
+        y -= pointer.force * 52 * Math.exp(-((away / 170) ** 2));
       }
-      ctx.strokeStyle = colour(near);
-      ctx.lineWidth = 0.8 + near * 0.7;
-      ctx.stroke();
+      return y;
+    };
+    for (let lane = 0; lane < lanes + 4; lane++) {
+      const thick = fill(Math.min(lane / lanes, 1));
+      ctx.beginPath();
+      for (let x = 0; x <= width + 10; x += 10) ctx.lineTo(x, edge(lane, x));
+      for (let x = width + 10; x >= -10; x -= 10) {
+        const top = edge(lane, x);
+        ctx.lineTo(x, top + Math.max(1, (edge(lane + 1, x) - top) * thick));
+      }
+      ctx.fill();
     }
   };
   const tick = (now) => {
@@ -85,7 +98,6 @@ const swell = (host, below, colour) => {
     draw(now);
     frame = requestAnimationFrame(tick);
   };
-  let visible = false;
   const run = () => {
     cancelAnimationFrame(frame);
     if (calm.matches) draw(0);
@@ -94,21 +106,25 @@ const swell = (host, below, colour) => {
 
   new ResizeObserver(() => {
     const scale = Math.min(devicePixelRatio, 2);
-    width = host.clientWidth;
-    height = host.clientHeight;
-    top = below();
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    climb = Math.max(height - host.clientHeight, 0) * climbs;
+    lanes = Math.round((height - climb) / 21);
     canvas.width = width * scale;
     canvas.height = height * scale;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    paint = ctx.createLinearGradient(0, 0, 0, height);
+    paint.addColorStop(0, colours.getPropertyValue("--glow"));
+    paint.addColorStop(0.85, colours.getPropertyValue("--ember"));
     draw(calm.matches ? 0 : performance.now());
-  }).observe(host);
+  }).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     run();
-  }).observe(host);
+  }).observe(canvas);
   calm.addEventListener("change", run);
-  host.addEventListener("pointermove", (event) => {
-    const box = host.getBoundingClientRect();
+  addEventListener("pointermove", (event) => {
+    const box = canvas.getBoundingClientRect();
     pointer.toX = event.clientX - box.left;
     pointer.toY = event.clientY - box.top;
     if (pointer.force < 0.02) {
@@ -118,76 +134,8 @@ const swell = (host, below, colour) => {
     pointer.until = performance.now() + 900;
   });
 };
-const hero = document.querySelector(".hero");
-if (hero)
-  swell(
-    hero,
-    // Just under the introduction, so no line runs through the words.
-    () =>
-      hero.querySelector(".lead").getBoundingClientRect().bottom -
-      hero.getBoundingClientRect().top +
-      24,
-    (near) =>
-      near < 0.35
-        ? `rgb(23 71 90 / ${0.12 + near * 0.6})`
-        : `rgb(255 255 255 / ${0.25 + near * 0.35})`,
-  );
-const contact = document.querySelector(".contact");
-swell(
-  contact,
-  () => contact.clientHeight * 0.5,
-  (near) => `rgb(255 255 255 / ${0.05 + near * 0.2})`,
-);
-
-// Headings further down the page ease in as they are reached.
-if (!calm.matches) {
-  const arrivals = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries)
-      if (isIntersecting) {
-        target.classList.add("arrive");
-        target.classList.remove("wait");
-        arrivals.unobserve(target);
-      }
-  });
-  for (const heading of document.querySelectorAll("main h2"))
-    if (heading.getBoundingClientRect().top > innerHeight) {
-      heading.classList.add("wait");
-      arrivals.observe(heading);
-    }
-}
-
-// With a mouse, a label follows the pointer over pictures that open something.
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const label = document.createElement("div");
-  label.className = "pointer";
-  label.setAttribute("aria-hidden", "true");
-  document.body.append(label);
-  for (const shot of document.querySelectorAll("a.shot, .demo-shot")) {
-    const text = shot.pathname.startsWith("/demos/")
-      ? "Open the demo"
-      : "Read the story";
-    shot.addEventListener("pointermove", (event) => {
-      label.textContent = text;
-      label.classList.add("on");
-      label.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
-    });
-    shot.addEventListener("pointerleave", () => label.classList.remove("on"));
-  }
-  addEventListener("scroll", () => label.classList.remove("on"), { passive: true });
-}
-
-const clock = document.querySelector("[data-clock]");
-const tellTime = () => {
-  const time = new Intl.DateTimeFormat("en-AU", {
-    timeZone: "Australia/Perth",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format();
-  clock.textContent = `It’s ${time} here in Perth.`;
-};
-tellTime();
-clock.hidden = false;
-setInterval(tellTime, 10000);
+swell(document.querySelector("[data-swell]"), (near) => 0.1 + near * 0.55, 1);
+swell(document.querySelector(".contact"), (near) => 0.06 + near ** 1.3 * 1.1);
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {

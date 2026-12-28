@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f6f5" />
+    <meta name="theme-color" content="#f6f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="description" content="Riley Pigneguy designs and builds websites in Perth. See live sites for an artist and an online store, plus demo websites for a cafe, a barber and a painter." />
     <meta name="author" content="Riley Pigneguy" />
@@ -116,7 +116,7 @@
         <a class="button" href="#contact">Contact</a>
       </nav>
     </header>
-    <div class="hero">
+    <div class="page-top hero">
       <div class="wrap">
         <h1>
           <span class="line">Hi, I’m <em>Riley.</em></span>
@@ -130,12 +130,12 @@
       </div>
     </div>
     <main id="main">
-      <section class="band work" id="work" aria-labelledby="work-title">
+      <div class="swell" data-swell></div>
+      <section class="band" id="work" aria-labelledby="work-title">
         <div class="wrap">
           <h2 id="work-title">Selected <em>work</em></h2>
-        </div>
-        <div class="sites">
-            <article class="site tint-sound">
+          <div class="sites">
+            <article class="site">
               <a class="shot" href="/work/sound-sculptor/" tabindex="-1" aria-hidden="true">
                 <img src="/Assets/previews/soundsculptor3-1200-685612c00d.webp" srcset="/Assets/previews/soundsculptor3-640-23614a97c2.webp 640w, /Assets/previews/soundsculptor3-1200-685612c00d.webp 1200w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
               </a>
@@ -146,7 +146,7 @@
                 <div class="links"><a class="link" href="/work/sound-sculptor/">Read the story<span class="visually-hidden">: The Sound Sculptor</span></a><a class="link" href="https://thesoundsculptor.com.au/" target="_blank" rel="noreferrer">Visit the site<span class="visually-hidden">: The Sound Sculptor</span><span aria-hidden="true"> ↗</span></a></div>
               </div>
             </article>
-            <article class="site tint-danielle">
+            <article class="site">
               <a class="shot" href="/work/danielle-thompson/" tabindex="-1" aria-hidden="true">
                 <img src="/Assets/previews/daniellethompson1-1200-960e75f063.webp" srcset="/Assets/previews/daniellethompson1-640-5932deb8a1.webp 640w, /Assets/previews/daniellethompson1-1200-960e75f063.webp 1200w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="872" alt="" decoding="async" loading="lazy" />
               </a>
@@ -157,10 +157,11 @@
                 <div class="links"><a class="link" href="/work/danielle-thompson/">Read the story<span class="visually-hidden">: Danielle Thompson</span></a><a class="link" href="https://daniellethompson.au/" target="_blank" rel="noreferrer">Visit the site<span class="visually-hidden">: Danielle Thompson</span><span aria-hidden="true"> ↗</span></a></div>
               </div>
             </article>
+          </div>
         </div>
       </section>
 
-      <section class="band demos" id="demos" aria-labelledby="demos-title">
+      <section class="band panel demos" id="demos" aria-labelledby="demos-title">
         <div class="wrap">
           <div class="section-top">
             <h2 id="demos-title">Demo <em>websites</em></h2>
@@ -198,7 +199,7 @@
         </div>
       </section>
 
-      <section class="band panel" aria-labelledby="hello-title">
+      <section class="band" aria-labelledby="hello-title">
         <div class="wrap hello-grid">
           <h2 id="hello-title">A bit <em>about me</em></h2>
           <div>
@@ -217,7 +218,6 @@
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
-            <p class="clock" data-clock hidden></p>
             <p class="small">I have more detail for <a href="/cafes/">cafes</a>, <a href="/barbers/">barbers</a> and <a href="/tradies/">tradies</a>.</p>
           </div>
           <form class="contact-form" data-endpoint="/api/contact" novalidate>
