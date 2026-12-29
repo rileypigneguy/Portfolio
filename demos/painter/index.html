@@ -1040,6 +1040,16 @@
         display: block;
         color: #fff;
       }
+      /* A short window: the colour sliders still have to fit under the header. */
+      @media (min-width: 961px) and (max-height: 780px) {
+        .mix label + small + small,
+        .mix .own ~ small {
+          display: none;
+        }
+        .mix input[type="range"] {
+          height: 24px;
+        }
+      }
       @media (max-width: 960px) {
         header .wrap {
           height: 66px;

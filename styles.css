@@ -971,41 +971,129 @@ figcaption {
 .film-toggle:hover {
   color: var(--ember);
 }
-/* The opening film on the homepage: websites, edge to edge, with a strip of words under them. The words
-   are real text, shown one line at a time by script.js, so they stay sharp and never cover a website. */
+/* The opening film on the homepage. It fills the window, over the menu, and shrinks under it as the page is
+   scrolled (script.js), uncovering the heading below. There are four films, one for each shape of window.
+   A film is as wide as the window, or a little less where the window is short, so its sides are never cut off;
+   only its foot is, below `--safe`, where nothing matters. `--ratio` is the film's width over that height. */
 .opening {
-  display: flex;
-  flex-direction: column;
-  height: calc(100svh - var(--bar));
-  min-height: 440px;
-  max-height: 66vw;
+  --ratio: 2.411;
+  --words: 92px; /* kept free at the foot for the words */
+  --rise: 0px; /* how far the page scrolls while the film shrinks */
+  --tall: calc(100svh - var(--bar));
+  position: relative;
+  height: calc(var(--tall) + var(--rise));
+}
+.stage {
+  position: relative;
+  height: var(--tall);
+  overflow: hidden;
+  background: var(--ground, #fff);
+}
+.film {
+  width: min(100%, (var(--tall) - var(--words)) * var(--ratio));
+  margin-inline: auto;
+  position: relative;
+}
+.film img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .opening[data-film] video {
-  flex: 1;
-  min-height: 0;
-  height: auto;
-  object-fit: cover;
-  object-position: 50% 30%;
+  position: absolute;
+  inset: 0;
+  height: 100%;
   border-radius: 0;
+  visibility: hidden;
+}
+.opening.playing video {
+  visibility: visible;
+}
+@media (max-aspect-ratio: 1749/1000) {
+  .opening {
+    --ratio: 2;
+    /* Squarer than the film, such as a tablet on its side: the words go under it. */
+    --tall: min(100svh - var(--bar), 62.5vw + 100px);
+  }
+}
+@media (min-aspect-ratio: 215/100) {
+  .opening {
+    --ratio: 2.899;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .opening {
+    --ratio: 0.736;
+    --words: 134px;
+    --tall: calc(100svh - var(--bar));
+  }
+}
+/* The still picture has the swell behind it. */
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    --ground: #e8431f;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .opening {
+    --rise: clamp(104px, 14svh, 150px);
+    --tall: 100svh;
+    z-index: 6;
+    margin-block: calc(-1 * var(--bar)) calc(-1 * var(--rise));
+    pointer-events: none;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    transform-origin: 50% 0;
+    box-shadow: 0 10px 60px rgb(0 0 0 / 0.16);
+    pointer-events: auto;
+    will-change: transform;
+  }
+  .film {
+    cursor: pointer;
+  }
+  /* Once it is small, the menu goes over it. */
+  .opening.small {
+    z-index: 2;
+  }
+  .opening + .page-top.hero .wrap {
+    padding-top: clamp(20px, 3svh, 32px);
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 16/10) {
+  .opening {
+    --tall: min(100svh, 62.5vw + 100px);
+  }
 }
 .told {
+  position: absolute;
+  inset: auto 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 40px;
-  min-height: clamp(92px, 14svh, 132px);
-  padding: 14px var(--gutter);
+  gap: 10px 32px;
+  width: min(1180px, 100% - 2 * var(--gutter));
+  min-height: 68px;
+  margin-inline: auto;
+  padding: 10px 10px 10px 26px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 40px rgb(0 0 0 / 0.22);
 }
 .told p {
-  font: clamp(30px, min(3.5vw, 7svh), 62px) / 0.98 var(--serif);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font: clamp(25px, min(2.6vw, 4.6svh), 42px) / 1 var(--serif);
+  letter-spacing: -0.02em;
 }
 .told em {
   color: var(--ember);
 }
 .told .actions {
+  display: flex;
   flex: none;
+  flex-wrap: nowrap;
+  gap: 8px;
   margin: 0;
 }
 .lines {
@@ -1015,19 +1103,19 @@ figcaption {
   display: none;
 }
 .playing .lines,
-.playing .told .actions {
+.playing .tries {
   display: grid;
   align-items: center;
 }
-.told .actions .button:not(:first-child) {
+.tries .button:not(:first-child) {
   display: none;
 }
-.playing .told .actions .button {
+.playing .tries .button {
   display: inline-flex;
   grid-area: 1 / 1;
   visibility: hidden;
 }
-.playing .told .actions .button[data-on] {
+.playing .tries .button[data-on] {
   visibility: visible;
 }
 .lines p {
@@ -1042,66 +1130,72 @@ figcaption {
   opacity: 1;
   transform: none;
 }
-.opening .film-toggle {
-  top: 14px;
-  bottom: auto;
-  opacity: 0;
-  transition: opacity 0.2s;
+.opening .film-toggle,
+.onward {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 78px;
+  min-height: 48px;
+  padding-inline: 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  white-space: nowrap;
+  text-decoration: none;
 }
-/* Pause shows when the mouse is over the film, and always where there is no mouse. */
-.opening:hover .film-toggle,
-.opening .film-toggle:focus-visible,
-.opening:not(.playing) .film-toggle {
-  opacity: 1;
+.onward:hover {
+  color: var(--ember);
 }
-@media (hover: none) {
-  .opening .film-toggle {
-    opacity: 1;
+.onward::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+@media (max-width: 1080px) {
+  .onward {
+    min-width: 48px;
+    padding: 0;
+  }
+  .onward span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
-/* On a phone, or a tablet held upright, there is a taller film with the words underneath. */
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .opening {
-    height: auto;
-    max-height: none;
-  }
-  .opening[data-film] video {
-    flex: none;
-    aspect-ratio: 9 / 10;
-    max-height: 66svh;
-    object-position: 50% 0;
-  }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .told {
     flex-direction: column;
     align-items: stretch;
-    padding-block: 18px 22px;
+    justify-content: center;
+    width: calc(100% - 20px);
+    min-height: 0;
+    inset-block-end: 10px;
+    padding: 12px;
   }
   .told p {
-    font-size: clamp(34px, 9.6vw, 60px);
+    padding-left: 4px;
+    font-size: clamp(16px, min(5.6vw, 4svh), 40px);
+    white-space: nowrap;
   }
-  .playing .lines {
-    min-height: calc(1.96 * clamp(34px, 9.6vw, 60px));
+  .tries {
+    flex: 1;
   }
-  .told .actions .button {
+  .tries .button {
     width: 100%;
-  }
-  /* Pause sits beside the button, clear of the website in the film. */
-  .playing .told .actions {
-    padding-right: 96px;
+    padding-inline: 12px;
   }
   .opening .film-toggle {
-    top: auto;
-    right: var(--gutter);
-    bottom: 22px;
-    width: 86px;
-    height: 50px;
-    border: 1px solid var(--line);
-  }
-}
-/* An upright tablet has room for the whole of the taller film. */
-@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
-  .opening[data-film] video {
-    max-height: 84svh;
+    min-width: 72px;
+    padding: 0;
   }
 }
 /* The way to a film from the homepage. */
