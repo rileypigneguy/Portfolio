@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0b0b0c" />
     <title>Three Chairs Barbers, Mount Lawley | Demo website by Riley Pigneguy</title>
     <meta name="description" content="A demo barber website: see the next free chair, pick a barber and book it. Three Chairs Barbers is a made-up business." />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/demos/barber/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/demo-images/barber-hero-wide.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
     <link rel="preload" href="/Assets/demo-images/barber-hero.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
@@ -98,10 +98,18 @@
         background: var(--black);
       }
       .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 13px;
         margin-right: auto;
         font: 600 42px/1 "Grenze Gotisch", serif;
         text-decoration: none;
         white-space: nowrap;
+      }
+      .mark {
+        flex: none;
+        width: auto;
+        height: 1.2em;
       }
       header a:not(.wordmark, .button) {
         text-decoration: none;
@@ -696,7 +704,7 @@
       </div>
     </aside>
     <header>
-      <a class="wordmark" href="#top">Three Chairs</a>
+      <a class="wordmark" href="#top"><svg class="mark" viewBox="18 1 28 62" aria-hidden="true"><clipPath id="pole"><rect x="22" y="14" width="20" height="36"/></clipPath><rect x="19" y="8" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 8.400a8 7 0 0 1 16 0z" fill="currentColor"/><rect x="22" y="14" width="20" height="36" fill="currentColor"/><g clip-path="url(#pole)" stroke="#c8161f" stroke-width="6.2"><path d="M18 28 46 12M18 40 46 24M18 52 46 36"/></g><rect x="19" y="49.500" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 55.600a8 7 0 0 0 16 0z" fill="currentColor"/></svg>Three Chairs</a>
       <a href="#cuts">Cuts and prices</a>
       <a href="#shop">Find us</a>
       <a href="tel:+61855500168">(08) 5550 0168</a>

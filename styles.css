@@ -497,6 +497,49 @@ main .wrap {
   }
 }
 
+/* What clients say, in their own words. Cuts are marked with an ellipsis. */
+.quote {
+  margin: 26px 0 0;
+  padding-left: 22px;
+  border-left: 3px solid var(--ember);
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote blockquote p {
+  max-width: 44ch;
+  margin: 0;
+  font: italic clamp(23px, 1.9vw, 28px) / 1.28 var(--serif);
+  text-wrap: pretty;
+}
+.quote figcaption {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.story .quote {
+  margin-top: 40px;
+}
+.real .quote {
+  margin-top: 20px;
+}
+@media (min-width: 901px) {
+  .real .quote {
+    grid-column: 2;
+  }
+  .scene .quote {
+    grid-column: 1 / -1;
+  }
+}
+/* A quote we're still waiting for. Replace or remove before the site goes live. */
+.quote.to-come {
+  max-width: 44ch;
+  padding: 14px 20px;
+  border: 1.5px dashed #a5a19e;
+  color: var(--soft);
+  font-size: 17px;
+}
+
 /* The demos aren't real clients, so they get a different place and a different shape: the swell
    rises into solid colour and they stand on it, two by two. Riley wants the break
    between the two kinds of work to be stark. */

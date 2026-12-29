@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#ffd45e" />
     <title>Early Tern, breakfast in Fremantle | Demo website by Riley Pigneguy</title>
     <meta name="description" content="A demo cafe website with a full menu, prices and working order-ahead. Early Tern is a made-up business." />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/demos/cafe/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/demos/shared.css" />
     <style>
@@ -91,12 +91,27 @@
         height: 78px;
       }
       .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.24em;
         font-size: 34px;
         font-weight: 800;
         font-stretch: 75%;
         letter-spacing: -0.03em;
         text-decoration: none;
         white-space: nowrap;
+      }
+      .wordmark small {
+        font-size: 0.5em;
+        font-weight: 700;
+        font-stretch: 100%;
+        letter-spacing: 0;
+      }
+      .mark {
+        flex: none;
+        width: auto;
+        height: 1.15em;
+        margin-right: 0.06em;
       }
       header .links a {
         margin-right: 24px;
@@ -859,6 +874,26 @@
           gap: 22px;
         }
       }
+      @media (max-width: 480px) {
+        header .wordmark span {
+          line-height: 0.8;
+        }
+        header .wordmark small {
+          display: block;
+          margin: 4px 0 0 1px;
+          line-height: 1;
+        }
+        header .button {
+          padding-inline: 14px;
+        }
+        header .your {
+          font-size: 0;
+        }
+        header .your::after {
+          content: "Order";
+          font-size: 17px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -872,10 +907,10 @@
     </aside>
     <header>
       <div class="wrap">
-        <a class="wordmark" href="#top">early tern</a>
+        <a class="wordmark" href="#top"><svg class="mark" viewBox="0 2 64 47" aria-hidden="true"><path fill="currentColor" d="M1 38 13 32c4-4 9-4.500 13.500-3C27 18 34 9 48 3c-4.500 8-6 17-5 26.500 7 1.500 13-.5 20-6-3.500 7-8 11-13 13.500 5 1.500 9.500 4.500 12.500 9.500-8 .5-15-1-21-4C33 48 21 48 14 40z"/><circle cx="18" cy="34.500" r="2" fill="var(--butter)"/><path d="M33 31c1-7 3.500-12 7-17" fill="none" stroke="var(--butter)" stroke-width="2.600" stroke-linecap="round"/></svg><span>early tern <small>cafe</small></span></a>
         <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#know">Good to know</a><a href="#visit">Find us</a></nav>
         <p class="state" data-state>6:30 am to 2:30 pm, closed Mondays</p>
-        <button type="button" class="button" data-open-order>Your order <span class="count" data-count>0</span></button>
+        <button type="button" class="button" data-open-order><span class="your">Your order</span> <span class="count" data-count>0</span></button>
       </div>
     </header>
     <main id="top">
@@ -1021,7 +1056,7 @@
       </section>
     </main>
     <footer>
-      <span class="wordmark">early tern</span>
+      <span class="wordmark"><svg class="mark" viewBox="0 2 64 47" aria-hidden="true"><path fill="currentColor" d="M1 38 13 32c4-4 9-4.500 13.500-3C27 18 34 9 48 3c-4.500 8-6 17-5 26.500 7 1.500 13-.5 20-6-3.500 7-8 11-13 13.500 5 1.500 9.500 4.500 12.500 9.500-8 .5-15-1-21-4C33 48 21 48 14 40z"/><circle cx="18" cy="34.500" r="2" fill="var(--butter)"/><path d="M33 31c1-7 3.500-12 7-17" fill="none" stroke="var(--butter)" stroke-width="2.600" stroke-linecap="round"/></svg><span>early tern <small>cafe</small></span></span>
       <span>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</span>
     </footer>
 
