@@ -1,7 +1,7 @@
 // One turntable, and the audio worklet that plays two of them.
 // The page also imports Deck, so the platters can turn before there is any sound.
 
-export const BEAT = 60 / 122; // every record is cut at 122 beats a minute
+export const BEAT = 60 / 112; // every record is cut at 112 beats a minute
 export const BAR = BEAT * 4;
 export const TURN = (100 / 3 / 60) * Math.PI * 2; // radians a second at 33⅓
 

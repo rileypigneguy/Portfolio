@@ -15,23 +15,24 @@ const lastOf = (y, m, weekday) => {
 };
 
 const NIGHTS = [
-  { on: (y, m) => nth(y, m, 6, 1), name: "First Saturdays, a basement bar in Northbridge", note: "9 pm to 1 am, free before 10" },
-  { on: (y, m) => nth(y, m, 0, 3), name: "Slow Sunday, a brewery courtyard in Fremantle", note: "3 pm to 7 pm, free, kids and dogs welcome" },
-  { on: (y, m) => lastOf(y, m, 5), name: "After Hours, a record shop in Maylands", note: "6 pm to 9 pm, free, bring a record and I’ll play it" },
+  { on: (y, m) => nth(y, m, 6, 1), name: "First Saturdays", place: "basement bar, Northbridge", time: "9 pm till 1 am" },
+  { on: (y, m) => nth(y, m, 0, 3), name: "Slow Sunday", place: "brewery yard, Fremantle", time: "3 pm till 7 pm" },
+  { on: (y, m) => lastOf(y, m, 5), name: "After Hours", place: "record shop, Maylands", time: "6 pm till 9 pm" },
 ];
 const gigs = [];
 for (let m = 0; m < 8; m++) for (const n of NIGHTS) gigs.push({ ...n, date: n.on(year, month - 1 + m) });
 gigs.sort((a, b) => a.date - b.date);
 const long = new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "long" });
+const coming = gigs.filter((g) => g.date >= today);
+const day2 = (d) => long.format(d).replace(",", "");
 $("[data-gigs]").replaceChildren(
-  ...gigs.filter((g) => g.date >= today).slice(0, 5).map((g) => {
+  ...coming.slice(0, 6).map((g) => {
     const li = document.createElement("li");
-    const span = make("span", g.name);
-    span.append(make("small", g.note));
-    li.append(make("b", long.format(g.date).replace(",", "")), span);
+    li.append(make("b", day2(g.date)), make("span", g.name), make("span", g.place), make("span", g.time));
     return li;
   }),
 );
+$("[data-soon]").replaceChildren(make("span", day2(coming[0].date)), make("span", coming[0].name), make("span", coming[0].place), make("span", coming[0].time));
 
 /* ---------- the calendar ---------- */
 const booked = new Set(gigs.map((g) => key(g.date)));
@@ -81,15 +82,15 @@ const pair = (a, b) => {
 function sums() {
   const hours = +form.elements.hours.value;
   const gear = form.elements.gear.value;
-  const lines = [["Three hours, two lamps", 480]];
+  const lines = [["Three hours", 480]];
   if (hours > 3) lines.push([`${hours - 3} more ${hours === 4 ? "hour" : "hours"}`, (hours - 3) * 120]);
-  if (gear !== "Has speakers and turntables") lines.push(["My turntables and mixer", 120]);
-  if (gear === "Has nothing") lines.push(["Speakers for up to 120 people", 250]);
+  if (gear !== "Has speakers and turntables") lines.push(["Turntables and mixer", 120]);
+  if (gear === "Has nothing") lines.push(["Speakers, up to 120 people", 250]);
   return { hours, gear, lines, sum: lines.reduce((n, [, v]) => n + v, 0) };
 }
 function price() {
   const { lines, sum } = sums();
-  $("[data-lines]").replaceChildren(pair("Night", picked ? long.format(picked) : "Not picked yet"), ...lines.map(([a, b]) => pair(a, dollars(b))));
+  $("[data-lines]").replaceChildren(pair("Night", picked ? long.format(picked) : "none yet"), ...lines.map(([a, b]) => pair(a, dollars(b))));
   $("[data-sum]").textContent = dollars(sum);
   $("[data-error]").textContent = "";
 }
@@ -107,14 +108,14 @@ form.addEventListener("submit", (e) => {
     $("[data-days] button:not(:disabled)")?.focus();
     return;
   }
-  for (const [name, text] of [["name", "Add your name."], ["email", "Add an email, so I can write back."], ["place", "Add the venue or suburb."]])
+  for (const [name, text] of [["name", "Add your name."], ["email", "Add an email to write back to."], ["place", "Add the venue or suburb."]])
     if (!f[name].value.trim() || (name === "email" && !f.email.checkValidity())) {
       error.textContent = name === "email" && f.email.value.trim() ? "That email doesn’t look finished." : text;
       f[name].focus();
       return;
     }
   const { hours, gear, sum } = sums();
-  $("[data-thanks]").textContent = `Thanks, ${f.name.value.trim().split(" ")[0]}. ${long.format(picked)} is on hold.`;
+  $("[data-thanks]").textContent = `${day2(picked)}, on hold.`;
   $("[data-mail]").replaceChildren(
     pair("Night", long.format(picked)),
     pair("From", `${f.name.value.trim()}, ${f.email.value.trim()}`),

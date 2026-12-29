@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ffe985" />
+    <meta name="theme-color" content="#4a4340" />
     <title>DJ Lou Pike, vinyl DJ, Perth | Demo website by Riley Pigneguy</title>
     <meta name="description" content="A demo DJ website with two turntables you can spin, scratch and mix. DJ Lou Pike is made up, and the six records were made for this site." />
     <link rel="icon" href="/demos/dj/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/Assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="/demos/dj/dj.js" />
-    <link rel="modulepreload" href="/demos/dj/vendor/three.js" />
+    <link rel="modulepreload" href="/demos/dj/stage.js" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <link rel="stylesheet" href="/demos/dj/dj.css" />
   </head>
-  <body>
+    <body>
+    <canvas class="slab" data-stage aria-hidden="true"></canvas>
     <aside class="demo-bar" aria-label="About this demo">
       <a href="/">← Riley’s homepage</a>
       <p>Demo site, not a real DJ</p>
@@ -25,37 +26,30 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="name">
-        <canvas data-stage aria-hidden="true"></canvas>
+        <div class="surface" data-surface aria-hidden="true"></div>
         <header class="top">
-          <p>Vinyl DJ, Perth WA</p>
+          <p><b>DJ Lou Pike</b><span>house, dub, acid</span><span>vinyl only</span><span>Perth, WA</span></p>
           <nav aria-label="Main">
             <a href="#records">Records</a>
-            <a href="#sets">Sets</a>
-            <a href="#about">About</a>
             <a href="#dates">Dates</a>
+            <a href="#lou">Lou</a>
             <a href="#press">For venues</a>
           </nav>
-          <a class="button" href="#book">Book Lou</a>
+          <p class="soon" data-soon><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></p>
+          <a class="booking" href="#book"><b>Book a night</b><span>$480, three hours</span></a>
         </header>
         <h1 id="name" class="name">DJ Lou Pike</h1>
-        <noscript><p class="nojs">The turntables and the booking form need JavaScript. You can read the rest without it.</p></noscript>
-        <div class="under">
-          <div class="cue">
-            <button type="button" class="play" data-play="0">Play</button>
-            <p><b data-title="0">Folding Chair</b><button type="button" data-next="0">Change record</button></p>
-          </div>
-          <p class="pitch"><b>Hi, I’m Lou. I play house, disco and dub on vinyl, from $480 for three hours.</b> Press Play to hear me, or scratch a record yourself.</p>
-          <div class="cue right">
-            <p><b data-title="1">Extension Cord</b><button type="button" data-next="1">Change record</button></p>
-            <button type="button" class="play" data-play="1">Play</button>
-          </div>
-        </div>
+        <noscript><p class="nojs">The records and the booking form need JavaScript. The rest can be read without it.</p></noscript>
+        <p class="mark" style="left: var(--kx0)" aria-hidden="true">filter</p><p class="mark" style="left: var(--px0)" aria-hidden="true">echo</p><p class="mark" style="left: var(--px1)" aria-hidden="true">echo</p><p class="mark" style="left: var(--kx1)" aria-hidden="true">filter</p>
+        <div class="cue one"><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button><button type="button" data-next="0">change</button></div>
+        <div class="cue two"><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button><button type="button" data-next="1">change</button></div>
+        <p class="hint" aria-hidden="true">The records turn. Use your hands.</p>
         <details class="controls">
-          <summary>All the controls</summary>
+          <summary>controls</summary>
           <div>
             <fieldset>
               <legend>Left deck</legend>
-              <p><button type="button" data-nudge="0,-1">Drag back</button><button type="button" data-nudge="0,1">Push forward</button></p>
+              <p><button type="button" data-nudge="0,-1">back</button><button type="button" data-nudge="0,1">forward</button></p>
               <label>Filter<input type="range" min="-100" max="100" value="0" data-filter="0" /></label>
               <label>Speed<input type="range" min="-8" max="8" step="0.1" value="0" data-speed="0" /></label>
             </fieldset>
@@ -66,7 +60,7 @@
             </fieldset>
             <fieldset>
               <legend>Right deck</legend>
-              <p><button type="button" data-nudge="1,-1">Drag back</button><button type="button" data-nudge="1,1">Push forward</button></p>
+              <p><button type="button" data-nudge="1,-1">back</button><button type="button" data-nudge="1,1">forward</button></p>
               <label>Filter<input type="range" min="-100" max="100" value="0" data-filter="1" /></label>
               <label>Speed<input type="range" min="-8" max="8" step="0.1" value="0" data-speed="1" /></label>
             </fieldset>
@@ -76,135 +70,100 @@
       </section>
 
       <section class="records" id="records" aria-labelledby="records-title">
-        <div class="head">
-          <h2 id="records-title">Six records</h2>
-          <p>I made these to play out. All six run at 122 beats a minute in the same key, so any two will mix. Put one on.</p>
-        </div>
-        <ul data-crate>
-          <li>
-            <img src="/demos/dj/sleeves/folding-chair.webp" width="900" height="900" alt="A white folding chair throwing one pink shadow and one blue shadow" />
+        <h2 id="records-title">Records</h2>
+        <p class="note">Six, all made by Lou. 112 beats a minute, one key, so any two will mix.</p>
+        <figure data-picture="folding-chair">
+          <img src="/demos/dj/photos/folding-chair.webp" width="900" height="900" alt="A folding chair, as a negative" loading="lazy" />
+          <img src="/demos/dj/photos/extension-cord.webp" width="900" height="900" alt="A coiled extension cord, as a negative" loading="lazy" hidden />
+          <img src="/demos/dj/photos/box-fan.webp" width="900" height="900" alt="A box fan, as a negative" loading="lazy" hidden />
+          <img src="/demos/dj/photos/step-ladder.webp" width="900" height="900" alt="A step ladder, as a negative" loading="lazy" hidden />
+          <img src="/demos/dj/photos/paddling-pool.webp" width="900" height="900" alt="A paddling pool with a ball and a ring in it, as a negative" loading="lazy" hidden />
+          <img src="/demos/dj/photos/milk-crate.webp" width="900" height="900" alt="A milk crate, as a negative" loading="lazy" hidden />
+        </figure>
+        <ul>
+          <li data-look="folding-chair">
+            <img src="/demos/dj/photos/folding-chair.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Folding Chair</h3>
-            <p>Disco. Strings, clavinet and a bass line that won’t sit down. It fills an empty floor.</p>
-            <div><button type="button" data-put="0" data-record="folding-chair">Left deck</button><button type="button" data-put="1" data-record="folding-chair">Right deck</button></div>
+            <p>Disco, slowed right down. Strings, and a bass line that won’t sit.</p>
+            <div><button type="button" data-put="0" data-record="folding-chair" aria-label="Play Folding Chair on the left deck">left</button><button type="button" data-put="1" data-record="folding-chair" aria-label="Play Folding Chair on the right deck">right</button></div>
           </li>
-          <li>
-            <img src="/demos/dj/sleeves/extension-cord.webp" width="900" height="900" alt="A coiled white extension cord on yellow, with a green shadow and a pink one" />
+          <li data-look="extension-cord">
+            <img src="/demos/dj/photos/extension-cord.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Extension Cord</h3>
-            <p>Acid. One squelching line that opens up for two minutes. For when they’ve stopped checking the time.</p>
-            <div><button type="button" data-put="0" data-record="extension-cord">Left deck</button><button type="button" data-put="1" data-record="extension-cord">Right deck</button></div>
+            <p>Acid. One line that opens up for two minutes.</p>
+            <div><button type="button" data-put="0" data-record="extension-cord" aria-label="Play Extension Cord on the left deck">left</button><button type="button" data-put="1" data-record="extension-cord" aria-label="Play Extension Cord on the right deck">right</button></div>
           </li>
-          <li>
-            <img src="/demos/dj/sleeves/box-fan.webp" width="900" height="900" alt="A white box fan on purple, with an orange shadow and a blue one" />
+          <li data-look="box-fan">
+            <img src="/demos/dj/photos/box-fan.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Box Fan</h3>
-            <p>Deep house. Electric piano and a voice in the next room. It suits a bar that’s still talking.</p>
-            <div><button type="button" data-put="0" data-record="box-fan">Left deck</button><button type="button" data-put="1" data-record="box-fan">Right deck</button></div>
+            <p>House, for a room that’s still talking.</p>
+            <div><button type="button" data-put="0" data-record="box-fan" aria-label="Play Box Fan on the left deck">left</button><button type="button" data-put="1" data-record="box-fan" aria-label="Play Box Fan on the right deck">right</button></div>
           </li>
-          <li>
-            <img src="/demos/dj/sleeves/step-ladder.webp" width="900" height="900" alt="A white step ladder with a blue shadow and a yellow one" loading="lazy" />
+          <li data-look="step-ladder">
+            <img src="/demos/dj/photos/step-ladder.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Step Ladder</h3>
-            <p>Dub techno. One chord and a tape echo. Leave it on for a while and the room gets bigger.</p>
-            <div><button type="button" data-put="0" data-record="step-ladder">Left deck</button><button type="button" data-put="1" data-record="step-ladder">Right deck</button></div>
+            <p>Dub techno. One chord and a tape echo.</p>
+            <div><button type="button" data-put="0" data-record="step-ladder" aria-label="Play Step Ladder on the left deck">left</button><button type="button" data-put="1" data-record="step-ladder" aria-label="Play Step Ladder on the right deck">right</button></div>
           </li>
-          <li>
-            <img src="/demos/dj/sleeves/paddling-pool.webp" width="900" height="900" alt="A white paddling pool seen from above, half in blue light and half in orange" loading="lazy" />
+          <li data-look="paddling-pool">
+            <img src="/demos/dj/photos/paddling-pool.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Paddling Pool</h3>
-            <p>Mallets and soft drums, for the first hour, while the sun’s still up and people are finding a drink.</p>
-            <div><button type="button" data-put="0" data-record="paddling-pool">Left deck</button><button type="button" data-put="1" data-record="paddling-pool">Right deck</button></div>
+            <p>Mallets and soft drums. First hour, sun still up.</p>
+            <div><button type="button" data-put="0" data-record="paddling-pool" aria-label="Play Paddling Pool on the left deck">left</button><button type="button" data-put="1" data-record="paddling-pool" aria-label="Play Paddling Pool on the right deck">right</button></div>
           </li>
-          <li>
-            <img src="/demos/dj/sleeves/milk-crate.webp" width="900" height="900" alt="A white milk crate with a violet shadow and a green one" loading="lazy" />
+          <li data-look="milk-crate">
+            <img src="/demos/dj/photos/milk-crate.webp" width="900" height="900" alt="" loading="lazy" />
             <h3>Milk Crate</h3>
-            <p>Piano house, for midnight. You can hear it from the street, so check with the neighbours.</p>
-            <div><button type="button" data-put="0" data-record="milk-crate">Left deck</button><button type="button" data-put="1" data-record="milk-crate">Right deck</button></div>
+            <p>Piano, around midnight. You can hear it from the street.</p>
+            <div><button type="button" data-put="0" data-record="milk-crate" aria-label="Play Milk Crate on the left deck">left</button><button type="button" data-put="1" data-record="milk-crate" aria-label="Play Milk Crate on the right deck">right</button></div>
           </li>
         </ul>
-      </section>
-
-      <section class="sets" id="sets" aria-labelledby="sets-title">
-        <div class="head">
-          <h2 id="sets-title">One night, three rooms</h2>
-          <p>The same place needs different music at six, nine and midnight. Pick an hour and the decks up top will mix it for you.</p>
-        </div>
-        <ol>
-          <li>
-            <p class="hour">6 pm</p>
-            <i class="discs" style="--one: #10d0c8; --two: #ff6a10" aria-hidden="true"></i>
-            <div>
-              <h3>Doors</h3>
-              <p>Quiet enough to order over. Paddling Pool into Box Fan, with long blends nobody notices.</p>
-            </div>
-            <button type="button" class="button" data-set="doors">Play this hour</button>
-          </li>
-          <li>
-            <p class="hour">9 pm</p>
-            <i class="discs" style="--one: #ff2e88; --two: #ad4bff" aria-hidden="true"></i>
-            <div>
-              <h3>The floor</h3>
-              <p>Folding Chair first, because everyone knows what to do with disco. Then the piano in Milk Crate.</p>
-            </div>
-            <button type="button" class="button" data-set="floor">Play this hour</button>
-          </li>
-          <li>
-            <p class="hour">12 am</p>
-            <i class="discs" style="--one: #3d74ff; --two: #a8ff12" aria-hidden="true"></i>
-            <div>
-              <h3>Last hour</h3>
-              <p>Step Ladder into Extension Cord. Fewer words, more room, and only one lamp at a time.</p>
-            </div>
-            <button type="button" class="button" data-set="last">Play this hour</button>
-          </li>
+        <ol class="sets">
+          <li><b>6 pm</b><span>Paddling Pool into Box Fan</span><button type="button" data-set="doors" aria-label="Play the 6 pm mix">play</button></li>
+          <li><b>9 pm</b><span>Folding Chair into Milk Crate</span><button type="button" data-set="floor" aria-label="Play the 9 pm mix">play</button></li>
+          <li><b>12 am</b><span>Step Ladder into Extension Cord</span><button type="button" data-set="last" aria-label="Play the midnight mix">play</button></li>
         </ol>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div>
-          <h2 id="about-title">Two decks, two lamps</h2>
-          <p>My first party was in a backyard in Morley in 2019. One extension cord ran from the laundry, and it powered the decks and two work lamps with coloured gel taped over them. When I mixed from one record to the next I dimmed one lamp and brought up the other. People talked about the lamps more than the music, so I kept them.</p>
-          <p>Now the lamps are wired to the mixer. The left record drives the left lamp and the right record drives the right one, so you can see a mix coming. In the middle of it the two colours cross and everybody on the floor has two shadows.</p>
-          <p>The six records are named after what we carried out to that backyard.</p>
-          <dl>
-            <div><dt>Plays</dt><dd>House, disco, dub and acid, vinyl only</dd></div>
-            <div><dt>Brings</dt><dd>Two lamps, about 90 records, and speakers if you need them</dd></div>
-            <div><dt>Suits</dt><dd>Bars, clubs, weddings and openings, from 30 people to 400</dd></div>
-          </dl>
-        </div>
-        <figure>
-          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <img src="/demos/dj/press/lou-pike-1400.webp" srcset="/demos/dj/press/lou-pike-760.webp 760w, /demos/dj/press/lou-pike-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 52vw" width="1400" height="1718" alt="DJ Lou Pike at the decks, one hand on the headphones and the other on the mixer" loading="lazy" />
-        </figure>
       </section>
 
       <section class="dates" id="dates" aria-labelledby="dates-title">
-        <div class="head">
-          <h2 id="dates-title">Hear it in a room</h2>
-          <p>The next nights anyone can walk into, around Perth, WA.</p>
-        </div>
+        <img src="/demos/dj/photos/street-1000.webp" srcset="/demos/dj/photos/street-1000.webp 1000w, /demos/dj/photos/street-2000.webp 2000w" sizes="100vw" width="2000" height="1233" alt="Flash photo of a crowd on the street at night, one of them in white sunglasses, with car lights smeared behind" loading="lazy" />
+        <h2 id="dates-title">Dates</h2>
+        <p class="note">Free entry, all of them.</p>
         <ol data-gigs>
-          <li><b>First Saturday of the month</b><span>First Saturdays, a basement bar in Northbridge<small>9 pm to 1 am, free before 10</small></span></li>
-          <li><b>Third Sunday of the month</b><span>Slow Sunday, a brewery courtyard in Fremantle<small>3 pm to 7 pm, free, kids and dogs welcome</small></span></li>
-          <li><b>Last Friday of the month</b><span>After Hours, a record shop in Maylands<small>6 pm to 9 pm, free, bring a record and I’ll play it</small></span></li>
+          <li><b>First Saturday</b><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></li>
+          <li><b>Third Sunday</b><span>Slow Sunday</span><span>brewery yard, Fremantle</span><span>3 pm till 7 pm</span></li>
+          <li><b>Last Friday</b><span>After Hours</span><span>record shop, Maylands</span><span>6 pm till 9 pm</span></li>
         </ol>
       </section>
 
-      <section class="book" id="book" aria-labelledby="book-title">
-        <div class="head">
-          <h2 id="book-title">Book a night</h2>
-          <p>$480 for three hours, lamps included. Pick a free night and see the whole price before you send anything.</p>
+      <section class="lou" id="lou" aria-labelledby="lou-title">
+        <figure><img src="/demos/dj/photos/lou-760.webp" srcset="/demos/dj/photos/lou-760.webp 760w, /demos/dj/photos/lou-1400.webp 1400w" sizes="(max-width: 800px) 92vw, 46vw" width="1400" height="1718" alt="Lou at the decks, one hand on the headphones, printed as a negative" loading="lazy" /></figure>
+        <div>
+          <h2 id="lou-title">Lou</h2>
+          <p>Started in a backyard in Morley in 2019. One extension cord ran from the laundry and powered everything. The six records are named after what got carried out to it.</p>
+          <p>Two turntables and about 90 records. Bars, weddings, openings, warehouses. From 30 people to 400.</p>
         </div>
-        <form class="sheet" data-form novalidate>
+        <figure class="kerb"><img src="/demos/dj/photos/kerb-1000.webp" srcset="/demos/dj/photos/kerb-1000.webp 1000w, /demos/dj/photos/kerb-2000.webp 2000w" sizes="(max-width: 800px) 92vw, 40vw" width="2000" height="1371" alt="Flash photo of two people laughing outside at night, drinks in hand" loading="lazy" /></figure>
+      </section>
+
+      <section class="book" id="book" aria-labelledby="book-title">
+        <div class="cut" data-cut="bookAt"></div>
+        <h2 id="book-title">Book</h2>
+        <p class="note">$480 for three hours. $120 for each hour after that. The whole price shows before you send anything.</p>
+        <form class="form" data-form novalidate>
           <fieldset class="when">
-            <legend>Which night?</legend>
+            <legend>Night</legend>
             <div class="month">
               <button type="button" data-month="-1" aria-label="Month before">←</button>
               <b data-month-name aria-live="polite"></b>
               <button type="button" data-month="1" aria-label="Month after">→</button>
             </div>
             <div class="days" data-days></div>
-            <p class="key"><span>Crossed out nights are taken.</span></p>
+            <p class="key"><span>Struck out: taken.</span></p>
           </fieldset>
           <div class="what">
             <fieldset>
-              <legend>What is it?</legend>
+              <legend>What</legend>
               <div class="chips">
                 <label><input type="radio" name="kind" value="Bar or club" checked /><span>Bar or club</span></label>
                 <label><input type="radio" name="kind" value="Wedding" /><span>Wedding</span></label>
@@ -213,16 +172,16 @@
               </div>
             </fieldset>
             <fieldset>
-              <legend>How long?</legend>
+              <legend>Hours</legend>
               <div class="chips">
-                <label><input type="radio" name="hours" value="3" checked /><span>3 hours</span></label>
+                <label><input type="radio" name="hours" value="3" checked /><span>3</span></label>
                 <label><input type="radio" name="hours" value="4" /><span>4</span></label>
                 <label><input type="radio" name="hours" value="5" /><span>5</span></label>
                 <label><input type="radio" name="hours" value="6" /><span>6</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>What’s there already?</legend>
+              <legend>Already there</legend>
               <div class="chips">
                 <label><input type="radio" name="gear" value="Has speakers and turntables" checked /><span>Speakers and turntables</span></label>
                 <label><input type="radio" name="gear" value="Has speakers only" /><span>Speakers only</span></label>
@@ -230,92 +189,74 @@
               </div>
             </fieldset>
             <div class="fields">
-              <label>Your name<input name="name" autocomplete="name" /></label>
+              <label>Name<input name="name" autocomplete="name" /></label>
               <label>Email<input name="email" type="email" autocomplete="email" /></label>
-              <label class="wide">Where is it?<input name="place" placeholder="Venue or suburb" /></label>
+              <label class="wide">Where<input name="place" placeholder="Venue or suburb" /></label>
             </div>
           </div>
           <div class="total">
             <dl data-lines></dl>
             <p class="sum"><span>Total</span><b data-sum aria-live="polite">$480</b></p>
-            <button class="button">Ask for this night</button>
+            <button class="ask">Ask for this night</button>
             <p class="error" role="alert" data-error></p>
-            <small>I hold the night for three days while you decide. 30% deposit once you say yes.</small>
+            <small>Held for three days while you decide. 30% deposit after that.</small>
           </div>
         </form>
-        <div class="sheet sent" data-sent tabindex="-1" hidden>
+        <div class="sent" data-sent tabindex="-1" hidden>
           <h3 data-thanks></h3>
-          <p>This is a demo, so nothing was sent. On a real site, this is what would land in Lou’s inbox:</p>
           <dl data-mail></dl>
-          <button type="button" class="button" data-again>Change something</button>
+          <p>This is a demo, so nothing was sent. On a real site, this is what would reach Lou.</p>
+          <button type="button" data-again>change something</button>
         </div>
       </section>
 
       <section class="press" id="press" aria-labelledby="press-title">
-        <div class="head">
-          <h2 id="press-title">For venues</h2>
-          <p>Everything your poster, your sound person and your bar manager will ask for.</p>
+        <img src="/demos/dj/photos/floor-1000.webp" srcset="/demos/dj/photos/floor-1000.webp 1000w, /demos/dj/photos/floor-2000.webp 2000w" sizes="100vw" width="2000" height="1335" alt="A packed dance floor at night in black and white, hair and arms in the air" loading="lazy" />
+        <h2 id="press-title">For venues</h2>
+        <div>
+          <h3>Words</h3>
+          <p data-bio>DJ Lou Pike plays house, dub and acid in Perth, on vinyl only. Two turntables, about 90 records, nothing lined up beforehand. Resident at First Saturdays, Northbridge.</p>
+          <button type="button" data-copy>copy</button>
+          <h3>Photos</h3>
+          <p><a href="/demos/dj/press/lou-pike-cutout.png" download>cut out, PNG</a><br /><a href="/demos/dj/press/lou-pike-white.jpg" download>on white, JPG</a></p>
         </div>
-        <div class="kit">
-          <article class="sheet">
-            <h3>Words</h3>
-            <p data-bio>DJ Lou Pike is a Perth DJ who plays house, disco and dub entirely off vinyl, between two coloured lamps wired to the mixer. The left record lights the left lamp and the right record the right one, so the whole room can see each mix arrive. Resident at First Saturdays, Northbridge.</p>
-            <button type="button" class="button" data-copy>Copy the bio</button>
-          </article>
-          <article class="sheet">
-            <h3>Photos</h3>
-            <img src="/demos/dj/press/lou-pike-760.webp" width="760" height="933" alt="The press photo of DJ Lou Pike at the decks" loading="lazy" />
-            <p><a href="/demos/dj/press/lou-pike-cutout.png" download>Cut out for posters (PNG)</a><a href="/demos/dj/press/lou-pike-white.jpg" download>On white (JPG)</a></p>
-          </article>
-          <article class="sheet plan">
-            <h3>Stage plan</h3>
-            <svg viewBox="0 0 640 330" role="img" aria-label="Stage plan from above: a table 1.8 metres wide with two turntables and a mixer, a lamp one and a half metres out on each side, a monitor speaker on the left and one power board behind.">
-              <defs><marker id="tip" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#0b0a0e" stroke-width="1.4" /></marker></defs>
-              <path d="M64 150 L330 88 L330 214 Z" fill="var(--a)" opacity=".55" />
-              <path d="M576 150 L310 88 L310 214 Z" fill="var(--b)" opacity=".55" />
-              <g fill="#fff" stroke="#0b0a0e" stroke-width="2">
-                <rect x="185" y="105" width="270" height="92" rx="8" />
-                <rect x="197" y="117" width="92" height="68" rx="7" /><circle cx="238" cy="151" r="28" fill="#0b0a0e" />
-                <rect x="299" y="117" width="42" height="68" rx="7" />
-                <rect x="351" y="117" width="92" height="68" rx="7" /><circle cx="392" cy="151" r="28" fill="#0b0a0e" />
-                <circle cx="56" cy="150" r="15" fill="var(--a)" /><circle cx="584" cy="150" r="15" fill="var(--b)" />
-                <path d="M150 222 l34 -20 l16 27 l-34 20 Z" />
-                <rect x="290" y="66" width="60" height="15" rx="4" />
+        <div>
+          <h3>Needs</h3>
+          <ul>
+            <li>Two direct-drive turntables and a two-channel mixer, or $120 to bring them</li>
+            <li>A table that doesn’t bounce. If the floor moves, pavers under the legs</li>
+            <li>One monitor, close, on the left</li>
+            <li>40 minutes to set up, 20 to pack down</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stage plan</h3>
+          <svg viewBox="0 0 460 250" role="img" aria-label="Stage plan from above: a table 1.8 metres wide and 75 centimetres deep with two turntables and a mixer, one monitor speaker on the left and one power board behind.">
+              <g fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="95" y="55" width="270" height="92" />
+                <rect x="107" y="67" width="92" height="68" /><circle cx="148" cy="101" r="28" /><circle cx="148" cy="101" r="9" />
+                <rect x="209" y="67" width="42" height="68" />
+                <rect x="261" y="67" width="92" height="68" /><circle cx="302" cy="101" r="28" /><circle cx="302" cy="101" r="9" />
+                <path d="M40 172 l34 -20 l16 27 l-34 20 Z" /><rect x="200" y="22" width="60" height="13" />
+                <path d="M95 215 H365 M95 209 V221 M365 209 V221 M385 55 V147 M379 55 H391 M379 147 H391" />
               </g>
-              <g stroke="#0b0a0e" stroke-width="1.4" marker-start="url(#tip)" marker-end="url(#tip)"><path d="M188 268 H452" /><path d="M78 100 H182" /><path d="M474 107 V195" /></g>
-              <g font-size="15" font-weight="600" fill="#0b0a0e" text-anchor="middle">
-                <text x="320" y="291">Table 1.8 m, 90 cm high</text><text x="130" y="90">1.5 m</text><text x="511" y="156">75 cm</text>
-                <text x="56" y="190">Lamp</text><text x="584" y="190">Lamp</text><text x="320" y="56">4 power points</text><text x="124" y="268">Monitor</text>
-              </g>
+              <g font-size="13" fill="currentColor"><text x="230" y="238" text-anchor="middle">1.8 m, 90 cm high</text><text x="396" y="106">75 cm</text><text x="270" y="33">four power points</text><text x="30" y="222">monitor</text></g>
             </svg>
-          </article>
-          <article class="sheet">
-            <h3>What I need</h3>
-            <ul>
-              <li>Two direct-drive turntables and a two-channel mixer, or I bring mine for $120</li>
-              <li>A table that doesn’t bounce, 90 cm high. If the floor moves, put pavers under the legs</li>
-              <li>One monitor speaker, close and to my left</li>
-              <li>Four power points behind the table. The lamps draw 300 watts between them</li>
-              <li>40 minutes before doors to set up, 20 to pack down</li>
-            </ul>
-          </article>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>Bookings and lost jumpers</p>
-      <a class="mail" href="mailto:hello@djloupike.example">hello@djloupike.example</a>
-      <p><a href="tel:+61855500174">+61 8 5550 0174</a><span>Perth, WA</span></p>
-      <small>DJ Lou Pike, the nights and the prices are made up. The music was made for this demo. Photo from Pexels.</small>
+      <div class="cut" data-cut="lateAt"></div>
+      <p><a href="mailto:hello@djloupike.example">hello@djloupike.example</a><a href="tel:+61855500174">+61 8 5550 0174</a><span>Perth, WA</span></p>
+      <small>DJ Lou Pike, the nights and the prices are made up. The music was made for this demo. Photos from Pexels.</small>
     </footer>
 
     <aside class="dock" aria-label="The decks">
-      <button type="button" class="disc" data-disc="0" tabindex="-1" aria-hidden="true"></button>
-      <p><b data-title="0">Folding Chair</b><button type="button" data-play="0">Play</button></p>
+      <p><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button></p>
       <input type="range" min="0" max="100" value="50" aria-label="Left record to right record" data-dock-fade />
-      <p class="right"><b data-title="1">Extension Cord</b><button type="button" data-play="1">Play</button></p>
-      <button type="button" class="disc" data-disc="1" tabindex="-1" aria-hidden="true"></button>
+      <p><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button></p>
+      <a href="#book">Book</a>
     </aside>
 
     <script src="/demos/dj/book.js" type="module"></script>

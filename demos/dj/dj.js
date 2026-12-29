@@ -1,7 +1,7 @@
 // DJ Lou Pike: the hands on the decks, and everything on the page that answers to them.
-import { Stage, armAt, grooveAt, partAt, REST, SPINDLE, PIVOT, VINYL, TOP, print } from "./scene.js";
+import { Stage, grooveAt, partAt, REST } from "./stage.js";
 import { Sound } from "./sound.js";
-import { Deck, BAR, TURN } from "./player.js";
+import { Deck, BAR } from "./player.js";
 import { RECORDS } from "./records.js";
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -9,12 +9,19 @@ const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const root = document.documentElement;
 const canvas = $("[data-stage]");
 const hero = $(".hero");
+const surface = $("[data-surface]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const SIDES = ["Left", "Right"];
 
-const stage = new Stage(canvas, { small: matchMedia("(max-width: 860px), (pointer: coarse)").matches });
-const decks = [0, 1].map(() => ({ play: new Deck(), record: null, arm: REST, lift: 1, grab: null, loading: false, seek: null }));
+let stage;
+try {
+  stage = new Stage(canvas);
+} catch {
+  // Without WebGL the opening screen is a still picture, and the buttons still play the records.
+  root.classList.add("still");
+}
+const decks = [0, 1].map(() => ({ play: new Deck(), record: null, arm: REST, lift: 1, still: 1, turn: 0, off: 0, grab: null, loading: false, seek: null }));
 const mix = { fade: 0.5, filter: [0, 0], echo: [false, false], sync: true, pitch: [0, 0] };
 let live = false; // true once the worklet is reporting, and so in charge of the physics
 
@@ -35,41 +42,10 @@ const say = (text) => ($("[data-status]").textContent = text);
 /* ---------- records ---------- */
 
 function dress(i) {
-  const d = decks[i];
-  const r = d.record;
-  const model = stage.decks[i];
-  model.data.set(RECORDS[r].groove.split("").map((c) => (parseInt(c, 36) / 35) * 255));
-  model.grooves.needsUpdate = true;
-  model.label.material.map?.dispose();
-  model.label.material.map = print(1.04, 1.04, (x) => {
-    x.fillStyle = "#fff";
-    x.fillRect(0, 0, 1.04, 1.04);
-    x.fillStyle = "#0b0a0e";
-    // The two lamps, as two discs crossing.
-    x.beginPath();
-    x.arc(0.4, 0.29, 0.125, 0, 7);
-    x.fill();
-    x.lineWidth = 0.022;
-    x.beginPath();
-    x.arc(0.62, 0.29, 0.114, 0, 7);
-    x.stroke();
-    x.textAlign = "center";
-    x.font = "800 .1px Anybody, sans-serif";
-    x.fillText("Lou Pike", 0.52, 0.71);
-    x.font = "600 .088px 'Familjen Grotesk', sans-serif";
-    x.fillText(RECORDS[r].title, 0.52, 0.82);
-    x.font = "500 .05px 'Familjen Grotesk', sans-serif";
-    x.fillText("33⅓", 0.2, 0.55);
-    x.fillText(`Side ${i ? "B" : "A"}`, 0.83, 0.55);
-  }, 460);
-  model.label.material.needsUpdate = true;
-  stage.lamps[i].goal.set(RECORDS[r].lamp);
+  const r = decks[i].record;
+  stage?.groove(i, RECORDS[r].groove.split("").map((c) => (parseInt(c, 36) / 35) ** 1.5 * 255));
   $$(`[data-title="${i}"]`).forEach((t) => (t.textContent = RECORDS[r].title));
-  $$("[data-put]").forEach((b) => {
-    const on = decks[b.dataset.put]?.record === b.dataset.record;
-    b.setAttribute("aria-pressed", on);
-    b.textContent = `${on ? "On the left" : "Left"} deck`.replace(/left/i, (w) => (b.dataset.put === "1" ? (on ? "right" : "Right") : w));
-  });
+  $$("[data-put]").forEach((b) => b.setAttribute("aria-pressed", decks[b.dataset.put]?.record === b.dataset.record));
 }
 function put(i, id) {
   const d = decks[i];
@@ -121,7 +97,7 @@ const running = (i) => decks[i].play.motor && decks[i].play.needle;
 function start(i) {
   wake();
   tell(i, { motor: true, needle: true, thrown: false });
-  // The other lamp stays on, but a record nobody can hear is no use.
+  // A record nobody can hear is no use.
   if (i && mix.fade < 0.2 && !running(0)) fade(0.5);
   if (!i && mix.fade > 0.8 && !running(1)) fade(0.5);
   buttons();
@@ -158,21 +134,27 @@ function speed(i, x) {
 function buttons() {
   for (const i of [0, 1]) {
     const on = running(i);
-    stage.decks[i].sign.material.map = stage.decks[i].icons[on ? 1 : 0];
+    if (stage) stage.on[i] = on ? 1 : 0;
     $$(`[data-play="${i}"]`).forEach((b) => {
-      b.textContent = on ? (decks[i].loading ? "Loading" : "Stop") : "Play";
+      b.textContent = on ? (decks[i].loading ? "loading" : "stop") : "play";
       b.setAttribute("aria-label", `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
     });
   }
   root.classList.toggle("playing", running(0) || running(1));
 }
+let touched = false;
 function hold(i, on) {
   const { play } = decks[i];
   if (on) {
     wake();
     auto.stop();
     tell(i, { held: true, target: play.ang, needle: true });
-  } else tell(i, { held: false, thrown: true });
+  } else {
+    tell(i, { held: false, thrown: true });
+    // The first record anyone touches carries on by itself.
+    if (!touched && !decks.some((d) => d.play.motor)) start(i);
+    touched = true;
+  }
   buttons();
 }
 const drag = (i, by) => tell(i, { target: decks[i].play.target + by });
@@ -181,25 +163,29 @@ const drag = (i, by) => tell(i, { target: decks[i].play.target + by });
 
 const hands = new Map();
 const spot = (e) => {
-  const r = canvas.getBoundingClientRect();
+  const r = hero.getBoundingClientRect();
   return [e.clientX - r.left, e.clientY - r.top];
 };
-const turnOf = (i, x, y) => {
-  const p = stage.on(x, y, stage.decks[i].g, VINYL);
-  return [Math.atan2(p.z, p.x - SPINDLE), Math.hypot(p.z, p.x - SPINDLE)];
-};
+const turnOf = (i, x, y) => [Math.atan2(y - stage.deck[i].y, x - stage.deck[i].x), Math.hypot(y - stage.deck[i].y, x - stage.deck[i].x) / stage.R];
 const armOf = (i, x, y) => {
-  const p = stage.on(x, y, stage.decks[i].g, 0.95);
-  return Math.atan2(p.z - PIVOT[1], p.x - PIVOT[0]);
+  const [px, py] = stage.pivot(i);
+  return Math.atan2(y - py, x - px);
 };
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 function grab(e) {
   const [x, y] = spot(e);
   const what = stage.pick(x, y);
+  // A mouse on the bare wall cuts into it.
+  if (!what && e.pointerType === "mouse" && e.button === 0) {
+    e.preventDefault();
+    surface.setPointerCapture?.(e.pointerId);
+    hands.set(e.pointerId, { name: "wall", x, y });
+    return;
+  }
   if (!what) return;
   e.preventDefault();
-  canvas.setPointerCapture?.(e.pointerId);
+  surface.setPointerCapture?.(e.pointerId);
   const { name, deck: i } = what;
   const hand = { name, i, x, y };
   if (name === "record") {
@@ -222,26 +208,18 @@ function grab(e) {
     hand.from = mix.filter[i];
   } else if (name === "echo") {
     echo(i, true);
-  } else if (name === "fader" || name === "speed") {
+  } else if (name === "fader") {
     auto.stop();
     slide(hand, x, y, true);
   }
   hands.set(e.pointerId, hand);
-  canvas.style.cursor = "grabbing";
+  surface.style.cursor = "grabbing";
   root.classList.add("touched");
 }
 function slide(hand, x, y, first) {
-  if (hand.name === "fader") {
-    const p = stage.on(x, y, stage.mixer.g, TOP + 0.2);
-    const at = stage.tall ? p.z / 0.76 + 0.5 : p.x / 1.7 + 0.5;
-    if (first) hand.off = Math.abs(at - mix.fade) < 0.2 ? mix.fade - at : 0;
-    fade(at + hand.off);
-  } else {
-    const p = stage.on(x, y, stage.decks[hand.i].g, TOP + 0.2);
-    const at = ((p.z - 0.72) / 0.62) * 0.08;
-    if (first) hand.off = Math.abs(at - mix.pitch[hand.i]) < 0.03 ? mix.pitch[hand.i] - at : 0;
-    speed(hand.i, at + hand.off);
-  }
+  const at = (x - stage.fader[0]) / stage.faderWide + 0.5;
+  if (first) hand.off = Math.abs(at - mix.fade) < 0.2 ? mix.fade - at : 0;
+  fade(at + hand.off);
 }
 function move(e) {
   const hand = hands.get(e.pointerId);
@@ -249,12 +227,17 @@ function move(e) {
   if (!hand) {
     if (e.pointerType === "mouse") {
       const what = stage.pick(x, y);
-      canvas.style.cursor = !what ? "" : what.name === "start" || what.name === "echo" ? "pointer" : "grab";
+      surface.style.cursor = !what ? "crosshair" : what.name === "start" || what.name === "echo" ? "pointer" : "grab";
     }
     return;
   }
   const { name, i } = hand;
-  if (name === "record") {
+  if (name === "wall") {
+    // The blade shakes a little, so a line is never quite clean.
+    const to = [x + (Math.random() - 0.5) * 0.8, y + (Math.random() - 0.5) * 0.8];
+    stage.carve([hand.x, hand.y], to);
+    [hand.x, hand.y] = to;
+  } else if (name === "record") {
     const [angle, far] = turnOf(i, x, y);
     const by = wrap(angle - hand.angle);
     hand.angle = angle;
@@ -263,13 +246,13 @@ function move(e) {
     decks[i].seek = clamp(armOf(i, x, y) + hand.off, REST, grooveAt(1));
   } else if (name === "filter") {
     filter(i, hand.from + (x - hand.x + (hand.y - y)) / 130);
-  } else if (name !== "echo" && name !== "start") slide(hand, x, y);
+  } else if (name === "fader") slide(hand, x, y);
 }
 function letGo(e) {
   const hand = hands.get(e.pointerId);
   if (!hand) return;
   hands.delete(e.pointerId);
-  canvas.style.cursor = "";
+  surface.style.cursor = "";
   const { name, i } = hand;
   if (name === "record") {
     decks[i].grab = null;
@@ -286,20 +269,21 @@ function letGo(e) {
     buttons();
   } else if (name === "echo") echo(i, false);
 }
-canvas.addEventListener("pointerdown", grab);
-canvas.addEventListener("pointermove", move);
-for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(type, letGo);
+if (stage) surface.addEventListener("pointerdown", grab);
+if (stage) surface.addEventListener("pointermove", move);
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) surface.addEventListener(type, letGo);
 // A finger on a record turns it; a finger anywhere else still scrolls the page.
-canvas.addEventListener("touchstart", (e) => {
-  const r = canvas.getBoundingClientRect();
+surface.addEventListener("touchstart", (e) => {
+  if (!stage) return;
+  const r = hero.getBoundingClientRect();
   for (const t of e.changedTouches) if (stage.pick(t.clientX - r.left, t.clientY - r.top)) return e.preventDefault();
 }, { passive: false });
 // Phones only allow sound once a finger has lifted.
 for (const type of ["touchend", "click", "keydown"]) addEventListener(type, () => sound.ctx && sound.ctx.state !== "running" && sound.ctx.resume(), { passive: true });
-canvas.addEventListener("dblclick", (e) => {
+surface.addEventListener("dblclick", (e) => {
+  if (!stage) return;
   const what = stage.pick(...spot(e));
   if (what?.name === "filter") filter(what.deck, 0);
-  if (what?.name === "speed") speed(what.deck, 0);
 });
 
 /* ---------- the same controls for keyboards and screen readers ---------- */
@@ -380,14 +364,14 @@ const auto = {
     this.slides = [];
     [0, 1].forEach((i) => (filter(i, 0), running(i) && stop(i)));
     this.name = name;
-    $$("button[data-set]").forEach((b) => (b.textContent = b.dataset.set === name ? "Stop the set" : "Play this hour"));
+    $$("button[data-set]").forEach((b) => (b.textContent = b.dataset.set === name ? "stop" : "play"));
     wake();
   },
   stop() {
     if (!this.steps) return;
     this.steps = null;
     this.name = null;
-    $$("button[data-set]").forEach((b) => (b.textContent = "Play this hour"));
+    $$("button[data-set]").forEach((b) => (b.textContent = "play"));
   },
   tick() {
     // Timed by the sound itself, so the mix lands on the music however slowly the page is drawing.
@@ -444,7 +428,7 @@ $$("button[data-set]").forEach((b) =>
     if (auto.name === b.dataset.set) return auto.stop();
     auto.play(b.dataset.set);
     hero.scrollIntoView();
-    say("The decks are playing a set by themselves. Touch anything to take over.");
+    say("The decks are playing by themselves. Touch anything to take over.");
   }),
 );
 
@@ -454,165 +438,164 @@ let seen = true;
 let last = 0;
 let slow = 0;
 let frames = 0;
-const parts = Array(9).fill(1);
-const talls = Array(9).fill(0.4);
+let heroTop = 0;
+let neg = 0;
+let pulled = 0;
+let inverted = false;
+let turned = 0;
+let sway = 0;
+let swaying = 0;
+const FULL = Math.PI * 2;
 const pointer = { x: 0, y: 0 };
 
 function step(dt, now) {
   sound.listen(dt);
   auto.tick();
-  const gains = sound.gains();
-  const quiet = !sound.ctx;
+  let backwards = 0;
+  let push = 0;
   decks.forEach((d, i) => {
     const { play } = d;
     if (!live) for (let n = 0; n < 4; n++) play.step(dt / 4);
     // The arm: carried by a hand, riding the groove, or parked.
     const goal = d.seek ?? (play.needle ? grooveAt(play.pos / (64 * BAR)) : REST);
-    const far = Math.abs(goal - d.arm);
-    const up = d.seek != null || !play.needle || far > 0.03 ? 1 : 0;
+    const up = d.seek != null || !play.needle || Math.abs(goal - d.arm) > 0.03 ? 1 : 0;
     d.arm += (goal - d.arm) * (1 - Math.exp(-dt / (d.seek != null ? 0.03 : up ? 0.13 : 0.05)));
     d.lift += (up - d.lift) * (1 - Math.exp(-dt / 0.09));
-    // How hard the record is being pushed about shows as the lamp swinging.
-    const push = clamp((play.rate - (play.motor && !play.held ? 1 + play.pitch : 0)) * (play.held || play.thrown ? 1 : 0), -6, 6);
-    const lamp = stage.lamps[i];
-    const sway = still.matches ? 0 : Math.sin(now / 2600 + i * 2.1) * (quiet ? 0.16 : 0.07);
-    lamp.speed += ((sway + push * 0.17 - lamp.swing) * 90 - lamp.speed * 13) * dt;
-    lamp.swing += lamp.speed * dt;
-    const beat = still.matches ? 0 : sound.levels[i];
-    lamp.low += (beat * (0.35 + 0.65 * sound.kick) * 1.25 - lamp.low) * (1 - Math.exp(-dt / 0.045));
-    const lit = 0.1 + 0.9 * Math.sin((gains[i] * Math.PI) / 2);
-    lamp.power += (lit * (1 + 0.1 * beat) - lamp.power) * (1 - Math.exp(-dt / 0.07));
-  });
-}
-function show(dt) {
-  decks.forEach((d, i) => {
-    const m = stage.decks[i];
-    m.platter.rotation.y = -d.play.ang;
-    m.vinyl.uniforms.turn.value = -d.play.ang;
-    m.arm.rotation.y = -d.arm;
-    m.arm.rotation.z = d.lift * 0.05;
-    m.arm.position.y = 0.955 + d.lift * 0.03;
-    m.speed.position.z = 0.72 + (mix.pitch[i] / 0.08) * 0.62;
-    const color = stage.lamps[i].color;
-    stage.mixer.knobs[i].rotation.y = -mix.filter[i] * 2.3;
-    const pad = stage.mixer.pads[i];
-    pad.material.emissive.copy(color);
-    pad.material.emissiveIntensity = mix.echo[i] ? 0.9 : 0;
-    pad.position.y = TOP - (mix.echo[i] ? 0.07 : 0);
-    const on = Math.round(clamp(sound.levels[i] * 1.5) * 14);
-    for (let k = 0; k < 14; k++) {
-      const l = stage.mixer.lights[i * 14 + k].material;
-      l.emissive.copy(color);
-      l.emissiveIntensity = k < on ? 1 : 0;
+    // A record left alone settles the right way up, and the name is whole again.
+    const resting = !play.motor && !play.held && play.rate === 0;
+    d.still = resting ? d.still + dt : 0;
+    if (d.still > 0.35) {
+      const away = play.ang + d.off;
+      d.off += (Math.round(away / FULL) * FULL - away) * (1 - Math.exp(-dt / 0.45));
     }
+    const was = d.turn;
+    d.turn = play.ang + d.off;
+    // How fast is it being pulled backwards, in turns of a playing record?
+    if (play.held || play.thrown) backwards = Math.max(backwards, clamp(((was - d.turn) / dt / 3.4) * 1.4, 0, 1));
+    // Scratching wears the groove under the needle.
+    if (stage && play.needle && !up && (play.held || play.thrown) && Math.abs(d.turn - was) > 0.004) stage.wear(i, was, d.turn);
+    if (play.held || play.thrown) push += clamp(play.rate - (play.motor ? 1 : 0), -5, 5);
   });
-  stage.throwOf(mix.fade);
-  // Each letter listens to its own slice of the sound, low notes on the left.
-  const move = still.matches ? 0 : 1;
-  for (let k = 0; k < parts.length; k++) {
-    const at = (k * 5) / (parts.length - 1);
-    const low = Math.floor(at);
-    const v = (sound.bands[low] + ((sound.bands[low + 1] ?? 0) - sound.bands[low]) * (at - low)) * move;
-    parts[k] += (0.7 + v * v * 2.1 - parts[k]) * (1 - Math.exp(-dt / 0.05));
-    talls[k] += ((stage.tall ? 0.34 : 0.5) + v * v * (stage.tall ? 0.22 : 0.4) - talls[k]) * (1 - Math.exp(-dt / 0.04));
+  // A record pulled backwards turns the picture to its negative. It can turn only about once
+  // a second, however fast the scratching, so it never flickers.
+  pulled += ((still.matches ? 0 : backwards) - pulled) * (1 - Math.exp(-dt / 0.16));
+  if (now - turned > 550 && (inverted ? pulled < 0.12 : pulled > 0.4)) {
+    inverted = !inverted;
+    turned = now;
   }
-  stage.spell(parts, talls);
-  const ease = 1 - Math.exp(-dt / 0.35);
-  stage.look.x += (pointer.x - stage.look.x) * ease;
-  stage.look.y += (pointer.y - stage.look.y) * ease;
-  stage.frame();
-  stage.draw();
+  neg += ((inverted ? 1 : 0) - neg) * (1 - Math.exp(-dt / 0.09));
+  // Pushing a record about sets the light swinging.
+  swaying += ((still.matches ? 0 : push * 0.05) - sway) * 60 * dt - swaying * 7 * dt;
+  sway += swaying * dt;
 }
-let painted = "";
-function page() {
-  // The rest of the page stands under the same two lamps.
-  const c = stage.paint();
-  const [a, b] = stage.lamps;
-  const next = [c.both, c.a, c.b, c.none, (10 + a.low * 13).toFixed(1), (10 + b.low * 13).toFixed(1), (-a.swing * 22).toFixed(1), (-b.swing * 22).toFixed(1), a.power.toFixed(2), b.power.toFixed(2)];
-  const text = next.join();
-  if (text === painted) return;
-  painted = text;
-  ["--both", "--a", "--b", "--none", "--long-a", "--long-b", "--swing-a", "--swing-b", "--power-a", "--power-b"].forEach((k, i) => root.style.setProperty(k, next[i]));
+function show(dt, now) {
+  const quiet = still.matches;
+  decks.forEach((d, i) => {
+    stage.turn[i] = d.turn;
+    stage.arm[i] = d.arm;
+    stage.lift[i] = d.lift;
+    stage.knobs[i] = mix.filter[i] * 2.3;
+    stage.pads[i] = mix.echo[i] ? 1 : 0;
+    stage.loud[i] = quiet ? 0 : sound.levels[i];
+  });
+  stage.fade = mix.fade;
+  stage.neg = neg;
+  stage.bands = quiet ? [0, 0, 0, 0, 0, 0] : sound.bands;
+  stage.kick = quiet ? 0 : sound.kick;
+  stage.power = 1 + stage.kick * 0.16;
+  const ease = 1 - Math.exp(-dt / 0.5);
+  const drift = quiet ? 0 : Math.sin(now / 5200) * 0.05;
+  stage.light.x += (pointer.x + drift + sway - stage.light.x) * ease;
+  stage.light.y += (pointer.y - Math.abs(sway) * 0.3 - stage.light.y) * ease;
+  if (Math.abs(sway) > 0.01) stage.light.x += sway * dt * 2;
+  const y = scrollY;
+  for (const [key, box] of cuts) stage.words[key] = [box[0], box[1] - y, box[2], box[3]];
+  stage.draw(now, y, heroTop - y);
 }
-const discs = $$("[data-disc]");
+let shown = -1;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
   last = now;
   step(dt, now);
-  stage.light(dt);
-  page();
-  if (seen) {
-    show(dt);
-    // If the machine can't keep up, draw fewer dots rather than fewer frames.
-    if (dt > 0.03) slow++;
-    if (++frames > 90) {
-      if (slow > 45 && (stage.quality ?? 1) > 0.55) {
-        stage.quality = (stage.quality ?? 1) * 0.78;
-        lay();
-      }
-      frames = slow = 0;
+  const n = Math.round(neg * 50) / 50;
+  if (n !== shown) root.style.setProperty("--neg", (shown = n));
+  if (!stage) return;
+  // Away from the decks, with nothing playing, half the frames are plenty.
+  if (!seen && !root.classList.contains("playing") && frames++ % 2) return;
+  show(dt, now);
+  // If the machine can't keep up, draw fewer dots rather than fewer frames.
+  if (dt > 0.03) slow++;
+  if (++frames > 90) {
+    if (slow > 45 && stage.quality > 0.65) {
+      stage.quality *= 0.8;
+      lay();
     }
-  } else discs.forEach((disc) => (disc.style.rotate = `${decks[disc.dataset.disc].play.ang}rad`));
+    frames = slow = 0;
+  }
 }
+const cuts = new Map();
 function lay() {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  const tall = w / h < 1;
+  if (!stage) return;
+  heroTop = hero.getBoundingClientRect().top + scrollY;
+  const w = hero.clientWidth;
+  const h = hero.clientHeight;
   const px = (name) => $(name)?.offsetHeight ?? 0;
-  stage.arrange(w, h, { top: px(".top") + (tall ? 0 : 6), bottom: tall ? 6 : px(".under") + 12, side: tall ? 10 : Math.max(24, w * 0.03) });
+  stage.arrange({ view: [canvas.clientWidth, canvas.clientHeight], hero: [w, h], top: px(".top") + 18, bottom: 64 });
+  hero.style.setProperty("--r", `${stage.R}px`);
+  stage.deck.forEach((d, i) => {
+    hero.style.setProperty(`--x${i}`, `${d.x}px`);
+    hero.style.setProperty(`--y${i}`, `${d.y}px`);
+    hero.style.setProperty(`--kx${i}`, `${stage.knob[i][0]}px`);
+    hero.style.setProperty(`--px${i}`, `${stage.pad[i][0]}px`);
+  });
+  hero.style.setProperty("--ky", `${stage.knob[0][1]}px`);
+  hero.style.setProperty("--fy", `${stage.fader[1]}px`);
+  $$("[data-cut]").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    cuts.set(el.dataset.cut, [r.left, r.top + scrollY, r.width, r.height]);
+  });
 }
-new ResizeObserver(() => {
-  lay();
-  if (still.matches) stage.draw();
-}).observe(canvas);
+new ResizeObserver(lay).observe(document.body);
+addEventListener("resize", lay);
 new IntersectionObserver(([e]) => {
   seen = e.isIntersecting;
   root.classList.toggle("below", !seen);
-}).observe(canvas);
+}).observe(hero);
 addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse" || still.matches || hands.size) return;
-  pointer.x = (e.clientX / innerWidth - 0.5) * -1.6;
-  pointer.y = (e.clientY / innerHeight - 0.5) * -1.2;
+  pointer.x = (e.clientX / innerWidth - 0.75) * 0.45;
+  pointer.y = (e.clientY / innerHeight - 0.4) * 0.35;
 }, { passive: true });
 
-// The small records in the bar at the bottom can be dragged as well.
-discs.forEach((disc) => {
-  const i = +disc.dataset.disc;
-  let from;
-  const angle = (e) => {
-    const r = disc.getBoundingClientRect();
-    return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+// The picture beside the list belongs to the record being looked at.
+const picture = $("[data-picture]");
+$$("[data-look]").forEach((row) => {
+  const look = () => {
+    if (picture.dataset.picture === row.dataset.look) return;
+    picture.dataset.picture = row.dataset.look;
+    $$("img", picture).forEach((img) => (img.hidden = !img.src.includes(row.dataset.look)));
   };
-  disc.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    disc.setPointerCapture(e.pointerId);
-    from = angle(e);
-    hold(i, true);
-  });
-  disc.addEventListener("pointermove", (e) => {
-    if (from === undefined) return;
-    const to = angle(e);
-    drag(i, wrap(to - from));
-    from = to;
-  });
-  for (const type of ["pointerup", "pointercancel"]) disc.addEventListener(type, () => from !== undefined && ((from = undefined), hold(i, false)));
+  row.addEventListener("pointerenter", look);
+  row.addEventListener("focusin", look);
 });
 
-await Promise.allSettled([document.fonts.load("800 20px Anybody"), document.fonts.load("600 20px 'Familjen Grotesk'")]);
-lay();
 put(0, "folding-chair");
 put(1, "extension-cord");
-stage.lamps.forEach((l) => l.color.copy(l.goal));
-decks[0].play.ang = 5.6;
-decks[1].play.ang = 0.9;
-// The platters are already turning with the needles up, as they would be before a set.
-if (!still.matches) decks.forEach((d) => Object.assign(d.play, { motor: true, rate: 1 }));
 fade(0.5);
 buttons();
-root.classList.add("ready");
+if (stage) {
+  lay();
+  try {
+    await stage.load(new URL("./cut/", import.meta.url).href, stage.tall);
+    root.classList.add("ready");
+  } catch {
+    root.classList.add("still");
+    stage = null;
+  }
+}
 // Have the two records waiting, so the first press plays at once.
 if (!navigator.connection?.saveData) setTimeout(() => decks.forEach((d) => sound.fetch(file(d.record)).catch(() => {})), 1200);
 requestAnimationFrame(frame);
 // For testing and for filming the page.
-window.lou = { stage, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };
+window.lou = { get stage() { return stage; }, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };
