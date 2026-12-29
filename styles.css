@@ -532,12 +532,16 @@ main .wrap {
   }
 }
 /* A quote we're still waiting for. Replace or remove before the site goes live. */
-.quote.to-come {
-  max-width: 44ch;
-  padding: 14px 20px;
-  border: 1.5px dashed #a5a19e;
-  color: var(--soft);
-  font-size: 17px;
+.to-come blockquote {
+  opacity: 0.55;
+}
+.to-come b {
+  margin-left: 8px;
+  padding: 3px 9px;
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 550;
 }
 
 /* The demos aren't real clients, so they get a different place and a different shape: the swell
