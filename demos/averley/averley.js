@@ -38,6 +38,14 @@ function update() {
 update();
 setInterval(update, 30000);
 
+// On the home page the header lies over the photo until the page is scrolled.
+const over = document.querySelector("[data-over]");
+if (over) {
+  const settle = () => over.classList.toggle("over", scrollY < 60);
+  addEventListener("scroll", settle, { passive: true });
+  settle();
+}
+
 const form = document.querySelector("[data-ask]");
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
