@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f6f5" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="description" content="The story behind Averley, a demo website by Riley Pigneguy in Perth. Three calm pages for a cafe that only needs its menu, hours and way there to be easy to find." />
+    <meta name="author" content="Riley Pigneguy" />
+    <title>Averley, a demo website | Riley Pigneguy</title>
+    <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/averley/" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Averley, a demo website | Riley Pigneguy" />
+    <meta property="og:description" content="The story behind Averley, a demo website by Riley Pigneguy in Perth. Three calm pages for a cafe that only needs its menu, hours and way there to be easy to find." />
+    <meta property="og:url" content="https://riley-pigneguy-portfolio.vercel.app/work/averley/" />
+    <meta property="og:site_name" content="Riley Pigneguy" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:image" content="https://riley-pigneguy-portfolio.vercel.app/Assets/site-preview.jpg" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="810" />
+    <meta property="og:image:alt" content="Hi, I’m Riley. I design and build websites in Perth." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preload" href="/Assets/previews/film-averley-poster-593b492ef8.webp" as="image" fetchpriority="high" />
+    <script defer src="/script.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="name" href="/">Riley Pigneguy</a>
+      <nav aria-label="Main navigation">
+        <a href="/#work">Work</a>
+        <a href="/#demos">Demos</a>
+        <a href="/about/">About</a>
+        <a class="button" href="#contact">Contact</a>
+      </nav>
+    </header>
+    <div class="page-top">
+      <div class="wrap">
+        <p class="kind">The story behind the demo</p>
+        <h1><em>Averley</em></h1>
+        <p class="lead">A website for a garden cafe in Guildford that doesn’t need much. The business is fictional and the website works.</p>
+        <div class="actions"><a class="button" href="/demos/averley/" target="_blank" rel="noopener">Open the demo</a><a class="link" href="/cafes/">Websites for <em>cafes</em></a></div>
+      </div>
+    </div>
+    <main id="main">
+      <div class="swell" data-swell>
+        <div class="wrap">
+          <figure id="film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-593b492ef8.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
+              <source src="/Assets/previews/film-averley-960-2cb5d74a5b.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-averley-1600-574615b13d.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </div>
+      <section class="band story" aria-labelledby="story-title">
+        <div class="wrap">
+          <h2 id="story-title">The <em>story</em></h2>
+          <div><p>Not every cafe wants online orders. Some only need people to find the menu, know when to come and know where to go. This one does that and stops, in three pages: home, menu and visit.</p><p>It answers the question you have when you look a cafe up, which is whether you can go now. The first screen says if it’s open and until when. Below it, the day is drawn as a line, with breakfast, lunch and a marker for the time. On the menu, whatever the kitchen is making is marked “Serving now”, and on the hours, today is picked out.</p><p>The rest is the room. The photos of it all come from one garden cafe, and the colours on the page are close to the ones in them. They’re stock photos. On a real site, they’d be of yours.</p><p>If you want people to order ahead as well, that’s <a href="/work/early-tern/">Early Tern</a>.</p></div>
+        </div>
+        <div class="wrap shots">
+          <figure><a class="shot" href="/demos/averley/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-averley-2000-15b152ab6c.webp" srcset="/Assets/previews/scene-averley-960-fb7bf5a9af.webp 960w, /Assets/previews/scene-averley-2000-15b152ab6c.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Averley homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+        </div>
+        <details class="wrap built" id="built">
+          <summary><h3>How I built it</h3><p>A site with one moving part, the time in Perth</p></summary>
+          <dl>
+            <div><dt>The problem</dt><dd><p>With no ordering and nothing to play with, there’s nowhere for a weak page to hide. The photos, the type and the spacing have to do the work, on a phone as well as on a big screen.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>Three HTML pages that share one stylesheet and one short script. There’s no framework, no database and nothing to log in to, so there’s very little that can break or need updating.</p><p>The menu is written into the page as text, not uploaded as a PDF. It’s readable on a phone without zooming, and search engines can read it too.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The script works out the day and time in Perth, not where the visitor is, and checks again every 30 seconds. From that one answer it sets the opening line, the marker on the day, “Serving now” and today’s row. On a Monday afternoon it says the cafe opens on Wednesday, because Tuesday is its day off.</p><p>Without JavaScript, the opening line falls back to the plain hours, so nobody is told the wrong thing.</p><p>The other was the first screen. The words sit in the photo, so the photo darkens towards the bottom until it becomes the green of the next section. That keeps the words readable whichever part of the photo ends up behind them.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+        </details>
+      </section>
+      <div class="wrap">
+        <a class="next" href="/work/three-chairs/"><img src="/Assets/previews/scene-barber-960-e4eb7428cd.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Three Chairs Barbers</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
+      </div>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div class="contact-copy">
+            <h2 id="contact-title">Want one <em>like this?</em></h2>
+            <p>If you’d like a site of your own, tell me what it’s for.</p>
+            <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
+            <button class="copy-button" type="button" data-copy>Copy email address</button>
+            <p class="visually-hidden copy-status" role="status"></p>
+          </div>
+          <form class="contact-form" data-endpoint="/api/contact" novalidate>
+              <div class="form-field">
+                <label for="contact-name">Your name</label><input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  maxlength="100"
+                  autocomplete="name"
+                  required
+                  aria-describedby="form-status"
+                />
+              </div>
+              <div class="form-field">
+                <label for="contact-email"
+                  >Your email <span>(so I can reply)</span></label
+                ><input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  maxlength="320"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                  aria-describedby="form-status"
+                />
+              </div>
+              <div class="form-field">
+                <label for="contact-message">What did you have in mind?</label
+                ><textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  maxlength="5000"
+                  placeholder="What’s the business, and what would you like the site to do?"
+                  required
+                  aria-describedby="form-status"
+                ></textarea>
+              </div>
+              <div class="honeypot" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label
+                ><input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+              <button class="button send-button" type="submit">
+                <span data-send-label>Send message</span
+                ></button>
+              <p
+                class="form-status"
+                id="form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <noscript
+                ><p>
+                  Please
+                  <a href="mailto:riley.pigneguy@gmail.com"
+                    >email me directly</a
+                  >
+                  to get in touch.
+                </p></noscript
+              >
+            </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>© <span data-year>2026</span> Riley Pigneguy</span>
+      <a href="/about/">About</a>
+      <a href="https://github.com/rileypigneguy" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

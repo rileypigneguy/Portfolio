@@ -498,22 +498,22 @@ main .wrap {
 }
 
 /* The demos aren't real clients, so they get a different place and a different shape: the swell
-   rises into solid colour and they stand in a row on it. Riley wants the break
+   rises into solid colour and they stand on it, two by two. Riley wants the break
    between the two kinds of work to be stark. */
 .demos {
   padding-bottom: clamp(60px, 7vw, 110px);
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 2.6vw, 40px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(56px, 6vw, 88px) clamp(24px, 2.6vw, 40px);
 }
 .tile {
   display: flex;
   flex-direction: column;
 }
 .tile .shot img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 7 / 8;
   object-fit: cover;
 }
 .tile .about-site {
@@ -1150,7 +1150,9 @@ figcaption {
   max-width: 48ch;
   margin-bottom: 22px;
 }
-.pair .button {
+.pair .links {
+  align-items: center;
+  gap: 8px 24px;
   margin-top: auto;
 }
 @media (max-width: 760px) {

@@ -215,10 +215,21 @@ const screens = {
       size: [820, 1130],
       bar: 28,
       top: "bar-cafe-2460-1b1cd5ebe8.webp",
-      face: "face-cafe0-2400-2d0b943796.webp",
+      face: "face-cafe0-2400-932ac17496.webp",
       radius: 21,
       corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
       demo: "/demos/cafe/",
+    },
+  ],
+  averley: [
+    {
+      size: [820, 1130],
+      bar: 28,
+      top: "bar-averley-2460-43c889affb.webp",
+      face: "face-averley0-2400-2d3eaa1d7a.webp",
+      radius: 21,
+      corners: [[38.51, 10.43], [66.3, 10.75], [64.41, 81.17], [35.85, 78.74]],
+      demo: "/demos/averley/",
     },
   ],
   barber: [
@@ -537,14 +548,14 @@ const setUpScreens = () => {
       const flat = () => {
         const [across, down] = [view.clientWidth, view.clientHeight];
         // The whole device, edges included. A phone in a tall tile would be too small to read like
-        // that, so there it is as wide as the tile and runs off the bottom.
+        // that, so there it is shown at its real size, or as wide as fits, and runs off the bottom.
         const wide = across / (w * 1.12);
         const tile = h > w * 2 && down > across;
         const whole = Math.min(wide, down / (h * (h > w ? 1.09 : 1.15)));
         // In a very wide, low picture, come close enough for the room to reach both sides.
-        const scale = Math.max(tile ? wide : whole, across / (h * 2.8));
+        const scale = Math.max(tile ? Math.min(wide, 1) : whole, across / (h * 2.8));
         const edge = (across - w * scale) / 2;
-        const top = Math.max((down - h * scale) / 2, edge * tile);
+        const top = Math.max((down - h * scale) / 2, tile ? Math.min(edge, 30) : 0);
         const [right, bottom] = [across - edge, top + h * scale];
         // What runs off the bottom needs room to scroll to its end.
         const hidden = Math.max(0, (bottom - down) / scale);
