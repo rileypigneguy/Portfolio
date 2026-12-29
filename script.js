@@ -15,11 +15,14 @@ addEventListener("scroll", updateHeader, { passive: true });
 const places = [...header.querySelectorAll('nav a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
-if (places.length > 1) {
+// "Working with me" isn't on the menu, so nothing is marked there.
+places.splice(-1, 0, [null, document.querySelector("#price") ?? document.body]);
+if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
     for (const [link] of places)
-      if (link === here) link.setAttribute("aria-current", "true");
+      if (!link) continue;
+      else if (link === here) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
   };
   mark();
