@@ -531,6 +531,52 @@ main .wrap {
     grid-column: 1 / -1;
   }
 }
+/* The homepage gives the quotes a section of their own, as large as a heading. */
+.words {
+  padding-top: 0;
+}
+.word {
+  margin: 0;
+}
+.word + .word {
+  margin-top: clamp(44px, 5vw, 76px);
+  padding-top: clamp(44px, 5vw, 76px);
+  border-top: 1px solid var(--line);
+}
+.word blockquote {
+  margin: 0;
+}
+.word blockquote p {
+  max-width: 25em;
+  font: italic clamp(31px, 3.5vw, 52px) / 1.14 var(--serif);
+  letter-spacing: -0.01em;
+  text-indent: -0.42em;
+  text-wrap: pretty;
+}
+.word figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+}
+.word figcaption > span {
+  color: var(--soft);
+  font-weight: 400;
+}
+.word figcaption .link {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .word figcaption > span {
+    flex-basis: 100%;
+  }
+  .word figcaption .link {
+    margin-left: 0;
+  }
+}
+
 /* A quote we're still waiting for. Replace or remove before the site goes live. */
 .to-come blockquote {
   opacity: 0.55;

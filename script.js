@@ -18,8 +18,8 @@ addEventListener("scroll", updateHeader, { passive: true });
 const places = [...header.querySelectorAll('nav a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
-// "Working with me" isn't on the menu, so nothing is marked there.
-places.splice(-1, 0, [null, document.querySelector("#price") ?? document.body]);
+// The quotes and "Working with me" aren’t on the menu, so nothing is marked there.
+places.splice(-1, 0, [null, document.querySelector("#words, #price") ?? document.body]);
 if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
