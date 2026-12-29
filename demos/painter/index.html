@@ -130,7 +130,7 @@
         border-radius: 22px;
         overflow: hidden;
         color: var(--on);
-        transition: color 0.4s;
+        transition: color 0.15s;
       }
       .room > img,
       .wall {
@@ -154,39 +154,8 @@
       .wall .fresh {
         animation: roll 0.75s cubic-bezier(0.5, 0.05, 0.2, 1) both;
       }
-      /* Until someone picks, the colours change by themselves: slowly, with everything in step. */
-      .drift .wall .fresh {
-        animation: soak 1.4s linear both;
-      }
-      .drift .name i,
-      .drift .button {
-        transition: background-color 1.4s linear, box-shadow 1.4s linear;
-      }
-      .drift .room {
-        transition: none;
-      }
-      .say em,
-      .tray p b {
-        display: inline-block;
+      .say em {
         font-style: normal;
-      }
-      .drift .say em,
-      .drift .tray p b {
-        animation: swap 1.4s ease-in-out both;
-      }
-      @keyframes soak {
-        from {
-          opacity: 0;
-        }
-      }
-      @keyframes swap {
-        35%,
-        65% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0;
-        }
       }
       @keyframes roll {
         from {
@@ -972,15 +941,16 @@
         return r * 0.299 + g * 0.587 + b * 0.114 > 150;
       };
       const root = document.documentElement;
-      const label = (name) => {
-        for (const el of $$("[data-colour]")) el.textContent = name;
-      };
       // Pale walls keep dark words and buttons, so everything on them stays easy to read.
-      const words = (light) => {
+      function words() {
+        const light = bright(root.style.getPropertyValue("--pick"));
         root.style.setProperty("--on", light ? "#1b1f1d" : "#ffffff");
         hero.classList.toggle("light", light);
-      };
-      function coatWith(name, hex) {
+        for (const el of $$("[data-colour]")) el.textContent = colour;
+      }
+      let turning;
+      // Every change, tapped or not, is this one swipe.
+      function swipe(name, hex) {
         colour = name;
         const coat = document.createElement("span");
         coat.className = "fresh";
@@ -990,59 +960,43 @@
         last.style.background ||= getComputedStyle(last).backgroundColor;
         coat.addEventListener("animationend", () => {
           while (coat.previousElementSibling) coat.previousElementSibling.remove();
+          coat.classList.remove("fresh");
         });
         root.style.setProperty("--pick", hex);
         for (const s of swatches) s.setAttribute("aria-pressed", String(s.dataset.name === name));
+        // The words change as the new coat passes behind them.
+        clearTimeout(turning);
+        turning = setTimeout(words, 270);
       }
 
       // Until someone picks, the wall works through the colours by itself, while it can be seen and
-      // nobody is choosing. The words turn dark or light at the moment in the fade when both read equally well.
-      const fade = 1400;
+      // nobody is choosing.
       let picked = false;
       let cycle;
-      let timers = [];
       let seen = false;
       // On the homepage this page sits on a screen in a picture: wait there until the mouse is on it.
       let awake = self === top;
       if (!awake) addEventListener("pointermove", () => (awake = true), { once: true });
-      const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-      const linear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
-      const luminance = ([r, g, b]) => linear(r) * 0.2126 + linear(g) * 0.7152 + linear(b) * 0.0722;
-      function crossing(from, to) {
-        const a = rgb(from);
-        const b = rgb(to);
-        for (let t = 0; t < 1; t += 0.02) {
-          const mix = a.map((v, i) => v + (b[i] - v) * t);
-          if (luminance(mix) > 0.19 === bright(to)) return t;
-        }
-        return 0.5;
-      }
       function drift() {
-        if (!awake || !seen || document.hidden || $(".tray").matches(":hover, :focus-within")) return;
+        if (!awake || !seen || document.hidden || $("[data-swatches]").matches(":hover, :focus-within")) return;
         const now = swatches.findIndex((s) => s.dataset.name === colour);
         const next = swatches[(now + 1) % swatches.length];
-        const from = hexOf(swatches[now]);
-        const to = hexOf(next);
-        root.classList.add("drift");
-        coatWith(next.dataset.name, to);
-        timers = [setTimeout(label, fade / 2, colour), setTimeout(() => root.classList.remove("drift"), fade + 60)];
-        if (bright(from) !== bright(to)) timers.push(setTimeout(words, fade * crossing(from, to), bright(to)));
+        swipe(next.dataset.name, hexOf(next));
       }
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe($(".room"));
-        cycle = setInterval(drift, 4200);
+        // Not before the photo and its mask have arrived.
+        addEventListener("load", () => {
+          if (!picked) cycle = setInterval(drift, 4200);
+        });
       }
 
       // Someone picked: their colour is rolled on, and stays.
       function paint(name, hex) {
         picked = true;
         clearInterval(cycle);
-        timers.forEach(clearTimeout);
-        root.classList.remove("drift");
         $(".tray p b").setAttribute("aria-live", "polite");
-        coatWith(name, hex);
-        words(bright(hex));
-        label(name);
+        swipe(name, hex);
         $(".chip").classList.add("on");
         $("[data-chosen]").textContent = `In ${name}`;
         $(".chip a").textContent = "Change colour";
