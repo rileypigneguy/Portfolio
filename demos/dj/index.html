@@ -11,6 +11,9 @@
     <link rel="preload" href="/Assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="/demos/dj/dj.js" />
     <link rel="modulepreload" href="/demos/dj/stage.js" />
+    <link rel="preload" as="image" href="/demos/dj/cut/slab.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/demos/dj/cut/name-wide.webp" media="(min-aspect-ratio: 8/10)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/demos/dj/cut/name-tall.webp" media="(max-aspect-ratio: 8/10)" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <link rel="stylesheet" href="/demos/dj/dj.css" />
   </head>
@@ -28,7 +31,7 @@
       <section class="hero" aria-labelledby="name">
         <div class="surface" data-surface aria-hidden="true"></div>
         <header class="top">
-          <p><b>DJ Lou Pike</b><span>house, dub, acid</span><span>vinyl only</span><span>Perth, WA</span></p>
+          <p><b>DJ Lou Pike</b><span>techno, electro, acid</span><span>vinyl only</span><span>Perth, WA</span></p>
           <nav aria-label="Main">
             <a href="#records">Records</a>
             <a href="#dates">Dates</a>
@@ -70,54 +73,65 @@
       </section>
 
       <section class="records" id="records" aria-labelledby="records-title">
-        <h2 id="records-title">Records</h2>
-        <p class="note">Six, all made by Lou. 112 beats a minute, one key, so any two will mix.</p>
-        <figure data-picture="folding-chair">
-          <img src="/demos/dj/photos/folding-chair.webp" width="900" height="900" alt="A folding chair, as a negative" loading="lazy" />
-          <img src="/demos/dj/photos/extension-cord.webp" width="900" height="900" alt="A coiled extension cord, as a negative" loading="lazy" hidden />
-          <img src="/demos/dj/photos/box-fan.webp" width="900" height="900" alt="A box fan, as a negative" loading="lazy" hidden />
-          <img src="/demos/dj/photos/step-ladder.webp" width="900" height="900" alt="A step ladder, as a negative" loading="lazy" hidden />
-          <img src="/demos/dj/photos/paddling-pool.webp" width="900" height="900" alt="A paddling pool with a ball and a ring in it, as a negative" loading="lazy" hidden />
-          <img src="/demos/dj/photos/milk-crate.webp" width="900" height="900" alt="A milk crate, as a negative" loading="lazy" hidden />
-        </figure>
+        <h2 id="records-title">Six records</h2>
+        <p class="note">Pick one and put it on a deck. All made by Lou, all at 126, so any two will mix.</p>
         <ul>
-          <li data-look="folding-chair">
-            <img src="/demos/dj/photos/folding-chair.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="folding-chair">
+            <button type="button" class="sleeve" data-any="folding-chair" aria-label="Put Folding Chair on">
+              <span class="vinyl" aria-hidden="true"><i>Folding Chair</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/folding-chair-320.avif 320w, /demos/dj/photos/folding-chair-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/folding-chair-680.webp" srcset="/demos/dj/photos/folding-chair-320.webp 320w, /demos/dj/photos/folding-chair-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Folding Chair</h3>
-            <p>Disco, slowed right down. Strings, and a bass line that won’t sit.</p>
-            <div><button type="button" data-put="0" data-record="folding-chair" aria-label="Play Folding Chair on the left deck">left</button><button type="button" data-put="1" data-record="folding-chair" aria-label="Play Folding Chair on the right deck">right</button></div>
+            <p>Galloping bass, something metal being dropped, and a robot with one word.</p>
+            <div><button type="button" data-put="0" data-record="folding-chair" aria-label="Put Folding Chair on the left deck">left deck</button><button type="button" data-put="1" data-record="folding-chair" aria-label="Put Folding Chair on the right deck">right deck</button></div>
           </li>
-          <li data-look="extension-cord">
-            <img src="/demos/dj/photos/extension-cord.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="extension-cord">
+            <button type="button" class="sleeve" data-any="extension-cord" aria-label="Put Extension Cord on">
+              <span class="vinyl" aria-hidden="true"><i>Extension Cord</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/extension-cord-320.avif 320w, /demos/dj/photos/extension-cord-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/extension-cord-680.webp" srcset="/demos/dj/photos/extension-cord-320.webp 320w, /demos/dj/photos/extension-cord-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Extension Cord</h3>
-            <p>Acid. One line that opens up for two minutes.</p>
-            <div><button type="button" data-put="0" data-record="extension-cord" aria-label="Play Extension Cord on the left deck">left</button><button type="button" data-put="1" data-record="extension-cord" aria-label="Play Extension Cord on the right deck">right</button></div>
+            <p>Acid. One line, turned up until it bites.</p>
+            <div><button type="button" data-put="0" data-record="extension-cord" aria-label="Put Extension Cord on the left deck">left deck</button><button type="button" data-put="1" data-record="extension-cord" aria-label="Put Extension Cord on the right deck">right deck</button></div>
           </li>
-          <li data-look="box-fan">
-            <img src="/demos/dj/photos/box-fan.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="box-fan">
+            <button type="button" class="sleeve" data-any="box-fan" aria-label="Put Box Fan on">
+              <span class="vinyl" aria-hidden="true"><i>Box Fan</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/box-fan-320.avif 320w, /demos/dj/photos/box-fan-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/box-fan-680.webp" srcset="/demos/dj/photos/box-fan-320.webp 320w, /demos/dj/photos/box-fan-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Box Fan</h3>
-            <p>House, for a room that’s still talking.</p>
-            <div><button type="button" data-put="0" data-record="box-fan" aria-label="Play Box Fan on the left deck">left</button><button type="button" data-put="1" data-record="box-fan" aria-label="Play Box Fan on the right deck">right</button></div>
+            <p>A low bass that goes round and round. Cowbell.</p>
+            <div><button type="button" data-put="0" data-record="box-fan" aria-label="Put Box Fan on the left deck">left deck</button><button type="button" data-put="1" data-record="box-fan" aria-label="Put Box Fan on the right deck">right deck</button></div>
           </li>
-          <li data-look="step-ladder">
-            <img src="/demos/dj/photos/step-ladder.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="step-ladder">
+            <button type="button" class="sleeve" data-any="step-ladder" aria-label="Put Step Ladder on">
+              <span class="vinyl" aria-hidden="true"><i>Step Ladder</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/step-ladder-320.avif 320w, /demos/dj/photos/step-ladder-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/step-ladder-680.webp" srcset="/demos/dj/photos/step-ladder-320.webp 320w, /demos/dj/photos/step-ladder-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Step Ladder</h3>
-            <p>Dub techno. One chord and a tape echo.</p>
-            <div><button type="button" data-put="0" data-record="step-ladder" aria-label="Play Step Ladder on the left deck">left</button><button type="button" data-put="1" data-record="step-ladder" aria-label="Play Step Ladder on the right deck">right</button></div>
+            <p>Dub techno. One chord, a tape echo, a floor that shakes.</p>
+            <div><button type="button" data-put="0" data-record="step-ladder" aria-label="Put Step Ladder on the left deck">left deck</button><button type="button" data-put="1" data-record="step-ladder" aria-label="Put Step Ladder on the right deck">right deck</button></div>
           </li>
-          <li data-look="paddling-pool">
-            <img src="/demos/dj/photos/paddling-pool.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="paddling-pool">
+            <button type="button" class="sleeve" data-any="paddling-pool" aria-label="Put Paddling Pool on">
+              <span class="vinyl" aria-hidden="true"><i>Paddling Pool</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/paddling-pool-320.avif 320w, /demos/dj/photos/paddling-pool-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/paddling-pool-680.webp" srcset="/demos/dj/photos/paddling-pool-320.webp 320w, /demos/dj/photos/paddling-pool-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Paddling Pool</h3>
-            <p>Mallets and soft drums. First hour, sun still up.</p>
-            <div><button type="button" data-put="0" data-record="paddling-pool" aria-label="Play Paddling Pool on the left deck">left</button><button type="button" data-put="1" data-record="paddling-pool" aria-label="Play Paddling Pool on the right deck">right</button></div>
+            <p>Electro. Broken drums, rubber bass, bubbles.</p>
+            <div><button type="button" data-put="0" data-record="paddling-pool" aria-label="Put Paddling Pool on the left deck">left deck</button><button type="button" data-put="1" data-record="paddling-pool" aria-label="Put Paddling Pool on the right deck">right deck</button></div>
           </li>
-          <li data-look="milk-crate">
-            <img src="/demos/dj/photos/milk-crate.webp" width="900" height="900" alt="" loading="lazy" />
+          <li data-sleeve="milk-crate">
+            <button type="button" class="sleeve" data-any="milk-crate" aria-label="Put Milk Crate on">
+              <span class="vinyl" aria-hidden="true"><i>Milk Crate</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/milk-crate-320.avif 320w, /demos/dj/photos/milk-crate-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/milk-crate-680.webp" srcset="/demos/dj/photos/milk-crate-320.webp 320w, /demos/dj/photos/milk-crate-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
             <h3>Milk Crate</h3>
-            <p>Piano, around midnight. You can hear it from the street.</p>
-            <div><button type="button" data-put="0" data-record="milk-crate" aria-label="Play Milk Crate on the left deck">left</button><button type="button" data-put="1" data-record="milk-crate" aria-label="Play Milk Crate on the right deck">right</button></div>
+            <p>Rave stabs and an organ. The big one, around midnight.</p>
+            <div><button type="button" data-put="0" data-record="milk-crate" aria-label="Put Milk Crate on the left deck">left deck</button><button type="button" data-put="1" data-record="milk-crate" aria-label="Put Milk Crate on the right deck">right deck</button></div>
           </li>
         </ul>
+        <h3 class="sub">Or let two of them play</h3>
         <ol class="sets">
           <li><b>6 pm</b><span>Paddling Pool into Box Fan</span><button type="button" data-set="doors" aria-label="Play the 6 pm mix">play</button></li>
           <li><b>9 pm</b><span>Folding Chair into Milk Crate</span><button type="button" data-set="floor" aria-label="Play the 9 pm mix">play</button></li>
@@ -126,7 +140,7 @@
       </section>
 
       <section class="dates" id="dates" aria-labelledby="dates-title">
-        <img src="/demos/dj/photos/street-1000.webp" srcset="/demos/dj/photos/street-1000.webp 1000w, /demos/dj/photos/street-2000.webp 2000w" sizes="100vw" width="2000" height="1233" alt="Flash photo of a crowd on the street at night, one of them in white sunglasses, with car lights smeared behind" loading="lazy" />
+        <picture class="film" data-near style="--tone: #634435"><source type="image/avif" srcset="/demos/dj/photos/street-800.avif 800w, /demos/dj/photos/street-1280.avif 1280w, /demos/dj/photos/street-2000.avif 2000w" sizes="100vw" /><img src="/demos/dj/photos/street-1280.webp" srcset="/demos/dj/photos/street-800.webp 800w, /demos/dj/photos/street-1280.webp 1280w, /demos/dj/photos/street-2000.webp 2000w" sizes="100vw" width="2200" height="1357" alt="Flash photo of a crowd on the street at night, one of them in white sunglasses, with car lights smeared behind" loading="lazy" decoding="async" /></picture>
         <h2 id="dates-title">Dates</h2>
         <p class="note">Free entry, all of them.</p>
         <ol data-gigs>
@@ -137,13 +151,13 @@
       </section>
 
       <section class="lou" id="lou" aria-labelledby="lou-title">
-        <figure><img src="/demos/dj/photos/lou-760.webp" srcset="/demos/dj/photos/lou-760.webp 760w, /demos/dj/photos/lou-1400.webp 1400w" sizes="(max-width: 800px) 92vw, 46vw" width="1400" height="1718" alt="Lou at the decks, one hand on the headphones, printed as a negative" loading="lazy" /></figure>
+        <figure><picture class="film" data-near style="--tone: #afa7a2"><source type="image/avif" srcset="/demos/dj/photos/lou-480.avif 480w, /demos/dj/photos/lou-800.avif 800w, /demos/dj/photos/lou-1400.avif 1400w" sizes="(max-width: 800px) 84vw, 51vw" /><img src="/demos/dj/photos/lou-800.webp" srcset="/demos/dj/photos/lou-480.webp 480w, /demos/dj/photos/lou-800.webp 800w, /demos/dj/photos/lou-1400.webp 1400w" sizes="(max-width: 800px) 84vw, 51vw" width="1400" height="1718" alt="Lou at the decks, one hand on the headphones, printed as a negative" loading="lazy" decoding="async" /></picture></figure>
         <div>
           <h2 id="lou-title">Lou</h2>
           <p>Started in a backyard in Morley in 2019. One extension cord ran from the laundry and powered everything. The six records are named after what got carried out to it.</p>
           <p>Two turntables and about 90 records. Bars, weddings, openings, warehouses. From 30 people to 400.</p>
         </div>
-        <figure class="kerb"><img src="/demos/dj/photos/kerb-1000.webp" srcset="/demos/dj/photos/kerb-1000.webp 1000w, /demos/dj/photos/kerb-2000.webp 2000w" sizes="(max-width: 800px) 92vw, 40vw" width="2000" height="1371" alt="Flash photo of two people laughing outside at night, drinks in hand" loading="lazy" /></figure>
+        <figure class="kerb"><picture class="film" data-near style="--tone: #514135"><source type="image/avif" srcset="/demos/dj/photos/kerb-480.avif 480w, /demos/dj/photos/kerb-800.avif 800w, /demos/dj/photos/kerb-1400.avif 1400w" sizes="(max-width: 800px) 88vw, 58vw" /><img src="/demos/dj/photos/kerb-800.webp" srcset="/demos/dj/photos/kerb-480.webp 480w, /demos/dj/photos/kerb-800.webp 800w, /demos/dj/photos/kerb-1400.webp 1400w" sizes="(max-width: 800px) 88vw, 58vw" width="2140" height="1467" alt="Flash photo of two people laughing outside at night, drinks in hand" loading="lazy" decoding="async" /></picture></figure>
       </section>
 
       <section class="book" id="book" aria-labelledby="book-title">
@@ -211,11 +225,11 @@
       </section>
 
       <section class="press" id="press" aria-labelledby="press-title">
-        <img src="/demos/dj/photos/floor-1000.webp" srcset="/demos/dj/photos/floor-1000.webp 1000w, /demos/dj/photos/floor-2000.webp 2000w" sizes="100vw" width="2000" height="1335" alt="A packed dance floor at night in black and white, hair and arms in the air" loading="lazy" />
+        <picture class="film" data-near style="--tone: #484643"><source type="image/avif" srcset="/demos/dj/photos/floor-800.avif 800w, /demos/dj/photos/floor-1280.avif 1280w, /demos/dj/photos/floor-2000.avif 2000w" sizes="100vw" /><img src="/demos/dj/photos/floor-1280.webp" srcset="/demos/dj/photos/floor-800.webp 800w, /demos/dj/photos/floor-1280.webp 1280w, /demos/dj/photos/floor-2000.webp 2000w" sizes="100vw" width="2200" height="1469" alt="A packed dance floor at night in black and white, hair and arms in the air" loading="lazy" decoding="async" /></picture>
         <h2 id="press-title">For venues</h2>
         <div>
           <h3>Words</h3>
-          <p data-bio>DJ Lou Pike plays house, dub and acid in Perth, on vinyl only. Two turntables, about 90 records, nothing lined up beforehand. Resident at First Saturdays, Northbridge.</p>
+          <p data-bio>DJ Lou Pike plays techno, electro and acid in Perth, on vinyl only. Two turntables, about 90 records, nothing lined up beforehand. Resident at First Saturdays, Northbridge.</p>
           <button type="button" data-copy>copy</button>
           <h3>Photos</h3>
           <p><a href="/demos/dj/press/lou-pike-cutout.png" download>cut out, PNG</a><br /><a href="/demos/dj/press/lou-pike-white.jpg" download>on white, JPG</a></p>

@@ -37,7 +37,9 @@ body {
 /* A hair short of solid: Chrome's software drawing trims the canvas wherever something fully solid sits over it. */
 .demo-bar,
 .dock,
-main img {
+.film,
+.sleeve picture,
+.vinyl {
   opacity: 0.999;
 }
 main {
@@ -55,6 +57,7 @@ b {
 }
 section button,
 .dock button {
+  white-space: nowrap;
   padding: 6px 0;
   border: 0;
   background: none;
@@ -74,9 +77,22 @@ section button:hover,
 figure {
   margin: 0;
 }
-figure img,
-.dates > img,
-.press > img {
+/* The pictures are stored clean, which makes them small. Their grain is laid over them here (made in dj.js). */
+.film {
+  position: relative;
+  display: block;
+  background: var(--tone);
+}
+.film::after,
+.sleeve picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain, none) 0 0 / 256px;
+  pointer-events: none;
+}
+.film img {
+  display: block;
   width: 100%;
   height: auto;
   filter: invert(var(--neg));
@@ -246,52 +262,115 @@ input[type="checkbox"] {
 /* ---------- records ---------- */
 .records {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 28px clamp(28px, 7vw, 130px);
-}
-.records h2 {
-  grid-row: 1;
+  grid-template-columns: 5fr 7fr;
+  gap: 28px clamp(28px, 5vw, 90px);
 }
 .records .note {
-  grid-row: 1;
-  grid-column: 2;
   max-width: 40ch;
 }
-.records figure {
-  position: sticky;
-  top: 24px;
-  align-self: start;
-  margin-left: calc(var(--side) * -1.6);
-  rotate: -3deg;
-}
 .records ul {
-  grid-column: 2;
-}
-.records ul li {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 24px;
-  padding: 14px 0 20px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(36px, 5vw, 80px) clamp(24px, 4vw, 64px);
+  margin-top: 12px;
 }
-.records ul img {
-  display: none;
+/* A sleeve, with the record already half out of it. */
+section .sleeve {
+  position: relative;
+  display: block;
+  width: 74%;
+  margin-bottom: 18px;
+  padding: 0;
+  aspect-ratio: 1;
 }
-.records h3 {
-  font-size: clamp(22px, 1.9vw, 30px);
+.records li:nth-child(3n + 1) .sleeve {
+  rotate: -2.2deg;
+}
+.records li:nth-child(3n) .sleeve {
+  rotate: 1.4deg;
+}
+.sleeve picture {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 10px 26px #0007, 2px 0 5px #0006;
+}
+/* The ring a record wears into its sleeve, and the open edge it comes out of. */
+.sleeve picture::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(to left, #0008, #0000 2.5%, #fff3 3%, #0000 4.5%),
+    radial-gradient(circle closest-side, #0000 91%, #fff4 93%, #0002 95%, #0000 97%);
+}
+.sleeve img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: invert(var(--neg));
+}
+.vinyl {
+  position: absolute;
+  inset: 1.5%;
+  border-radius: 50%;
+  translate: 40% 0;
+  background:
+    radial-gradient(circle closest-side, #1c1715 3.5%, #0000 4.2%, #0000 33%, #0d0b0a 34%, #0000 36%),
+    radial-gradient(circle closest-side, #d8cfc6 34%, #0000 34.5%),
+    conic-gradient(from 20deg, #0000 0 8%, #d9cfca3d 13%, #0000 19% 57%, #d9cfca33 63%, #0000 69%),
+    repeating-radial-gradient(circle closest-side, #211c1a 0 0.7%, #37302d 1.1%, #1b1715 1.6%);
+  box-shadow: 0 6px 18px #0008;
+  transition: translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.vinyl i {
+  position: absolute;
+  top: 37.5%;
+  left: 50%;
+  translate: -50% 0;
+  max-width: 24%;
+  color: #1c1715;
+  font: 400 clamp(6px, 0.62vw, 10px) / 1.05 "Besley", Georgia, serif;
+  text-align: center;
+}
+.sleeve:hover .vinyl,
+.sleeve:focus-visible .vinyl,
+[data-on] .vinyl {
+  translate: 52% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl {
+    animation: turn 1.8s linear infinite paused;
+  }
+  .sleeve:hover .vinyl,
+  [data-turning] .vinyl {
+    animation-play-state: running;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+.records li h3 {
+  font-size: clamp(20px, 1.7vw, 27px);
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
 .records li p {
-  grid-column: 1;
-  margin-top: 6px;
+  max-width: 30ch;
+  margin-top: 4px;
 }
 .records li div {
-  grid-row: 1 / 3;
-  grid-column: 2;
   display: flex;
-  gap: 20px;
-  align-self: end;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 4px;
+}
+.records .sub {
+  grid-column: 1;
+  padding-top: 14px;
 }
 .sets {
   grid-column: 2;
@@ -310,8 +389,8 @@ input[type="checkbox"] {
   grid-template-columns: 5fr 7fr;
   gap: 28px clamp(28px, 5vw, 90px);
 }
-.dates > img,
-.press > img {
+.dates > .film,
+.press > .film {
   grid-column: 1 / -1;
   width: calc(100% + var(--side) * 2);
   max-width: none;
@@ -659,7 +738,6 @@ footer small {
   }
   .records > *,
   .records .note,
-  .records ul,
   .sets,
   .book .note,
   .form,
@@ -667,39 +745,40 @@ footer small {
     grid-column: 1;
     grid-row: auto;
   }
-  .records figure {
-    display: none;
+  .records ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 20px;
   }
-  .records ul li {
-    grid-template-columns: 96px 1fr;
-    gap: 2px 18px;
+  .records li:nth-child(n) .sleeve {
+    rotate: -1.6deg;
   }
-  .records ul img {
-    display: block;
-    grid-row: 1 / 4;
-    width: 96px;
-    height: 96px;
-    filter: invert(var(--neg));
+  .records li:nth-child(2n) .sleeve {
+    rotate: 1.2deg;
   }
-  .records h3 {
-    font-size: 22px;
+  .records li p {
+    font-size: 15px;
+    line-height: 1.32;
   }
-  .records li p,
   .records li div {
-    grid-column: 2;
-    grid-row: auto;
+    gap: 0 14px;
+    font-size: 15px;
+  }
+  .vinyl i {
+    font-size: 6px;
   }
   .dates li {
     grid-template-columns: 1fr 1fr;
   }
-  .dates > img {
+  .dates > .film,
+  .press > .film {
     width: 100vw;
+  }
+  .dates .film img {
     aspect-ratio: 1 / 1.08;
     object-fit: cover;
     object-position: 45% 50%;
   }
-  .press > img {
-    width: 100vw;
+  .press .film img {
     aspect-ratio: 1;
     object-fit: cover;
     object-position: 62% 50%;

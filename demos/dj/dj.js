@@ -140,6 +140,13 @@ function buttons() {
       b.setAttribute("aria-label", `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
     });
   }
+  // A record that is on a deck sits further out of its sleeve, and turns while it plays.
+  $$("[data-sleeve]").forEach((li) => {
+    const i = decks.findIndex((d) => d.record === li.dataset.sleeve);
+    li.toggleAttribute("data-on", i >= 0);
+    li.toggleAttribute("data-turning", i >= 0 && running(i));
+    $$("[data-put]", li).forEach((b) => (b.textContent = `${+b.dataset.put === i ? "on the " : ""}${SIDES[b.dataset.put].toLowerCase()} deck`));
+  });
   root.classList.toggle("playing", running(0) || running(1));
 }
 let touched = false;
@@ -568,17 +575,31 @@ addEventListener("pointermove", (e) => {
   pointer.y = (e.clientY / innerHeight - 0.4) * 0.35;
 }, { passive: true });
 
-// The picture beside the list belongs to the record being looked at.
-const picture = $("[data-picture]");
-$$("[data-look]").forEach((row) => {
-  const look = () => {
-    if (picture.dataset.picture === row.dataset.look) return;
-    picture.dataset.picture = row.dataset.look;
-    $$("img", picture).forEach((img) => (img.hidden = !img.src.includes(row.dataset.look)));
-  };
-  row.addEventListener("pointerenter", look);
-  row.addEventListener("focusin", look);
-});
+// Tapping a sleeve puts that record on whichever deck isn't being listened to.
+$$("[data-any]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const id = b.dataset.any;
+    const on = decks.findIndex((d) => d.record === id);
+    if (on >= 0 && running(on)) return auto.stop(), stop(on);
+    const i = on >= 0 ? on : !running(0) ? 0 : !running(1) ? 1 : mix.fade > 0.5 ? 0 : 1;
+    $(`[data-put="${i}"][data-record="${id}"]`).click();
+  }),
+);
+
+// Film grain for the photographs, made here once instead of being downloaded in every one of them.
+{
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 384;
+  const pen = tile.getContext("2d");
+  const dots = pen.createImageData(384, 384);
+  for (let k = 0; k < dots.data.length; k += 4) {
+    const v = Math.random() + Math.random() + Math.random() + Math.random() - 2;
+    dots.data.fill(v > 0 ? 255 : 0, k, k + 3);
+    dots.data[k + 3] = Math.abs(v) * 27;
+  }
+  pen.putImageData(dots, 0, 0);
+  root.style.setProperty("--grain", `url(${tile.toDataURL()})`);
+}
 
 put(0, "folding-chair");
 put(1, "extension-cord");
@@ -594,8 +615,21 @@ if (stage) {
     stage = null;
   }
 }
-// Have the two records waiting, so the first press plays at once.
-if (!navigator.connection?.saveData) setTimeout(() => decks.forEach((d) => sound.fetch(file(d.record)).catch(() => {})), 1200);
+// Fetch what is further down while the visitor is still up here: pictures first, in order, then the two
+// records on the decks, so the music never holds a picture up and the first press still plays at once.
+if (!navigator.connection?.saveData) {
+  (async () => {
+    if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true }));
+    await Promise.all(
+      $$("main img").map((img) => {
+        const there = new Promise((done) => ["load", "error"].forEach((type) => img.addEventListener(type, done, { once: true })));
+        img.loading = "eager";
+        return img.complete || there;
+      }),
+    );
+    for (const d of decks) await sound.fetch(file(d.record)).catch(() => {});
+  })();
+}
 requestAnimationFrame(frame);
 // For testing and for filming the page.
 window.lou = { get stage() { return stage; }, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };
