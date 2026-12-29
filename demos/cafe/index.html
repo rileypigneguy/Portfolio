@@ -127,6 +127,7 @@
         min-height: 50px;
         padding-inline: 20px;
         font-size: 18px;
+        white-space: nowrap;
       }
       .count {
         min-width: 26px;
@@ -234,10 +235,71 @@
           background 0.2s,
           color 0.2s;
       }
-      .add:hover,
-      .add.in {
+      .add:hover {
         background: var(--plum);
         color: var(--butter);
+      }
+      /* Once a dish is in the order, Add becomes take one out, how many, one more. */
+      .amount {
+        display: flex;
+        flex: none;
+        justify-content: end;
+      }
+      .amount.in {
+        border-radius: 9px;
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .amount:not(.in) > :not(.add) {
+        display: none;
+      }
+      .amount output {
+        align-self: center;
+        min-width: 28px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .amount.in button {
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        color: inherit;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .amount.in button:hover {
+        background: #ffd45e33;
+      }
+      .bin {
+        width: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* On a narrow card the buttons get a row of their own. */
+      .dish:has(.amount.in) div {
+        flex-wrap: wrap;
+      }
+      .dish p {
+        flex: 1 1 96px;
+      }
+      .dish .amount.in {
+        flex: 1 0 116px;
+        justify-content: space-between;
+        max-width: 260px;
+        color: var(--butter);
+      }
+      .dish .amount {
+        display: flex;
+        color: inherit;
       }
 
       .facts {
@@ -351,6 +413,13 @@
       }
       .lists span {
         font-weight: 600;
+      }
+      /* Room for the buttons is kept, so prices don't move when something is added. */
+      .lists .amount {
+        width: 116px;
+      }
+      .lists .amount.in {
+        justify-content: space-between;
       }
       .key {
         margin-top: 26px;
@@ -517,6 +586,9 @@
       }
       .lines b {
         font-weight: 700;
+      }
+      .lines li > span {
+        text-align: right;
       }
       .lines select {
         min-height: 40px;
@@ -716,7 +788,11 @@
           object-position: 50% 40%;
         }
         .lists li {
+          grid-template-columns: minmax(0, 1fr) auto;
           gap: 4px 12px;
+        }
+        .lists .amount {
+          grid-area: 1 / 2 / 3 / 3;
         }
         .queue img {
           min-height: 320px;
@@ -732,6 +808,11 @@
         }
         body.ordering {
           padding-bottom: 84px;
+        }
+      }
+      @media (max-width: 360px) {
+        header .button {
+          padding-inline: 12px;
         }
       }
       @media (max-width: 560px) {
@@ -959,6 +1040,14 @@
       const form = $("[data-form]");
       const done = $("[data-done]");
 
+      // Minus while there are two or more, a bin when the next press removes it.
+      const BIN = '<svg class="bin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.3 11v5M13.7 11v5"/></svg>';
+      function takeOut(button, id) {
+        const last = (order.get(id)?.n ?? 1) < 2;
+        button.innerHTML = last ? BIN : "−";
+        button.setAttribute("aria-label", `${last ? "Remove" : "One less"} ${menu[id].name}`);
+      }
+
       function show() {
         const n = [...order.values()].reduce((t, line) => t + line.n, 0);
         $("[data-count]").textContent = n;
@@ -970,14 +1059,19 @@
         $("[data-pick]").hidden = !n;
         for (const b of $$("[data-add]")) {
           const line = order.get(b.dataset.add);
-          b.classList.toggle("in", Boolean(line));
-          b.textContent = line ? `${line.n} in` : "Add";
+          const [less, n] = b.parentElement.children;
+          b.parentElement.classList.toggle("in", Boolean(line));
+          b.textContent = line ? "+" : "Add";
+          b.setAttribute("aria-label", line ? `One more ${menu[b.dataset.add].name}` : `Add ${menu[b.dataset.add].name} to your order`);
+          n.textContent = line?.n ?? "";
+          takeOut(less, b.dataset.add);
         }
         $("[data-lines]").replaceChildren(
           ...[...order].map(([id, line]) => {
             const change = (sign, by) => {
               const b = make("button", { type: "button", textContent: sign, onclick: () => add(id, by) });
-              b.setAttribute("aria-label", `${by > 0 ? "One more" : "One less"} ${menu[id].name}`);
+              if (by < 0) takeOut(b, id);
+              else b.setAttribute("aria-label", `One more ${menu[id].name}`);
               return b;
             };
             const li = make("li", {}, make("b", { textContent: menu[id].name }), make("span", { textContent: money(each(id) * line.n) }));
@@ -999,7 +1093,19 @@
         else order.delete(id);
         show();
       }
-      for (const b of $$("[data-add]")) b.addEventListener("click", () => add(b.dataset.add));
+      for (const b of $$("[data-add]")) {
+        const less = make("button", {
+          type: "button",
+          onclick: () => {
+            add(b.dataset.add, -1);
+            if (!order.has(b.dataset.add)) b.focus({ preventScroll: true });
+          },
+        });
+        const amount = make("span", { className: "amount" });
+        b.replaceWith(amount);
+        amount.append(less, make("output"), b);
+        b.addEventListener("click", () => add(b.dataset.add));
+      }
 
       function times() {
         const next = service();
