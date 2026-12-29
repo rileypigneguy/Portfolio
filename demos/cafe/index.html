@@ -284,18 +284,22 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      /* On a narrow card the buttons get a row of their own. */
+      /* On the photos it stays about the size of Add. On a very narrow card it gets a row of its own. */
       .dish:has(.amount.in) div {
         flex-wrap: wrap;
       }
       .dish p {
-        flex: 1 1 96px;
+        flex: 1 1 76px;
       }
       .dish .amount.in {
-        flex: 1 0 116px;
-        justify-content: space-between;
-        max-width: 260px;
+        flex: none;
         color: var(--butter);
+      }
+      .dish .amount.in button {
+        min-width: 38px;
+      }
+      .dish .amount output {
+        min-width: 20px;
       }
       .dish .amount {
         display: flex;
