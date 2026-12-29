@@ -952,6 +952,7 @@ const demoMessages = {
   averley: "Hi Riley, I had a look at Averley, the simpler cafe demo, and I’d like something similar for ",
   barber: "Hi Riley, I had a look at the barber demo and I’d like something similar for ",
   painter: "Hi Riley, I had a look at the painter demo and I’d like something similar for ",
+  dj: "Hi Riley, I had a look at the DJ demo and I’d like something similar for ",
 };
 const fromDemo = new URLSearchParams(location.search).get("demo");
 if (Object.hasOwn(demoMessages, fromDemo ?? ""))
