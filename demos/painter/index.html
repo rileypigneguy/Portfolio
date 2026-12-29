@@ -154,6 +154,40 @@
       .wall .fresh {
         animation: roll 0.75s cubic-bezier(0.5, 0.05, 0.2, 1) both;
       }
+      /* Until someone picks, the colours change by themselves: slowly, with everything in step. */
+      .drift .wall .fresh {
+        animation: soak 1.4s linear both;
+      }
+      .drift .name i,
+      .drift .button {
+        transition: background-color 1.4s linear, box-shadow 1.4s linear;
+      }
+      .drift .room {
+        transition: none;
+      }
+      .say em,
+      .tray p b {
+        display: inline-block;
+        font-style: normal;
+      }
+      .drift .say em,
+      .drift .tray p b {
+        animation: swap 1.4s ease-in-out both;
+      }
+      @keyframes soak {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes swap {
+        35%,
+        65% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
       @keyframes roll {
         from {
           clip-path: polygon(0 0, 0 0, -9% 100%, 0 100%);
@@ -450,6 +484,10 @@
         width: 30px;
         height: 30px;
         border-radius: 50%;
+        border: 2px dashed #9aa09c;
+      }
+      .chip.on i {
+        border: 0;
         background: var(--pick);
         transition: background 0.5s;
       }
@@ -758,7 +796,7 @@
         <a class="name" href="#top"><i></i>Second Coat</a>
         <a href="#work">Our work</a>
         <a href="#team">About us</a>
-        <a href="tel:+61855500119">(08) 5550 0119</a>
+        <a href="tel:+61855500119">+61 8 5550 0119</a>
         <a class="button" href="#price">Get a price</a>
       </div>
     </header>
@@ -768,13 +806,13 @@
           <img src="/Assets/demo-images/painter-room.webp" width="2400" height="1600" alt="A finished living room: one freshly painted wall, a grey corner sofa, and plants on a timber shelf" fetchpriority="high" />
           <div class="wall" data-wall aria-hidden="true"><span></span></div>
           <div class="say">
-            <p>House painters in Perth’s inner suburbs<span data-start></span></p>
-            <h1 id="hero-title"><span>Your lounge</span> <span>in <b data-colour>Karri</b>,</span> <span>from $850.</span></h1>
+            <p>House painters in Perth, WA<span data-start></span></p>
+            <h1 id="hero-title"><span>Your lounge</span> <span>in <em><b data-colour>Karri</b>,</em></span> <span>from $850.</span></h1>
             <p>That’s two full coats on every wall, done in about two days, with the sofa back where it was.</p>
           </div>
         </div>
         <div class="tray" role="group" aria-label="Try a colour on the wall">
-          <p><b data-colour aria-live="polite">Karri</b><small>Tap to paint the wall</small></p>
+          <p><b data-colour>Karri</b><small>Tap to paint the wall</small></p>
           <div data-swatches>
             <button type="button" aria-pressed="true" aria-label="Karri, deep green" data-name="Karri" style="--c: #2f5d50"></button>
             <button type="button" aria-pressed="false" aria-label="Red Dirt, burnt orange" data-name="Red Dirt" style="--c: #bd5a34"></button>
@@ -852,7 +890,7 @@
               <h3>Your price</h3>
               <output data-price>$1,330 to $1,790</output>
               <p data-howlong>About 3 days. GST included.</p>
-              <div class="chip"><i></i><span>In <b data-colour>Karri</b></span><a href="#top">Change colour</a></div>
+              <div class="chip"><i></i><span data-chosen>Colour not picked yet</span><a href="#top">Pick one</a></div>
               <label class="field">Name<input name="name" maxlength="60" autocomplete="off" /></label>
               <div class="pair">
                 <label class="field">Mobile<input name="phone" type="tel" maxlength="20" autocomplete="off" /></label>
@@ -911,8 +949,8 @@
     </main>
     <footer>
       <div class="wrap">
-        <p class="big">Rather just talk to Theo?<a href="tel:+61855500119">(08) 5550 0119</a></p>
-        <p><b>Hours</b>Monday to Friday, 7 am to 5 pm<br />Quotes until 7 pm and on Saturdays</p>
+        <p class="big">Rather just talk to Theo?<a href="tel:+61855500119">+61 8 5550 0119</a></p>
+        <p><b>Bayswater, Perth WA</b>Monday to Friday, 7 am to 5 pm<br />Quotes until 7 pm and on Saturdays</p>
         <p><b>The paperwork</b>Registered painter (sample number 0000)<br />Insured for $20 million</p>
         <p class="last">Second Coat is a made-up business. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</p>
       </div>
@@ -927,14 +965,23 @@
       const hero = $("[data-hero]");
       const wall = $("[data-wall]");
       const swatches = $$("[data-swatches] button");
+      const hexOf = (el) => el.style.getPropertyValue("--c").trim();
       let colour = "Karri";
       const bright = (hex) => {
         const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
         return r * 0.299 + g * 0.587 + b * 0.114 > 150;
       };
-      function paint(name, hex) {
+      const root = document.documentElement;
+      const label = (name) => {
+        for (const el of $$("[data-colour]")) el.textContent = name;
+      };
+      // Pale walls keep dark words and buttons, so everything on them stays easy to read.
+      const words = (light) => {
+        root.style.setProperty("--on", light ? "#1b1f1d" : "#ffffff");
+        hero.classList.toggle("light", light);
+      };
+      function coatWith(name, hex) {
         colour = name;
-        const light = bright(hex);
         const coat = document.createElement("span");
         coat.className = "fresh";
         coat.style.background = hex;
@@ -944,19 +991,66 @@
         coat.addEventListener("animationend", () => {
           while (coat.previousElementSibling) coat.previousElementSibling.remove();
         });
-        const root = document.documentElement.style;
-        // Pale walls keep dark buttons, so the words on them stay easy to read.
-        root.setProperty("--pick", hex);
-        root.setProperty("--on", light ? "#1b1f1d" : "#ffffff");
-        hero.classList.toggle("light", light);
-        for (const el of $$("[data-colour]")) el.textContent = name;
+        root.style.setProperty("--pick", hex);
         for (const s of swatches) s.setAttribute("aria-pressed", String(s.dataset.name === name));
+      }
+
+      // Until someone picks, the wall works through the colours by itself, while it can be seen and
+      // nobody is choosing. The words turn dark or light at the moment in the fade when both read equally well.
+      const fade = 1400;
+      let picked = false;
+      let cycle;
+      let timers = [];
+      let seen = false;
+      // On the homepage this page sits on a screen in a picture: wait there until the mouse is on it.
+      let awake = self === top;
+      if (!awake) addEventListener("pointermove", () => (awake = true), { once: true });
+      const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+      const linear = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+      const luminance = ([r, g, b]) => linear(r) * 0.2126 + linear(g) * 0.7152 + linear(b) * 0.0722;
+      function crossing(from, to) {
+        const a = rgb(from);
+        const b = rgb(to);
+        for (let t = 0; t < 1; t += 0.02) {
+          const mix = a.map((v, i) => v + (b[i] - v) * t);
+          if (luminance(mix) > 0.19 === bright(to)) return t;
+        }
+        return 0.5;
+      }
+      function drift() {
+        if (!awake || !seen || document.hidden || $(".tray").matches(":hover, :focus-within")) return;
+        const now = swatches.findIndex((s) => s.dataset.name === colour);
+        const next = swatches[(now + 1) % swatches.length];
+        const from = hexOf(swatches[now]);
+        const to = hexOf(next);
+        root.classList.add("drift");
+        coatWith(next.dataset.name, to);
+        timers = [setTimeout(label, fade / 2, colour), setTimeout(() => root.classList.remove("drift"), fade + 60)];
+        if (bright(from) !== bright(to)) timers.push(setTimeout(words, fade * crossing(from, to), bright(to)));
+      }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe($(".room"));
+        cycle = setInterval(drift, 4200);
+      }
+
+      // Someone picked: their colour is rolled on, and stays.
+      function paint(name, hex) {
+        picked = true;
+        clearInterval(cycle);
+        timers.forEach(clearTimeout);
+        root.classList.remove("drift");
+        $(".tray p b").setAttribute("aria-live", "polite");
+        coatWith(name, hex);
+        words(bright(hex));
+        label(name);
+        $(".chip").classList.add("on");
+        $("[data-chosen]").textContent = `In ${name}`;
+        $(".chip a").textContent = "Change colour";
       }
       // Jobs start two to three weeks out, so say which week that is, by Perth's calendar.
       const start = new Date(Date.now() + 8 * 36e5);
       start.setUTCDate(start.getUTCDate() + 14 + ((8 - start.getUTCDay()) % 7));
       $("[data-start]").textContent = `Booking from ${start.toLocaleDateString("en-AU", { day: "numeric", month: "long", timeZone: "UTC" })}`;
-      const hexOf = (el) => el.style.getPropertyValue("--c").trim();
       for (const s of swatches) s.addEventListener("click", () => paint(s.dataset.name, hexOf(s)));
       for (const b of $$("[data-try]"))
         b.addEventListener("click", () => {
@@ -1026,7 +1120,7 @@
           ["From", `${f.name.value}, ${f.suburb.value}`],
           ["Mobile", f.phone.value],
           ["Job", list() + (extras.length ? `, plus ${extras.join(" and ")}` : "")],
-          ["Colour", colour],
+          ["Colour", picked ? colour : "Not picked yet"],
           ["Range", price],
         ];
         $("[data-mail]").replaceChildren(
