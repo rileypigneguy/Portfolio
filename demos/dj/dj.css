@@ -1,4 +1,4 @@
-/* Halide. One idea: the page is a white table under two coloured lamps.
+/* DJ Lou Pike. One idea: the page is a white table under two coloured lamps.
    dj.js sets the colours: --both is the lit table, --a and --b are the shadows (each lit by the other lamp only). */
 @font-face {
   font-family: "Anybody";
@@ -144,7 +144,7 @@ section:not(.hero) {
 .name {
   position: absolute;
   inset: 90px var(--side) auto;
-  font-size: min(17vw, 300px);
+  font-size: min(11vw, 190px);
   font-stretch: 130%;
   text-align: center;
 }
@@ -471,8 +471,8 @@ dt {
   position: absolute;
   inset: 0;
   background: linear-gradient(95deg, var(--a) 12%, var(--both) 46% 54%, var(--b) 90%);
-  -webkit-mask: url("/demos/dj/press/halide-760.webp") 0 0 / 100% 100%;
-  mask: url("/demos/dj/press/halide-760.webp") 0 0 / 100% 100%;
+  -webkit-mask: url("/demos/dj/press/lou-pike-760.webp") 0 0 / 100% 100%;
+  mask: url("/demos/dj/press/lou-pike-760.webp") 0 0 / 100% 100%;
 }
 .about figure i:nth-of-type(1) {
   background: var(--b);
@@ -906,7 +906,7 @@ footer small {
   .hero canvas {
     position: static;
     height: auto;
-    aspect-ratio: 390 / 880;
+    aspect-ratio: 390 / 960;
   }
   .top {
     padding-block: 10px;

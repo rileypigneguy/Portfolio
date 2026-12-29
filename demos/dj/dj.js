@@ -1,4 +1,4 @@
-// Halide: the hands on the decks, and everything on the page that answers to them.
+// DJ Lou Pike: the hands on the decks, and everything on the page that answers to them.
 import { Stage, armAt, grooveAt, partAt, REST, SPINDLE, PIVOT, VINYL, TOP, print } from "./scene.js";
 import { Sound } from "./sound.js";
 import { Deck, BAR, TURN } from "./player.js";
@@ -55,7 +55,7 @@ function dress(i) {
     x.stroke();
     x.textAlign = "center";
     x.font = "800 .1px Anybody, sans-serif";
-    x.fillText("Halide", 0.52, 0.71);
+    x.fillText("Lou Pike", 0.52, 0.71);
     x.font = "600 .088px 'Familjen Grotesk', sans-serif";
     x.fillText(RECORDS[r].title, 0.52, 0.82);
     x.font = "500 .05px 'Familjen Grotesk', sans-serif";
@@ -454,8 +454,8 @@ let seen = true;
 let last = 0;
 let slow = 0;
 let frames = 0;
-const parts = [1, 1, 1, 1, 1, 1];
-const talls = [0.4, 0.4, 0.4, 0.4, 0.4, 0.4];
+const parts = Array(9).fill(1);
+const talls = Array(9).fill(0.4);
 const pointer = { x: 0, y: 0 };
 
 function step(dt, now) {
@@ -509,10 +509,12 @@ function show(dt) {
   stage.throwOf(mix.fade);
   // Each letter listens to its own slice of the sound, low notes on the left.
   const move = still.matches ? 0 : 1;
-  for (let k = 0; k < 6; k++) {
-    const v = sound.bands[k] * move;
+  for (let k = 0; k < parts.length; k++) {
+    const at = (k * 5) / (parts.length - 1);
+    const low = Math.floor(at);
+    const v = (sound.bands[low] + ((sound.bands[low + 1] ?? 0) - sound.bands[low]) * (at - low)) * move;
     parts[k] += (0.7 + v * v * 2.1 - parts[k]) * (1 - Math.exp(-dt / 0.05));
-    talls[k] += ((stage.tall ? 0.34 : 0.5) + v * v * (stage.tall ? 0.5 : 0.85) - talls[k]) * (1 - Math.exp(-dt / 0.04));
+    talls[k] += ((stage.tall ? 0.34 : 0.5) + v * v * (stage.tall ? 0.22 : 0.4) - talls[k]) * (1 - Math.exp(-dt / 0.04));
   }
   stage.spell(parts, talls);
   const ease = 1 - Math.exp(-dt / 0.35);
@@ -613,4 +615,4 @@ root.classList.add("ready");
 if (!navigator.connection?.saveData) setTimeout(() => decks.forEach((d) => sound.fetch(file(d.record)).catch(() => {})), 1200);
 requestAnimationFrame(frame);
 // For testing and for filming the page.
-window.halide = { stage, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };
+window.lou = { stage, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };

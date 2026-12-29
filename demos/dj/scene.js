@@ -52,9 +52,10 @@ function print(w, h, draw, scale = 256) {
 
 const GROOVES = 256;
 const LAMP = 2.45; // how bright a lamp is, and the plain light there always is
-const SKY = 0.13;
+const SKY = 0.22;
 const WHITE = linear(0xee / 255) / Math.PI;
-const DARKEST = 0.27; // the table never gets darker than this, so black words on it stay easy to read
+const NAME = "DJ LOU PIKE";
+const DARKEST = 0.36; // the table never gets darker than this, so black words on it stay easy to read
 
 // Black vinyl. The shine is a bow tie pointing at each lamp, broken up by the grooves,
 // and the grooves are drawn from the record's own loudness, so a quiet break shows as a dark, smooth ring.
@@ -307,7 +308,7 @@ export class Stage {
     const ink = new T.MeshLambertMaterial({ color: "#0c0b10", flatShading: true });
     return {
       g,
-      all: [..."HALIDE"].map((ch) => {
+      all: [...NAME.replaceAll(" ", "")].map((ch) => {
         const [[narrow, a], [wide, b]] = LETTERS[ch];
         const points = (rings) => rings.map((ring) => ring.map(([x, y]) => new T.Vector2(x, y)));
         // Holes run the other way round from the outside, which is how fonts mark them.
@@ -316,12 +317,9 @@ export class Stage {
         const outer = rings.reduce((big, r, i) => (Math.abs(area(r)) > Math.abs(area(rings[big])) ? i : big), 0);
         const order = [outer, ...[...rings.keys()].filter((i) => i !== outer)];
         const count = order.reduce((n, i) => n + b[i].length, 0);
-        const faces = T.ShapeUtils.triangulateShape(rings[outer], order.slice(1).map((i) => rings[i]));
         const A = order.flatMap((i) => a[i]);
         const B = order.flatMap((i) => b[i]);
-        const index = [];
-        const up = T.ShapeUtils.area(faces.length ? faces[0].map((i) => new T.Vector2(...B[i])) : rings[outer]) > 0;
-        for (const [p, q, r] of faces) index.push(...(up ? [p, q, r] : [p, r, q]));
+        const sides = [];
         let from = 0;
         for (const i of order) {
           const len = b[i].length;
@@ -329,34 +327,58 @@ export class Stage {
           for (let k = 0; k < len; k++) {
             const p = from + k;
             const q = from + ((k + 1) % len);
-            if (solid) index.push(p + count, q + count, q, p + count, q, p);
-            else index.push(q + count, p + count, p, q + count, p, q);
+            if (solid) sides.push(p + count, q + count, q, p + count, q, p);
+            else sides.push(q + count, p + count, p, q + count, p, q);
           }
           from += len;
         }
+        // The top is cut into triangles at nine widths, since a cut that suits the widest letter tears a narrow one.
+        const cuts = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => n / 8).map((t) => {
+          const at = (i) => a[i].map(([x, y], k) => new T.Vector2(x + (b[i][k][0] - x) * t, y + (b[i][k][1] - y) * t));
+          const shape = order.map(at);
+          const flat = shape.flat();
+          const index = [];
+          for (const [p, q, r] of T.ShapeUtils.triangulateShape(shape[0], shape.slice(1)))
+            index.push(...(area([flat[p], flat[q], flat[r]]) > 0 ? [p, q, r] : [p, r, q]));
+          return new T.BufferAttribute(new Uint16Array([...index, ...sides]), 1);
+        });
         const geometry = new T.BufferGeometry();
         geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(count * 6), 3));
-        geometry.setIndex(index);
+        geometry.setIndex(cuts[0]);
         const m = this.mesh(g, geometry, ink);
         m.frustumCulled = false;
-        return { m, A, B, count, narrow, wide, stretch: 0, tall: 0 };
+        return { m, A, B, cuts, count, narrow, wide };
       }),
     };
   }
 
-  // Stretch the letters. `parts` says how much each one wants; together they always fill the line.
+  // Stretch the letters. `parts` says how much each one wants; together they always fill each row.
   spell(parts, talls) {
     const { all } = this.letters;
-    const { width, size, gap } = this.line;
-    const room = width - gap * (all.length - 1);
-    const least = all.reduce((n, l) => n + l.narrow, 0) * size;
-    const spare = room - least;
-    const wants = all.map((l, i) => (l.wide - l.narrow) * parts[i]);
+    let from = 0;
+    this.line.rows.forEach((words, r) => {
+      const count = words.reduce((n, w) => n + w, 0);
+      // A new word starts after a wider gap.
+      const starts = new Set();
+      words.reduce((n, w) => (starts.add(n), n + w), from);
+      this.row(all.slice(from, from + count), parts.slice(from), talls.slice(from), (i) => starts.has(from + i), r);
+      from += count;
+    });
+  }
+  row(letters, parts, talls, starts, r) {
+    const { width, size, gap, space, lead, rows } = this.line;
+    const before = letters.map((l, i) => (!i ? 0 : starts(i) ? space : gap));
+    const least = letters.reduce((n, l) => n + l.narrow, 0) * size;
+    const spare = width - before.reduce((n, g) => n + g, 0) - least;
+    const wants = letters.map((l, i) => (l.wide - l.narrow) * parts[i]);
     const total = wants.reduce((n, w) => n + w, 0);
+    const back = -(rows.length - 1 - r) * (lead ?? 0);
     let x = -width / 2;
-    all.forEach((l, i) => {
+    letters.forEach((l, i) => {
+      x += before[i];
       const wide = l.narrow * size + (spare * wants[i]) / total;
       const t = (wide / size - l.narrow) / (l.wide - l.narrow);
+      l.m.geometry.setIndex(l.cuts[Math.max(0, Math.min(8, Math.round(t * 8)))]);
       const pos = l.m.geometry.getAttribute("position");
       const tall = talls[i];
       for (let k = 0; k < l.count; k++) {
@@ -366,8 +388,8 @@ export class Stage {
         pos.setXYZ(k + l.count, px, 0, pz);
       }
       pos.needsUpdate = true;
-      l.m.position.x = x;
-      x += wide + gap;
+      l.m.position.set(x, 0, back);
+      x += wide;
     });
   }
 
@@ -381,12 +403,12 @@ export class Stage {
     d.flat.visible = tall;
     const put = (o, x, y, z) => o.position.set(x, y, z);
     if (tall) {
-      this.line = { width: 4.5, size: 1.6, gap: 0.1 };
+      this.line = { width: 4.5, size: 1.45, gap: 0.1, space: 0.55, lead: 1.24, rows: [[2, 3], [4]] };
       put(this.letters.g, 0, 0, -4.02);
       put(a.g, 0, 0, -2.05);
       put(d.g, 0, 0, 0.5);
       put(b.g, 0, 0, 3.05);
-      this.box = [-2.38, 2.38, -5.25, 4.95];
+      this.box = [-2.38, 2.38, -6.4, 4.95];
       d.knobs.forEach((k, i) => put(k, i ? 1.78 : -1.78, TOP, 0));
       d.pads.forEach((p, i) => put(p, i ? 1.06 : -1.06, TOP, 0));
       d.notes.forEach((n) => (n.visible = false));
@@ -398,12 +420,12 @@ export class Stage {
       d.lights.forEach((l) => (l.scale.z = 0.62));
       this.throwOf = (x) => put(d.cap, 0, TOP + 0.02, (x - 0.5) * 0.76);
     } else {
-      this.line = { width: 12.7, size: 3.15, gap: 0.24 };
+      this.line = { width: 12.7, size: 2.5, gap: 0.13, space: 0.85, rows: [[2, 3, 4]] };
       put(this.letters.g, 0, 0, -0.98);
       put(a.g, -4.1, 0, 1.28);
       put(d.g, 0, 0, 1.28);
       put(b.g, 4.1, 0, 1.28);
-      this.box = [-6.75, 6.75, -3.55, 3.3];
+      this.box = [-6.75, 6.75, -3.2, 3.3];
       d.knobs.forEach((k, i) => put(k, i ? 0.82 : -0.82, TOP, -1.05));
       d.pads.forEach((p, i) => put(p, i ? 0.82 : -0.82, TOP, 0.05));
       d.notes.forEach((n) => {
