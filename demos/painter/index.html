@@ -987,7 +987,7 @@
         new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe($(".room"));
         // Not before the photo and its mask have arrived.
         addEventListener("load", () => {
-          if (!picked) cycle = setInterval(drift, 4200);
+          if (!picked) cycle = setInterval(drift, 2000);
         });
       }
 
