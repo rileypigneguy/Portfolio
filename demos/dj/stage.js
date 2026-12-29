@@ -14,10 +14,10 @@ const AWAY = swing(1.09);
 export const grooveAt = (part) => AWAY - swing(OUT + (IN - OUT) * part);
 export const partAt = (arm) => (Math.sqrt(FAR * FAR + REACH * REACH - 2 * FAR * REACH * Math.cos(AWAY - arm)) - OUT) / (IN - OUT);
 
-const VERT = `#version 300 es
+export const VERT = `#version 300 es
 in vec2 at; void main(){ gl_Position = vec4(at, 0., 1.); }`;
 
-const FRAG = `#version 300 es
+export const FRAG = `#version 300 es
 precision highp float;
 uniform sampler2D plates, slab, name, book, late, marks, wall, waves;
 uniform vec2 size, hero, heroSize, deck[2], pivot[2], tip[2], fader, knob[2], pad[2], start[2], light;
@@ -187,10 +187,15 @@ void main(){
   ink = vec4(mix(c, back2, neg), 1.);
 }`.replaceAll("OUT_R", OUT.toFixed(2)).replaceAll("IN_R", IN.toFixed(2));
 
-const NAMES = ["size", "hero", "heroSize", "deck", "pivot", "tip", "fader", "knob", "pad", "start", "light", "bookAt", "lateAt", "dpr", "scroll", "R", "turn", "lift", "knobTurn", "padDown", "on", "fade", "faderWide", "tall", "neg", "power", "kick", "bands", "time", "soft", "loud", "rub"];
+export const NAMES = ["size", "hero", "heroSize", "deck", "pivot", "tip", "fader", "knob", "pad", "start", "light", "bookAt", "lateAt", "dpr", "scroll", "R", "turn", "lift", "knobTurn", "padDown", "on", "fade", "faderWide", "tall", "neg", "power", "kick", "bands", "time", "soft", "loud", "rub"];
 
 export class Stage {
+  // Another landing can draw the same decks its own way: see projection.js.
+  static frag = FRAG;
+  static names = NAMES;
+  static files = ["name-wide.webp", "name-tall.webp"];
   constructor(canvas) {
+    const { frag, names } = this.constructor;
     this.canvas = canvas;
     const gl = (this.gl = canvas.getContext("webgl2", { antialias: false, powerPreference: "high-performance" }));
     if (!gl) throw new Error("No WebGL");
@@ -201,7 +206,7 @@ export class Stage {
       return s;
     };
     const program = gl.createProgram();
-    const parts = [make(gl.VERTEX_SHADER, VERT), make(gl.FRAGMENT_SHADER, FRAG)];
+    const parts = [make(gl.VERTEX_SHADER, VERT), make(gl.FRAGMENT_SHADER, frag)];
     parts.forEach((s) => gl.attachShader(program, s));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(parts.map((s) => gl.getShaderInfoLog(s)).join() || gl.getProgramInfoLog(program));
@@ -210,7 +215,7 @@ export class Stage {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(gl.getAttribLocation(program, "at"));
     gl.vertexAttribPointer(gl.getAttribLocation(program, "at"), 2, gl.FLOAT, false, 0, 0);
-    this.at = Object.fromEntries(NAMES.map((n) => [n, gl.getUniformLocation(program, n)]));
+    this.at = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(program, n)]));
     ["slab", "name", "book", "late", "marks", "wall", "waves", "plates"].forEach((n, i) => {
       gl.uniform1i(gl.getUniformLocation(program, n), i);
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -241,6 +246,7 @@ export class Stage {
     this.loud = [0, 0];
     this.bands = [0, 0, 0, 0, 0, 0];
     this.light = { x: 0, y: 0 };
+    this.hands = [false, false];
     this.words = { bookAt: [-9, -9, 1, 1], lateAt: [-9, -9, 1, 1] };
   }
   async load(base, tall) {
@@ -261,7 +267,7 @@ export class Stage {
     this.put = put;
     this.base = base;
     this.shape = tall;
-    await Promise.all([put(0, "slab.webp"), put(7, "plates.webp", true), put(1, tall ? "name-tall.webp" : "name-wide.webp")]);
+    await Promise.all([put(0, "slab.webp"), put(7, "plates.webp", true), put(1, this.constructor.files[tall ? 1 : 0])]);
     put(2, "word-book.webp").catch(() => {});
     put(3, "word-late.webp").catch(() => {});
   }
@@ -325,12 +331,11 @@ export class Stage {
   }
   // Put everything out for a wide window or a tall one. All in CSS pixels, from the top left of the opening screen.
   arrange({ view, hero, top, bottom }) {
-    const [vw, vh] = view;
     const [w, h] = (this.heroSize = hero);
     const tall = (this.tall = w / h < 0.8);
     if (this.put && this.shape !== tall) {
       this.shape = tall;
-      this.put(1, tall ? "name-tall.webp" : "name-wide.webp");
+      this.put(1, this.constructor.files[tall ? 1 : 0]);
     }
     const [a, b] = this.deck;
     if (tall) {
@@ -357,6 +362,10 @@ export class Stage {
       this.pad = [[w / 2 - k * 0.32 + 0, f - R * 0.27 + 0], [w / 2 + k * 0.32, f - R * 0.27]].map(([x, yy]) => [x, yy]);
       this.start = [[a.x + R * 0.86, a.y + R * 0.84], [b.x + R * 0.86, b.y + R * 0.84]];
     }
+    this.resize(view, [w, h]);
+  }
+  resize(view, [w, h]) {
+    const [vw, vh] = view;
     const dpr = Math.min(devicePixelRatio, vw < 700 ? 2 : 1.5) * this.quality;
     this.dpr = dpr;
     this.view = view;
@@ -364,6 +373,10 @@ export class Stage {
     this.canvas.height = Math.round(vh * dpr);
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     if (!this.wall || Math.abs(this.wall.cw - w) > 60 || Math.abs(this.wall.ch - h) > 160) this.wall = Object.assign(this.sheet(5, Math.min(2048, Math.round(w)), Math.min(2048, Math.round(h))), { cw: w, ch: h });
+  }
+  // The opening screen lies flat here, so a point in the window is the same point on the decks.
+  flat(x, y) {
+    return [x, y];
   }
   pivot(i) {
     return [this.deck[i].x + PIVOT[0] * this.R, this.deck[i].y + PIVOT[1] * this.R];

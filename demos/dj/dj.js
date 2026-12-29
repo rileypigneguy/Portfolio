@@ -1,5 +1,5 @@
-// DJ Lou Pike: the hands on the decks, and everything on the page that answers to them.
-import { Stage, grooveAt, partAt, REST } from "./stage.js";
+// DJ Gorse: the hands on the decks, and everything on the page that answers to them.
+import { grooveAt, partAt, REST } from "./stage.js";
 import { Sound } from "./sound.js";
 import { Deck, BAR } from "./player.js";
 import { RECORDS } from "./records.js";
@@ -14,6 +14,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const SIDES = ["Left", "Right"];
 
+// Two landings share everything but the picture they draw: the slab, and the projection (projection/index.html).
+const projected = root.dataset.landing === "projection";
+const { Stage } = await import(projected ? "./projection.js" : "./stage.js");
 let stage;
 try {
   stage = new Stage(canvas);
@@ -171,7 +174,7 @@ const drag = (i, by) => tell(i, { target: decks[i].play.target + by });
 const hands = new Map();
 const spot = (e) => {
   const r = hero.getBoundingClientRect();
-  return [e.clientX - r.left, e.clientY - r.top];
+  return stage.flat(e.clientX - r.left, e.clientY - r.top);
 };
 const turnOf = (i, x, y) => [Math.atan2(y - stage.deck[i].y, x - stage.deck[i].x), Math.hypot(y - stage.deck[i].y, x - stage.deck[i].x) / stage.R];
 const armOf = (i, x, y) => {
@@ -283,7 +286,7 @@ for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) surface
 surface.addEventListener("touchstart", (e) => {
   if (!stage) return;
   const r = hero.getBoundingClientRect();
-  for (const t of e.changedTouches) if (stage.pick(t.clientX - r.left, t.clientY - r.top)) return e.preventDefault();
+  for (const t of e.changedTouches) if (stage.pick(...stage.flat(t.clientX - r.left, t.clientY - r.top))) return e.preventDefault();
 }, { passive: false });
 // Phones only allow sound once a finger has lifted.
 for (const type of ["touchend", "click", "keydown"]) addEventListener(type, () => sound.ctx && sound.ctx.state !== "running" && sound.ctx.resume(), { passive: true });
@@ -476,6 +479,7 @@ function step(dt, now) {
       d.off += (Math.round(away / FULL) * FULL - away) * (1 - Math.exp(-dt / 0.45));
     }
     const was = d.turn;
+    if (stage) stage.hands[i] = play.held || play.thrown;
     d.turn = play.ang + d.off;
     // How fast is it being pulled backwards, in turns of a playing record?
     if (play.held || play.thrown) backwards = Math.max(backwards, clamp(((was - d.turn) / dt / 3.4) * 1.4, 0, 1));
@@ -507,6 +511,7 @@ function show(dt, now) {
   });
   stage.fade = mix.fade;
   stage.neg = neg;
+  stage.quiet = quiet;
   stage.bands = quiet ? [0, 0, 0, 0, 0, 0] : sound.bands;
   stage.kick = quiet ? 0 : sound.kick;
   stage.power = 1 + stage.kick * 0.16;
@@ -632,4 +637,4 @@ if (!navigator.connection?.saveData) {
 }
 requestAnimationFrame(frame);
 // For testing and for filming the page.
-window.lou = { get stage() { return stage; }, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };
+window.deck = { get stage() { return stage; }, decks, sound, mix, auto, put, start, stop, fade, filter, speed, hold, drag };

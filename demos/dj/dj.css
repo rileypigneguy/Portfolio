@@ -1,4 +1,4 @@
-/* DJ Lou Pike. One idea: the page is a single worn slab under a low light, and everything big is cut into it.
+/* DJ Gorse. One idea: the page is a single worn slab under a low light, and everything big is cut into it.
    stage.js draws the slab. Type is small, plain and set like a flyer. No cards, no rounded corners.
    --neg goes from 0 to 1 while a record is pulled backwards, and the page turns to its negative. */
 @font-face {
@@ -408,26 +408,26 @@ section .sleeve {
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Lou ---------- */
-.lou {
+/* ---------- Gorse ---------- */
+.gorse {
   display: grid;
   grid-template-columns: 6fr 5fr;
   gap: 0 clamp(28px, 6vw, 110px);
 }
-.lou > figure:first-child {
+.gorse > figure:first-child {
   grid-row: 1 / 3;
   margin-left: calc(var(--side) * -1);
 }
-.lou > div {
+.gorse > div {
   max-width: 34em;
   padding-top: 4vw;
 }
-.lou p {
+.gorse p {
   margin-top: 1.2em;
   font-size: clamp(18px, 1.75vw, 26px);
   line-height: 1.36;
 }
-.lou .kerb {
+.gorse .kerb {
   align-self: end;
   margin: 60px calc(var(--side) * -1) clamp(-150px, -9vw, -40px) -14vw;
 }
@@ -731,7 +731,7 @@ footer small {
   }
   .records,
   .dates,
-  .lou,
+  .gorse,
   section.book,
   .press {
     grid-template-columns: 1fr;
@@ -783,13 +783,13 @@ footer small {
     object-fit: cover;
     object-position: 62% 50%;
   }
-  .lou > figure:first-child {
+  .gorse > figure:first-child {
     margin-right: 12vw;
   }
-  .lou > div {
+  .gorse > div {
     padding-top: 28px;
   }
-  .lou .kerb {
+  .gorse .kerb {
     margin: 56px calc(var(--side) * -1) 0 12vw;
   }
   .book .cut {
