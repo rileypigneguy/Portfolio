@@ -123,6 +123,9 @@
       .state.open::before {
         background: #1b8a4b;
       }
+      .state.here {
+        display: none;
+      }
       header .button {
         min-height: 50px;
         padding-inline: 20px;
@@ -508,6 +511,12 @@
         margin-top: 24px;
         font-size: 21px;
       }
+      .visit small {
+        display: block;
+        margin-top: 14px;
+        color: var(--soft);
+        font-size: 16px;
+      }
       .hours div {
         display: flex;
         justify-content: space-between;
@@ -731,13 +740,27 @@
         display: none;
       }
       @media (max-width: 960px) {
-        header .links,
-        .state {
+        /* On a phone the top keeps the Menu link, and the opening hours sit above the heading. */
+        header .links a:not(:first-child),
+        header .state {
           display: none;
         }
+        header .links {
+          margin-left: auto;
+        }
+        header .links a {
+          display: block;
+          margin: 0;
+          padding: 10px 4px;
+        }
+        .state.here {
+          display: flex;
+          margin: 0;
+          font-size: 17px;
+        }
         header .wrap {
+          gap: 14px;
           height: 66px;
-          justify-content: space-between;
         }
         .wordmark {
           font-size: 30px;
@@ -815,8 +838,19 @@
         }
       }
       @media (max-width: 360px) {
+        header .wrap {
+          gap: 8px;
+        }
+        .wordmark {
+          font-size: 26px;
+        }
         header .button {
-          padding-inline: 12px;
+          gap: 7px;
+          padding-inline: 9px;
+          font-size: 16px;
+        }
+        header .links a {
+          padding-inline: 0;
         }
       }
       @media (max-width: 560px) {
@@ -847,6 +881,7 @@
     <main id="top">
       <section class="wrap hero" aria-labelledby="hero-title">
         <div>
+          <p class="state here" data-state>6:30 am to 2:30 pm, closed Mondays</p>
           <h1 id="hero-title">Big breakfast. Fast coffee.</h1>
           <div>
             <p>All-day breakfast in Fremantle, from 6:30. Sit down with us, or order now and it’s waiting when you walk in.</p>
@@ -967,7 +1002,11 @@
           <div>
             <h2 id="visit-title">Look for the striped awning</h2>
             <p>12 Sample Street, Fremantle. Six minutes’ walk from the station, and free parking out the back.</p>
-            <p><a href="tel:+61855500142">(08) 5550 0142</a></p>
+            <div class="go">
+              <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fremantle+WA+6160" target="_blank" rel="noopener">Get directions</a>
+              <a class="button plain" href="tel:+61855500142">(08) 5550 0142</a>
+            </div>
+            <small>The cafe is made up, so the map opens on Fremantle, not on a real shop.</small>
           </div>
           <dl class="hours" data-hours>
             <div><dt>Monday</dt><dd>Closed</dd></div>
@@ -1024,9 +1063,10 @@
       function updateState() {
         const { day } = perth();
         const next = service();
-        const state = $("[data-state]");
-        state.classList.toggle("open", next.open);
-        state.textContent = next.open ? `Open until ${clock(CLOSE)}` : `Opens ${next.label} at ${clock(OPEN)}`;
+        for (const state of $$("[data-state]")) {
+          state.classList.toggle("open", next.open);
+          state.textContent = next.open ? `Open until ${clock(CLOSE)}` : `Opens ${next.label} at ${clock(OPEN)}`;
+        }
         for (const row of $$("[data-hours] div")) row.classList.toggle("today", row.firstElementChild.textContent === DAYS[day]);
       }
       updateState();
