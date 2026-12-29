@@ -18,8 +18,8 @@ addEventListener("scroll", updateHeader, { passive: true });
 const places = [...header.querySelectorAll('nav a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
-// "Working with me" isn't on the menu, so nothing is marked there.
-places.splice(-1, 0, [null, document.querySelector("#price") ?? document.body]);
+// The quotes and "Working with me" aren’t on the menu, so nothing is marked there.
+places.splice(-1, 0, [null, document.querySelector("#words, #price") ?? document.body]);
 if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
@@ -149,6 +149,154 @@ swell(document.querySelector("[data-swell]"), (near) =>
 // drawing is turned upside down in the CSS, so the colour thins back out.
 for (const host of document.querySelectorAll(".demos, .ebb, .contact"))
   swell(host, (near) => 0.06 + near ** 1.3 * 1.25);
+
+// The clients' words are part of the swell. The browser lays the text out as usual; this finds where
+// each word landed and draws it on the wave, with a stripe leading into every line and out of it.
+const words = document.querySelector("[data-words]");
+if (words) {
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  words.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+  const colours = getComputedStyle(document.documentElement);
+  const lane = 38;
+  const pointer = { x: 0, y: 0, force: 0, until: 0 };
+  const captions = [...words.querySelectorAll("figcaption")];
+  let width = 0,
+    height = 0,
+    texts = [], // each word: what it says, where, and in which font
+    gaps = [], // where the stripes make way
+    rows = [],
+    paint,
+    visible = false,
+    frame = 0;
+
+  // How far the wave lifts whatever sits at x, y.
+  const lift = (x, y, t) => {
+    const narrow = Math.max(1, 560 / width);
+    const size = Math.min(9, 4 + width / 200);
+    const row = y / lane;
+    let up = size * Math.sin(x * 0.0052 * narrow + row * 0.3 - t * 0.5) + size * 0.5 * Math.sin(x * 0.0113 * narrow - row * 0.18 + t * 0.33);
+    if (pointer.force > 0.01) up -= pointer.force * 20 * Math.exp(-((Math.hypot(x - pointer.x, y - pointer.y) / 150) ** 2));
+    return up;
+  };
+  const draw = (now) => {
+    const t = now / 1000 + scrollY / 500;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = paint;
+    for (const y of rows) {
+      const here = gaps.filter((g) => y > g.top && y < g.bottom).sort((a, b) => a.from - b.from);
+      let from = -10;
+      for (const { from: stop, to } of [...here, { from: width + 10, to: 0 }]) {
+        // A stripe thins to a hair as it reaches the words.
+        if (stop - from > 24) {
+          const edge = [];
+          for (let x = from; ; x = Math.min(x + 10, stop)) {
+            const room = Math.min(from < 0 ? 1e3 : x - from, stop > width ? 1e3 : stop - x);
+            edge.push([x, y + lift(x, y, t), 0.5 + Math.min(room / 260, 1) ** 1.2 * (2 + (y / height) * 6)]);
+            if (x === stop) break;
+          }
+          ctx.beginPath();
+          for (const [x, mid, thick] of edge) ctx.lineTo(x, mid - thick / 2);
+          for (const [x, mid, thick] of edge.reverse()) ctx.lineTo(x, mid + thick / 2);
+          ctx.fill();
+        }
+        from = to;
+      }
+    }
+    for (const { text, font, colour, x, y, mid, half } of texts) {
+      ctx.font = font;
+      ctx.fillStyle = colour;
+      const slope = (lift(x + half * 2, y, t) - lift(x, y, t)) / (half * 2);
+      ctx.save();
+      ctx.translate(x + half, mid + lift(x + half, y, t));
+      ctx.rotate(Math.atan(slope));
+      ctx.fillText(text, -half, 0);
+      ctx.restore();
+    }
+    for (const el of captions) {
+      const { x, y } = el.place;
+      el.style.transform = `translateY(${lift(x, y, t)}px)`;
+    }
+  };
+  const tick = (now) => {
+    pointer.force += ((now < pointer.until ? 1 : 0) - pointer.force) * 0.05;
+    draw(now);
+    frame = requestAnimationFrame(tick);
+  };
+  const run = () => {
+    cancelAnimationFrame(frame);
+    if (calm.matches) draw(0);
+    else if (visible && !zooming) frame = requestAnimationFrame(tick);
+  };
+  const measure = () => {
+    for (const el of captions) el.style.transform = "";
+    const home = words.getBoundingClientRect();
+    const scale = Math.min(devicePixelRatio, 2);
+    width = home.width;
+    height = home.height;
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    paint = ctx.createLinearGradient(0, 0, 0, height);
+    paint.addColorStop(0, colours.getPropertyValue("--glow"));
+    paint.addColorStop(0.7, colours.getPropertyValue("--ember"));
+    texts = [];
+    gaps = [];
+    const seen = new Map();
+    for (const p of words.querySelectorAll("blockquote p")) {
+      const style = getComputedStyle(p);
+      const font = `italic ${style.fontSize} ${style.fontFamily}`;
+      const colour = p.closest(".to-come") ? "#8f8b88" : colours.getPropertyValue("--ink");
+      const node = p.firstChild;
+      const range = document.createRange();
+      for (const { 0: text, index } of node.data.matchAll(/\S+/g)) {
+        range.setStart(node, index);
+        range.setEnd(node, index + text.length);
+        const box = range.getBoundingClientRect();
+        const y = (box.top + box.bottom) / 2 - home.top;
+        const x = box.left - home.left;
+        texts.push({ text, font, colour, x, y, mid: y + parseFloat(style.fontSize) * 0.29, half: box.width / 2 });
+        const key = `${Math.round(p.getBoundingClientRect().left)} ${Math.round(y)}`;
+        const line = seen.get(key) ?? { from: x, to: x, top: y - 5, bottom: y + 5 };
+        line.to = x + box.width;
+        seen.set(key, line);
+      }
+    }
+    for (const line of seen.values()) gaps.push({ ...line, from: line.from - 16, to: line.to + 16 });
+    for (const el of [...captions, words.querySelector("h2")]) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const box = range.getBoundingClientRect();
+      el.place = { x: box.left - home.left + box.width / 2, y: (box.top + box.bottom) / 2 - home.top };
+      gaps.push({ from: box.left - home.left - 18, to: box.right - home.left + 18, top: box.top - home.top - 8, bottom: box.bottom - home.top + 8 });
+    }
+    // Stripes sit on the lines of the text, and carry on above and below at the same distance.
+    const lines = [...new Set(texts.map(({ y }) => Math.round(y)))];
+    rows = lines.filter((y, i) => lines.findIndex((other) => Math.abs(other - y) < 12) === i).sort((a, b) => a - b);
+    for (let i = 1; i < rows.length; i++) if (rows[i] - rows[i - 1] > lane * 1.5) rows.splice(i, 0, rows[i - 1] + (rows[i] - rows[i - 1]) / Math.round((rows[i] - rows[i - 1]) / lane));
+    while (rows[0] > lane * 1.4) rows.unshift(rows[0] - lane);
+    while (rows.at(-1) < height - lane * 1.4) rows.push(rows.at(-1) + lane);
+    draw(calm.matches ? 0 : performance.now());
+  };
+  document.fonts.ready.then(() => {
+    words.classList.add("drawn");
+    new ResizeObserver(measure).observe(words);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      run();
+    }).observe(words);
+    calm.addEventListener("change", run);
+    addEventListener("zooming", run);
+    words.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const box = words.getBoundingClientRect();
+      pointer.x = event.clientX - box.left;
+      pointer.y = event.clientY - box.top;
+      pointer.until = performance.now() + 700;
+    });
+  });
+}
 
 // The screens in the pictures work. As soon as the mouse moves onto a picture, it turns and moves
 // in until the site is face-on and fills it, and leaving the picture puts everything back. The demos

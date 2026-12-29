@@ -531,6 +531,51 @@ main .wrap {
     grid-column: 1 / -1;
   }
 }
+/* What clients say, carried by the swell: each line starts as a stripe, turns into words and runs
+   on as a stripe. The script draws that over the real text, which is hidden but still there to
+   select and to be read aloud. Without the script it is plain text. */
+.words {
+  position: relative;
+  margin-top: clamp(-60px, -4vw, -20px);
+  padding-block: 112px 88px;
+  overflow: clip;
+}
+.words canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.words .wrap {
+  position: relative;
+}
+.words h2 {
+  font-size: clamp(40px, 3.6vw, 56px);
+}
+.words .wrap > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 38px clamp(56px, 7vw, 110px);
+}
+.words figure {
+  margin: 0;
+}
+.words blockquote {
+  margin: 0;
+}
+.words blockquote p {
+  font: italic clamp(23px, 1.75vw, 26px) / 38px var(--serif);
+}
+.words.drawn blockquote p {
+  color: transparent;
+}
+.words figcaption {
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 38px;
+}
+
 /* A quote we're still waiting for. Replace or remove before the site goes live. */
 .to-come blockquote {
   opacity: 0.55;
