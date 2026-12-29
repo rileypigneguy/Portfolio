@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="description" content="The story behind Second Coat, a demo website by Riley Pigneguy in Perth. Plain and practical. Customers tap the rooms that need painting and get a guide price." />
+    <meta name="description" content="The story behind Second Coat, a demo website by Riley Pigneguy in Perth. Customers try a colour on the wall, add up the rooms and see a price." />
     <meta name="author" content="Riley Pigneguy" />
     <title>Second Coat, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/second-coat/" />
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Second Coat, a demo website | Riley Pigneguy" />
-    <meta property="og:description" content="The story behind Second Coat, a demo website by Riley Pigneguy in Perth. Plain and practical. Customers tap the rooms that need painting and get a guide price." />
+    <meta property="og:description" content="The story behind Second Coat, a demo website by Riley Pigneguy in Perth. Customers try a colour on the wall, add up the rooms and see a price." />
     <meta property="og:url" content="https://riley-pigneguy-portfolio.vercel.app/work/second-coat/" />
     <meta property="og:site_name" content="Riley Pigneguy" />
     <meta property="og:locale" content="en_AU" />
@@ -53,7 +53,7 @@
       <div class="swell" data-swell>
         <div class="wrap">
           <figure id="film" data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-a86a7e16ce.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone taps the rooms to paint, watches the price change and asks for a quote. No sound.">
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-a86a7e16ce.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone changes the colour of the wall, adds up the rooms and asks for a quote. No sound.">
               <source src="/Assets/previews/film-painter-960-b4da81c568.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-painter-1600-0f088a0613.mp4" type="video/mp4" />
             </video>
@@ -63,23 +63,23 @@
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
-          <div><p>People often ask a few painters for a quote and go with whoever makes it easy. This site starts with the quote instead of a welcome message.</p><p>Customers tap the rooms on a floor plan and see a guide price straight away. When they send it, the painter gets the rooms, the suburb, the timing and the price they saw, which is enough to decide whether it’s worth a visit.</p><p>It’s deliberately plain, with large type, big buttons and the phone number always at the top.</p></div>
+          <div><p>Choosing a painter comes down to two worries: will it look right, and what will it cost? This site answers both before anyone picks up the phone.</p><p>Tap a colour and the wall behind the painter changes, along with the rest of the page. Finished homes show what was done, how long it took and what it cost. Then customers add up their own rooms and see a price range straight away.</p><p>When they send it, the painter gets the rooms, the suburb, the colour and the price they saw, which is enough to decide whether it’s worth a visit. The photos are stock photos. On a real site, they’d be your jobs.</p></div>
         </div>
         <div class="wrap shots">
-          <figure><a class="shot" href="/demos/painter/"><img src="/Assets/previews/scene-painter-2000-17af5766ca.webp" srcset="/Assets/previews/scene-painter-960-41156b2ac2.webp 960w, /Assets/previews/scene-painter-2000-17af5766ca.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+          <figure><a class="shot" href="/demos/painter/"><img src="/Assets/previews/scene-painter-2000-e8ceb33e07.webp" srcset="/Assets/previews/scene-painter-960-98a4b82c89.webp 960w, /Assets/previews/scene-painter-2000-e8ceb33e07.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Turning a floor plan into a guide price</p></summary>
+          <summary><h3>How I built it</h3><p>Painting the wall in a photo, live</p></summary>
           <dl>
-            <div><dt>The problem</dt><dd><p>People know which rooms they want painted, but probably not how many square metres that is. The form had to work from what they do know.</p></dd></div>
-            <div><dt>What I chose</dt><dd><p>The floor plan isn’t a picture. Each room is an ordinary button placed on a grid, so it fits any screen and works with a keyboard.</p><p>Each room holds its own low and high price, so changing a price means changing two numbers. It’s one page of HTML, CSS and JavaScript, with no framework.</p></dd></div>
-            <div><dt>The tricky part</dt><dd><p>The price is a range on purpose, because nobody can give a fixed one before seeing the walls. It adds up the rooms, adds a share for ceilings or flaking paint, rounds to the nearest $10, and updates with every tap.</p><p>If something is missing when the form is sent, the page says what it is and goes to it. Then it shows exactly what the painter would receive, including the price the customer saw.</p><p>The prices are samples, and nothing is sent, because it’s a demo.</p></dd></div>
+            <div><dt>The problem</dt><dd><p>Changing the colour of a wall in a photo is easy to do badly. Fill it with flat colour and it looks like a sticker, because the shadows and the texture disappear.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>There’s only one photo. I evened out its wall to nearly white, and made a second picture that marks where the wall is. The page lays the chosen colour over that part and lets the shadows show through, so any colour works, with no extra photos to load.</p><p>It’s one page of HTML, CSS and JavaScript, with no framework. Each room holds its own low and high price, so changing a price means changing two numbers.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The edges took the most care: loose curls, a roller and a hand all sit against the wall. The new colour rolls in from the left over the old one, and pale colours switch the words on top to dark so they stay easy to read.</p><p>The price is a range on purpose, because nobody can give a fixed one before seeing the walls. It adds up the rooms, adds a share for ceilings or flaking paint, and rounds to the nearest $10. If something is missing when the form is sent, the page says what it is and goes to it.</p><p>The prices are samples, and nothing is sent, because it’s a demo.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
         </details>
       </section>
       <div class="wrap">
-        <a class="next" href="/work/early-tern/"><img src="/Assets/previews/scene-cafe-960-75ed95730c.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Early Tern</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
+        <a class="next" href="/work/early-tern/"><img src="/Assets/previews/scene-cafe-960-22b4be5029.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Early Tern</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
       </div>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">

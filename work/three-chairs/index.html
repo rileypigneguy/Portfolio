@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="description" content="The story behind Three Chairs Barbers, a demo website by Riley Pigneguy in Perth. Dark and bold. Customers choose a cut, a barber and a time, and book themselves in." />
+    <meta name="description" content="The story behind Three Chairs Barbers, a demo website by Riley Pigneguy in Perth. Customers pick a haircut from a photo, choose a barber and book themselves in." />
     <meta name="author" content="Riley Pigneguy" />
     <title>Three Chairs Barbers, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/three-chairs/" />
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Three Chairs Barbers, a demo website | Riley Pigneguy" />
-    <meta property="og:description" content="The story behind Three Chairs Barbers, a demo website by Riley Pigneguy in Perth. Dark and bold. Customers choose a cut, a barber and a time, and book themselves in." />
+    <meta property="og:description" content="The story behind Three Chairs Barbers, a demo website by Riley Pigneguy in Perth. Customers pick a haircut from a photo, choose a barber and book themselves in." />
     <meta property="og:url" content="https://riley-pigneguy-portfolio.vercel.app/work/three-chairs/" />
     <meta property="og:site_name" content="Riley Pigneguy" />
     <meta property="og:locale" content="en_AU" />
@@ -53,7 +53,7 @@
       <div class="swell" data-swell>
         <div class="wrap">
           <figure id="film" data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-dfa89bcccd.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut, a day and a time, and books it. No sound.">
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-dfa89bcccd.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut from a photo, a day and a time, and books it. No sound.">
               <source src="/Assets/previews/film-barber-960-5722b3ed24.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-barber-1600-56242a3051.mp4" type="video/mp4" />
             </video>
@@ -63,23 +63,23 @@
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
-          <div><p>A barber can’t answer the phone halfway through a cut. This site takes the booking instead: choose a cut, choose a barber, and choose a time that’s free.</p><p>Everything happens on one page. Each cut shows its price and how long it takes. Then you see the shop’s three chairs, with each barber’s free times underneath, so nobody has to click through a calendar to find a gap. Pick a time and the light goes to that chair.</p><p>It’s black, red and cream like a barber’s pole, with old blackletter type, because a barbershop has a character of its own and the site should too. The pole turns the way a real one does. The pole and the chairs are computer-made.</p></div>
+          <div><p>A barber can’t answer the phone halfway through a cut, so this site takes the booking. The first thing you see is the next free chair, with the time, the barber and a button to take it.</p><p>Not everyone knows what a haircut is called. So you choose from photos of real cuts, each with its price and how long it takes. Then you see the three barbers with their free times underneath, so nobody has to click through a calendar to find a gap.</p><p>It’s black, red and cream like a barber’s pole, and the pole on the page turns the way a real one does. The people are from stock photos. On a real site, they’d be your barbers and your cuts.</p></div>
         </div>
         <div class="wrap shots">
-          <figure><a class="shot" href="/demos/barber/"><img src="/Assets/previews/scene-barber-2000-f5ca4fec1d.webp" srcset="/Assets/previews/scene-barber-960-d90709b8a3.webp 960w, /Assets/previews/scene-barber-2000-f5ca4fec1d.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+          <figure><a class="shot" href="/demos/barber/"><img src="/Assets/previews/scene-barber-2000-f31b48fd80.webp" srcset="/Assets/previews/scene-barber-960-e4eb7428cd.webp 960w, /Assets/previews/scene-barber-2000-f31b48fd80.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
           <summary><h3>How I built it</h3><p>Showing three barbers’ free times at once, without a calendar</p></summary>
           <dl>
             <div><dt>The problem</dt><dd><p>Each barber has their own free times, and they change from day to day. A calendar for each one would be a lot of tapping on a phone.</p></dd></div>
-            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Tess” and not just “10 am”.</p><p>Pressing a chair in the picture picks that barber’s first free time.</p></dd></div>
-            <div><dt>The tricky part</dt><dd><p>The days on offer are the next seven the shop is open, going by the date in Perth, with shorter hours on Saturdays. Changing the day clears the time you picked, so you can’t book one that belonged to a different day.</p><p>If something is missing, the page says what it is and takes you to it.</p><p>The pole is two pictures: stripes sliding behind the light on the glass. That keeps it smooth without a video, and it stays still for people who’ve asked their device for less movement.</p><p>The barber gets a page too: <a href="/demos/barber/diary/">a diary</a> with a column for each chair. Book a cut and it’s there straight away, even if the diary is open in another tab, and that time can’t be booked twice. It’s a demo, so all of this stays in your own browser: nothing is sent, and the mobile number isn’t kept. A real shop would need a small database behind it.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Tess” and not just “10 am”.</p><p>“Next free chair” reads from the same list as the booking form, so it’s never out of step. Pressing it fills in the day, the barber and the time.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The days on offer are the next six the shop is open, going by the clock in Perth. Times that have already passed today are left out, and Saturdays are shorter. Changing the day clears the time you picked, so you can’t book one that belonged to a different day.</p><p>The pole is two pictures: stripes sliding behind the light on the glass. That keeps it smooth without a video, and it stays still for people who’ve asked their device for less movement.</p><p>The barber gets a page too: <a href="/demos/barber/diary/">a diary</a> with a column for each chair. Book a cut and it’s there straight away, even if the diary is open in another tab, and that time can’t be booked twice. It’s a demo, so all of this stays in your own browser: nothing is sent, and the mobile number isn’t kept. A real shop would need a small database behind it.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
         </details>
       </section>
       <div class="wrap">
-        <a class="next" href="/work/second-coat/"><img src="/Assets/previews/scene-painter-960-41156b2ac2.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Second Coat</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
+        <a class="next" href="/work/second-coat/"><img src="/Assets/previews/scene-painter-960-98a4b82c89.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Second Coat</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
       </div>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">

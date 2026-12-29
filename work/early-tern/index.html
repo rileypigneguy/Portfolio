@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="description" content="The story behind Early Tern, a demo website by Riley Pigneguy in Perth. Quiet and led by pictures. The menu filters by diet, and the page shows whether the cafe is open." />
+    <meta name="description" content="The story behind Early Tern, a demo website by Riley Pigneguy in Perth. Food first, with prices, and orders that go straight to the kitchen’s screen." />
     <meta name="author" content="Riley Pigneguy" />
     <title>Early Tern, a demo website | Riley Pigneguy</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/work/early-tern/" />
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Early Tern, a demo website | Riley Pigneguy" />
-    <meta property="og:description" content="The story behind Early Tern, a demo website by Riley Pigneguy in Perth. Quiet and led by pictures. The menu filters by diet, and the page shows whether the cafe is open." />
+    <meta property="og:description" content="The story behind Early Tern, a demo website by Riley Pigneguy in Perth. Food first, with prices, and orders that go straight to the kitchen’s screen." />
     <meta property="og:url" content="https://riley-pigneguy-portfolio.vercel.app/work/early-tern/" />
     <meta property="og:site_name" content="Riley Pigneguy" />
     <meta property="og:locale" content="en_AU" />
@@ -53,7 +53,7 @@
       <div class="swell" data-swell>
         <div class="wrap">
           <figure id="film" data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-8f86528c68.webp" aria-label="Early Tern being used on a phone and a tablet on a breakfast table. No sound.">
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-8f86528c68.webp" aria-label="Early Tern being used on a phone on a breakfast table. Someone orders breakfast, and the order appears on the kitchen’s tablet. No sound.">
               <source src="/Assets/previews/film-cafe-960-09b41eb508.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-cafe-1600-809548cd5d.mp4" type="video/mp4" />
             </video>
@@ -63,23 +63,23 @@
       <section class="band story" aria-labelledby="story-title">
         <div class="wrap">
           <h2 id="story-title">The <em>story</em></h2>
-          <div><p>Most people looking up a cafe are on their phone and thinking about food. They want to see the menu, check it’s open and get a feel for the place, so those three things come first and there isn’t much else to get through.</p><p>The menu is real text, not a PDF, so it’s easy to read on a phone and can be narrowed down to vegetarian, vegan or gluten free. The page also checks the time in Perth and says whether the cafe is open right now.</p><p>The look is slow on purpose, with a light serif, soft morning colours and large pictures. The pictures here are computer-made. On a real site, they’d be photos of your cafe.</p></div>
+          <div><p>Most people looking up a cafe are hungry, on their phone and deciding quickly. So the first thing on this site is the food, with its price and a button to add it. Then come the answers people usually have to ring for: parking, dogs, bookings, gluten free, and whether it’s open right now.</p><p>You can also order ahead. Choose your breakfast, choose a time, and it lands on <a href="/demos/cafe/orders/">a screen in the kitchen</a>. When the kitchen starts making it, your phone tells you.</p><p>It’s loud on purpose: butter yellow, deep plum and big type, for a place that wants a queue at 8 am. The photos are stock photos. On a real site, they’d be of your food.</p></div>
         </div>
         <div class="wrap shots">
-          <figure><a class="shot" href="/demos/cafe/"><img src="/Assets/previews/scene-cafe-2000-bc014c3d87.webp" srcset="/Assets/previews/scene-cafe-960-75ed95730c.webp 960w, /Assets/previews/scene-cafe-2000-bc014c3d87.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+          <figure><a class="shot" href="/demos/cafe/"><img src="/Assets/previews/scene-cafe-2000-bd507564db.webp" srcset="/Assets/previews/scene-cafe-960-22b4be5029.webp 960w, /Assets/previews/scene-cafe-2000-bd507564db.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Getting “open now” right, wherever the visitor is</p></summary>
+          <summary><h3>How I built it</h3><p>Getting an order from a phone to the kitchen and back</p></summary>
           <dl>
-            <div><dt>The problem</dt><dd><p>“Open now” sounds simple, but a page normally goes by the visitor’s own clock. Someone planning a trip from Sydney would be told the wrong thing.</p></dd></div>
-            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and a little JavaScript. There’s no framework, so there’s very little to download and nothing to keep updated.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The diet buttons only appear once they can work.</p></dd></div>
-            <div><dt>The tricky part</dt><dd><p>The page works out the time in Perth, checks it against the week’s hours, and checks again every minute. When the cafe is shut, it looks ahead for the next day it opens and says so, skipping the Monday it’s closed.</p><p>Choosing a diet fades the other dishes instead of removing them, so the menu doesn’t jump around. A screen reader is told how many dishes match and skips the rest.</p></dd></div>
+            <div><dt>The problem</dt><dd><p>An order has two sides. The customer wants to know it arrived, and the kitchen wants to see what to make and when. Both need to be looking at the same thing.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>Each page is HTML with its own CSS and a little JavaScript, and no framework, so there’s very little to download.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The order reads its names and prices from that same menu, so a price only ever has to be changed in one place.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>Pickup times come from the opening hours, going by the clock in Perth and not the visitor’s. When the cafe is shut, the page offers the next morning it’s open, skipping the Monday it’s closed.</p><p>The ordering page and the kitchen’s screen share one list of orders, and each hears when the other changes it. That’s how the order drops in, and how the phone finds out it’s being made. It’s a demo, so the list stays in your own browser and nothing is sent. A real cafe would need a small database behind it.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
         </details>
       </section>
       <div class="wrap">
-        <a class="next" href="/work/three-chairs/"><img src="/Assets/previews/scene-barber-960-d90709b8a3.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Three Chairs Barbers</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
+        <a class="next" href="/work/three-chairs/"><img src="/Assets/previews/scene-barber-960-e4eb7428cd.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Three Chairs Barbers</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
       </div>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">

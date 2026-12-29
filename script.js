@@ -9,8 +9,6 @@ const header = document.querySelector(".site-header");
 const opening = document.querySelector(".opening");
 const updateHeader = () => {
   header.classList.toggle("at-top", scrollY < 8);
-  // Clear while it is over the homepage's opening film.
-  header.classList.toggle("over", Boolean(opening) && scrollY < opening.offsetHeight - 2 * header.offsetHeight);
 };
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
@@ -216,8 +214,8 @@ const screens = {
     {
       size: [820, 1130],
       bar: 28,
-      top: "bar-cafe-2460-fa75f2a6f5.webp",
-      face: "face-cafe0-2400-49cd072f98.webp",
+      top: "bar-cafe-2460-1b1cd5ebe8.webp",
+      face: "face-cafe0-2400-2d0b943796.webp",
       radius: 21,
       corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
       demo: "/demos/cafe/",
@@ -227,8 +225,8 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
-      top: "bar-barber-1170-1dd982b475.webp",
-      face: "face-barber0-2400-31f7500f60.webp",
+      top: "bar-barber-1170-32e667b606.webp",
+      face: "face-barber0-2400-91d0a27a13.webp",
       radius: 57,
       corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
       demo: "/demos/barber/",
@@ -238,8 +236,8 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
-      top: "bar-painter-1170-04b80ab3fe.webp",
-      face: "face-painter0-2400-0b156d49de.webp",
+      top: "bar-painter-1170-215266ba25.webp",
+      face: "face-painter0-2400-5364d08c70.webp",
       radius: 57,
       corners: [[30.13, 17.33], [46.5, 16.53], [48.84, 80.57], [32.39, 82.81]],
       demo: "/demos/painter/",
@@ -247,12 +245,12 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
-      top: "bar-painter-1170-04b80ab3fe.webp",
-      face: "face-painter1-2400-a2c4fc1dd2.webp",
+      top: "bar-painter-1170-215266ba25.webp",
+      face: "face-painter1-2400-70499348e2.webp",
       radius: 57,
       corners: [[53.17, 15.05], [69.23, 15.4], [68.33, 78.0], [52.18, 77.02]],
       demo: "/demos/painter/",
-      start: ".guide h2",
+      start: ".guide",
     },
   ],
 };
@@ -281,7 +279,7 @@ const demoPage = (screen, { demo, start }) => {
     page.head.append(style);
     if (start) {
       const { top } = page.querySelector(start).getBoundingClientRect();
-      frame.contentWindow.scrollTo({ top: top - 150, behavior: "instant" });
+      frame.contentWindow.scrollTo({ top: top - 84, behavior: "instant" });
     }
     // Links that leave the demo open in the whole window, not on the little screen.
     // Links within it are scrolled to by hand, or the browser would move the homepage as well.
@@ -291,7 +289,7 @@ const demoPage = (screen, { demo, start }) => {
         link.addEventListener("click", (event) => {
           event.preventDefault();
           const { top } = page.querySelector(link.hash).getBoundingClientRect();
-          frame.contentWindow.scrollBy({ top: top - 20 });
+          frame.contentWindow.scrollBy({ top: top - 60 });
         });
     }
     page.addEventListener("keydown", (event) => event.key === "Escape" && sleep());

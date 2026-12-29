@@ -875,62 +875,42 @@ figcaption {
 .film-toggle:hover {
   color: var(--ember);
 }
-/* The opening film on the homepage fills the window, under a clear menu. The words are real text,
-   shown one line at a time by script.js, so they stay sharp and can be read aloud. */
+/* The opening film on the homepage: websites, edge to edge, with a strip of words under them. The words
+   are real text, shown one line at a time by script.js, so they stay sharp and never cover a website. */
 .opening {
-  z-index: 2;
-  height: 100svh;
-  min-height: 460px;
-  margin-top: calc(-1 * var(--bar));
-  overflow: hidden;
-  color: #fff;
-  background: #100b0b;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--bar));
+  min-height: 440px;
+  max-height: 66vw;
 }
 .opening[data-film] video {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  height: auto;
   object-fit: cover;
-  object-position: 68% 50%;
+  object-position: 50% 30%;
   border-radius: 0;
 }
-.opening::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(#0009, transparent 150px),
-    linear-gradient(78deg, #0a0606e0, #0a060680 30%, transparent 56%),
-    linear-gradient(transparent 60%, #0a060680);
-}
 .told {
-  position: absolute;
-  z-index: 1;
-  left: var(--gutter);
-  bottom: clamp(24px, 5svh, 52px);
-  width: min(56vw, 1000px);
-  pointer-events: none;
-}
-.told a {
-  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  min-height: clamp(92px, 14svh, 132px);
+  padding: 14px var(--gutter);
 }
 .told p {
-  font: clamp(46px, min(5.6vw, 11svh), 112px) / 0.95 var(--serif);
-  letter-spacing: -0.03em;
+  font: clamp(30px, min(3.5vw, 7svh), 62px) / 0.98 var(--serif);
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.lines p {
-  max-width: 37vw;
+.told em {
+  color: var(--ember);
 }
 .told .actions {
-  margin-top: clamp(22px, 4svh, 40px);
-}
-.told .button {
-  --over: #fff;
-  background: #fff;
-  color: var(--ink);
-}
-.gist span {
-  display: block;
+  flex: none;
+  margin: 0;
 }
 .lines {
   display: none;
@@ -938,93 +918,80 @@ figcaption {
 .playing .gist {
   display: none;
 }
-.playing .lines {
+.playing .lines,
+.playing .told .actions {
   display: grid;
-  align-items: end;
+  align-items: center;
+}
+.told .actions .button:not(:first-child) {
+  display: none;
+}
+.playing .told .actions .button {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.playing .told .actions .button[data-on] {
+  visibility: visible;
 }
 .lines p {
   grid-area: 1 / 1;
   opacity: 0;
   transform: translateY(0.22em);
   transition:
-    opacity 0.35s,
-    transform 0.7s var(--ease);
+    opacity 0.3s,
+    transform 0.6s var(--ease);
 }
 .lines p[data-on] {
   opacity: 1;
   transform: none;
 }
-.lines em {
-  display: block;
-}
-.site-header.over:not(:focus-within) {
-  color: #fff;
-  background: transparent;
-  border-color: transparent;
-}
-.site-header {
-  transition:
-    border-color 0.3s,
-    background 0.3s,
-    color 0.3s;
-}
-.site-header.over:not(:focus-within) .button {
-  background: #fff;
-  color: var(--ink);
-}
 .opening .film-toggle {
-  z-index: 2;
-  right: var(--gutter);
-  bottom: clamp(24px, 5svh, 52px);
-  background: #0006;
-  color: #fff;
+  top: 14px;
+  bottom: auto;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-.opening:has(video[controls]) .told {
-  bottom: 90px;
+/* Pause shows when the mouse is over the film, and always where there is no mouse. */
+.opening:hover .film-toggle,
+.opening .film-toggle:focus-visible,
+.opening:not(.playing) .film-toggle {
+  opacity: 1;
 }
-@media (max-aspect-ratio: 3/2) {
-  .told p {
-    font-size: clamp(40px, 4.6vw, 80px);
+@media (hover: none) {
+  .opening .film-toggle {
+    opacity: 1;
   }
-  .lines p {
-    max-width: 29vw;
-  }
 }
-/* On a phone, or a tablet held upright, the film is a square with the words underneath. */
+/* On a phone, or a tablet held upright, there is a taller film with the words underneath. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .opening {
-    display: flex;
-    flex-direction: column;
-    padding-top: var(--bar);
+    height: auto;
+    max-height: none;
   }
   .opening[data-film] video {
-    flex: 1;
-    min-height: 0;
-    object-position: 50% 60%;
+    flex: none;
+    aspect-ratio: 9 / 10;
+    max-height: 66svh;
+    object-position: 50% 0;
   }
-  .opening::after {
-    background: linear-gradient(#0009, transparent 150px);
-  }
-  .told,
-  .opening:has(video[controls]) .told {
-    position: static;
-    width: auto;
-    padding: 24px var(--gutter) 26px;
+  .told {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 18px 22px;
   }
   .told p {
-    font-size: clamp(38px, 11.6vw, 60px);
-  }
-  .lines p {
-    max-width: none;
+    font-size: clamp(34px, 9.6vw, 60px);
   }
   .playing .lines {
-    min-height: 1.9em;
-    font: clamp(38px, 11.6vw, 60px) / 0.95 var(--serif);
+    min-height: calc(1.96 * clamp(34px, 9.6vw, 60px));
+  }
+  .told .actions .button {
+    width: 100%;
   }
   .opening .film-toggle {
-    top: calc(var(--bar) + 10px);
-    right: 12px;
-    bottom: auto;
+    top: 10px;
+    right: 10px;
   }
 }
 /* The way to a film from the homepage. */
