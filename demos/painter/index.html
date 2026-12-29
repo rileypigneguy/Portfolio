@@ -262,10 +262,10 @@
       .tray .mix {
         position: absolute;
         /* Over the side wall, so the headline and the colour stay in view. */
-        right: calc(50% - 50vw + 36px);
+        right: calc(50% - 50vw + 24px);
         bottom: calc(100% + 12px);
         display: block;
-        width: 340px;
+        width: 322px;
         padding: 20px 22px 18px;
         border-radius: 20px;
         background: #fff;
@@ -332,6 +332,24 @@
         border-radius: 10px;
         font-size: 17px;
         font-weight: 400;
+      }
+      .mix .code {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 12px;
+      }
+      .mix .code input {
+        width: 150px;
+        min-height: 44px;
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .mix .own {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
       }
       .mix small {
         margin: 10px 0 0;
@@ -1221,8 +1239,10 @@
             <label>Colour<input type="range" min="0" max="359" data-h /></label>
             <label>Strength<input type="range" min="0" max="100" data-s /></label>
             <label>Light or dark<input type="range" min="12" max="95" data-l /></label>
-            <label>Already know the paint?<input type="text" maxlength="40" autocomplete="off" placeholder="Name or code, any brand" data-paint /></label>
-            <small>Use the sliders to get close. The name or code is what we order by, because no screen shows paint exactly.</small>
+            <label class="code">Hex code<input type="text" maxlength="9" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="#2f5d50" aria-describedby="hex-help" data-hex /></label>
+            <small id="hex-help" role="status" data-hexhelp hidden></small>
+            <label class="own">Already know the paint?<input type="text" maxlength="40" autocomplete="off" placeholder="Name or code, any brand" data-paint /></label>
+            <small>The sliders and hex code are for the screen. We order by the paint’s name or code, because no screen shows paint exactly.</small>
             <button type="button" class="plain" data-done>Done</button>
           </section>
           <a class="button" href="#price">Price my walls</a>
@@ -1492,6 +1512,12 @@
       // Any other colour: three sliders that repaint the wall as they move, and a paint's own name or code.
       const [hue, strength, light] = ["h", "s", "l"].map((k) => $(`[data-${k}]`));
       const paintName = $("[data-paint]");
+      const hexBox = $("[data-hex]");
+      const hexHelp = $("[data-hexhelp]");
+      const helpHex = (text) => {
+        hexHelp.textContent = text;
+        hexHelp.hidden = !text;
+      };
       const hexFrom = (h, s, l) => {
         const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
         return "#" + [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); }).join("");
@@ -1512,6 +1538,7 @@
         if (d) hue.value = Math.round(60 * (top === r ? ((g - b) / d + 6) % 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4)) % 360;
         strength.value = d ? Math.round((100 * d) / (1 - Math.abs(2 * l - 1))) : 0;
         light.value = Math.round(l * 100);
+        if (document.activeElement !== hexBox) hexBox.value = hex;
         tracks();
       }
       const ownName = () => paintName.value.trim() || "your colour";
@@ -1521,6 +1548,8 @@
         const hex = hexFrom(+hue.value, +strength.value, +light.value);
         root.style.setProperty("--pick", hex);
         wall.lastElementChild.style.background = hex;
+        hexBox.value = hex;
+        helpHex("");
         colour = ownName();
         mark(colour);
         words();
@@ -1528,11 +1557,31 @@
         chosen();
       }
       for (const el of [hue, strength, light]) el.addEventListener("input", mixing);
+      // Six digits paint the wall as soon as they are in. Three wait for Enter, a paste or leaving the box,
+      // since they may be the start of six.
+      const readHex = (text) => {
+        const d = text.trim().replace(/^#/, "").toLowerCase();
+        return /^([0-9a-f]{3}|[0-9a-f]{6})$/.test(d) ? "#" + (d.length === 3 ? [...d].map((c) => c + c).join("") : d) : "";
+      };
+      const onWall = () => root.style.getPropertyValue("--pick").trim().toLowerCase();
+      function takeHex(done) {
+        const hex = readHex(hexBox.value);
+        if (hex && (done || hexBox.value.trim().replace("#", "").length === 6)) {
+          helpHex("");
+          if (hex !== onWall()) paint(ownName(), hex);
+          if (done) hexBox.value = hex;
+        } else if (done && hexBox.value.trim()) helpHex("That needs three or six digits, 0 to 9 and a to f, like #2f5d50.");
+      }
+      hexBox.addEventListener("input", (e) => takeHex(e.inputType === "insertFromPaste"));
+      hexBox.addEventListener("change", () => takeHex(true));
+      // A paint's name can't be shown, so the wall keeps its colour and only the words change.
       paintName.addEventListener("input", () => {
-        // A web colour can be shown exactly, so it goes straight on the wall. A paint's name can't.
-        const hex = paintName.value.trim().toLowerCase();
-        if (/^#[0-9a-f]{6}$/.test(hex)) return paint(hex, hex);
-        mixing();
+        settle();
+        clearTimeout(turning);
+        colour = ownName();
+        mark(colour);
+        words();
+        chosen();
       });
       const openMix = (open) => {
         if (open) slide(getComputedStyle(root).getPropertyValue("--pick").trim());
