@@ -4,272 +4,740 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#dfab8e" />
-    <title>Early Tern | Demo cafe website by Riley Pigneguy</title>
-    <meta name="description" content="A demo cafe website with a filterable menu and live opening hours. Early Tern is a made-up business." />
+    <meta name="theme-color" content="#ffd45e" />
+    <title>Early Tern, breakfast in Fremantle | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="A demo cafe website with a full menu, prices and working order-ahead. Early Tern is a made-up business." />
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="preload" href="/Assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/demos/shared.css" />
     <style>
       @font-face {
-        font-family: "Newsreader";
-        src: url("/Assets/fonts/newsreader.woff2") format("woff2");
+        font-family: "Bricolage Grotesque";
+        src: url("/Assets/fonts/bricolage-grotesque.woff2") format("woff2");
         font-weight: 200 800;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Newsreader";
-        src: url("/Assets/fonts/newsreader-italic.woff2") format("woff2");
-        font-weight: 200 800;
-        font-style: italic;
+        font-stretch: 75% 100%;
         font-display: swap;
       }
       :root {
-        --ground: #f7e6d9;
-        --text: #38231a;
-        --olive: #4b5237;
-        --orange: #b0470b;
+        --butter: #ffd45e;
+        --plum: #3b1230;
+        --soft: #7b5a6d;
+        --cream: #fff8e4;
+        scroll-padding-top: 90px;
       }
       body {
-        background: var(--ground);
-        color: var(--text);
-        font: 20px/1.5 "Newsreader", Georgia, serif;
-        font-optical-sizing: auto;
+        background: var(--butter);
+        color: var(--plum);
+        font: 500 18px/1.45 "Bricolage Grotesque", system-ui, sans-serif;
       }
       h1,
       h2 {
-        font-weight: 300;
-        line-height: 0.95;
-        letter-spacing: -0.035em;
+        font-weight: 800;
+        font-stretch: 75%;
+        letter-spacing: -0.022em;
+        line-height: 0.86;
+        text-wrap: balance;
       }
       h2 {
-        font-size: clamp(48px, 7vw, 104px);
+        font-size: clamp(52px, 7.4vw, 116px);
       }
-      a {
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.32em;
+      h3 {
+        font-size: 30px;
+        font-weight: 800;
+        font-stretch: 80%;
+        letter-spacing: -0.02em;
+        line-height: 1;
       }
-      a:hover {
-        text-decoration-thickness: 2px;
+      .wrap {
+        width: min(1440px, 100% - 2 * clamp(16px, 2.6vw, 40px));
       }
+      .band {
+        padding-block: clamp(64px, 8vw, 120px);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 60px;
+        padding: 10px 28px;
+        border: 2px solid var(--plum);
+        border-radius: 12px;
+        background: var(--plum);
+        color: var(--butter);
+        font-size: 19px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s;
+      }
+      .button:hover {
+        transform: rotate(-1.5deg) scale(1.03);
+      }
+      .button.plain {
+        background: none;
+        color: var(--plum);
+      }
+
+      header {
+        position: sticky;
+        z-index: 4;
+        top: 0;
+        background: var(--butter);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        height: 78px;
+      }
+      .wordmark {
+        font-size: 34px;
+        font-weight: 800;
+        font-stretch: 75%;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      header .links a {
+        margin-right: 24px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      header .links a:hover {
+        text-decoration: underline;
+      }
+      .state {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-left: auto;
+        font-weight: 600;
+      }
+      .state::before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #c7431f;
+      }
+      .state.open::before {
+        background: #1b8a4b;
+      }
+      header .button {
+        min-height: 50px;
+        padding-inline: 20px;
+        font-size: 18px;
+      }
+      .count {
+        min-width: 26px;
+        padding: 0 7px;
+        border-radius: 7px;
+        background: var(--butter);
+        color: var(--plum);
+        text-align: center;
+      }
+
+      /* The food is the opening picture, with its price and a button on it. */
       .hero {
-        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+        gap: clamp(20px, 3vw, 48px);
+        min-height: min(820px, 100svh - 126px);
+        padding-bottom: clamp(16px, 2.6vw, 40px);
+      }
+      .hero > div {
         display: flex;
         flex-direction: column;
-        height: min(calc(100svh - 48px), 62.5vw);
-        min-height: 560px;
-        background: #dfab8e;
+        justify-content: space-between;
+        gap: 30px;
+        padding-top: clamp(10px, 2vw, 30px);
       }
-      .hero > img {
+      h1 {
+        font-size: clamp(68px, min(10.2vw, 19svh), 178px);
+        margin-left: -0.03em;
+      }
+      .hero p {
+        max-width: 30ch;
+        font-size: clamp(19px, 1.6vw, 23px);
+        line-height: 1.35;
+      }
+      .go {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .plates {
+        display: grid;
+        grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+      .plates .one {
+        grid-row: span 2;
+      }
+      .dish {
+        position: relative;
+        display: flex;
+        align-items: end;
+        min-height: 230px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--plum);
+      }
+      .dish img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 40% 100%;
+        transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
-      header {
+      .dish:hover img {
+        transform: scale(1.045);
+      }
+      .dish div {
         position: relative;
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: baseline;
-        padding: 26px clamp(20px, 4vw, 60px);
-      }
-      header a {
-        text-decoration: none;
-      }
-      header a:hover {
-        text-decoration: underline;
-      }
-      .links {
         display: flex;
-        gap: 26px;
-      }
-      .links:last-child {
-        justify-content: end;
-      }
-      .wordmark {
-        font-size: 31px;
-        font-style: italic;
-        letter-spacing: -0.02em;
-      }
-      .hero h1 {
-        position: relative;
-        padding: clamp(6px, 2.5vh, 30px) 20px 0;
-        text-align: center;
-        font-size: clamp(64px, 12vw, 190px);
-      }
-      .intro {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 20px;
-        padding-block: clamp(80px, 11vw, 170px);
-      }
-      .intro p:first-child {
-        grid-column: 2 / 9;
-        font-size: clamp(30px, 3.6vw, 54px);
-        font-weight: 300;
-        line-height: 1.16;
-        letter-spacing: -0.02em;
-      }
-      .intro p:last-child {
-        grid-column: 10 / 13;
-        align-self: end;
-      }
-      .menu {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      }
-      .menu > img {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        height: 100vh;
-        object-fit: cover;
-      }
-      .card {
-        padding: clamp(50px, 7vw, 110px) clamp(24px, 7vw, 120px);
-        background: #fffaf5;
-      }
-      .filters {
-        margin-top: 24px;
-        color: #6a5346;
-      }
-      .filters button {
-        display: inline-grid;
-        padding: 8px 5px;
-        border: 0;
-        background: none;
-        color: var(--text);
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-decoration-skip-ink: none;
-        text-underline-offset: 0.32em;
-      }
-      /* Hold the width of the upright word, so the row doesn't shift when one turns italic. */
-      .filters button::after {
-        content: attr(data-label) / "";
-        height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        font-style: normal;
-      }
-      .filters button[aria-pressed="true"] {
-        font-style: italic;
-        color: var(--orange);
-        text-decoration: none;
-      }
-      .card h3 {
-        margin: 52px 0 8px;
-        font-size: 28px;
-        font-style: italic;
-        font-weight: 400;
-      }
-      .card li {
-        padding: 9px 0;
-        transition: opacity 0.25s;
-      }
-      .card li.off {
-        opacity: 0.2;
-      }
-      .card li div {
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-        font-size: 22px;
-      }
-      .card li div::before {
-        content: "";
-        order: 1;
         flex: 1;
-        min-width: 20px;
-        border-bottom: 1.5px dotted #b79c8a;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 10px;
+        padding: 8px 8px 8px 16px;
+        border-radius: 12px;
+        background: #fff;
       }
-      .card li b {
+      .dish p {
+        font-size: 17px;
+        line-height: 1.2;
+        max-width: none;
+      }
+      .dish b,
+      .dish span {
+        display: block;
+        font-weight: 700;
+      }
+      .dish span {
+        color: var(--soft);
         font-weight: 500;
       }
-      .card li span {
-        order: 2;
+      .add {
+        flex: none;
+        min-width: 64px;
+        height: 44px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--butter);
+        font-weight: 700;
+        transition:
+          background 0.2s,
+          color 0.2s;
       }
-      .card li p {
-        color: #6a5346;
-        font-size: 18px;
-        line-height: 1.35;
+      .add:hover,
+      .add.in {
+        background: var(--plum);
+        color: var(--butter);
       }
-      .card li small {
-        color: var(--orange);
+
+      .facts {
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .facts ul {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px 40px;
+        padding-block: 26px;
+      }
+      .facts li {
+        line-height: 1.3;
+      }
+      .facts b {
+        display: block;
+        font-size: 21px;
+        font-weight: 700;
+      }
+
+      .top {
+        background: #fff;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px 50px;
+        margin-bottom: clamp(26px, 3.4vw, 50px);
+      }
+      .head p {
+        max-width: 34ch;
+        color: var(--soft);
+        font-size: 20px;
+      }
+      .top ul {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .top .dish {
+        grid-column: span 2;
+        height: clamp(300px, 33vw, 500px);
+      }
+      .top .wide {
+        grid-column: span 3;
+      }
+
+      .menu {
+        padding-top: 0;
+        background: #fff;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .filters button {
+        min-height: 46px;
+        padding: 6px 18px;
+        border: 2px solid var(--plum);
+        border-radius: 10px;
+        background: none;
+        font-weight: 600;
+      }
+      .filters [aria-pressed="true"] {
+        background: var(--plum);
+        color: #fff;
+      }
+      .lists {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 50px clamp(30px, 5vw, 90px);
+        align-items: start;
+      }
+      .lists h3 {
+        padding-bottom: 14px;
+        border-bottom: 3px solid var(--plum);
+      }
+      .lists h3:not(:first-child) {
+        margin-top: 46px;
+      }
+      .lists li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 4px 18px;
+        padding: 12px 0;
+        border-bottom: 1px solid #3b123026;
+        transition: opacity 0.25s;
+      }
+      .lists li.off {
+        opacity: 0.18;
+      }
+      .lists b {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .lists small {
+        color: #1b7541;
         font-size: 15px;
-        font-weight: 400;
+        font-weight: 600;
+      }
+      .lists p {
+        color: var(--soft);
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .lists span {
+        font-weight: 600;
       }
       .key {
-        margin-top: 44px;
-        font-size: 17px;
-        color: #6a5346;
+        margin-top: 26px;
+        color: var(--soft);
+        font-size: 16px;
       }
-      .visit {
+
+      .queue {
         display: grid;
-        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-        background: var(--olive);
-        color: #f9eadf;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .queue img {
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+        object-fit: cover;
+      }
+      .queue div {
+        padding: clamp(40px, 7vw, 110px) clamp(20px, 5vw, 80px);
+      }
+      .queue ol {
+        margin: 34px 0;
+        counter-reset: n;
+      }
+      .queue li {
+        padding: 15px 0;
+        border-top: 1px solid #ffd45e55;
+        font-size: 21px;
+      }
+      .queue .button {
+        background: var(--butter);
+        color: var(--plum);
+      }
+
+      .know {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(30px, 5vw, 90px);
+      }
+      .know > img {
+        width: 100%;
+        height: 100%;
+        max-height: 760px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+      .know dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px clamp(24px, 4vw, 60px);
+        margin-top: 44px;
+      }
+      .know dt {
+        font-size: 24px;
+        font-weight: 800;
+        font-stretch: 85%;
+        letter-spacing: -0.015em;
+      }
+      .know dd {
+        margin-top: 4px;
+        max-width: 38ch;
+      }
+
+      .visit {
+        background: var(--cream);
       }
       .visit > img {
         width: 100%;
-        height: 100%;
+        height: clamp(320px, 50vw, 720px);
         object-fit: cover;
       }
-      .visit > div {
-        padding: clamp(60px, 8vw, 130px) clamp(24px, 7vw, 120px);
+      .visit .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 40px clamp(30px, 6vw, 100px);
+        padding-block: clamp(44px, 6vw, 90px);
       }
       .visit p {
-        max-width: 34ch;
-        margin-top: 26px;
-      }
-      .hours {
-        margin-top: 40px;
+        max-width: 40ch;
+        margin-top: 24px;
+        font-size: 21px;
       }
       .hours div {
         display: flex;
         justify-content: space-between;
-        padding: 6px 0;
-        border-bottom: 1px solid #f9eadf40;
+        padding: 9px 0;
+        border-bottom: 1px solid #3b123026;
       }
       .hours .today {
-        font-style: italic;
-        font-size: 23px;
+        font-weight: 800;
       }
       footer {
         display: flex;
         flex-wrap: wrap;
+        align-items: end;
         justify-content: space-between;
-        gap: 10px 30px;
-        padding: 40px clamp(20px, 4vw, 60px);
+        gap: 10px 40px;
+        padding: 34px clamp(16px, 2.6vw, 40px);
+        background: var(--cream);
+        border-top: 1px solid #3b123026;
+        font-size: 16px;
       }
-      @media (max-width: 800px) {
-        header {
-          grid-template-columns: 1fr auto;
+
+      /* The order, in a panel at the side. */
+      dialog {
+        width: min(480px, 100%);
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        color: var(--plum);
+        overscroll-behavior: contain;
+      }
+      dialog[open] {
+        animation: in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes in {
+        from {
+          transform: translateX(60px);
+          opacity: 0;
         }
-        header .links:first-child {
+      }
+      dialog::backdrop {
+        background: #3b1230a6;
+      }
+      .order {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        padding: 24px;
+      }
+      .order header {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        background: none;
+      }
+      .order h2 {
+        font-size: 46px;
+      }
+      .close {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--cream);
+        font-size: 28px;
+        line-height: 1;
+      }
+      .lines li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 14px;
+        align-items: center;
+        padding: 14px 0;
+        border-top: 1px solid #3b123026;
+      }
+      .lines b {
+        font-weight: 700;
+      }
+      .lines select {
+        min-height: 40px;
+        padding: 4px 8px;
+        border: 1px solid #3b123066;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 16px;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-self: end;
+        grid-column: 2;
+      }
+      .step button {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--cream);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .step output {
+        min-width: 26px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .pick {
+        margin-top: 12px;
+        padding-top: 18px;
+        border-top: 3px solid var(--plum);
+      }
+      .pick legend,
+      .pick label {
+        font-weight: 700;
+      }
+      .times {
+        display: flex;
+        gap: 8px;
+        margin: 10px -24px 18px;
+        padding: 3px 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .times label {
+        position: relative;
+        flex: none;
+        cursor: pointer;
+      }
+      .times span {
+        display: block;
+        padding: 10px 14px;
+        border-radius: 9px;
+        background: var(--cream);
+        font-weight: 600;
+      }
+      .times input {
+        position: absolute;
+        opacity: 0;
+      }
+      .times :checked + span {
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .times :focus-visible + span {
+        outline: 3px solid var(--plum);
+        outline-offset: 2px;
+      }
+      .pick input[name="name"] {
+        display: block;
+        width: 100%;
+        min-height: 54px;
+        margin-top: 6px;
+        padding: 10px 14px;
+        border: 2px solid var(--plum);
+        border-radius: 10px;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        margin: 22px 0 12px;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .order .button {
+        width: 100%;
+      }
+      .order small {
+        display: block;
+        margin-top: 12px;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .error {
+        color: #b3260a;
+        font-weight: 700;
+      }
+      .ticket {
+        margin: 10px 0 24px;
+        padding: 26px 22px;
+        border-radius: 16px;
+        background: var(--butter);
+      }
+      .ticket h3 {
+        font-size: 44px;
+        font-stretch: 75%;
+        margin-bottom: 10px;
+      }
+      .ticket ul {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--plum);
+      }
+      .where {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 26px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .where li {
+        padding-top: 10px;
+        border-top: 5px solid #3b123026;
+        color: var(--soft);
+        transition: border-color 0.4s;
+      }
+      .where .done {
+        border-color: #1b8a4b;
+        color: var(--plum);
+      }
+      .bar {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        header .links,
+        .state {
           display: none;
         }
+        header .wrap {
+          height: 66px;
+          justify-content: space-between;
+        }
+        .wordmark {
+          font-size: 30px;
+        }
         .hero {
-          height: 78svh;
+          grid-template-columns: minmax(0, 1fr);
+          min-height: 0;
+          gap: 26px;
         }
-        .hero h1 {
-          padding-top: 24px;
-          font-size: 21vw;
+        h1 {
+          font-size: clamp(68px, 22.5vw, 150px);
         }
-        .intro {
-          display: block;
+        .hero > div {
+          gap: 20px;
         }
-        .intro p:last-child {
-          margin-top: 30px;
+        .go .button {
+          flex: 1;
+          padding-inline: 14px;
+          white-space: nowrap;
         }
-        .menu,
-        .visit {
+        /* The plates slide sideways, with the next one peeking in. */
+        .plates {
+          display: flex;
+          margin-inline: -16px;
+          padding-inline: 16px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scroll-padding: 16px;
+          scrollbar-width: none;
+        }
+        .plates .dish {
+          flex: 0 0 78%;
+          height: 340px;
+          scroll-snap-align: start;
+        }
+        .facts ul {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          font-size: 16px;
+        }
+        .top .dish:nth-child(n) {
+          grid-column: 1 / -1;
+          height: 300px;
+        }
+        .lists,
+        .queue,
+        .know,
+        .visit .wrap {
           grid-template-columns: minmax(0, 1fr);
         }
-        .menu > img {
-          position: static;
-          height: 110vw;
+        .know > img {
+          height: 380px;
+          object-position: 50% 40%;
+        }
+        .lists li {
+          gap: 4px 12px;
+        }
+        .queue img {
+          min-height: 320px;
+          max-height: 380px;
+        }
+        .bar {
+          position: fixed;
+          z-index: 4;
+          inset: auto 12px 12px;
+          display: flex;
+          justify-content: space-between;
+          box-shadow: 0 10px 30px #3b123055;
+        }
+        body.ordering {
+          padding-bottom: 84px;
+        }
+      }
+      @media (max-width: 560px) {
+        .know dl {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 22px;
         }
       }
     </style>
@@ -283,138 +751,320 @@
         <a href="/cafes/?demo=cafe#contact">Want one like this?</a>
       </div>
     </aside>
-    <div class="hero" id="top">
-      <img src="/Assets/demo-images/early-tern-table.webp" width="2000" height="1250" alt="A pale green coffee cup, a boiled egg, a white jug and oranges on a table in low morning sun" fetchpriority="high" />
-      <header>
-        <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
-        <a class="wordmark" href="#top">Early Tern</a>
-        <div class="links"><a href="tel:+61855500142">(08) 5550 0142</a></div>
-      </header>
-      <h1>Breakfast, slowly</h1>
-    </div>
-    <main>
-      <section class="wrap intro" aria-label="About the cafe">
-        <p>A small room in Fremantle that gets the morning sun. We bake before six, boil the eggs to order, and nobody will hurry you along.</p>
-        <p data-open>Open every day but Monday.</p>
+    <header>
+      <div class="wrap">
+        <a class="wordmark" href="#top">early tern</a>
+        <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#know">Good to know</a><a href="#visit">Find us</a></nav>
+        <p class="state" data-state>6:30 am to 2:30 pm, closed Mondays</p>
+        <button type="button" class="button" data-open-order>Your order <span class="count" data-count>0</span></button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Big breakfast. Fast coffee.</h1>
+          <div>
+            <p>All-day breakfast in Fremantle, from 6:30. Sit down with us, or order now and it’s waiting when you walk in.</p>
+            <div class="go"><a class="button" href="#menu">Order ahead</a><a class="button plain" href="#visit">Find us</a></div>
+          </div>
+        </div>
+        <ul class="plates" aria-label="Three favourites">
+          <li class="dish one"><img src="/Assets/demo-images/cafe-avo.webp" width="1100" height="1370" alt="Two poached eggs on avocado toast with leaves, on a green plate" fetchpriority="high" /><div><p><b>Avo and eggs</b><span>$23</span></p><button type="button" class="add" data-add="avo" aria-label="Add Avo and eggs to your order">Add</button></div></li>
+          <li class="dish two"><img src="/Assets/demo-images/cafe-iced.webp" width="1000" height="1005" alt="Two iced coffees in ribbed glasses in the sun" fetchpriority="high" /><div><p><b>Iced latte</b><span>$7.50</span></p><button type="button" class="add" data-add="iced" aria-label="Add Iced latte to your order">Add</button></div></li>
+          <li class="dish three"><img src="/Assets/demo-images/cafe-pancakes.webp" width="1000" height="1095" alt="A stack of pancakes with blackberries, blueberries and maple syrup" fetchpriority="high" /><div><p><b>Berry pancakes</b><span>$22</span></p><button type="button" class="add" data-add="pancakes" aria-label="Add Berry pancakes to your order">Add</button></div></li>
+        </ul>
+      </section>
+      <div class="facts">
+        <ul class="wrap">
+          <li><b>12 Sample Street</b>Behind the green door</li>
+          <li><b>No bookings</b>Tables turn over quickly</li>
+          <li><b>Free parking</b>Out the back, two hours</li>
+          <li><b>Dogs welcome</b>There’s a water bowl on the deck</li>
+        </ul>
+      </div>
+
+      <section class="band top" aria-labelledby="top-title">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="top-title">What everyone orders</h2>
+            <p>The kitchen runs all day, so it’s eggs at 2 pm if you like.</p>
+          </div>
+          <ul>
+            <li class="dish wide"><img src="/Assets/demo-images/cafe-benedict.webp" width="1300" height="867" alt="Two poached eggs with hollandaise on ham, with roast potatoes and spinach" loading="lazy" /><div><p><b>Ham benedict</b><span>$25</span></p><button type="button" class="add" data-add="benedict" aria-label="Add Ham benedict to your order">Add</button></div></li>
+            <li class="dish "><img src="/Assets/demo-images/cafe-muffin.webp" width="1000" height="1125" alt="Two toasted breakfast muffins with bacon, egg and cheese in brown paper" loading="lazy" /><div><p><b>Bacon and egg muffin</b><span>$14.50</span></p><button type="button" class="add" data-add="muffin" aria-label="Add Bacon and egg muffin to your order">Add</button></div></li>
+            <li class="dish "><img src="/Assets/demo-images/cafe-shakshuka.webp" width="1000" height="1050" alt="Eggs baked in tomato in a black pan, with herbs" loading="lazy" /><div><p><b>Shakshuka</b><span>$24</span></p><button type="button" class="add" data-add="shakshuka" aria-label="Add Shakshuka to your order">Add</button></div></li>
+            <li class="dish wide"><img src="/Assets/demo-images/cafe-pastries.webp" width="1100" height="1027" alt="Plates of croissants and pastries on a marble counter" loading="lazy" /><div><p><b>Butter croissant</b><span>$6.50</span></p><button type="button" class="add" data-add="croissant" aria-label="Add Butter croissant to your order">Add</button></div></li>
+          </ul>
+        </div>
       </section>
 
-      <section class="menu" id="menu" aria-labelledby="menu-title">
-        <img src="/Assets/demo-images/early-tern-coffee.webp" width="1000" height="1250" alt="Black coffee in a white cup, seen from above, with half an orange" loading="lazy" />
-        <div class="card">
-          <h2 id="menu-title">The menu</h2>
-          <div class="filters" role="group" aria-label="Filter the menu" data-filters hidden>
-            Show me <button type="button" aria-pressed="true" data-diet="" data-label="everything">everything</button>
-            <button type="button" aria-pressed="false" data-diet="v" data-label="vegetarian">vegetarian</button>
-            <button type="button" aria-pressed="false" data-diet="vg" data-label="vegan">vegan</button>
-            <button type="button" aria-pressed="false" data-diet="gf" data-label="gluten free">gluten free</button>
+      <section class="band menu" id="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="menu-title">The whole menu</h2>
+            <div class="filters" role="group" aria-label="Filter the menu" data-filters hidden>
+              <button type="button" aria-pressed="true" data-diet="">Everything</button>
+              <button type="button" aria-pressed="false" data-diet="v">Vegetarian</button>
+              <button type="button" aria-pressed="false" data-diet="vg">Vegan</button>
+              <button type="button" aria-pressed="false" data-diet="gf">Gluten free</button>
+            </div>
           </div>
-          <h3>Breakfast, all day</h3>
-          <ul>
-            <li data-diet="v"><div><b>Eggs your way <small>v</small></b><span>$15</span></div><p>Two free-range eggs, sourdough, tomato relish</p></li>
-            <li data-diet="v"><div><b>Soft eggs and soldiers <small>v</small></b><span>$14</span></div><p>Two boiled eggs, buttered toast, sea salt</p></li>
-            <li data-diet="v vg"><div><b>Smashed avocado <small>v vg</small></b><span>$21</span></div><p>Lemon, dukkah, pickled onion, seeded toast</p></li>
-            <li data-diet=""><div><b>Bacon and egg roll</b><span>$14</span></div><p>Smoky bacon, fried egg, relish, milk bun</p></li>
-            <li data-diet="v gf"><div><b>Corn fritters <small>v gf</small></b><span>$23</span></div><p>Poached egg, whipped feta, green herbs</p></li>
-            <li data-diet="v vg gf"><div><b>Coconut chia bowl <small>v vg gf</small></b><span>$17</span></div><p>Mango, passionfruit, toasted coconut</p></li>
-          </ul>
-          <h3>From the oven</h3>
-          <ul>
-            <li data-diet="v"><div><b>Butter croissant <small>v</small></b><span>$6.50</span></div></li>
-            <li data-diet="v vg"><div><b>Banana bread <small>v vg</small></b><span>$7.50</span></div></li>
-            <li data-diet="v gf"><div><b>Orange almond cake <small>v gf</small></b><span>$8.50</span></div></li>
-          </ul>
-          <h3>To drink</h3>
-          <ul>
-            <li data-diet="v vg gf"><div><b>Black coffee <small>v vg gf</small></b><span>$4.80</span></div></li>
-            <li data-diet="v gf"><div><b>White coffee <small>v gf</small></b><span>$5.50</span></div></li>
-            <li data-diet="v vg gf"><div><b>Pot of tea <small>v vg gf</small></b><span>$6</span></div></li>
-            <li data-diet="v vg gf"><div><b>Orange juice, squeezed here <small>v vg gf</small></b><span>$9</span></div></li>
-          </ul>
-          <p class="key">v vegetarian, vg vegan, gf gluten free. Oat, soy and almond milk, 80c. <span class="sr" role="status" data-count></span></p>
+          <div class="lists">
+            <div>
+              <h3>Breakfast, all day</h3>
+              <ul>
+            <li data-item="benedict" data-price="25" data-diet=""><div><b data-name>Ham benedict</b><p>Poached eggs, shaved ham, hollandaise, roast potatoes</p></div><span>$25</span><button type="button" class="add" data-add="benedict" aria-label="Add Ham benedict to your order">Add</button></li>
+            <li data-item="avo" data-price="23" data-diet="v"><div><b data-name>Avo and eggs</b> <small>v</small><p>Two poached eggs, smashed avocado, sourdough, leaves</p></div><span>$23</span><button type="button" class="add" data-add="avo" aria-label="Add Avo and eggs to your order">Add</button></li>
+            <li data-item="shakshuka" data-price="24" data-diet="v"><div><b data-name>Shakshuka</b> <small>v</small><p>Eggs baked in tomato and capsicum, feta, warm bread</p></div><span>$24</span><button type="button" class="add" data-add="shakshuka" aria-label="Add Shakshuka to your order">Add</button></li>
+            <li data-item="pancakes" data-price="22" data-diet="v"><div><b data-name>Berry pancakes</b> <small>v</small><p>Buttermilk stack, blackberries, blueberries, maple</p></div><span>$22</span><button type="button" class="add" data-add="pancakes" aria-label="Add Berry pancakes to your order">Add</button></li>
+            <li data-item="muffin" data-price="14.5" data-diet=""><div><b data-name>Bacon and egg muffin</b><p>Smoky bacon, fried egg, cheese, tomato relish</p></div><span>$14.50</span><button type="button" class="add" data-add="muffin" aria-label="Add Bacon and egg muffin to your order">Add</button></li>
+            <li data-item="fritters" data-price="23" data-diet="v gf"><div><b data-name>Corn fritters</b> <small>v gf</small><p>Poached egg, whipped feta, herbs, chilli jam</p></div><span>$23</span><button type="button" class="add" data-add="fritters" aria-label="Add Corn fritters to your order">Add</button></li>
+            <li data-item="chia" data-price="17" data-diet="v vg gf"><div><b data-name>Coconut chia bowl</b> <small>v vg gf</small><p>Mango, passionfruit, toasted coconut</p></div><span>$17</span><button type="button" class="add" data-add="chia" aria-label="Add Coconut chia bowl to your order">Add</button></li>
+            <li data-item="kids" data-price="11" data-diet="v"><div><b data-name>Kids’ eggs and soldiers</b> <small>v</small><p>One boiled egg, toast to dip, a babycino</p></div><span>$11</span><button type="button" class="add" data-add="kids" aria-label="Add Kids’ eggs and soldiers to your order">Add</button></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Coffee and cold drinks</h3>
+              <ul>
+            <li data-item="flat" data-price="5.5" data-diet="v gf" data-milk><div><b data-name>Flat white</b> <small>v gf</small></div><span>$5.50</span><button type="button" class="add" data-add="flat" aria-label="Add Flat white to your order">Add</button></li>
+            <li data-item="latte" data-price="5.5" data-diet="v gf" data-milk><div><b data-name>Latte</b> <small>v gf</small></div><span>$5.50</span><button type="button" class="add" data-add="latte" aria-label="Add Latte to your order">Add</button></li>
+            <li data-item="capp" data-price="5.5" data-diet="v gf" data-milk><div><b data-name>Cappuccino</b> <small>v gf</small></div><span>$5.50</span><button type="button" class="add" data-add="capp" aria-label="Add Cappuccino to your order">Add</button></li>
+            <li data-item="long" data-price="5" data-diet="v vg gf"><div><b data-name>Long black</b> <small>v vg gf</small></div><span>$5</span><button type="button" class="add" data-add="long" aria-label="Add Long black to your order">Add</button></li>
+            <li data-item="iced" data-price="7.5" data-diet="v gf" data-milk><div><b data-name>Iced latte</b> <small>v gf</small></div><span>$7.50</span><button type="button" class="add" data-add="iced" aria-label="Add Iced latte to your order">Add</button></li>
+            <li data-item="chai" data-price="6.5" data-diet="v gf" data-milk><div><b data-name>Sticky chai</b> <small>v gf</small></div><span>$6.50</span><button type="button" class="add" data-add="chai" aria-label="Add Sticky chai to your order">Add</button></li>
+            <li data-item="juice" data-price="9" data-diet="v vg gf"><div><b data-name>Orange juice, squeezed here</b> <small>v vg gf</small></div><span>$9</span><button type="button" class="add" data-add="juice" aria-label="Add Orange juice, squeezed here to your order">Add</button></li>
+              </ul>
+              <h3>Baked this morning</h3>
+              <ul>
+            <li data-item="croissant" data-price="6.5" data-diet="v"><div><b data-name>Butter croissant</b> <small>v</small></div><span>$6.50</span><button type="button" class="add" data-add="croissant" aria-label="Add Butter croissant to your order">Add</button></li>
+            <li data-item="almond" data-price="8.5" data-diet="v"><div><b data-name>Almond croissant</b> <small>v</small></div><span>$8.50</span><button type="button" class="add" data-add="almond" aria-label="Add Almond croissant to your order">Add</button></li>
+            <li data-item="banana" data-price="7.5" data-diet="v vg"><div><b data-name>Banana bread, toasted</b> <small>v vg</small></div><span>$7.50</span><button type="button" class="add" data-add="banana" aria-label="Add Banana bread, toasted to your order">Add</button></li>
+            <li data-item="orange" data-price="8.5" data-diet="v gf"><div><b data-name>Orange almond cake</b> <small>v gf</small></div><span>$8.50</span><button type="button" class="add" data-add="orange" aria-label="Add Orange almond cake to your order">Add</button></li>
+            <li data-item="loaf" data-price="10" data-diet="v vg"><div><b data-name>Sourdough loaf, to take home</b> <small>v vg</small></div><span>$10</span><button type="button" class="add" data-add="loaf" aria-label="Add Sourdough loaf, to take home to your order">Add</button></li>
+              </ul>
+            </div>
+          </div>
+          <p class="key">v vegetarian, vg vegan, gf gluten free. Oat, soy or almond milk, 80c. <span class="sr" role="status" data-match></span></p>
+        </div>
+      </section>
+
+      <section class="queue" aria-labelledby="queue-title">
+        <img src="/Assets/demo-images/cafe-barista.webp" width="1000" height="1200" alt="A smiling barista in an apron putting a takeaway coffee on the counter" loading="lazy" />
+        <div>
+          <h2 id="queue-title">Walk past the queue</h2>
+          <ol>
+            <li>Order from your phone, from as little as a coffee.</li>
+            <li>Pick a time. We start it so it’s hot when you arrive.</li>
+            <li>Grab it from the end of the counter and pay there.</li>
+          </ol>
+          <button type="button" class="button" data-open-order>See your order</button>
+        </div>
+      </section>
+
+      <section class="band wrap know" id="know" aria-labelledby="know-title">
+        <img src="/Assets/demo-images/cafe-dog.webp" width="1100" height="1568" alt="A man at a cafe table sharing a moment with a hopeful white dog" loading="lazy" />
+        <div>
+          <h2 id="know-title">Good to know</h2>
+          <dl>
+            <div><dt>Is there a wait?</dt><dd>Weekdays, hardly ever. On weekends it’s busiest from 9 to 11, so come before then or after.</dd></div>
+            <div><dt>Coming with a group?</dt><dd>For eight or more, <a href="tel:+61855500142">ring us</a> the day before and we’ll push tables together.</dd></div>
+            <div><dt>Gluten free?</dt><dd>Plenty, and we have good gluten free bread. It’s one small kitchen though, so it isn’t safe for coeliacs.</dd></div>
+            <div><dt>Bringing kids?</dt><dd>High chairs, pencils and eggs with soldiers. Prams fit best by the window.</dd></div>
+            <div><dt>Here to work?</dt><dd>Laptops are fine on weekdays. The wifi is free and there are plugs along the back wall.</dd></div>
+            <div><dt>Feeding an office?</dt><dd>Pastry boxes from $48 for ten people. Order by midday for the next morning.</dd></div>
+          </dl>
         </div>
       </section>
 
       <section class="visit" id="visit" aria-labelledby="visit-title">
-        <div>
-          <h2 id="visit-title">Come by</h2>
-          <p>12 Sample Street, Fremantle, behind the green door. There’s free parking out the back, and dogs are welcome on the deck.</p>
-          <p>Coming with eight or more? <a href="tel:+61855500142">Give us a ring</a> and we’ll push some tables together.</p>
+        <img src="/Assets/demo-images/cafe-street.webp" width="1600" height="917" alt="People at tables under a striped awning on a sunny corner" loading="lazy" />
+        <div class="wrap">
+          <div>
+            <h2 id="visit-title">Look for the striped awning</h2>
+            <p>12 Sample Street, Fremantle. Six minutes’ walk from the station, and free parking out the back.</p>
+            <p><a href="tel:+61855500142">(08) 5550 0142</a></p>
+          </div>
           <dl class="hours" data-hours>
             <div><dt>Monday</dt><dd>Closed</dd></div>
             <div><dt>Tuesday</dt><dd>6:30 am to 2:30 pm</dd></div>
             <div><dt>Wednesday</dt><dd>6:30 am to 2:30 pm</dd></div>
             <div><dt>Thursday</dt><dd>6:30 am to 2:30 pm</dd></div>
             <div><dt>Friday</dt><dd>6:30 am to 2:30 pm</dd></div>
-            <div><dt>Saturday</dt><dd>7 am to 3 pm</dd></div>
-            <div><dt>Sunday</dt><dd>7 am to 3 pm</dd></div>
+            <div><dt>Saturday</dt><dd>6:30 am to 2:30 pm</dd></div>
+            <div><dt>Sunday</dt><dd>6:30 am to 2:30 pm</dd></div>
           </dl>
         </div>
-        <img src="/Assets/demo-images/early-tern-eggs.webp" width="1000" height="1250" alt="Two boiled eggs on a white plate, one in a pale green egg cup" loading="lazy" />
       </section>
     </main>
     <footer>
-      <span class="wordmark">Early Tern</span>
-      <span>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>.</span>
+      <span class="wordmark">early tern</span>
+      <span>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</span>
     </footer>
+
+    <button type="button" class="button bar" data-open-order data-bar hidden><span data-bar-text></span><span data-bar-total></span></button>
+    <dialog data-order aria-labelledby="order-title">
+      <form class="order" data-form novalidate>
+        <header><h2 id="order-title">Your order</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
+        <p data-empty>Nothing here yet. Add something from the menu and it shows up here.</p>
+        <ul class="lines" data-lines></ul>
+        <div class="pick" data-pick>
+          <fieldset><legend data-when>Pick up</legend><div class="times" data-times></div></fieldset>
+          <label>Name for the order<input name="name" maxlength="40" autocomplete="off" /></label>
+          <p class="error" role="alert" data-error></p>
+          <p class="total"><span>Total</span><span data-total></span></p>
+          <button class="button" type="submit" data-send>Send it to the kitchen</button>
+          <small>Pay at the counter. Demo only: nothing is really ordered.</small>
+        </div>
+      </form>
+      <div class="order" data-done hidden tabindex="-1">
+        <header><h2>Got it</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
+        <div class="ticket"><h3 data-ticket-title></h3><p data-ticket-when></p><ul data-ticket-items></ul></div>
+        <ul class="where" aria-label="Where your order is up to" data-where><li class="done">Sent</li><li>Being made</li><li>Ready</li></ul>
+        <a class="button" href="/demos/cafe/orders/">See it on the kitchen’s screen</a>
+        <small>That’s the other half of the website: the screen the cafe works from.</small>
+      </div>
+    </dialog>
+
+    <script src="shop.js"></script>
     <script>
-      "use strict";
-      // Opening hours in minutes after midnight, Sunday first. null means closed.
-      const HOURS = [[420, 900], null, [390, 870], [390, 870], [390, 870], [390, 870], [420, 900]];
-      const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const clock = (m) =>
-        `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ":" + String(m % 60).padStart(2, "0") : ""} ${m < 720 ? "am" : "pm"}`;
+      const $ = (q, from = document) => from.querySelector(q);
+      const $$ = (q, from = document) => [...from.querySelectorAll(q)];
+      const make = (tag, props = {}, ...kids) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...kids);
+        return el;
+      };
 
-      function updateOpen() {
-        const parts = Object.fromEntries(
-          new Intl.DateTimeFormat("en-AU", {
-            timeZone: "Australia/Perth",
-            weekday: "long",
-            hour: "2-digit",
-            minute: "2-digit",
-            hourCycle: "h23",
-          })
-            .formatToParts(new Date())
-            .map((part) => [part.type, part.value]),
-        );
-        const day = DAYS.indexOf(parts.weekday);
-        const now = Number(parts.hour) * 60 + Number(parts.minute);
-        const today = HOURS[day];
-        const isOpen = Boolean(today && now >= today[0] && now < today[1]);
-        let text;
-        if (isOpen) text = `Open now, until ${clock(today[1])}.`;
-        else if (today && now < today[0]) text = `Opening at ${clock(today[0])} today.`;
-        else {
-          let ahead = 1;
-          while (!HOURS[(day + ahead) % 7]) ahead++;
-          const next = (day + ahead) % 7;
-          text = `Closed right now. Back ${ahead === 1 ? "tomorrow" : "on " + DAYS[next]} at ${clock(HOURS[next][0])}.`;
-        }
-        const pill = document.querySelector("[data-open]");
-        pill.textContent = text;
-        document.querySelectorAll("[data-hours] div").forEach((row) => {
-          row.classList.toggle("today", row.firstElementChild.textContent === DAYS[day]);
-        });
+      // Open or closed, by Perth's clock.
+      function updateState() {
+        const { day } = perth();
+        const next = service();
+        const state = $("[data-state]");
+        state.classList.toggle("open", next.open);
+        state.textContent = next.open ? `Open until ${clock(CLOSE)}` : `Opens ${next.label} at ${clock(OPEN)}`;
+        for (const row of $$("[data-hours] div")) row.classList.toggle("today", row.firstElementChild.textContent === DAYS[day]);
       }
-      updateOpen();
-      setInterval(updateOpen, 60000);
+      updateState();
+      setInterval(updateState, 60000);
 
-      const filters = document.querySelector("[data-filters]");
-      const items = [...document.querySelectorAll(".card li")];
+      // The menu list is the one place names and prices are written. The order reads them from there.
+      const menu = Object.fromEntries(
+        $$("[data-item]").map((li) => [li.dataset.item, { name: $("[data-name]", li).textContent, price: Number(li.dataset.price), milk: "milk" in li.dataset }]),
+      );
+      const MILKS = ["Full cream", "Oat, 80c", "Soy, 80c", "Almond, 80c"];
+      const order = new Map();
+      const each = (id) => menu[id].price + (order.get(id).milk ? 0.8 : 0);
+      const sum = () => [...order].reduce((t, [id, line]) => t + each(id) * line.n, 0);
+      const dialog = $("[data-order]");
+      const form = $("[data-form]");
+      const done = $("[data-done]");
+
+      function show() {
+        const n = [...order.values()].reduce((t, line) => t + line.n, 0);
+        $("[data-count]").textContent = n;
+        $("[data-bar]").hidden = !n;
+        document.body.classList.toggle("ordering", n > 0);
+        $("[data-bar-text]").textContent = `${n} ${n === 1 ? "item" : "items"}, see order`;
+        $("[data-bar-total]").textContent = $("[data-total]").textContent = money(sum());
+        $("[data-empty]").hidden = n > 0;
+        $("[data-pick]").hidden = !n;
+        for (const b of $$("[data-add]")) {
+          const line = order.get(b.dataset.add);
+          b.classList.toggle("in", Boolean(line));
+          b.textContent = line ? `${line.n} in` : "Add";
+        }
+        $("[data-lines]").replaceChildren(
+          ...[...order].map(([id, line]) => {
+            const change = (sign, by) => {
+              const b = make("button", { type: "button", textContent: sign, onclick: () => add(id, by) });
+              b.setAttribute("aria-label", `${by > 0 ? "One more" : "One less"} ${menu[id].name}`);
+              return b;
+            };
+            const li = make("li", {}, make("b", { textContent: menu[id].name }), make("span", { textContent: money(each(id) * line.n) }));
+            if (menu[id].milk) {
+              const milk = make("select", { onchange: (e) => ((line.milk = e.target.selectedIndex), show()) }, ...MILKS.map((m) => make("option", { textContent: m })));
+              milk.selectedIndex = line.milk;
+              milk.setAttribute("aria-label", `Milk for ${menu[id].name}`);
+              li.append(milk);
+            }
+            li.append(make("div", { className: "step" }, change("−", -1), make("output", { textContent: line.n }), change("+", 1)));
+            return li;
+          }),
+        );
+      }
+      function add(id, by = 1) {
+        const line = order.get(id) ?? { n: 0, milk: 0 };
+        line.n = Math.min(20, line.n + by);
+        if (line.n > 0) order.set(id, line);
+        else order.delete(id);
+        show();
+      }
+      for (const b of $$("[data-add]")) b.addEventListener("click", () => add(b.dataset.add));
+
+      function times() {
+        const next = service();
+        const picked = form.elements.time?.value;
+        const list = [];
+        for (let t = next.first; t < CLOSE && list.length < 24; t += t === next.first ? 10 - (t % 10) || 10 : 10) list.push(t);
+        $("[data-when]").textContent = `Pick up ${next.label}`;
+        $("[data-times]").replaceChildren(
+          ...list.map((t, i) => make("label", {}, make("input", { type: "radio", name: "time", value: `${clock(t)}, ${next.label}`, checked: picked ? picked.startsWith(clock(t)) : i === 0 }), make("span", { textContent: clock(t) }))),
+        );
+        form.elements.time[0]?.parentElement && !form.elements.time.value && (form.elements.time[0].checked = true);
+      }
+      for (const b of $$("[data-open-order]"))
+        b.addEventListener("click", () => {
+          done.hidden = true;
+          form.hidden = false;
+          times();
+          dialog.showModal();
+        });
+      for (const b of $$("[data-close]")) b.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+
+      let mine;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = form.elements.name.value.trim();
+        $("[data-error]").textContent = name ? "" : "Add a name, so we know who to call.";
+        if (!name) return form.elements.name.focus();
+        const items = [...order].map(([id, line]) => `${line.n} × ${menu[id].name}${line.milk ? `, ${MILKS[line.milk].split(",")[0].toLowerCase()} milk` : ""}`);
+        const past = orders();
+        mine = { no: 48 + past.length, name, time: form.elements.time.value, items, total: sum(), step: 0, at: Date.now() };
+        keep([...past, mine]);
+        $("[data-ticket-title]").textContent = `Thanks, ${name.split(" ")[0]}`;
+        $("[data-ticket-when]").textContent = `Order ${mine.no}. Ready at ${mine.time}. ${money(mine.total)} at the counter.`;
+        $("[data-ticket-items]").replaceChildren(...items.map((textContent) => make("li", { textContent })));
+        order.clear();
+        show();
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        follow();
+      });
+      // When the kitchen moves the order along, this page follows.
+      function follow() {
+        const now = orders().find((o) => o.at === mine?.at);
+        $$("[data-where] li").forEach((li, i) => li.classList.toggle("done", i <= (now?.step ?? 0)));
+      }
+      addEventListener("storage", follow);
+
+      const filters = $("[data-filters]");
       filters.hidden = false;
       filters.addEventListener("click", (event) => {
         const button = event.target.closest("button");
         if (!button) return;
-        const diet = button.dataset.diet;
-        filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        const { diet } = button.dataset;
+        for (const b of $$("button", filters)) b.setAttribute("aria-pressed", String(b === button));
         let shown = 0;
-        items.forEach((item) => {
-          const match = !diet || item.dataset.diet.split(" ").includes(diet);
-          item.classList.toggle("off", !match);
-          item.setAttribute("aria-hidden", String(!match));
+        for (const li of $$("[data-item]")) {
+          const match = !diet || li.dataset.diet.split(" ").includes(diet);
+          li.classList.toggle("off", !match);
           if (match) shown++;
-        });
-        document.querySelector("[data-count]").textContent = `${shown} items match.`;
+        }
+        $("[data-match]").textContent = `${shown} items match.`;
       });
+      show();
     </script>
   </body>
 </html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#3b1230" />
+    <title>The kitchen’s screen, Early Tern | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="What the cafe sees when an order comes in. Early Tern is a made-up business." />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("/Assets/fonts/bricolage-grotesque.woff2") format("woff2");
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+        font-display: swap;
+      }
+      body {
+        min-height: 100vh;
+        background: #3b1230;
+        color: #3b1230;
+        font: 500 18px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 10px 40px;
+        padding: 30px clamp(16px, 2.6vw, 40px) 24px;
+        color: #ffd45e;
+      }
+      h1 {
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 800;
+        font-stretch: 75%;
+        letter-spacing: -0.022em;
+        line-height: 0.95;
+      }
+      header p {
+        max-width: 46ch;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 14px;
+        align-items: start;
+        padding: 0 clamp(16px, 2.6vw, 40px) 60px;
+      }
+      article {
+        padding: 20px;
+        border-radius: 16px;
+        background: #fff8e4;
+        transition: background 0.4s;
+      }
+      article.mine {
+        background: #ffd45e;
+      }
+      article.new {
+        animation: land 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      article.ready {
+        background: #bfe3c4;
+      }
+      @keyframes land {
+        from {
+          transform: translateY(-40px) scale(1.04);
+          opacity: 0;
+        }
+      }
+      h2 {
+        display: flex;
+        justify-content: space-between;
+        font-size: 34px;
+        font-weight: 800;
+        font-stretch: 78%;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+      .when {
+        margin: 6px 0 14px;
+        font-weight: 600;
+      }
+      article ul {
+        padding: 12px 0;
+        border-block: 1px solid #3b123040;
+        font-size: 21px;
+        font-weight: 600;
+      }
+      article li {
+        padding: 3px 0;
+      }
+      article button {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 10px;
+        background: #3b1230;
+        color: #ffd45e;
+        font-weight: 700;
+      }
+      article button:disabled {
+        background: none;
+        color: inherit;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/demos/cafe/">← Back to the cafe’s site</a>
+      <p>Demo site, not a real business</p>
+      <div>
+        <a href="/work/early-tern/">The story behind this demo</a>
+        <a href="/cafes/?demo=cafe#contact">Want one like this?</a>
+      </div>
+    </aside>
+    <header>
+      <h1>On the pass</h1>
+      <p data-note>This is the screen behind the counter. Order on the cafe’s site and it lands here. Press the button and the customer sees it’s being made.</p>
+    </header>
+    <main data-tickets></main>
+    <noscript><p style="padding: 40px; color: #fff">This screen needs JavaScript to show the orders.</p></noscript>
+    <script src="../shop.js"></script>
+    <script>
+      const STEPS = ["Start making it", "It’s ready", "Ready, on the counter"];
+      const { first, label } = service();
+      const samples = [
+        { no: 45, name: "Priya", time: `${clock(first)}, ${label}`, items: ["2 × Flat white", "1 × Almond croissant"], step: 1 },
+        { no: 46, name: "Tom", time: `${clock(first + 5)}, ${label}`, items: ["1 × Bacon and egg muffin", "1 × Long black"], step: 0 },
+        { no: 47, name: "Office on Level 2", time: `${clock(first + 20)}, ${label}`, items: ["6 × Butter croissant", "4 × Latte", "2 × Sticky chai"], step: 0 },
+      ];
+      const seen = new Set();
+      function show() {
+        const mine = orders().reverse();
+        const list = [...mine, ...samples];
+        document.querySelector("[data-tickets]").replaceChildren(
+          ...list.map((o) => {
+            const card = document.createElement("article");
+            const isMine = Boolean(o.at);
+            card.classList.toggle("mine", isMine);
+            card.classList.toggle("ready", o.step === 2);
+            if (isMine && !seen.has(o.at)) {
+              seen.add(o.at);
+              card.classList.add("new");
+            }
+            const el = (tag, text, name = "") => Object.assign(document.createElement(tag), { textContent: text, className: name });
+            const h = el("h2", "");
+            h.append(el("span", o.name), el("span", o.no));
+            const ul = el("ul", "");
+            ul.append(...o.items.map((i) => el("li", i)));
+            const b = el("button", STEPS[o.step]);
+            b.type = "button";
+            b.disabled = o.step === 2;
+            b.addEventListener("click", () => {
+              o.step++;
+              if (isMine) keep(orders().map((x) => (x.at === o.at ? { ...x, step: o.step } : x)));
+              show();
+            });
+            card.append(h, el("p", o.time, "when"), ul, b);
+            return card;
+          }),
+        );
+      }
+      show();
+      addEventListener("storage", show);
+    </script>
+  </body>
+</html>
