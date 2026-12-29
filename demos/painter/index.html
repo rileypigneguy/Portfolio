@@ -116,32 +116,35 @@
         padding-inline: 22px;
       }
 
-      /* The wall. The photo's wall has been evened out to near white, and the colour is laid over it
-         through a mask, so shadows and hair stay real. */
+      /* The room. The photo's wall has been evened out to near white, and the colour is laid over it
+         through a mask, so the shadows stay real. The headline sits on the paint. */
       .hero {
         position: relative;
-        isolation: isolate;
-        display: grid;
-        height: clamp(560px, 100svh - 124px, 900px);
         margin-inline: clamp(8px, 1vw, 16px);
+      }
+      .room {
+        --at: 50% 14%;
+        position: relative;
+        isolation: isolate;
+        height: clamp(560px, 100svh - 124px, 900px);
         border-radius: 22px;
         overflow: hidden;
         color: var(--on);
         transition: color 0.4s;
       }
-      .hero > img,
+      .room > img,
       .wall {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 72% 30%;
+        object-position: var(--at);
       }
       .wall {
         mix-blend-mode: multiply;
-        -webkit-mask: url("/Assets/demo-images/painter-wall-mask.webp") 72% 30% / cover;
-        mask: url("/Assets/demo-images/painter-wall-mask.webp") 72% 30% / cover;
+        -webkit-mask: url("/Assets/demo-images/painter-room-mask.webp") var(--at) / cover;
+        mask: url("/Assets/demo-images/painter-room-mask.webp") var(--at) / cover;
       }
       .wall span {
         position: absolute;
@@ -160,28 +163,35 @@
         }
       }
       .say {
-        position: relative;
-        width: min(46%, 700px);
-        margin: clamp(30px, 8svh, 84px) 0 0 21.5%;
-      }
-      .say h1 {
-        font-size: clamp(42px, min(5.7vw, 10.4svh), 96px);
-        line-height: 0.96;
-        letter-spacing: -0.05em;
+        position: absolute;
+        left: 36.5%;
+        top: 5.2vw;
+        width: 46%;
       }
       .say p {
-        max-width: 32ch;
-        margin: 20px 0 26px;
-        font-size: clamp(18px, 1.5vw, 22px);
+        max-width: 25em;
+        font-size: clamp(17px, 1.45vw, 21px);
         line-height: 1.4;
       }
-      .say .button {
-        background: var(--on);
-        color: var(--pick);
+      .say p:first-child {
+        font-weight: 650;
       }
-      .hero.light .say .button {
-        color: #fff;
-        background: var(--ink);
+      .say h1 {
+        margin: 1.4vw 0 1.5vw;
+        font-size: clamp(44px, 6.1vw, 108px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+      .say h1 span {
+        display: block;
+        white-space: nowrap;
+      }
+      .say h1 b {
+        font-weight: inherit;
+      }
+      .say [data-start] {
+        display: block;
+        font-weight: 450;
       }
       .tray {
         position: absolute;
@@ -190,7 +200,7 @@
         display: flex;
         align-items: center;
         gap: 18px;
-        padding: 12px 14px 12px 24px;
+        padding: 12px 12px 12px 26px;
         border-radius: 99px;
         background: #fff;
         color: var(--ink);
@@ -198,8 +208,12 @@
         transform: translateX(-50%);
         white-space: nowrap;
       }
+      .tray .button {
+        min-height: 52px;
+        margin-left: 8px;
+      }
       .tray p {
-        min-width: 208px;
+        min-width: 176px;
         line-height: 1.25;
       }
       .tray small {
@@ -211,7 +225,7 @@
         display: flex;
         gap: 8px;
       }
-      .tray button {
+      .tray div button {
         width: 46px;
         height: 46px;
         border: 3px solid #fff;
@@ -220,10 +234,10 @@
         box-shadow: 0 0 0 1px #0002;
         transition: transform 0.2s;
       }
-      .tray button:hover {
+      .tray div button:hover {
         transform: scale(1.1);
       }
-      .tray button[aria-pressed="true"] {
+      .tray div button[aria-pressed="true"] {
         box-shadow: 0 0 0 3px var(--ink);
       }
       .promise {
@@ -647,61 +661,34 @@
         .name {
           font-size: 24px;
         }
-        .hero {
-          height: auto;
-          display: flex;
-          flex-direction: column;
-          background: var(--pick);
-          transition:
-            background 0.5s,
-            color 0.4s;
-        }
-        .hero > img,
-        .wall {
-          bottom: auto;
-          height: 330px;
-          object-position: 100% 30%;
-        }
-        .wall {
-          -webkit-mask-position: 100% 30%;
-          mask-position: 100% 30%;
-        }
-        .say {
-          order: 2;
-          width: auto;
-          margin: 0;
-          padding: 28px 22px 26px;
-        }
-        .say h1 {
-          font-size: clamp(42px, 12.4vw, 76px);
-        }
-        .say .button {
-          width: 100%;
+        .room {
+          height: clamp(480px, 66vw, 640px);
         }
         .tray {
-          order: 1;
           position: relative;
           left: 0;
           bottom: 0;
-          margin: 252px 12px 0;
-          justify-content: space-between;
-          gap: 10px;
-          padding: 10px 12px;
-          border-radius: 18px;
-          transform: none;
           flex-direction: column;
           align-items: stretch;
+          gap: 12px;
+          margin: -62px 10px 0;
+          padding: 14px;
+          border-radius: 18px;
+          transform: none;
         }
         .tray p {
           text-align: center;
         }
         .tray div {
-          justify-content: space-between;
-          gap: 4px;
+          justify-content: center;
+          gap: clamp(4px, 2.4vw, 16px);
         }
-        .tray button {
+        .tray div button {
           width: 44px;
           height: 44px;
+        }
+        .tray .button {
+          margin: 2px 0 0;
         }
         .promise {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -726,6 +713,28 @@
         }
         footer p:nth-child(n) {
           grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 640px) {
+        .room {
+          --at: 69% 0;
+          height: 530px;
+        }
+        .say {
+          left: 22px;
+          top: 34px;
+          width: auto;
+          right: 20px;
+        }
+        .say p:first-child {
+          max-width: 17em;
+        }
+        .say h1 {
+          margin: 12px 0 0;
+          font-size: clamp(42px, 13.2vw, 62px);
+        }
+        .say h1 + p {
+          display: none;
         }
       }
       @media (max-width: 560px) {
@@ -755,15 +764,17 @@
     </header>
     <main id="top">
       <section class="hero" data-hero aria-labelledby="hero-title">
-        <img src="/Assets/demo-images/painter-wall.webp" width="2000" height="1223" alt="A smiling painter rolling a wall" fetchpriority="high" />
-        <div class="wall" data-wall aria-hidden="true"><span></span></div>
-        <div class="say">
-          <h1 id="hero-title">House painters who finish the job.</h1>
-          <p>One fixed price, two full coats, and your furniture back where it was. Working across Perth’s inner suburbs.</p>
-          <a class="button" href="#price">Price my place in a minute</a>
+        <div class="room">
+          <img src="/Assets/demo-images/painter-room.webp" width="2400" height="1600" alt="A finished living room: one freshly painted wall, a grey corner sofa, and plants on a timber shelf" fetchpriority="high" />
+          <div class="wall" data-wall aria-hidden="true"><span></span></div>
+          <div class="say">
+            <p>House painters in Perth’s inner suburbs<span data-start></span></p>
+            <h1 id="hero-title"><span>Your lounge</span> <span>in <b data-colour>Karri</b>,</span> <span>from $850.</span></h1>
+            <p>That’s two full coats on every wall, done in about two days, with the sofa back where it was.</p>
+          </div>
         </div>
         <div class="tray" role="group" aria-label="Try a colour on the wall">
-          <p><b data-colour aria-live="polite">Karri</b><small>Tap to try it on the wall</small></p>
+          <p><b data-colour aria-live="polite">Karri</b><small>Tap to paint the wall</small></p>
           <div data-swatches>
             <button type="button" aria-pressed="true" aria-label="Karri, deep green" data-name="Karri" style="--c: #2f5d50"></button>
             <button type="button" aria-pressed="false" aria-label="Red Dirt, burnt orange" data-name="Red Dirt" style="--c: #bd5a34"></button>
@@ -772,6 +783,7 @@
             <button type="button" aria-pressed="false" aria-label="Galah, dusty pink" data-name="Galah" style="--c: #d9a3a0"></button>
             <button type="button" aria-pressed="false" aria-label="Limestone, warm white" data-name="Limestone" style="--c: #ece2cd"></button>
           </div>
+          <a class="button" href="#price">Price my place</a>
         </div>
       </section>
       <ul class="wrap promise">
@@ -940,6 +952,10 @@
         for (const el of $$("[data-colour]")) el.textContent = name;
         for (const s of swatches) s.setAttribute("aria-pressed", String(s.dataset.name === name));
       }
+      // Jobs start two to three weeks out, so say which week that is, by Perth's calendar.
+      const start = new Date(Date.now() + 8 * 36e5);
+      start.setUTCDate(start.getUTCDate() + 14 + ((8 - start.getUTCDay()) % 7));
+      $("[data-start]").textContent = `Booking from ${start.toLocaleDateString("en-AU", { day: "numeric", month: "long", timeZone: "UTC" })}`;
       const hexOf = (el) => el.style.getPropertyValue("--c").trim();
       for (const s of swatches) s.addEventListener("click", () => paint(s.dataset.name, hexOf(s)));
       for (const b of $$("[data-try]"))
