@@ -30,6 +30,13 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
 - Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
 
+## The opening film (branch `film-first`)
+
+- An experiment Riley asked for: the homepage opens straight on a film (`.opening`, before the "Hi, I'm Riley" heading), stronger than the story films, "with more of a voice and more real life capability". A customer books a haircut at 9:47 at night on the Three Chairs demo, and the booking is in the barber's diary in the morning.
+- The two rooms are Blender films with a moving camera. The screens are the real demo pages, laid on frame by frame. Scripts: `redesign/opening-source/` in the project's shared files.
+- The words over it are text in `index.html` with `data-from` and `data-to` in seconds, so wording can change without filming again. It is silent, loops, and has a Pause button. With reduced motion it is one still and one line. On phones the film is square with the words under it.
+- `demos/barber/diary/` is the barber's side. It shares `demos/barber/shop.js` with the booking page and keeps bookings in the visitor's own browser (localStorage), never the mobile number.
+
 ## Demos
 
 - `demos/cafe`, `demos/barber` and `demos/painter` are made-up businesses. Each is one HTML file with its own styles and script, plus `demos/shared.css` for the reset and the demo bar.

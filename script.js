@@ -6,7 +6,12 @@ document
   .forEach((el) => (el.textContent = new Date().getFullYear()));
 
 const header = document.querySelector(".site-header");
-const updateHeader = () => header.classList.toggle("at-top", scrollY < 8);
+const opening = document.querySelector(".opening");
+const updateHeader = () => {
+  header.classList.toggle("at-top", scrollY < 8);
+  // Clear while it is over the homepage's opening film.
+  header.classList.toggle("over", Boolean(opening) && scrollY < opening.offsetHeight - 2 * header.offsetHeight);
+};
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
@@ -732,6 +737,21 @@ for (const figure of document.querySelectorAll("[data-film]")) {
     },
     { threshold: 0.35 },
   ).observe(film);
+}
+
+// The words over the opening film follow its clock. Without the film moving, one line says it all.
+if (opening) {
+  const film = opening.querySelector("video");
+  const lines = [...opening.querySelectorAll("[data-from]")];
+  if (calm.matches) film.poster = film.dataset.still;
+  const follow = () => {
+    for (const line of lines) line.toggleAttribute("data-on", film.currentTime >= line.dataset.from && film.currentTime < line.dataset.to);
+    if (!film.paused) requestAnimationFrame(follow);
+  };
+  film.addEventListener("play", () => {
+    if (!film.controls) opening.classList.add("playing");
+    follow();
+  });
 }
 
 // Buttons answer the mouse: colour spreads from where it comes in, and the words ride a small wave.

@@ -533,7 +533,7 @@
             <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
             <label>Mobile<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
             <button class="button" type="submit">Book it</button>
-            <p role="status" data-note>Demo only. Nothing gets booked or saved.</p>
+            <p role="status" data-note>Demo only. Your booking stays in this browser.</p>
           </div>
         </section>
       </form>
@@ -555,6 +555,7 @@
     </main>
     <footer>A made-up barbershop. Website by <a href="/">Riley Pigneguy</a>.</footer>
 
+    <script src="/demos/barber/shop.js"></script>
     <script>
       "use strict";
       const form = document.querySelector("[data-book]");
@@ -564,18 +565,11 @@
       const timeBox = form.querySelector("[data-times]");
       const chairs = form.querySelector("[data-chairs]");
       const seats = form.querySelector("[data-seats]");
-      const BARBERS = { Marco: "Skin fades", Tess: "Scissor cuts", Dev: "Beards" };
       const NOTE = note.textContent;
       let slot = null;
 
       // The next seven opening days, by Perth's calendar. The shop shuts Sunday and Monday.
-      const perthToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date());
-      const days = [];
-      for (let ahead = 1; days.length < 7; ahead++) {
-        const date = new Date(`${perthToday}T00:00:00Z`);
-        date.setUTCDate(date.getUTCDate() + ahead);
-        if (date.getUTCDay() > 1) days.push(date);
-      }
+      const days = openDays(1, 7);
       const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
       const make = (tag, props = {}, ...children) => {
         const el = Object.assign(document.createElement(tag), props);
@@ -615,8 +609,7 @@
       function drawTimes() {
         slot = null;
         chairs.classList.remove("picked");
-        const saturday = days[day()].getUTCDay() === 6;
-        const [first, last] = saturday ? [8, 14] : [9, 17];
+        const [first, last] = openHours(days[day()]);
         timeBox.replaceChildren();
         seats.replaceChildren();
         Object.entries(BARBERS).forEach(([barber, does], chair) => {
@@ -625,8 +618,7 @@
           const seat = make("button", { type: "button", ariaLabel: `First free time with ${barber}` });
           seat.addEventListener("click", () => list.querySelector("button").click());
           for (let hour = first; hour <= last; hour++) {
-            // Sample availability: a fixed pattern, so some times look taken.
-            if ((hour * 7 + day() * 5 + chair * 4) % 3 === 0) {
+            if (taken(days[day()], hour, chair)) {
               list.append(make("li", {}, make("s", {}, make("span", { className: "sr" }, "Taken: "), clock(hour))));
               continue;
             }
@@ -676,9 +668,15 @@
           note.textContent = "Add a mobile number for the reminder text.";
           form.elements.mobile.focus();
         } else {
+          const service = form.querySelector('[name="service"]:checked');
+          save({ day: iso(days[day()]), hour: slot.hour, barber: slot.barber, cut: service.value, price: Number(service.dataset.price), name });
+          drawTimes(); // that time is taken now
           summary.textContent = `See you then, ${name}.`;
-          note.textContent =
-            "On a real site, the customer gets a text and the shop’s calendar fills in. This is a demo, so nothing was booked.";
+          note.replaceChildren(
+            "It’s in the shop’s diary already. ",
+            make("a", { href: "/demos/barber/diary/" }, "See what the barber sees"),
+            ". (Demo only, kept in this browser.)",
+          );
           summary.focus();
         }
       });

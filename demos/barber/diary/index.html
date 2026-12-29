@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>The shop’s diary | Three Chairs (demo)</title>
+    <meta name="theme-color" content="#080809" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <style>
+      @font-face {
+        font-family: "Grenze Gotisch";
+        src: url("/Assets/fonts/grenze-gotisch.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Barlow";
+        src: url("/Assets/fonts/barlow-500.woff2") format("woff2");
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Barlow";
+        src: url("/Assets/fonts/barlow-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      :root {
+        --black: #080809;
+        --bone: #efe9dc;
+        --red: #c8161f;
+        --line: #cfc7b6;
+        --hour: 72px;
+      }
+      body {
+        background: var(--bone);
+        color: var(--black);
+        font: 500 18px/1.35 "Barlow", system-ui, sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 14px 40px;
+        padding: 20px 28px 22px;
+        background: var(--black);
+        color: var(--bone);
+      }
+      h1 {
+        font: 600 76px/0.72 "Grenze Gotisch", serif;
+        padding-bottom: 6px;
+      }
+      header p {
+        font-size: 21px;
+      }
+      header b {
+        font-size: 30px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        padding: 12px 28px;
+        background: var(--black);
+        overflow-x: auto;
+      }
+      nav button {
+        flex: none;
+        min-height: 48px;
+        padding: 6px 18px;
+        border: 0;
+        background: #222125;
+        color: var(--bone);
+        font-weight: 700;
+      }
+      nav [aria-pressed="true"] {
+        background: var(--bone);
+        color: var(--black);
+      }
+      nav i {
+        display: inline-block;
+        min-width: 24px;
+        margin-left: 8px;
+        border-radius: 12px;
+        background: var(--red);
+        color: #fff;
+        font-style: normal;
+        font-size: 16px;
+        line-height: 24px;
+        text-align: center;
+      }
+      .day {
+        display: grid;
+        grid-template-columns: 74px repeat(3, minmax(0, 1fr));
+        gap: 0 10px;
+        padding: 0 28px 40px;
+      }
+      .day h2 {
+        padding: 14px 0 10px;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .day time {
+        padding-top: 6px;
+        font-weight: 700;
+      }
+      .day > :is(time, div) {
+        min-height: var(--hour);
+        border-top: 1px solid var(--line);
+      }
+      .cut {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        height: calc(100% - 8px);
+        margin: 4px 0;
+        padding: 8px 14px;
+        border: 0;
+        background: #ded6c5;
+        text-align: left;
+        line-height: 1.25;
+      }
+      .cut b {
+        display: block;
+        font-size: 20px;
+      }
+      .cut.done {
+        opacity: 0.45;
+      }
+      .cut.done b {
+        text-decoration: line-through;
+      }
+      .cut.new {
+        background: var(--red);
+        color: #fff;
+        animation: land 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+      }
+      @keyframes land {
+        from {
+          transform: translateY(-26px) scale(1.06);
+          opacity: 0;
+        }
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 30px;
+        padding: 20px 28px 34px;
+        border-top: 1px solid var(--line);
+      }
+      footer button {
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      button {
+        cursor: pointer;
+      }
+      @media (max-width: 700px) {
+        header,
+        nav,
+        .day,
+        footer {
+          padding-inline: 14px;
+        }
+        h1 {
+          font-size: 58px;
+        }
+        .day {
+          grid-template-columns: 46px repeat(3, minmax(0, 1fr));
+          gap: 0 5px;
+        }
+        .day time {
+          font-size: 14px;
+        }
+        .cut {
+          padding: 7px;
+          font-size: 14px;
+          overflow: hidden;
+        }
+        .cut b {
+          font-size: 16px;
+        }
+        .cut > span:last-child {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cut.new {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/demos/barber/">← Back to the booking page</a>
+      <p>Demo site, not a real business</p>
+      <div>
+        <a href="/work/three-chairs/">The story behind this demo</a>
+        <a href="/barbers/?demo=barber#contact">Want one like this?</a>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <h1>The diary</h1>
+        <p role="status" data-total></p>
+      </header>
+      <nav aria-label="Days" data-days></nav>
+      <div class="day" data-day></div>
+    </main>
+    <footer>
+      <p>What the barbers see. Bookings made on the <a href="/demos/barber/#cuts">booking page</a> land here straight away. The other customers are made up.</p>
+      <button type="button" data-clear>Clear my bookings</button>
+    </footer>
+    <noscript><p>The diary needs JavaScript.</p></noscript>
+
+    <script src="/demos/barber/shop.js"></script>
+    <script>
+      "use strict";
+      const NAMES = ["Liam", "Priya", "Noah", "Jack", "Aroha", "Tom", "Wei", "Ben", "Omar", "Ella", "Kai", "Luca"];
+      const CUTS = [["Skin fade", 48], ["Scissor cut", 45], ["Buzz cut", 30], ["Cut and beard", 65], ["Hot towel shave", 50]];
+      const days = openDays(0, 6);
+      const box = document.querySelector("[data-day]");
+      const tabs = document.querySelector("[data-days]");
+      const done = new Set(); // ticked off since the page opened
+      const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
+      const clock = (hour) => `${hour % 12 || 12}\u00a0${hour < 12 ? "am" : "pm"}`;
+      const make = (tag, props = {}, ...children) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...children);
+        return el;
+      };
+      // Open on the day of the newest booking, or else the next day the shop is open.
+      const latest = saved().at(-1)?.day;
+      let shown = Math.max(0, days.findIndex((date) => iso(date) === latest));
+      let landed = new Set(); // bookings already on the page, so only a new one drops in
+      const id = (b) => `${b.day} ${b.hour} ${b.barber}`;
+
+      function draw() {
+        const date = days[shown];
+        const mine = saved();
+        tabs.replaceChildren(
+          ...days.map((each, i) => {
+            const fresh = mine.filter((b) => b.day === iso(each)).length;
+            const tab = make("button", { type: "button" }, format(each, { weekday: "short", day: "numeric" }));
+            if (fresh) tab.append(make("i", { title: "New bookings" }, String(fresh)));
+            tab.setAttribute("aria-pressed", i === shown);
+            tab.addEventListener("click", () => {
+              shown = i;
+              landed = new Set();
+              draw();
+            });
+            return tab;
+          }),
+        );
+        const barbers = Object.keys(BARBERS);
+        const [first, last] = openHours(date);
+        let count = 0;
+        let sum = 0;
+        const cells = [make("span"), ...barbers.map((barber) => make("h2", {}, barber))];
+        for (let hour = first; hour <= last; hour++) {
+          cells.push(make("time", {}, clock(hour)));
+          barbers.forEach((barber, chair) => {
+            const cell = make("div");
+            let b = mine.find((x) => x.day === iso(date) && x.hour === hour && x.barber === barber);
+            const isNew = Boolean(b);
+            if (!b && sample(date, hour, chair)) {
+              const n = hour * 5 + chair * 7 + date.getUTCDate();
+              const [cut, price] = CUTS[(n + chair) % CUTS.length];
+              b = { day: iso(date), hour, barber, cut, price, name: NAMES[n % NAMES.length] };
+            }
+            if (b) {
+              count++;
+              sum += b.price;
+              const card = make(
+                "button",
+                { type: "button", className: `cut${isNew ? " new" : ""}${done.has(id(b)) ? " done" : ""}` },
+                make("span", {}, make("b", {}, b.name), b.cut),
+                make("span", {}, `$${b.price}`),
+              );
+              card.setAttribute("aria-label", `${clock(hour)} with ${barber}: ${b.name}, ${b.cut}, $${b.price}${isNew ? ", new" : ""}`);
+              card.setAttribute("aria-pressed", done.has(id(b)));
+              if (landed.has(id(b))) card.style.animation = "none";
+              landed.add(id(b));
+              // Tap a customer to tick them off.
+              card.addEventListener("click", () => {
+                if (!done.delete(id(b))) done.add(id(b));
+                card.classList.toggle("done", done.has(id(b)));
+                card.setAttribute("aria-pressed", done.has(id(b)));
+              });
+              cell.append(card);
+            }
+            cells.push(cell);
+          });
+        }
+        box.replaceChildren(...cells);
+        document
+          .querySelector("[data-total]")
+          .replaceChildren(make("b", {}, format(date, { weekday: "long", day: "numeric", month: "long" })), make("br"), `${count} cuts booked, $${sum}`);
+      }
+      // Fires when the booking page is open in another tab, so the diary fills in as you watch.
+      addEventListener("storage", (event) => {
+        if (event.key !== KEY) return;
+        const newest = saved().at(-1)?.day;
+        const at = days.findIndex((date) => iso(date) === newest);
+        if (at >= 0 && at !== shown) {
+          shown = at;
+          landed = new Set();
+        }
+        draw();
+      });
+      document.querySelector("[data-clear]").addEventListener("click", () => {
+        localStorage.removeItem(KEY);
+        draw();
+      });
+      draw();
+    </script>
+  </body>
+</html>

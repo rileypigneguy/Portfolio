@@ -875,6 +875,158 @@ figcaption {
 .film-toggle:hover {
   color: var(--ember);
 }
+/* The opening film on the homepage fills the window, under a clear menu. The words are real text,
+   shown one line at a time by script.js, so they stay sharp and can be read aloud. */
+.opening {
+  z-index: 2;
+  height: 100svh;
+  min-height: 460px;
+  margin-top: calc(-1 * var(--bar));
+  overflow: hidden;
+  color: #fff;
+  background: #100b0b;
+}
+.opening[data-film] video {
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+  border-radius: 0;
+}
+.opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#0009, transparent 150px),
+    linear-gradient(78deg, #0a0606e0, #0a060680 30%, transparent 56%),
+    linear-gradient(transparent 60%, #0a060680);
+}
+.told {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  bottom: clamp(24px, 5svh, 52px);
+  width: min(56vw, 1000px);
+  pointer-events: none;
+}
+.told a {
+  pointer-events: auto;
+}
+.told p {
+  font: clamp(46px, min(5.6vw, 11svh), 112px) / 0.95 var(--serif);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lines p {
+  max-width: 37vw;
+}
+.told .actions {
+  margin-top: clamp(22px, 4svh, 40px);
+}
+.told .button {
+  --over: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+.gist span {
+  display: block;
+}
+.lines {
+  display: none;
+}
+.playing .gist {
+  display: none;
+}
+.playing .lines {
+  display: grid;
+  align-items: end;
+}
+.lines p {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.22em);
+  transition:
+    opacity 0.35s,
+    transform 0.7s var(--ease);
+}
+.lines p[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.lines em {
+  display: block;
+}
+.site-header.over:not(:focus-within) {
+  color: #fff;
+  background: transparent;
+  border-color: transparent;
+}
+.site-header {
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+.site-header.over:not(:focus-within) .button {
+  background: #fff;
+  color: var(--ink);
+}
+.opening .film-toggle {
+  z-index: 2;
+  right: var(--gutter);
+  bottom: clamp(24px, 5svh, 52px);
+  background: #0006;
+  color: #fff;
+}
+.opening:has(video[controls]) .told {
+  bottom: 90px;
+}
+@media (max-aspect-ratio: 3/2) {
+  .told p {
+    font-size: clamp(40px, 4.6vw, 80px);
+  }
+  .lines p {
+    max-width: 29vw;
+  }
+}
+/* On a phone, or a tablet held upright, the film is a square with the words underneath. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .opening {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--bar);
+  }
+  .opening[data-film] video {
+    flex: 1;
+    min-height: 0;
+    object-position: 50% 60%;
+  }
+  .opening::after {
+    background: linear-gradient(#0009, transparent 150px);
+  }
+  .told,
+  .opening:has(video[controls]) .told {
+    position: static;
+    width: auto;
+    padding: 24px var(--gutter) 26px;
+  }
+  .told p {
+    font-size: clamp(38px, 11.6vw, 60px);
+  }
+  .lines p {
+    max-width: none;
+  }
+  .playing .lines {
+    min-height: 1.9em;
+    font: clamp(38px, 11.6vw, 60px) / 0.95 var(--serif);
+  }
+  .opening .film-toggle {
+    top: calc(var(--bar) + 10px);
+    right: 12px;
+    bottom: auto;
+  }
+}
 /* The way to a film from the homepage. */
 .play::before {
   content: "";
