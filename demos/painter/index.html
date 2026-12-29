@@ -143,8 +143,8 @@
       }
       .wall {
         mix-blend-mode: multiply;
-        -webkit-mask: url("/Assets/demo-images/painter-room-mask-2.webp") var(--at) / cover;
-        mask: url("/Assets/demo-images/painter-room-mask-2.webp") var(--at) / cover;
+        -webkit-mask: url("/Assets/demo-images/painter-room-mask-3.webp") var(--at) / cover;
+        mask: url("/Assets/demo-images/painter-room-mask-3.webp") var(--at) / cover;
       }
       .wall span {
         position: absolute;
@@ -152,7 +152,7 @@
         background: var(--pick);
       }
       .wall .fresh {
-        animation: roll 0.75s cubic-bezier(0.5, 0.05, 0.2, 1) both;
+        animation: roll 1.3s cubic-bezier(0.5, 0.05, 0.2, 1) both;
       }
       .say em {
         font-style: normal;
@@ -772,7 +772,7 @@
     <main id="top">
       <section class="hero" data-hero aria-labelledby="hero-title">
         <div class="room">
-          <img src="/Assets/demo-images/painter-room-2.webp" width="2400" height="1600" alt="A finished living room: one freshly painted wall, a grey corner sofa, and plants on a timber shelf" fetchpriority="high" />
+          <img src="/Assets/demo-images/painter-room-3.webp" width="2400" height="1600" alt="A finished living room: one freshly painted wall, a grey corner sofa, and plants on a timber shelf" fetchpriority="high" />
           <div class="wall" data-wall aria-hidden="true"><span></span></div>
           <div class="say">
             <p>House painters in Perth, WA<span data-start></span></p>
@@ -966,7 +966,7 @@
         for (const s of swatches) s.setAttribute("aria-pressed", String(s.dataset.name === name));
         // The words change as the new coat passes behind them.
         clearTimeout(turning);
-        turning = setTimeout(words, 270);
+        turning = setTimeout(words, 470);
       }
 
       // Until someone picks, the wall works through the colours by itself, while it can be seen and
@@ -987,7 +987,7 @@
         new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe($(".room"));
         // Not before the photo and its mask have arrived.
         addEventListener("load", () => {
-          if (!picked) cycle = setInterval(drift, 2000);
+          if (!picked) cycle = setInterval(drift, 2600);
         });
       }
 
