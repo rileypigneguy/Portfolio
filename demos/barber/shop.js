@@ -1,7 +1,7 @@
 "use strict";
 // What the booking page and the barber's diary share. A booking made on one shows up on the other.
 // It is kept in this browser only and sent nowhere, and the mobile number isn't kept at all.
-const BARBERS = ["Marcus", "Bec", "Jay"];
+const BARBERS = ["Marcus", "Toby", "Jay"];
 const SERVICES = {
   Haircut: { price: 50, minutes: 30 },
   "Skin fade": { price: 58, minutes: 45 },

@@ -118,7 +118,7 @@
       /* The words are on the shop's own wall: the photo's bare wall is carried on to the left to hold them. */
       .hero {
         position: relative;
-        height: clamp(500px, 100svh - 252px, 860px);
+        height: min(clamp(500px, 100svh - 252px, 860px), 52vw);
         background: var(--wall);
         color: var(--black);
         overflow: hidden;
@@ -150,7 +150,7 @@
       }
       h1 {
         margin: 18px 0 22px;
-        font-size: clamp(70px, min(9.6vw, 16.5svh), 186px);
+        font-size: clamp(70px, min(9.6vw, 14.5svh), 186px);
         line-height: 0.84;
       }
       h1 span {
@@ -197,7 +197,7 @@
         width: 76px;
         height: 76px;
         object-fit: cover;
-        object-position: 50% 8%;
+        object-position: 50% 0;
       }
       .chairs .big {
         display: block;
@@ -354,7 +354,8 @@
       }
       .barber img {
         width: 100%;
-        height: clamp(220px, 25vw, 400px);
+        height: auto;
+        aspect-ratio: 6 / 5;
         object-fit: cover;
         object-position: 50% 0;
       }
@@ -508,7 +509,7 @@
         width: 100%;
         height: clamp(300px, 46vw, 700px);
         object-fit: cover;
-        object-position: 50% 60%;
+        object-position: 50% 42%;
       }
       .shop > div {
         display: grid;
@@ -644,6 +645,20 @@
         .days b {
           font-size: 28px;
         }
+        .shop img {
+          height: auto;
+        }
+        .confirm,
+        .first,
+        .shop > div {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pole {
+          order: 2;
+          width: 250px;
+        }
+      }
+      @media (max-width: 600px) {
         .team {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -654,8 +669,7 @@
         }
         .barber img {
           grid-row: span 2;
-          height: 100%;
-          min-height: 200px;
+          aspect-ratio: 2 / 3;
         }
         .barber > div {
           padding: 14px 12px 10px;
@@ -668,15 +682,6 @@
         .slots button {
           height: 44px;
           font-size: 16px;
-        }
-        .confirm,
-        .first,
-        .shop > div {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .pole {
-          order: 2;
-          width: 250px;
         }
       }
     </style>
@@ -741,9 +746,9 @@
         </div>
         <div class="days" role="radiogroup" aria-label="Day" data-days></div>
         <div class="team">
-          <div class="barber"><img src="/Assets/demo-images/barber-marcus.webp" width="800" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-bec.webp" width="800" height="1000" alt="Bec, laughing, in a denim apron" loading="lazy" /><div><h3>Bec</h3><p>Best for scissor cuts and longer hair</p></div><ul class="slots" data-slots="Bec"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-jay.webp" width="800" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-marcus.webp" width="1000" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-toby.webp" width="1000" height="1000" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Best for scissor cuts and longer hair</p></div><ul class="slots" data-slots="Toby"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-jay.webp" width="1000" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
         </div>
         <div class="confirm" id="confirm">
           <h3 data-summary tabindex="-1">Haircut, $50. Pick a time above.</h3>
@@ -925,7 +930,7 @@
             const button = make(
               "button",
               { type: "button" },
-              make("img", { src: `/Assets/demo-images/barber-${offer.name.toLowerCase()}.webp`, width: 800, height: 1000, alt: "" }),
+              make("img", { src: `/Assets/demo-images/barber-${offer.name.toLowerCase()}.webp`, width: 1000, height: 1000, alt: "" }),
               make("span", {}, make("span", { className: "big" }, offer.name), isToday(offer.date) ? `Free at ${clock(offer.hour)}` : `Free ${dayName(offer.date)}, ${clock(offer.hour)}`),
               make("i", {}, "Book"),
             );
