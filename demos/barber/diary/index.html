@@ -31,7 +31,7 @@
         --bone: #efe9dc;
         --red: #c8161f;
         --line: #cfc7b6;
-        --hour: 72px;
+        --half: 46px;
       }
       body {
         background: var(--bone);
@@ -93,6 +93,7 @@
       .day {
         display: grid;
         grid-template-columns: 74px repeat(3, minmax(0, 1fr));
+        grid-auto-rows: var(--half);
         gap: 0 10px;
         padding: 0 28px 40px;
       }
@@ -102,29 +103,35 @@
         font-weight: 700;
       }
       .day time {
+        grid-column: 1 / -1;
         padding-top: 6px;
-        font-weight: 700;
-      }
-      .day > :is(time, div) {
-        min-height: var(--hour);
         border-top: 1px solid var(--line);
+        font-weight: 700;
       }
       .cut {
         display: flex;
         justify-content: space-between;
         gap: 10px;
         width: 100%;
-        height: calc(100% - 8px);
-        margin: 4px 0;
-        padding: 8px 14px;
+        height: calc(100% - 6px);
+        margin: 3px 0;
+        padding: 5px 14px;
+        overflow: hidden;
         border: 0;
         background: #ded6c5;
         text-align: left;
         line-height: 1.25;
       }
+      /* A half-hour cut has its name and cut on one line, longer ones on two. */
       .cut b {
+        margin-right: 8px;
+        font-size: 19px;
+      }
+      .cut > span {
+        align-self: center;
+      }
+      .cut.long b {
         display: block;
-        font-size: 20px;
       }
       .cut.done {
         opacity: 0.45;
@@ -172,6 +179,9 @@
         h1 {
           font-size: 58px;
         }
+        :root {
+          --half: 50px;
+        }
         .day {
           grid-template-columns: 46px repeat(3, minmax(0, 1fr));
           gap: 0 5px;
@@ -180,9 +190,8 @@
           font-size: 14px;
         }
         .cut {
-          padding: 7px;
+          padding: 4px 7px;
           font-size: 14px;
-          overflow: hidden;
         }
         .cut b {
           font-size: 16px;
@@ -224,14 +233,11 @@
     <script src="/demos/barber/shop.js"></script>
     <script>
       "use strict";
-      const NAMES = ["Liam", "Priya", "Noah", "Jack", "Aroha", "Tom", "Wei", "Ben", "Omar", "Ella", "Kai", "Luca"];
-      const CUTS = [["Skin fade", 48], ["Scissor cut", 45], ["Taper", 42], ["Cut and beard", 65], ["Hot towel shave", 50]];
-      const days = openDays(0, 6);
+      const days = openDays(6);
       const box = document.querySelector("[data-day]");
       const tabs = document.querySelector("[data-days]");
       const done = new Set(); // ticked off since the page opened
       const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
-      const clock = (hour) => `${hour % 12 || 12}\u00a0${hour < 12 ? "am" : "pm"}`;
       const make = (tag, props = {}, ...children) => {
         const el = Object.assign(document.createElement(tag), props);
         el.append(...children);
@@ -260,50 +266,49 @@
             return tab;
           }),
         );
-        const barbers = Object.keys(BARBERS);
-        const [first, last] = openHours(date);
+        const [first, close] = openHours(date);
+        const row = (hour) => (hour - first) * 2 + 2; // under the names
         let count = 0;
         let sum = 0;
-        const cells = [make("span"), ...barbers.map((barber) => make("h2", {}, barber))];
-        for (let hour = first; hour <= last; hour++) {
-          cells.push(make("time", {}, clock(hour)));
-          barbers.forEach((barber, chair) => {
-            const cell = make("div");
-            let b = mine.find((x) => x.day === iso(date) && x.hour === hour && x.barber === barber);
-            const isNew = Boolean(b);
-            if (!b && sample(date, hour, chair)) {
-              const n = hour * 5 + chair * 7 + date.getUTCDate();
-              const [cut, price] = CUTS[(n + chair) % CUTS.length];
-              b = { day: iso(date), hour, barber, cut, price, name: NAMES[n % NAMES.length] };
-            }
-            if (b) {
-              count++;
-              sum += b.price;
-              const card = make(
-                "button",
-                { type: "button", className: `cut${isNew ? " new" : ""}${done.has(id(b)) ? " done" : ""}` },
-                make("span", {}, make("b", {}, b.name), b.cut),
-                make("span", {}, `$${b.price}`),
-              );
-              card.setAttribute("aria-label", `${clock(hour)} with ${barber}: ${b.name}, ${b.cut}, $${b.price}${isNew ? ", new" : ""}`);
-              card.setAttribute("aria-pressed", done.has(id(b)));
-              if (landed.has(id(b))) card.style.animation = "none";
-              landed.add(id(b));
-              // Tap a customer to tick them off.
-              card.addEventListener("click", () => {
-                if (!done.delete(id(b))) done.add(id(b));
-                card.classList.toggle("done", done.has(id(b)));
-                card.setAttribute("aria-pressed", done.has(id(b)));
-              });
-              cell.append(card);
-            }
-            cells.push(cell);
-          });
+        const cells = BARBERS.map((barber, i) => {
+          const heading = make("h2", {}, barber);
+          heading.style.gridArea = `1 / ${i + 2}`;
+          return heading;
+        });
+        for (let hour = first; hour < close; hour++) {
+          const time = make("time", {}, clock(hour));
+          time.style.gridRow = `${row(hour)} / span 2`;
+          cells.push(time);
         }
+        BARBERS.forEach((barber, chair) => {
+          for (const b of booked(date, chair).sort((a, z) => a.hour - z.hour)) {
+            const { price, minutes } = SERVICES[b.cut];
+            count++;
+            sum += price;
+            const card = make(
+              "button",
+              { type: "button", className: `cut${b.mine ? " new" : ""}${minutes > 30 ? " long" : ""}${done.has(id(b)) ? " done" : ""}` },
+              make("span", {}, make("b", {}, b.name), b.cut),
+              make("span", {}, `$${price}`),
+            );
+            card.style.gridArea = `${row(b.hour)} / ${chair + 2} / ${row(endOf(b.hour, minutes))}`;
+            card.setAttribute("aria-label", `${clock(b.hour)} with ${barber}: ${b.name}, ${b.cut}, $${price}${b.mine ? ", new" : ""}`);
+            card.setAttribute("aria-pressed", done.has(id(b)));
+            if (landed.has(id(b))) card.style.animation = "none";
+            landed.add(id(b));
+            // Tap a customer to tick them off.
+            card.addEventListener("click", () => {
+              if (!done.delete(id(b))) done.add(id(b));
+              card.classList.toggle("done", done.has(id(b)));
+              card.setAttribute("aria-pressed", done.has(id(b)));
+            });
+            cells.push(card);
+          }
+        });
         box.replaceChildren(...cells);
         document
           .querySelector("[data-total]")
-          .replaceChildren(make("b", {}, format(date, { weekday: "long", day: "numeric", month: "long" })), make("br"), `${count} cuts booked, $${sum}`);
+          .replaceChildren(make("b", {}, format(date, { weekday: "long", day: "numeric", month: "long" })), make("br"), `${count} booked, $${sum.toLocaleString()}`);
       }
       // Fires when the booking page is open in another tab, so the diary fills in as you watch.
       addEventListener("storage", (event) => {

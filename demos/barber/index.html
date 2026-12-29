@@ -6,9 +6,11 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0b0b0c" />
     <title>Three Chairs Barbers, Mount Lawley | Demo website by Riley Pigneguy</title>
-    <meta name="description" content="A demo barber website: pick a haircut from a photo, pick a barber and book. Three Chairs Barbers is a made-up business." />
+    <meta name="description" content="A demo barber website: see the next free chair, pick a barber and book it. Three Chairs Barbers is a made-up business." />
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/demo-images/barber-hero-wide.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
+    <link rel="preload" href="/Assets/demo-images/barber-hero.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <style>
       @font-face {
@@ -40,6 +42,7 @@
         --bone: #efe9dc;
         --red: #c8161f;
         --line: #38373a;
+        --wall: #949ca3;
         --side: clamp(18px, 3vw, 44px);
         scroll-padding-top: 76px;
       }
@@ -60,7 +63,7 @@
         text-transform: uppercase;
       }
       h2 {
-        font-size: clamp(60px, 9vw, 148px);
+        font-size: clamp(54px, 7vw, 112px);
       }
       .button {
         display: inline-flex;
@@ -112,81 +115,99 @@
         font-size: 22px;
       }
 
+      /* The words are on the shop's own wall: the photo's bare wall is carried on to the left to hold them. */
       .hero {
         position: relative;
-        display: grid;
-        grid-template: minmax(0, 1fr) / minmax(0, 1fr) 46%;
-        height: clamp(600px, 100svh - 142px, 940px);
+        height: clamp(500px, 100svh - 252px, 860px);
+        background: var(--wall);
+        color: var(--black);
         overflow: hidden;
       }
-      .hero > img {
-        grid-area: 1 / 2;
+      .hero picture img {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 22%;
+        object-position: 100% 24%;
       }
       .hero > div {
         position: relative;
-        z-index: 1;
-        grid-area: 1 / 1 / 2 / 3;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        padding: clamp(20px, 3.4vw, 50px) var(--side) var(--side);
-        pointer-events: none;
+        justify-content: center;
+        width: 47%;
+        height: 100%;
+        padding: 20px 0 20px var(--side);
       }
-      .hero a {
-        pointer-events: auto;
+      .hero p {
+        max-width: 34ch;
+        font-size: clamp(19px, 1.55vw, 24px);
+        line-height: 1.35;
+      }
+      .hero .open {
+        font-weight: 700;
       }
       h1 {
-        font-size: clamp(90px, min(14vw, 31svh), 270px);
-        line-height: 0.8;
+        margin: 18px 0 22px;
+        font-size: clamp(70px, min(9.6vw, 16.5svh), 186px);
+        line-height: 0.84;
       }
       h1 span {
         display: block;
         white-space: nowrap;
       }
-      .hero p {
-        max-width: 31ch;
-        font-size: clamp(19px, 1.6vw, 24px);
-        line-height: 1.35;
+      .hero .button {
+        align-self: start;
+        margin: 24px 0 14px;
       }
-      /* The next free time in the shop, worked out from the same diary the booking uses. */
-      .next {
-        position: absolute;
-        right: var(--side);
-        bottom: var(--side);
+
+      /* Three chairs, three barbers, and when each one is next free. */
+      .chairs {
         display: grid;
-        grid-template-columns: 74px minmax(0, 1fr) auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: var(--black);
+      }
+      .chairs button {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) auto;
         align-items: center;
-        gap: 0 18px;
-        padding: 14px 24px 14px 14px;
-        background: var(--red);
-        color: #fff;
-        text-decoration: none;
+        gap: 0 16px;
+        height: 110px;
+        padding: 0 var(--side) 0 clamp(14px, 2vw, 30px);
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: none;
+        text-align: left;
+        line-height: 1.2;
         transition: background 0.2s;
       }
-      .next:hover {
-        background: #a90f17;
+      .chairs li:first-child button {
+        padding-left: var(--side);
+        border: 0;
       }
-      .next img {
-        width: 74px;
-        height: 86px;
+      .chairs button {
+        width: 100%;
+      }
+      .chairs button:hover {
+        background: var(--red);
+        color: #fff;
+      }
+      .chairs img {
+        width: 76px;
+        height: 76px;
         object-fit: cover;
-        object-position: 50% 15%;
+        object-position: 50% 8%;
       }
-      .next .big {
+      .chairs .big {
         display: block;
-        font-size: 34px;
+        font-size: 36px;
         line-height: 1;
       }
-      .next small {
-        font-size: 17px;
-      }
-      .next i {
-        margin-left: 14px;
-        font: 700 34px/1 "Barlow Condensed", sans-serif;
+      .chairs i {
+        font: 700 24px/1 "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        border-bottom: 2px solid;
       }
 
       .band {
@@ -227,54 +248,46 @@
       }
       .cuts ul {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 clamp(30px, 5vw, 84px);
       }
       .cuts button {
-        position: relative;
-        display: block;
-        width: 100%;
-        height: clamp(330px, 36vw, 580px);
-        padding: 0;
-        border: 0;
-        overflow: hidden;
-        background: var(--black);
-        color: #fff;
-        text-align: left;
-      }
-      .cuts img {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0 24px;
         width: 100%;
         height: 100%;
+        padding: 16px 0;
+        border: 0;
+        border-top: 2px solid var(--black);
+        background: none;
+        text-align: left;
+        line-height: 1.35;
+      }
+      .cuts img {
+        width: 132px;
+        height: 132px;
         object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .cuts button:hover img {
-        transform: scale(1.04);
-      }
-      .cuts button > span {
-        position: absolute;
-        inset: auto 0 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 4px 20px;
-        align-items: end;
-        padding: 90px 20px 16px;
-        background: linear-gradient(transparent, #080809d9 72%);
       }
       .cuts .big {
-        font-size: clamp(34px, 3.5vw, 54px);
+        display: block;
+        margin-bottom: 6px;
+        font-size: clamp(32px, 2.8vw, 42px);
       }
-      .cuts small {
-        font-size: 17px;
+      .cuts button > span:last-child {
+        align-self: start;
+        padding-top: 14px;
+        text-align: right;
       }
       .cuts em {
-        font: 700 21px/1 "Barlow Condensed", sans-serif;
-        text-transform: uppercase;
-        text-align: right;
-        border-bottom: 2px solid;
+        font-style: normal;
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
+      .cuts button:hover .big,
       .cuts button:hover em {
-        color: #ff7a80;
+        color: var(--red);
       }
 
       .book {
@@ -309,7 +322,7 @@
         background: var(--bone);
         color: var(--black);
       }
-      label:has(:focus-visible) {
+      label:has([type="radio"]:focus-visible) {
         outline: 3px solid var(--red);
         outline-offset: 3px;
       }
@@ -341,10 +354,9 @@
       }
       .barber img {
         width: 100%;
-        height: clamp(230px, 27vw, 430px);
+        height: clamp(220px, 25vw, 400px);
         object-fit: cover;
-        object-position: 50% 12%;
-        filter: contrast(1.08);
+        object-position: 50% 0;
       }
       .barber > div {
         display: flex;
@@ -366,10 +378,7 @@
         gap: 6px;
         padding: 0 18px 18px;
       }
-      .slots button,
-      .slots s {
-        display: grid;
-        place-items: center;
+      .slots button {
         width: 100%;
         height: 50px;
         padding: 0;
@@ -378,10 +387,12 @@
         font-size: 18px;
         font-weight: 700;
       }
-      .slots s {
-        background: none;
-        color: #85827e;
-        font-weight: 500;
+      .slots p {
+        padding: 0 0 10px;
+        color: #c4beb2;
+      }
+      .slots li:has(p) {
+        grid-column: 1 / -1;
       }
       .slots button:hover {
         background: var(--bone);
@@ -489,31 +500,41 @@
         text-transform: uppercase;
       }
 
-      .shop > img {
+      .shop {
+        background: var(--red);
+        color: #fff;
+      }
+      .shop img {
         width: 100%;
-        height: clamp(300px, 44vw, 640px);
+        height: clamp(300px, 46vw, 700px);
         object-fit: cover;
+        object-position: 50% 60%;
       }
       .shop > div {
         display: grid;
         grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         gap: 34px 80px;
         padding: clamp(44px, 6vw, 90px) var(--side);
-        background: var(--red);
-        color: #fff;
+      }
+      .shop h2 {
+        margin-bottom: 28px;
       }
       .shop p {
-        max-width: 34ch;
-        margin-top: 24px;
-        font-size: 22px;
-        line-height: 1.35;
+        max-width: 38ch;
+        margin-top: 14px;
+        font-size: 21px;
+        line-height: 1.4;
       }
       .shop dl div {
         display: flex;
         justify-content: space-between;
+        gap: 20px;
         padding: 14px 0;
         border-top: 1px solid #ffffff80;
         font-size: 20px;
+      }
+      .shop dd {
+        white-space: nowrap;
       }
       .shop .today {
         font-weight: 700;
@@ -538,70 +559,80 @@
         .wordmark {
           font-size: 36px;
         }
+        /* On a phone the words come first, and the photo's wall fades up into the wall behind them. */
         .hero {
-          display: block;
+          display: flex;
+          flex-direction: column-reverse;
           height: auto;
         }
-        .hero > img {
-          height: 104vw;
-          max-height: 60svh;
-          object-position: 50% 30%;
+        .hero picture img {
+          position: static;
+          height: auto;
+          margin-top: -30px;
+          mask-image: linear-gradient(transparent, #000 80px);
         }
         .hero > div {
+          z-index: 1;
           display: block;
-          margin-top: -26vw;
-          padding-top: 0;
-        }
-        .hero > div::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          inset: -12vw 0 0;
-          background: linear-gradient(transparent, var(--black) 42vw);
+          width: auto;
+          height: auto;
+          padding: 20px var(--side) 0;
         }
         h1 {
-          font-size: min(24vw, 170px);
+          margin: 10px 0 12px;
+          font-size: min(20vw, 150px);
         }
-        .hero p {
-          margin: 20px 0 18px;
+        .hero .button {
+          width: min(100%, 420px);
+          margin: 16px 0 12px;
         }
-        .next {
-          position: static;
-          grid-template-columns: 64px minmax(0, 1fr) auto;
-          gap: 0 14px;
-          padding: 10px 16px 10px 10px;
+        .chairs button,
+        .chairs li:first-child button {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: start;
+          gap: 4px;
+          height: 100%;
+          padding: 14px 6px 14px 12px;
+          font-size: 16px;
         }
-        .next small {
-          display: block;
-          line-height: 1.3;
+        .chairs li:first-child button {
+          padding-left: var(--side);
         }
-        .next i {
-          margin-left: 0;
-          font-size: 27px;
+        .chairs img {
+          width: 60px;
+          height: 60px;
         }
-        .next .big {
-          font-size: 31px;
+        .chairs .big {
+          margin-top: 4px;
+          font-size: 29px;
+        }
+        .chairs i {
+          display: none;
         }
         .cuts ul {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 8px;
-        }
-        .cuts button {
-          height: 66vw;
-        }
-        .cuts button > span {
-          padding: 60px 12px 12px;
           grid-template-columns: minmax(0, 1fr);
         }
+        .cuts button {
+          grid-template-columns: 84px minmax(0, 1fr) auto;
+          align-items: start;
+          gap: 0 14px;
+          padding: 14px 0;
+          font-size: 17px;
+        }
+        .cuts img {
+          width: 84px;
+          height: 84px;
+        }
         .cuts .big {
-          font-size: 31px;
+          margin-bottom: 4px;
+          font-size: 29px;
         }
-        .cuts small {
-          font-size: 16px;
-          line-height: 1.2;
+        .cuts button > span:last-child {
+          padding-top: 0;
         }
-        .cuts em {
-          display: none;
+        .chips label {
+          padding: 9px 13px;
+          font-size: 17px;
         }
         .days {
           gap: 4px;
@@ -634,8 +665,7 @@
           padding: 0 12px 14px;
           gap: 5px;
         }
-        .slots button,
-        .slots s {
+        .slots button {
           height: 44px;
           font-size: 16px;
         }
@@ -663,59 +693,60 @@
     <header>
       <a class="wordmark" href="#top">Three Chairs</a>
       <a href="#cuts">Cuts and prices</a>
-      <a href="#shop">Mount Lawley</a>
+      <a href="#shop">Find us</a>
       <a href="tel:+61855500168">(08) 5550 0168</a>
       <a class="button" href="#book">Book</a>
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <img src="/Assets/demo-images/barber-hero.webp" width="1600" height="2160" alt="A barber finishing a skin fade on a customer in the chair" fetchpriority="high" />
+        <picture>
+          <source srcset="/Assets/demo-images/barber-hero-wide.webp" media="(min-width: 861px)" width="2600" height="1352" />
+          <img src="/Assets/demo-images/barber-hero.webp" width="1200" height="1350" alt="A barber and his customer laughing as they check a finished cut in a hand mirror" fetchpriority="high" />
+        </picture>
         <div>
-          <h1 id="hero-title"><span>Good cut.</span><span>No wait.</span></h1>
-          <p>Fades, scissor cuts and beards in Mount Lawley, from $42. Book your barber and sit straight down.</p>
-          <a class="next" href="#book" data-next hidden>
-            <img src="/Assets/demo-images/barber-marco.webp" width="800" height="833" alt="" data-next-face />
-            <span><small>Next free chair</small><span class="big" data-next-when></span><small data-next-who></small></span>
-            <i>Book it</i>
-          </a>
+          <p class="open" data-open>Barbers in Mount Lawley</p>
+          <h1 id="hero-title" data-next-title><span>Need a</span><span>haircut</span><span>this week?</span></h1>
+          <p data-next-who>A cut is $50 and takes half an hour. Pick a time, or walk in and we’ll fit you in when a chair is empty.</p>
+          <a class="button" href="#book" data-next>See free times</a>
         </div>
       </section>
+      <ul class="chairs" aria-label="When each barber is next free" data-chairs hidden></ul>
       <div class="band" aria-hidden="true"></div>
 
       <section class="cuts" id="cuts" aria-labelledby="cuts-title">
         <div class="head">
-          <h2 id="cuts-title">Which one’s yours?</h2>
-          <p>Press the closest one to book it. Your barber will talk through the rest in the chair.</p>
+          <h2 id="cuts-title">Cuts and prices</h2>
+          <p>Same price with any of the three barbers. Pay by card or cash when you’re done.</p>
         </div>
         <ul>
-          <li><button type="button" data-cut="Skin fade"><img src="/Assets/demo-images/barber-skin-fade.webp" width="1000" height="995" alt="A sharp side part with a skin fade and a lined up beard" loading="lazy" /><span><span class="big">Skin fade</span><span class="big">$48</span><small>Blended to the skin, 45 min</small><em>Book this</em></span></button></li>
-          <li><button type="button" data-cut="Textured crop"><img src="/Assets/demo-images/barber-crop.webp" width="900" height="1032" alt="A short textured crop with faded sides" loading="lazy" /><span><span class="big">Textured crop</span><span class="big">$48</span><small>Short fringe, faded sides, 45 min</small><em>Book this</em></span></button></li>
-          <li><button type="button" data-cut="Taper"><img src="/Assets/demo-images/barber-taper.webp" width="900" height="960" alt="Longer hair on top with a clean taper at the neck" loading="lazy" /><span><span class="big">Taper</span><span class="big">$42</span><small>Keeps the length, tidies the neck, 40 min</small><em>Book this</em></span></button></li>
-          <li><button type="button" data-cut="Cut and beard"><img src="/Assets/demo-images/barber-beard.webp" width="900" height="1012" alt="A faded cut being dried, with a long shaped red beard" loading="lazy" /><span><span class="big">Cut and beard</span><span class="big">$65</span><small>Any cut, plus the beard, 60 min</small><em>Book this</em></span></button></li>
-          <li><button type="button" data-cut="Scissor cut"><img src="/Assets/demo-images/barber-scissor.webp" width="900" height="990" alt="A barber combing up long hair for a scissor cut" loading="lazy" /><span><span class="big">Scissor cut</span><span class="big">$45</span><small>Longer hair, no clippers, 45 min</small><em>Book this</em></span></button></li>
-          <li><button type="button" data-cut="Hot towel shave"><img src="/Assets/demo-images/barber-towel.webp" width="900" height="945" alt="A hot towel being pressed onto a customer’s face" loading="lazy" /><span><span class="big">Hot towel shave</span><span class="big">$50</span><small>Open razor, two towels, 40 min</small><em>Book this</em></span></button></li>
+          <li><button type="button" data-cut="Haircut"><img src="/Assets/demo-images/barber-haircut.webp" width="560" height="560" alt="A man with short grey hair and a neat beard, seen from the side" loading="lazy" /><span><span class="big">Haircut</span>Clippers, scissors or both, with your neck shaved clean. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Skin fade"><img src="/Assets/demo-images/barber-skin-fade.webp" width="560" height="560" alt="The back of a head with sides faded to the skin" loading="lazy" /><span><span class="big">Skin fade</span>Down to the skin at the bottom, blended up by hand. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Curls and afros"><img src="/Assets/demo-images/barber-curls.webp" width="560" height="560" alt="Curly hair being picked out with a comb" loading="lazy" /><span><span class="big">Curls and afros</span>Shaped dry, so what you see in the mirror is how it sits at home. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Cut and beard"><img src="/Assets/demo-images/barber-cut-beard.webp" width="560" height="560" alt="A man smiling, with short hair and a trimmed grey beard" loading="lazy" /><span><span class="big">Cut and beard</span>Any cut on this list, then the beard trimmed and lined with a razor. 1 hour.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Hot towel shave"><img src="/Assets/demo-images/barber-shave.webp" width="560" height="560" alt="A customer lying back for a razor shave" loading="lazy" /><span><span class="big">Hot towel shave</span>Two hot towels and an open razor. Come with two days’ growth. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Kids under 12"><img src="/Assets/demo-images/barber-kids.webp" width="560" height="560" alt="A smiling boy in the barber’s chair with a fresh cut" loading="lazy" /><span><span class="big">Kids under 12</span>Any style, fades too. Booster seat here, and you can sit beside them. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
         </ul>
       </section>
 
       <form class="book" data-book novalidate id="book" aria-labelledby="chair-title">
-        <div class="head"><h2 id="chair-title">Pick your chair</h2><p>Free times are live. No account, no deposit.</p></div>
+        <div class="head"><h2 id="chair-title">Pick a time</h2><p>These are the times still free. No deposit and no account, just a name and a mobile.</p></div>
         <noscript><p>Online booking needs JavaScript. Call the shop on (08) 5550 0168 instead.</p></noscript>
         <div class="chips" role="radiogroup" aria-label="Haircut">
-          <label><input type="radio" name="service" value="Skin fade" data-price="48" checked />Skin fade<b>$48</b></label>
-          <label><input type="radio" name="service" value="Textured crop" data-price="48" />Textured crop<b>$48</b></label>
-          <label><input type="radio" name="service" value="Taper" data-price="42" />Taper<b>$42</b></label>
-          <label><input type="radio" name="service" value="Cut and beard" data-price="65" />Cut and beard<b>$65</b></label>
-          <label><input type="radio" name="service" value="Scissor cut" data-price="45" />Scissor cut<b>$45</b></label>
-          <label><input type="radio" name="service" value="Hot towel shave" data-price="50" />Hot towel shave<b>$50</b></label>
+          <label><input type="radio" name="service" value="Haircut" checked />Haircut<b data-price></b></label>
+          <label><input type="radio" name="service" value="Skin fade" />Skin fade<b data-price></b></label>
+          <label><input type="radio" name="service" value="Curls and afros" />Curls and afros<b data-price></b></label>
+          <label><input type="radio" name="service" value="Cut and beard" />Cut and beard<b data-price></b></label>
+          <label><input type="radio" name="service" value="Hot towel shave" />Hot towel shave<b data-price></b></label>
+          <label><input type="radio" name="service" value="Kids under 12" />Kids under 12<b data-price></b></label>
         </div>
         <div class="days" role="radiogroup" aria-label="Day" data-days></div>
         <div class="team">
-          <div class="barber"><img src="/Assets/demo-images/barber-marco.webp" width="800" height="833" alt="Marco, in a leather apron" loading="lazy" /><div><h3>Marco</h3><p>Fades, 11 years in</p></div><ul class="slots" data-slots="Marco"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-tess.webp" width="736" height="768" alt="Tess, sitting by a mirror in the shop" loading="lazy" /><div><h3>Tess</h3><p>Scissors and long hair</p></div><ul class="slots" data-slots="Tess"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-dev.webp" width="800" height="823" alt="Dev, shaking out a cape" loading="lazy" /><div><h3>Dev</h3><p>Beards and shaves</p></div><ul class="slots" data-slots="Dev"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-marcus.webp" width="800" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-theo.webp" width="800" height="1000" alt="Theo, sitting in his own chair in a striped shirt" loading="lazy" /><div><h3>Theo</h3><p>Best for curls and afros</p></div><ul class="slots" data-slots="Theo"></ul></div>
+          <div class="barber"><img src="/Assets/demo-images/barber-jay.webp" width="800" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
         </div>
-        <div class="confirm">
-          <h3 data-summary tabindex="-1">Skin fade, $48. Pick a time above.</h3>
+        <div class="confirm" id="confirm">
+          <h3 data-summary tabindex="-1">Haircut, $50. Pick a time above.</h3>
           <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
           <label>Mobile<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
           <button class="button" type="submit">Book it</button>
@@ -729,23 +760,24 @@
           <img src="/Assets/demo-images/pole-light.webp" width="1000" height="1500" alt="" loading="lazy" />
         </div>
         <div>
-          <h2 id="first-title">First time in?</h2>
+          <h2 id="first-title">Good to know</h2>
           <ol>
-            <li><b>Not sure what to ask for</b>Bring a photo, or sit down and we’ll tell you honestly what your hair will do.</li>
-            <li><b>Running late</b>We hold the chair for ten minutes. Text us and we’ll swap you with the next person if we can.</li>
-            <li><b>Need to cancel</b>Any time up to two hours before, from the link in your text. It’s free.</li>
-            <li><b>Bringing the kids</b>Under 12s are $32, any day but Saturday. Tess is the patient one.</li>
+            <li><b>Not sure what to ask for?</b>Bring a photo of a cut you like, even an old one of you. We’ll tell you if it suits your hair before we start.</li>
+            <li><b>Running late?</b>We hold your chair for ten minutes. Ring us and we’ll swap you with whoever is waiting if we can.</li>
+            <li><b>Need to cancel?</b>It’s free up to two hours before. Use the link in your reminder text, no phone call needed.</li>
+            <li><b>Not happy with it?</b>Come back within a week and we’ll fix it for nothing.</li>
           </ol>
         </div>
       </section>
 
       <section class="shop" id="shop" aria-labelledby="shop-title">
-        <img src="/Assets/demo-images/barber-shop.webp" width="1600" height="1067" alt="Tan leather barber’s chairs in a row along a brick wall with mirrors" loading="lazy" />
+        <img src="/Assets/demo-images/barber-room.webp" width="2200" height="1269" alt="Inside the shop: a customer in the chair, two more waiting, and mirrors along a blue-grey wall" loading="lazy" />
         <div>
           <div>
-            <h2 id="shop-title">8 Example Lane</h2>
-            <p>Mount Lawley, just off the main street. Look for the pole. There’s free parking behind us after 11 am.</p>
-            <p>Walk-ins are fine if a chair is empty. <a href="tel:+61855500168">(08) 5550 0168</a></p>
+            <h2 id="shop-title">Find us</h2>
+            <p><b>8 Example Lane, Mount Lawley.</b> Look for the red and white pole, one street back from Beaufort Street.</p>
+            <p>Free parking behind the shop for an hour. Buses along Beaufort Street stop two minutes away.</p>
+            <p>No booking? Walk in, and we’ll tell you the wait at the door. Or ring first on <a href="tel:+61855500168">(08) 5550 0168</a>.</p>
           </div>
           <dl data-hours>
             <div><dt>Tuesday to Friday</dt><dd>9 am to 6 pm</dd></div>
@@ -765,7 +797,6 @@
       const summary = $("[data-summary]");
       const note = $("[data-note]");
       const NOTE = note.textContent;
-      const NAMES = Object.keys(BARBERS);
       let slot = null;
 
       const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
@@ -774,90 +805,149 @@
         el.append(...children);
         return el;
       };
-      const clock = (hour) => `${hour % 12 || 12}\u00a0${hour < 12 ? "am" : "pm"}`;
-      const hourNow = Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+      const [nowHour, nowMinute] = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
+      const now = nowHour + nowMinute / 60;
+      const isToday = (date) => iso(date) === perthToday;
 
-      // The times on a day, without the ones that have already gone. A day with none left isn't shown.
-      const hoursOn = (date) => {
-        const [first, last] = openHours(date);
+      // When one barber could start this cut on a day. Today's have to be at least ten minutes away.
+      const timesOn = (date, minutes, chair) => {
+        const [first, close] = openHours(date);
         const list = [];
-        for (let hour = first; hour <= last; hour++) if (iso(date) !== perthToday || hour > hourNow) list.push(hour);
+        for (let hour = first; hour < close; hour += 0.5) if ((!isToday(date) || hour > now + 1 / 6) && free(date, hour, minutes, chair)) list.push(hour);
         return list;
       };
-      const days = openDays(0, 6).filter((date) => hoursOn(date).length);
+      const days = openDays(7).filter((date) => !isToday(date) || BARBERS.some((_, chair) => timesOn(date, 30, chair).length)).slice(0, 6);
       const dayName = (date) => {
-        const ahead = Math.round((date - new Date(`${perthToday}T00:00:00Z`)) / 864e5);
+        const ahead = Math.round((date - dayAhead(0)) / 864e5);
         return ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : format(date, { weekday: "long" });
       };
       days.forEach((date, i) =>
         $("[data-days]").append(
-          make("label", {}, make("input", { type: "radio", name: "day", value: String(i), checked: i === 0 }), i === 0 && dayName(date) === "today" ? "Today" : format(date, { weekday: "short" }), make("b", {}, format(date, { day: "numeric" }))),
+          make("label", {}, make("input", { type: "radio", name: "day", value: String(i), checked: i === 0 }), isToday(date) ? "Today" : format(date, { weekday: "short" }), make("b", {}, format(date, { day: "numeric" }))),
         ),
       );
-      const day = () => days[Number(form.elements.day.value ?? 0)];
+      const day = () => days[Number(form.elements.day.value || 0)];
+      const service = () => form.elements.service.value;
 
-      const today = new Date(`${perthToday}T00:00:00Z`).getUTCDay();
-      $("[data-hours]").children[{ 6: 1, 0: 2, 1: 2 }[today] ?? 0].classList.add("today");
+      for (const el of document.querySelectorAll("[data-cut], .chips label")) el.querySelector("[data-price]").textContent = `$${SERVICES[el.dataset.cut ?? el.querySelector("input").value].price}`;
 
-      function pick(name, hour, button) {
-        for (const el of form.querySelectorAll('.slots [aria-pressed="true"]')) el.setAttribute("aria-pressed", "false");
-        button.setAttribute("aria-pressed", "true");
+      // Open or closed right now, and any public holiday in the next week.
+      const today = dayAhead(0);
+      const shut = today.getUTCDay() < 2 || holiday(today);
+      const [opens, closes] = openHours(today);
+      const next = openDays(2).find((date) => !isToday(date) || now < opens);
+      $("[data-open]").textContent += !shut && now >= opens && now < closes ? `. Open until ${clock(closes)}.` : `. Closed now, open ${dayName(next)} at ${clock(openHours(next)[0])}.`;
+      const hours = $("[data-hours]");
+      if (!holiday(today)) hours.children[{ 6: 1, 0: 2, 1: 2 }[today.getUTCDay()] ?? 0].classList.add("today");
+      for (let ahead = 0; ahead < 8; ahead++) {
+        const date = dayAhead(ahead);
+        if (holiday(date)) hours.append(make("div", {}, make("dt", {}, `${holiday(date)}, ${format(date, { weekday: "long", day: "numeric", month: "long" })}`), make("dd", {}, "Closed")));
+      }
+
+      function pick(name, hour) {
+        for (const el of form.querySelectorAll(".slots button")) el.setAttribute("aria-pressed", String(el.dataset.at === `${name} ${hour}`));
         slot = { barber: name, hour };
         update();
       }
+      // A barber with nothing left that day offers their next free time instead.
+      function full(name, chair) {
+        const text = make("p", {}, `${name} is full ${isToday(day()) ? "today" : "that day"}.`);
+        const i = days.findIndex((date) => date > day() && timesOn(date, SERVICES[service()].minutes, chair).length);
+        if (i < 0) return make("li", {}, text);
+        const [hour] = timesOn(days[i], SERVICES[service()].minutes, chair);
+        const button = make("button", { type: "button" }, `${format(days[i], { weekday: "long" })} ${clock(hour)}`);
+        button.addEventListener("click", () => {
+          form.elements.day.value = String(i);
+          drawTimes();
+          pick(name, hour);
+        });
+        return make("li", {}, text, button);
+      }
       function drawTimes() {
+        const keep = slot;
         slot = null;
-        NAMES.forEach((name, chair) => {
+        BARBERS.forEach((name, chair) => {
+          const times = timesOn(day(), SERVICES[service()].minutes, chair);
           $(`[data-slots="${name}"]`).replaceChildren(
-            ...hoursOn(day()).map((hour) => {
-              if (taken(day(), hour, chair)) return make("li", {}, make("s", {}, make("span", { className: "sr" }, "Taken: "), clock(hour)));
+            ...times.map((hour) => {
               const button = make("button", { type: "button" }, clock(hour));
-              button.dataset.hour = hour;
-              button.setAttribute("aria-label", `${hour % 12 || 12} ${hour < 12 ? "am" : "pm"} with ${name}`);
+              button.dataset.at = `${name} ${hour}`;
+              button.setAttribute("aria-label", `${clock(hour)} with ${name}`);
               button.setAttribute("aria-pressed", "false");
-              button.addEventListener("click", () => pick(name, hour, button));
+              button.addEventListener("click", () => pick(name, hour));
               return make("li", {}, button);
             }),
+            ...(times.length ? [] : [full(name, chair)]),
           );
+          // Changing the cut keeps the time you picked, if it still fits.
+          if (keep?.barber === name && times.includes(keep.hour)) pick(name, keep.hour);
         });
+        update();
       }
 
-      // The first empty chair, on the opening picture.
-      function drawNext() {
-        for (const [i, date] of days.entries())
-          for (const hour of hoursOn(date))
-            for (const [chair, name] of NAMES.entries())
-              if (!taken(date, hour, chair)) {
-                const link = $("[data-next]");
-                link.hidden = false;
-                $("[data-next-when]").textContent = `${clock(hour)} ${dayName(date)}`;
-                $("[data-next-who]").textContent = `with ${name}`;
-                $("[data-next-face]").src = `/Assets/demo-images/barber-${name.toLowerCase()}.webp`;
-                link.onclick = () => {
-                  form.elements.day[i].checked = true;
-                  drawTimes();
-                  $(`[data-slots="${name}"] [data-hour="${hour}"]`).click();
-                };
-                return;
-              }
+      // The first time each barber could do a haircut, for the opening.
+      const firstFree = (chair) => {
+        for (const [i, date] of days.entries()) {
+          const [hour] = timesOn(date, SERVICES.Haircut.minutes, chair);
+          if (hour) return { chair, name: BARBERS[chair], i, date, hour, at: i * 24 + hour };
+        }
+      };
+      // Not scrollIntoView, which would also move the homepage when the demo is on a screen there.
+      const goTo = (el, gap) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - gap });
+      function take(offer) {
+        form.elements.service.value = "Haircut";
+        form.elements.day.value = String(offer.i);
+        slot = null;
+        drawTimes();
+        pick(offer.name, offer.hour);
+        const box = $("#confirm");
+        goTo(box, Math.max(80, (innerHeight - box.offsetHeight) / 2));
+        form.elements.name.focus({ preventScroll: true });
       }
-      const service = () => form.querySelector('[name="service"]:checked');
+      function drawNext() {
+        const offers = BARBERS.map((_, chair) => firstFree(chair)).filter(Boolean);
+        if (!offers.length) return;
+        const best = offers.reduce((a, b) => (b.at < a.at ? b : a));
+        const when = dayName(best.date);
+        const short = clock(best.hour);
+        $("[data-next-title]").replaceChildren(make("span", {}, "Haircut"), " ", make("span", {}, `at ${short}`), " ", make("span", {}, `${when}?`));
+        $("[data-next-who]").textContent = `${best.name} has a free chair. It’s $${SERVICES.Haircut.price}, takes half an hour, and you pay when you’re done.`;
+        const link = $("[data-next]");
+        link.textContent = `Book ${short} with ${best.name}`;
+        link.onclick = (event) => {
+          event.preventDefault();
+          take(best);
+        };
+        const chairs = $("[data-chairs]");
+        chairs.hidden = false;
+        chairs.replaceChildren(
+          ...offers.map((offer) => {
+            const button = make(
+              "button",
+              { type: "button" },
+              make("img", { src: `/Assets/demo-images/barber-${offer.name.toLowerCase()}.webp`, width: 800, height: 1000, alt: "" }),
+              make("span", {}, make("span", { className: "big" }, offer.name), isToday(offer.date) ? `Free at ${clock(offer.hour)}` : `Free ${dayName(offer.date)}, ${clock(offer.hour)}`),
+              make("i", {}, "Book"),
+            );
+            button.addEventListener("click", () => take(offer));
+            return make("li", {}, button);
+          }),
+        );
+      }
       function update() {
-        const cut = `${service().value}, $${service().dataset.price}.`;
+        const cut = `${service()}, $${SERVICES[service()].price}.`;
         summary.textContent = slot ? `${cut} ${slot.barber}, ${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)}.` : `${cut} Pick a time above.`;
         note.textContent = NOTE;
       }
       for (const button of document.querySelectorAll("[data-cut]"))
         button.addEventListener("click", () => {
-          form.querySelector(`[value="${button.dataset.cut}"]`).checked = true;
-          update();
-          // Not scrollIntoView, which would also move the homepage when the demo is on a screen there.
-          scrollTo({ top: scrollY + form.getBoundingClientRect().top - 60 });
+          form.elements.service.value = button.dataset.cut;
+          drawTimes();
+          goTo(form, 60);
         });
 
       form.addEventListener("change", (event) => {
-        if (event.target.name === "day") drawTimes();
-        if (event.target.type === "radio") update();
+        if (event.target.type === "radio") drawTimes();
       });
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -872,8 +962,9 @@
           note.textContent = "Add a mobile number for the reminder text.";
           form.elements.mobile.focus();
         } else {
-          save({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service().value, price: Number(service().dataset.price), name });
+          save({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name });
           const when = `${clock(slot.hour)} ${dayName(day())} with ${slot.barber}`;
+          slot = null;
           drawTimes(); // that time is taken now
           drawNext();
           summary.textContent = `You’re in, ${name.split(" ")[0]}. ${when}.`;
@@ -883,7 +974,6 @@
       });
       drawTimes();
       drawNext();
-      update();
     </script>
   </body>
 </html>
