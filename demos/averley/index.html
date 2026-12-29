@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f0f2ef" />
+    <title>Averley, breakfast and lunch in Guildford | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="A demo cafe website: the menu, the hours, how to get there and how to get in touch. Averley is a made-up business." />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/averley/averley.css" />
+    <script defer src="/demos/averley/averley.js"></script>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/">← Riley’s homepage</a>
+      <p>Demo site, not a real business</p>
+      <div><a href="/cafes/?demo=averley#contact">Want one like this?</a></div>
+    </aside>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main"><a href="/demos/averley/menu/">Menu</a><a href="/demos/averley/visit/">Visit</a></nav>
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <p class="state" data-state>7 am to 3 pm, closed Tuesdays</p>
+      </div>
+    </header>
+    <main>
+      <section class="wrap first">
+        <h1>Breakfast and lunch in a garden room in Guildford</h1>
+        <div>
+          <p class="state" data-state>7 am to 3 pm, closed Tuesdays</p>
+          <p>4 Example Street, five minutes’ walk from the station. No need to book for a table of up to six.</p>
+          <div class="go"><a class="button" href="/demos/averley/menu/">See the menu</a><a class="button plain" href="https://www.google.com/maps/dir/?api=1&amp;destination=Guildford+WA+6055" target="_blank" rel="noopener">Get directions</a></div>
+        </div>
+      </section>
+      <img class="wide" src="/Assets/demo-images/averley-room.webp" srcset="/Assets/demo-images/averley-room-small.webp 1000w, /Assets/demo-images/averley-room.webp 2000w" sizes="100vw" width="2000" height="1333" alt="A guest being served at a small marble table, in a white brick room with a glass roof and tall plants" fetchpriority="high" />
+      <section class="day" aria-labelledby="day-title">
+        <div class="wrap">
+          <h2 class="sr" id="day-title">What we serve, and when</h2>
+          <ul class="scale">
+            <li><b>Breakfast</b><span>7 to 11:30</span></li>
+            <li><b>Lunch</b><span>11:30 to 2:30</span></li>
+            <li></li>
+            <li class="all"><b>Coffee and cake</b><span>All day, until we close at 3</span></li>
+            <li class="now" data-now hidden><b></b></li>
+          </ul>
+        </div>
+      </section>
+      <section class="wrap band" aria-labelledby="plates-title">
+        <div class="top"><h2 id="plates-title">What people come back for</h2><a class="button plain" href="/demos/averley/menu/">The full menu</a></div>
+        <ul class="plates">
+          <li><img src="/Assets/demo-images/averley-ragu.webp" width="1200" height="1739" alt="Spaghetti with beef ragu in a pale blue bowl on a timber table" loading="lazy" /><h3>Beef ragu <span>$27</span></h3><p>Cooked for six hours, with spaghetti and parmesan. Lunch only.</p></li>
+          <li><img src="/Assets/demo-images/averley-eggs.webp" width="1200" height="1333" alt="Two fried eggs on greens with roast tomatoes and seeded toast" loading="lazy" /><h3>Garden eggs <span>$21</span></h3><p>Two eggs, greens, roast tomato and seeded toast.</p></li>
+          <li><img src="/Assets/demo-images/averley-filter.webp" width="1200" height="1739" alt="Hot water being poured through a green filter cone" loading="lazy" /><h3>Filter coffee <span>$7</span></h3><p>Poured by hand. It takes four minutes.</p></li>
+        </ul>
+      </section>
+      <section class="wrap band place" aria-labelledby="place-title">
+        <img src="/Assets/demo-images/averley-window.webp" srcset="/Assets/demo-images/averley-window-small.webp 1000w, /Assets/demo-images/averley-window.webp 2000w" sizes="(max-width: 960px) 100vw, 58vw" width="2000" height="1053" alt="Two people talking beside a tall window that looks onto the garden" loading="lazy" />
+        <div>
+          <h2 id="place-title">Sit by the garden</h2>
+          <p>The room is glass on two sides, so it’s bright when it rains and shaded by the trees when it’s hot. Tables are far enough apart to talk.</p>
+          <div class="go"><a class="button plain" href="/demos/averley/visit/">Hours and parking</a></div>
+        </div>
+      </section>
+      <section class="band groups" aria-labelledby="groups-title">
+        <div class="wrap">
+          <div>
+            <h2 id="groups-title">Bringing seven or more?</h2>
+            <p>Tell us the day and how many, and we’ll keep a long table for you. After 3 pm you can have the whole room, for up to 40 people.</p>
+            <div class="go"><a class="button" href="/demos/averley/visit/#groups">Ask about a table</a></div>
+          </div>
+          <img src="/Assets/demo-images/averley-friends.webp" srcset="/Assets/demo-images/averley-friends-small.webp 900w, /Assets/demo-images/averley-friends.webp 1800w" sizes="(max-width: 960px) 100vw, 55vw" width="1800" height="1200" alt="Friends at a long timber table as their lunch arrives" loading="lazy" />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <div><p>7 am to 3 pm<br />Closed Tuesdays</p></div>
+        <div><p>4 Example Street<br />Guildford</p></div>
+        <div><p><a href="tel:+61855500127">(08) 5550 0127</a><br /><a href="/demos/averley/visit/#groups">Send a message</a></p></div>
+        <small>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f0f2ef" />
+    <title>Visit Averley: hours, parking and groups | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="When Averley is open, how to get there, and how to ask about a table for a group. A made-up business." />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/averley/averley.css" />
+    <script defer src="/demos/averley/averley.js"></script>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/">← Riley’s homepage</a>
+      <p>Demo site, not a real business</p>
+      <div><a href="/cafes/?demo=averley#contact">Want one like this?</a></div>
+    </aside>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main"><a href="/demos/averley/menu/">Menu</a><a href="/demos/averley/visit/" aria-current="page">Visit</a></nav>
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <p class="state" data-state>7 am to 3 pm, closed Tuesdays</p>
+      </div>
+    </header>
+    <main>
+      <div class="wrap title"><h1>Come and see us</h1></div>
+      <img class="wide" src="/Assets/demo-images/averley-table.webp" srcset="/Assets/demo-images/averley-table-small.webp 900w, /Assets/demo-images/averley-table.webp 1800w" sizes="100vw" width="1800" height="1164" alt="A smiling waiter talking with a guest beside a wall of garden windows" fetchpriority="high" />
+      <div class="wrap band visit">
+        <section aria-labelledby="where-title">
+          <h2 id="where-title">Where we are</h2>
+          <p class="big">4 Example Street, Guildford</p>
+          <div class="go"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Guildford+WA+6055" target="_blank" rel="noopener">Get directions</a><a class="button plain" href="tel:+61855500127">(08) 5550 0127</a></div>
+          <small>The cafe is made up, so the map opens on Guildford, not on a real shop.</small>
+        </section>
+        <section aria-labelledby="hours-title">
+          <h2 id="hours-title">When we’re open</h2>
+          <dl class="hours" data-hours><div><dt>Monday</dt><dd>7 am to 3 pm</dd></div><div><dt>Tuesday</dt><dd>Closed</dd></div><div><dt>Wednesday</dt><dd>7 am to 3 pm</dd></div><div><dt>Thursday</dt><dd>7 am to 3 pm</dd></div><div><dt>Friday</dt><dd>7 am to 3 pm</dd></div><div><dt>Saturday</dt><dd>7 am to 3 pm</dd></div><div><dt>Sunday</dt><dd>7 am to 3 pm</dd></div></dl>
+        </section>
+      </div>
+      <dl class="wrap know">
+        <div><dt>Parking</dt><dd>Free on the street for two hours, and all day behind the hall next door.</dd></div>
+        <div><dt>Getting in</dt><dd>There’s no step at the door, and the toilet fits a wheelchair.</dd></div>
+        <div><dt>Children</dt><dd>Yes. We have high chairs, a change table and smaller plates.</dd></div>
+        <div><dt>Dogs</dt><dd>Welcome at the four tables outside. We’ll bring water.</dd></div>
+      </dl>
+      <section class="band ask" id="groups" aria-labelledby="ask-title">
+        <div class="wrap">
+          <div>
+            <h2 id="ask-title">Seven or more, or the whole room</h2>
+            <p>Send us the day and how many people. We reply by the end of the next day we’re open.</p>
+            <p>The room holds 40 and there’s no charge to have it after 3 pm, as long as we do the food.</p>
+          </div>
+          <form data-ask novalidate>
+            <label>Your name<input name="name" autocomplete="name" /></label>
+            <label>Phone or email<input name="reach" autocomplete="off" /></label>
+            <label>Which day<input name="day" type="date" /></label>
+            <label>How many people<input name="people" type="number" min="1" max="40" inputmode="numeric" /></label>
+            <label class="full">Anything else<textarea name="more" placeholder="A birthday, allergies, a pram"></textarea></label>
+            <p class="error full" role="alert" data-error></p>
+            <div class="full"><button class="button" type="submit">Send</button></div>
+          </form>
+          <div data-thanks hidden tabindex="-1"><h3>Thanks, that would have reached us</h3><p>This is a demo, so nothing was sent. On a real site, your message would go straight to the cafe’s email.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <div><p>7 am to 3 pm<br />Closed Tuesdays</p></div>
+        <div><p>4 Example Street<br />Guildford</p></div>
+        <div><p><a href="tel:+61855500127">(08) 5550 0127</a><br /><a href="/demos/averley/visit/#groups">Send a message</a></p></div>
+        <small>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</small>
+      </div>
+    </footer>
+  </body>
+</html>

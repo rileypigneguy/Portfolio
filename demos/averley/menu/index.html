@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f0f2ef" />
+    <title>The menu at Averley | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="The full menu at Averley, a made-up cafe, with prices and when each part is served." />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/hedvig-letters-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/averley/averley.css" />
+    <script defer src="/demos/averley/averley.js"></script>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a href="/">← Riley’s homepage</a>
+      <p>Demo site, not a real business</p>
+      <div><a href="/cafes/?demo=averley#contact">Want one like this?</a></div>
+    </aside>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main"><a href="/demos/averley/menu/" aria-current="page">Menu</a><a href="/demos/averley/visit/">Visit</a></nav>
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <p class="state" data-state>7 am to 3 pm, closed Tuesdays</p>
+      </div>
+    </header>
+    <main>
+      <div class="wrap title">
+        <h1>The menu</h1>
+        <p>Order at the table. The kitchen closes at 2:30, and coffee and cake go on until 3.</p>
+        <nav class="jump" aria-label="Parts of the menu"><a href="#breakfast">Breakfast</a><a href="#lunch">Lunch</a><a href="#cake">Cake</a><a href="#drinks">Drinks</a></nav>
+      </div>
+      <div class="wrap card">
+        <div>
+          <section id="breakfast" aria-labelledby="breakfast-t">
+            <h2 id="breakfast-t">Breakfast</h2>
+            <p class="when" data-from="420" data-to="690">7 to 11:30</p>
+            <ul>
+            <li><b>Garden eggs <small>v</small></b><span>21</span><p>Two eggs, greens, roast tomato, seeded toast</p></li>
+            <li><b>Mushrooms on toast <small>v</small></b><span>22</span><p>Thyme, garlic butter, soft goat’s cheese</p></li>
+            <li><b>Bacon, eggs and relish</b><span>23</span><p>Smoked bacon, eggs your way, tomato relish, sourdough</p></li>
+            <li><b>Porridge <small>v</small></b><span>15</span><p>Oats, poached pear, brown sugar, cream</p></li>
+            <li><b>Granola <small>v</small></b><span>16</span><p>Baked here, with yoghurt and stewed plums</p></li>
+            <li><b>Toast and jam <small>v</small></b><span>9</span><p>Sourdough or fruit loaf, butter, our own jam</p></li>
+            </ul>
+          </section>
+          <section id="lunch" aria-labelledby="lunch-t">
+            <h2 id="lunch-t">Lunch</h2>
+            <p class="when" data-from="690" data-to="870">11:30 to 2:30</p>
+            <ul>
+            <li><b>Beef ragu</b><span>27</span><p>Cooked for six hours, spaghetti, parmesan</p></li>
+            <li><b>Roast pumpkin salad <small>v gf</small></b><span>23</span><p>Lentils, feta, toasted seeds, lemon</p></li>
+            <li><b>Chicken sandwich</b><span>19</span><p>Roast chicken, celery, mayonnaise, soft white bread</p></li>
+            <li><b>Soup of the day <small>v</small></b><span>17</span><p>With bread and butter. Ask us what’s on</p></li>
+            <li><b>Fish and potatoes <small>gf</small></b><span>29</span><p>Pan-fried, with dill butter and green beans</p></li>
+            <li><b>Children’s spaghetti</b><span>13</span><p>Ragu, or butter and parmesan</p></li>
+            </ul>
+          </section>
+          <section id="cake" aria-labelledby="cake-t">
+            <h2 id="cake-t">Cake</h2>
+            <p class="when" data-from="420" data-to="900">All day, baked here each morning</p>
+            <ul>
+            <li><b>Lemon and almond <small>gf</small></b><span>9</span></li>
+            <li><b>Carrot</b><span>9</span></li>
+            <li><b>Chocolate</b><span>9.5</span></li>
+            <li><b>Scones, jam and cream</b><span>12</span><p>Two, warm</p></li>
+            </ul>
+          </section>
+          <section id="drinks" aria-labelledby="drinks-t">
+            <h2 id="drinks-t">Drinks</h2>
+            <p class="when" data-from="420" data-to="900">All day</p>
+            <ul>
+            <li><b>Coffee with milk</b><span>5.5</span><p>Oat, soy or almond milk, 70c more</p></li>
+            <li><b>Black coffee</b><span>5</span></li>
+            <li><b>Filter coffee</b><span>7</span><p>Poured by hand</p></li>
+            <li><b>Pot of tea</b><span>6</span><p>English breakfast, earl grey, green, peppermint</p></li>
+            <li><b>Hot chocolate</b><span>6</span></li>
+            <li><b>Apple juice</b><span>7</span><p>Cloudy, from the hills</p></li>
+            <li><b>Sparkling water</b><span>5</span></li>
+            </ul>
+          </section>
+          <p class="key">v vegetarian, gf no gluten. Prices in dollars, with no extra charge on weekends. Tell us about allergies when you order.</p>
+        </div>
+        <aside aria-hidden="true">
+          <img src="/Assets/demo-images/averley-plate.webp" width="1200" height="1739" alt="" loading="lazy" />
+          <img src="/Assets/demo-images/averley-eggs.webp" width="1200" height="1333" alt="" loading="lazy" />
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="wordmark" href="/demos/averley/">Averley</a>
+        <div><p>7 am to 3 pm<br />Closed Tuesdays</p></div>
+        <div><p>4 Example Street<br />Guildford</p></div>
+        <div><p><a href="tel:+61855500127">(08) 5550 0127</a><br /><a href="/demos/averley/visit/#groups">Send a message</a></p></div>
+        <small>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -790,6 +790,7 @@ for (const button of document.querySelectorAll(".button, .copy-button")) {
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {
   cafe: "Hi Riley, I had a look at the cafe demo and I’d like something similar for ",
+  averley: "Hi Riley, I had a look at Averley, the simpler cafe demo, and I’d like something similar for ",
   barber: "Hi Riley, I had a look at the barber demo and I’d like something similar for ",
   painter: "Hi Riley, I had a look at the painter demo and I’d like something similar for ",
 };
