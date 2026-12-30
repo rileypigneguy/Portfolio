@@ -103,6 +103,8 @@
       }
     </script>
     <script defer src="/script.js"></script>
+    <link rel="stylesheet" href="/quotes.css" />
+    <script src="/quotes.js" defer></script>
   </head>
 
   <body>
@@ -246,7 +248,7 @@
         </div>
       </section>
 
-      <section class="words" id="words" data-words aria-labelledby="words-title">
+      <section class="words" id="words" data-words data-way="0" aria-labelledby="words-title">
         <div class="wrap side">
           <h2 id="words-title">From the people <em>I’ve built for</em></h2>
           <div>
@@ -254,6 +256,39 @@
             <!-- PLACEHOLDER: put the real quote here, or remove it, before the site goes live. -->
             <figure class="to-come"><blockquote><p lang="la">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore … Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit.”</p></blockquote><figcaption><a href="/work/sound-sculptor/">The Sound Sculptor</a> <b>Placeholder</b></figcaption></figure>
           </div>
+        </div>
+      </section>
+
+      <!-- TRYING OUT: other ways to show the two quotes (quotes.css, quotes.js). Keep one and remove the rest. -->
+      <section class="band way cards" data-way="1" aria-label="From the people I’ve built for" hidden>
+        <div class="wrap">
+          <div class="table" style="--cards: url(/Assets/previews/quote-cards-2640-9ffe99fa35.webp)" aria-hidden="true"><span></span><span></span></div>
+          <div class="visually-hidden"><figure><blockquote><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website.”</p></blockquote><figcaption>Danielle Thompson</figcaption></figure></div>
+          <p><a class="link" href="/work/danielle-thompson/">Danielle’s site</a><a class="link" href="/work/sound-sculptor/">The Sound Sculptor</a></p>
+        </div>
+      </section>
+      <section class="way ride" data-way="2" aria-label="From the people I’ve built for" hidden>
+        <div class="wrap">
+            <figure><blockquote><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website.”</p></blockquote><figcaption><a href="/work/danielle-thompson/">Danielle Thompson</a></figcaption></figure>
+            <figure class="to-come"><blockquote><p lang="la">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore … Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit.”</p></blockquote><figcaption><a href="/work/sound-sculptor/">The Sound Sculptor</a> <b>Placeholder</b></figcaption></figure>
+        </div>
+      </section>
+      <section class="band way pick" data-way="3" aria-labelledby="pick-title" hidden>
+        <div class="wrap">
+          <div><h2 id="pick-title">What it was like, <em>from</em></h2><div class="who"><button type="button" aria-pressed="true">Danielle Thompson</button><button type="button" aria-pressed="false">The Sound Sculptor</button></div></div>
+          <div class="said">
+            <figure><blockquote><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website.”</p></blockquote><figcaption><a href="/work/danielle-thompson/">See the site I made</a></figcaption></figure>
+            <figure class="to-come"><blockquote><p lang="la">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore … Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit.”</p></blockquote><figcaption><a href="/work/sound-sculptor/">See the site I made</a> <b>Placeholder</b></figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <section class="band offer way rows-open" data-way="4" aria-labelledby="rows-title" hidden>
+        <div class="wrap">
+          <div><h2 id="rows-title">From the people <em>I’ve built for</em></h2></div>
+          <ol>
+            <li><details><summary><h3>“I highly recommend Riley …”</h3><span>Danielle Thompson</span></summary><div><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website … Riley is talented, very good at listening and responded appropriately to the website brief.”</p><a class="link" href="/work/danielle-thompson/">See the site I made</a></div></details></li>
+            <li class="to-come"><details><summary><h3 lang="la">“Lorem ipsum dolor sit amet …”</h3><span>The Sound Sculptor <b>Placeholder</b></span></summary><div><p lang="la">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore … Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit.”</p><a class="link" href="/work/sound-sculptor/">See the site I made</a></div></details></li>
+          </ol>
         </div>
       </section>
 
@@ -333,6 +368,10 @@
                 </p></noscript
               >
             </form>
+          <div class="way beside" data-way="5" hidden>
+            <figure><blockquote><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website.”</p></blockquote><figcaption><a href="/work/danielle-thompson/">Danielle Thompson</a></figcaption></figure>
+            <figure class="to-come"><blockquote><p lang="la">“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore … Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit.”</p></blockquote><figcaption><a href="/work/sound-sculptor/">The Sound Sculptor</a> <b>Placeholder</b></figcaption></figure>
+          </div>
         </div>
       </section>
     </main>

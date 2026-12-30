@@ -1,0 +1,80 @@
+/* Trying out other ways to show the two quotes. Once Riley picks one, its part moves into
+   styles.css and this file goes. */
+[hidden] { display: none !important; }
+
+/* The switch, only for comparing. */
+.switch { position: fixed; z-index: 6; left: 50%; bottom: 18px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 15px; box-shadow: 0 6px 30px #0004; white-space: nowrap; }
+.switch span { padding: 0 8px 0 14px; min-width: 188px; }
+.switch button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: none; color: inherit; font: inherit; cursor: pointer; }
+.switch button.now { width: auto; padding: 0 13px; border-radius: 99px; }
+.switch button:hover { background: #fff2; }
+.switch [aria-pressed="true"] { background: var(--ember); }
+.switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+/* 1. Two printed cards on a table. */
+.table { position: relative; display: grid; border-radius: 6px; overflow: hidden; aspect-ratio: 1 / 0.44; background: var(--cards) center / cover; }
+.table span { display: none; }
+.cards p { display: flex; justify-content: space-between; gap: 24px; margin-top: 18px; }
+
+/* 2. One line on a wave. */
+.ride { position: relative; overflow: clip; height: clamp(320px, 28vw, 420px); }
+.ride canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.ride canvas:active { cursor: grabbing; }
+.ride.drawn .wrap { opacity: 0; pointer-events: none; }
+.ride:not(.drawn) { height: auto; padding-block: 60px; }
+.ride:not(.drawn) figure { margin: 0 0 30px; }
+.ride:not(.drawn) blockquote { margin: 0; font: italic 26px/1.4 var(--serif); }
+
+/* 3. Pick a name. */
+.pick .wrap { display: grid; grid-template-columns: var(--cols); gap: 40px var(--split); }
+.pick h2 { font: 550 17px/1.5 "Mona Sans", sans-serif; letter-spacing: 0; color: var(--soft); }
+.pick h2 em { font-style: normal; }
+.who { display: grid; justify-items: start; gap: 6px; margin-top: 14px; }
+.who button { position: relative; padding: 4px 0 10px; border: 0; background: none; color: #a5a19e; font: clamp(32px, 2.9vw, 44px) / 1.1 var(--serif); text-align: left; cursor: pointer; transition: color 0.3s; }
+.who button::after { content: ""; position: absolute; inset: auto 0 0; height: 9px; background: var(--ember); clip-path: inset(0 100% 0 0); transition: clip-path 0.55s var(--ease); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 9' preserveAspectRatio='none'%3E%3Cpath d='M0 5Q25 0 50 4T100 5T150 4T200 5' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.who button:hover { color: var(--ink); }
+.who [aria-pressed="true"] { color: var(--ink); font-style: italic; }
+.who [aria-pressed="true"]::after { clip-path: inset(0); }
+.said { display: grid; }
+.said figure { grid-area: 1 / 1; margin: 0; }
+.said blockquote { margin: 0; }
+.said blockquote p { max-width: 30ch; font: italic clamp(28px, 2.9vw, 42px) / 1.22 var(--serif); }
+.said figcaption { margin-top: 18px; transition: opacity 0.4s; }
+.said i { display: inline-block; font-style: inherit; transition: opacity 0.35s, transform 0.6s var(--ease); transition-delay: calc(var(--n) * 11ms + 120ms); }
+.said .away { visibility: hidden; transition: visibility 0s 0.3s; }
+.said .away i { opacity: 0; transform: translateY(0.7em) rotate(4deg); transition-delay: calc(var(--n) * 4ms); }
+.said .away figcaption { opacity: 0; }
+
+/* 4. Rows that open, like the prices. */
+.rows-open ol { counter-reset: none; }
+.rows-open summary { grid-template-columns: minmax(0, 1fr) auto; }
+.rows-open ol > li summary::before { content: none; }
+.rows-open summary h3 { font-style: italic; font-size: clamp(26px, 2.6vw, 38px); }
+.rows-open summary span { font: 17px/1.4 "Mona Sans", sans-serif; color: var(--soft); }
+.rows-open details > div { padding-inline: clamp(14px, 1.6vw, 24px); }
+.rows-open details p { max-width: 54ch; margin: 4px 0 14px; font: italic clamp(21px, 1.6vw, 24px) / 1.45 var(--serif); }
+.rows-open details .link { display: inline-block; margin-bottom: 26px; }
+
+/* 5. In the colour, beside the form. */
+.beside { display: grid; gap: 28px; align-self: end; }
+.beside figure { margin: 0; padding-top: 18px; border-top: 1px solid #ffffff73; }
+.beside blockquote { margin: 0; }
+.beside blockquote p { max-width: 40ch; font: italic clamp(21px, 1.6vw, 24px) / 1.32 var(--serif); }
+.beside figcaption { margin-top: 8px; color: #fff; font-size: 16px; }
+.beside .to-come blockquote { opacity: 0.75; }
+@media (min-width: 901px) {
+  .beside { grid-area: 2 / 1; }
+  .contact-grid:has(.beside:not([hidden])) .contact-form { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 900px) {
+  .switch span { display: none; }
+  .table { aspect-ratio: auto; gap: 10px; background: none; }
+  .table span { display: block; aspect-ratio: 1.31; border-radius: 6px; background: var(--cards) 10% 82% / 222%; }
+  .table span + span { background-position-x: 93%; }
+  .pick .wrap { grid-template-columns: minmax(0, 1fr); }
+  .rows-open summary { grid-template-columns: minmax(0, 1fr); }
+  .rows-open summary span { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .said i, .who button::after { transition: none; }
+}
