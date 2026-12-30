@@ -2,6 +2,8 @@
 
 Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfolio.vercel.app/
 
+See [MARKET.md](MARKET.md) for Perth competitor research and pricing ideas under consideration. The homepage leads with what Riley builds and who he works with. Keep university details in About.
+
 ## Stack
 
 - Plain HTML, CSS and JavaScript: `index.html`, `styles.css`, `script.js`. No framework and no build step; keep it that way.
