@@ -67,6 +67,7 @@ const cafePair = (() => {
     progress.disabled = step === 2;
   }
   function place(name, time, items, total) {
+    window.visits?.finished("cafe");
     const past = orders();
     mine = { no: (past.at(-1)?.no ?? 47) + 1, name, time, items, total, step: 0, at: Date.now() };
     get(".pair-head a").hidden = !keep([...past, mine]);

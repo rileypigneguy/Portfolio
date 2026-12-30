@@ -1,8 +1,11 @@
-// Contact form endpoint for the portfolio. The site stays on GitHub Pages;
-// this Worker holds the Resend API key and sends each message to Riley.
+// Contact form endpoint for the portfolio: this Worker holds the Resend API key and sends each
+// message to Riley. It also stores visit steps (POST /visit) and emails a summary every Monday;
+// that part is in `visits.js`, and the form keeps working if its database is missing or down.
 //
 // Secret:   RESEND_API_KEY (set with `npx wrangler secret put RESEND_API_KEY`)
 // Vars:     ALLOWED_ORIGINS, RESEND_TO_EMAIL, RESEND_FROM_EMAIL (see wrangler.jsonc)
+
+import { addEnquiry, addStep, weeklySummary } from "./visits.js";
 
 const DEFAULT_TO = "riley.pigneguy@gmail.com";
 const DEFAULT_FROM = "Riley Pigneguy Portfolio <onboarding@resend.dev>";
@@ -11,7 +14,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_FILL_MS = 2500;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const allowed = (env.ALLOWED_ORIGINS || "")
       .split(",")
@@ -50,6 +53,14 @@ export default {
       return json({ ok: false, error: "Invalid request." }, 400, cors);
     }
 
+    if (new URL(request.url).pathname === "/visit") {
+      if (!env.VISITS) {
+        return json({ ok: false, error: "The visit counter isn't set up yet." }, 503, cors);
+      }
+      const added = await addStep(env, payload);
+      return json({ ok: added }, added ? 200 : 400, cors);
+    }
+
     // Bots fill the hidden field or submit instantly: accept quietly and send nothing.
     if (payload.website || Number(payload.elapsed) < MIN_FILL_MS) {
       return json({ ok: true }, 200, cors);
@@ -74,19 +85,10 @@ export default {
     }
 
     const sender = name ? `${name} <${email}>` : email;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
-        to: [env.RESEND_TO_EMAIL || DEFAULT_TO],
-        reply_to: email,
-        subject: `Portfolio message from ${name || email}`,
-        text: `${message}\n\n— ${sender}\nSent from the contact form on rileypigneguy.github.io/Portfolio`,
-      }),
+    const response = await sendEmail(env, {
+      reply_to: email,
+      subject: `Portfolio message from ${name || email}`,
+      text: `${message}\n\n— ${sender}\nSent from the contact form on rileypigneguy.github.io/Portfolio`,
     });
 
     if (!response.ok) {
@@ -94,9 +96,37 @@ export default {
       return json({ ok: false, error: "The message couldn't be sent right now." }, 502, cors);
     }
 
+    ctx.waitUntil(
+      addEnquiry(env, payload.visit).catch((error) => console.error("Enquiry not counted:", error)),
+    );
     return json({ ok: true }, 200, cors);
   },
+
+  // Mondays, 8 am in Perth (see `triggers` in wrangler.jsonc).
+  async scheduled(event, env) {
+    // Nothing to say until the version of the site that counts visits is live.
+    if (!(await env.VISITS.prepare("SELECT 1 FROM steps LIMIT 1").first())) return;
+    const response = await sendEmail(env, await weeklySummary(env, event.scheduledTime));
+    if (!response.ok) {
+      throw new Error(`Resend rejected the summary: ${response.status} ${await response.text()}`);
+    }
+  },
 };
+
+function sendEmail(env, email) {
+  return fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+      to: [env.RESEND_TO_EMAIL || DEFAULT_TO],
+      ...email,
+    }),
+  });
+}
 
 // Trim, cap the length, and strip control characters. Single-line fields also
 // lose line breaks, so a name can't smuggle extra lines into the subject.

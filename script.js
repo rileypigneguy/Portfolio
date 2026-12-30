@@ -1262,6 +1262,7 @@ form.addEventListener("submit", async (event) => {
         email,
         message,
         website: fields.website.value,
+        visit: window.visits ? window.visits.enquiry() : "unknown",
         elapsed: Math.max(
           2600,
           Math.round(performance.now() - (startedAt || 0)),

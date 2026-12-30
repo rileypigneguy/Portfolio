@@ -111,6 +111,7 @@ const barberPair = (() => {
     options();
   }
   function reserve(visit) {
+    window.visits?.finished("barber");
     const stored = save(visit);
     get(".pair-head a").hidden = !stored;
     get("[data-select]").hidden = true;
