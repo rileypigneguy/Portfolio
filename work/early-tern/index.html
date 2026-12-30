@@ -69,14 +69,14 @@
           <figure><a class="shot" href="/demos/cafe/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-cafe-2000-b55b21dd6b.webp" srcset="/Assets/previews/scene-cafe-960-3074e1be1d.webp 960w, /Assets/previews/scene-cafe-2000-b55b21dd6b.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Getting an order from a phone to the kitchen and back</p></summary>
+          <summary><h3>How I built it</h3><p>Getting an order from a phone to the kitchen and back</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>An order has two sides. The customer wants to know it arrived, and the kitchen wants to see what to make and when. Both need to be looking at the same thing.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>Each page is HTML with its own CSS and a little JavaScript, and no framework, so there’s very little to download.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The order reads its names and prices from that same menu, so a price only ever has to be changed in one place.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>Pickup times come from the opening hours, going by the clock in Perth and not the visitor’s. When the cafe is shut, the page offers the next morning it’s open, skipping the Monday it’s closed.</p><p>The ordering page and the kitchen’s screen share one list of orders, and each hears when the other changes it. That’s how the order drops in, and how the phone finds out it’s being made. It’s a demo, so the list stays in your own browser and nothing is sent. A real cafe would need a small database behind it.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
-        </details>
+            </div></details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/averley/"><img src="/Assets/previews/scene-averley-960-fb7bf5a9af.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Averley</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

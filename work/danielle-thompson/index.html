@@ -69,14 +69,14 @@
           <figure><div class="shot"><img src="/Assets/previews/scene-danielle-2000-130e9131e3.webp" srcset="/Assets/previews/scene-danielle-960-79f1d8777a.webp 960w, /Assets/previews/scene-danielle-2000-130e9131e3.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Danielle Thompson homepage" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Loading 41 pictures without a long wait, and a timeline that works on a phone</p></summary>
+          <summary><h3>How I built it</h3><p>Loading 41 pictures without a long wait, and a timeline that works on a phone</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>The site is almost all photographs, with 41 pictures on one page. They need to look sharp on a large screen without making someone on a phone wait for them.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>I used Next.js, which makes a smaller copy of each picture to suit the screen and loads the rest as you scroll. At phone size, the page starts with eight pictures, a little under 1 MB in total.</p><p>All the words, dates and pictures are listed in one file, separate from the layout. Adding an exhibition means adding it to a list, not redesigning a page.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>The archive runs down a centre line on a computer, with entries on alternating sides. That would be too cramped on a phone, so there it becomes one column with the line at the left, and each date comes before its pictures. It’s the same page in both cases, only rearranged.</p><p>The contact form has a hidden field that people never see but spam programs tend to fill in, so those messages are dropped. Real ones reach Danielle’s inbox set up so that she can just press reply.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Resend</li></ul></dd></div>
           </dl>
-        </details>
+            </div></details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/sound-sculptor/"><img src="/Assets/previews/scene-sound-960-ede3e1bc55.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next project</span><b>The Sound Sculptor</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

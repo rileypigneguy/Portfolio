@@ -69,14 +69,14 @@
           <figure><a class="shot" href="/demos/averley/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-averley-2000-15b152ab6c.webp" srcset="/Assets/previews/scene-averley-960-fb7bf5a9af.webp 960w, /Assets/previews/scene-averley-2000-15b152ab6c.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Averley homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>A site with one moving part, the time in Perth</p></summary>
+          <summary><h3>How I built it</h3><p>A site with one moving part, the time in Perth</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>With no ordering and nothing to play with, there’s nowhere for a weak page to hide. The photos, the type and the spacing have to do the work, on a phone as well as on a big screen.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>Three HTML pages that share one stylesheet and one short script. There’s no framework, no database and nothing to log in to, so there’s very little that can break or need updating.</p><p>The menu is written into the page as text, not uploaded as a PDF. It’s readable on a phone without zooming, and search engines can read it too.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>The script works out the day and time in Perth, not where the visitor is, and checks again every 30 seconds. From that one answer it sets the opening line, the marker on the day, “Serving now” and today’s row. On a Monday afternoon it says the cafe opens on Wednesday, because Tuesday is its day off.</p><p>Without JavaScript, the opening line falls back to the plain hours, so nobody is told the wrong thing.</p><p>The other was the first screen. The words sit in the photo, so the photo darkens towards the bottom until it becomes the green of the next section. That keeps the words readable whichever part of the photo ends up behind them.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
-        </details>
+            </div></details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/three-chairs/"><img src="/Assets/previews/scene-barber-960-d15c13b39a.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Three Chairs Barbers</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>
