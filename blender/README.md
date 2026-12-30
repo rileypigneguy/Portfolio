@@ -7,6 +7,7 @@ The scripts behind the site's scenes, films and rendered pictures. Nothing here 
 | Folder | What it makes |
 | --- | --- |
 | `scene-source/` | The rooms with each website on a laptop, monitor, tablet or phone (`v7/` is an older set) |
+| `counter-source/` | Phone and tablet counters for the interactive café and barber demos |
 | `film-source/` | The films of each site being used, seen from above |
 | `wall-source/` | The homepage film: the camera moving over a wall of web pages |
 | `opening-source/` | The earlier full-window opening film (`v1-couch/` is the first one) |

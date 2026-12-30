@@ -2,9 +2,8 @@
 const barberPair = (() => {
   const root = document.querySelector("[data-pair]");
   const walkthrough = root.closest("[data-walkthrough]");
-  root.innerHTML = `
-    <div class="pair-customer">
-      <div class="pair-head"><b>Customer</b><span>Three Chairs</span></div>
+  const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
+      <img class="pair-cut" src="/Assets/demo-images/barber-haircut.webp" alt="" loading="lazy">
       <div data-select>
         <div class="pair-title">Haircut · $50</div>
         <label class="pair-field">Day <select data-date></select></label>
@@ -17,15 +16,14 @@ const barberPair = (() => {
       </div>
       <div role="status" data-result></div>
       <button type="button" class="pair-again" hidden>Book another time</button>
-    </div>
-    <div class="pair-owner">
+    `, `
       <div class="pair-head"><b>Shop calendar</b><a target="_blank" rel="noopener" href="/demos/barber/diary/">Full diary</a></div>
       <div class="pair-line"><b data-date-line></b><span data-count></span></div>
       <table aria-label="Shop appointments around the selected time">
         <thead><tr><th scope="col">Time</th></tr></thead>
         <tbody></tbody>
       </table>
-    </div>`;
+    `);
   const get = selector => root.querySelector(selector);
   const dates = get("[data-date]");
   const slots = get("[data-slot]");
@@ -35,6 +33,11 @@ const barberPair = (() => {
   const element = (tag, textContent) => Object.assign(document.createElement(tag), { textContent });
   for (const name of BARBERS) {
     const th = element("th", name);
+    const portrait = document.createElement("img");
+    portrait.src = "/Assets/demo-images/barber-" + name.toLowerCase() + ".webp";
+    portrait.alt = "";
+    portrait.loading = "lazy";
+    th.prepend(portrait);
     th.scope = "col";
     get("thead tr").append(th);
   }
@@ -118,10 +121,8 @@ const barberPair = (() => {
     get("[data-result]").textContent = dayLabel(new Date(visit.day)) + " at " + clock(visit.hour) + " booked for " + visit.name + ".";
     root.classList.add("arrived");
     draw(visit, true);
-    if (walkthrough) {
-      again.focus({ preventScroll: true });
-      root.scrollIntoView({ block: "nearest" });
-    }
+    get(".pair-owner").setAttribute("aria-label", "Shop calendar. " + get("[data-result]").textContent + " $" + details.price + " added to bookings.");
+    follow(true, walkthrough && get(".pair-owner"));
   }
   if (walkthrough) {
     dates.onchange = options;
@@ -135,11 +136,12 @@ const barberPair = (() => {
     };
     again.onclick = () => {
       root.classList.remove("arrived");
+      get(".pair-owner").setAttribute("aria-label", "Shop calendar");
       get("[data-visit]").hidden = true;
       again.hidden = true;
       get("[data-result]").textContent = "";
       refresh();
-      dates.focus();
+      follow(false, dates);
     };
     addEventListener("storage", event => {
       if (event.key === KEY && get("[data-visit]").hidden) refresh();
