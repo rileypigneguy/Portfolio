@@ -313,20 +313,31 @@ const screens = {
       size: [1400, 814],
       bar: 44,
       top: "bar-sound-2800-2d0b849768.webp",
-      face: "face-sound0-2400-837fd38c0f.webp",
+      face: "face-sound0-2400-f0b873e86b.webp",
       corners: [[21.78, 17.79], [76.72, 15.89], [76.4, 77.47], [21.49, 74.34]],
-      pictures: ["long-sound-2100-42e3275510.webp"],
+      pictures: ["long-sound-2100-323f241c13.webp"],
       // What can be pressed in the picture: left, top, width, height, and what pressing it would do.
       // sound-nav.js, next to long.js, measures these.
       site: "https://thesoundsculptor.com.au/",
       presses: [
-        [931, 643, 322, 45, "buy"],
-        [85, 1582, 361, 83, "listen"],
-        [319, 1718, 127, 38, "buy"],
-        [520, 1551, 361, 83, "listen"],
-        [711, 1718, 169, 38, "buy"],
-        [1150, 1718, 165, 38, "buy"],
-        [130, 2200, 188, 45, 1056],
+        [609, 411, 182, 45, 1289],
+        [931, 2012, 322, 45, "buy"],
+        [85, 2951, 361, 83, "listen"],
+        [319, 3087, 127, 38, "buy"],
+        [520, 2920, 361, 83, "listen"],
+        [711, 3087, 169, 38, "buy"],
+        [1150, 3087, 165, 38, "buy"],
+        [130, 3568, 188, 45, 1289],
+      ],
+      // Its menu, as on Danielle's site below. About and Contact name a person, so they lead to the real site.
+      header: "long-sound-head-2800-581bad3311.webp",
+      headHeight: 81,
+      menu: [
+        ["The Sound Sculptor", 60, 195, 0],
+        ["Resources", 971, 64, 1289],
+        ["About", 1067, 39, "https://thesoundsculptor.com.au/#about"],
+        ["Contact", 1138, 51, "https://thesoundsculptor.com.au/#contact"],
+        ["View resources", 1230, 102, 1289],
       ],
     },
   ],
@@ -494,7 +505,7 @@ const ask = (screen, site, what) => {
   });
   screen.append(box);
 };
-const longPicture = (screen, { header, pictures, menu = [], site, presses = [] }) => {
+const longPicture = (screen, { header, headHeight = 89, pictures, menu = [], site, presses = [] }) => {
   const page = document.createElement("div");
   for (const [left, top, width, height, what] of presses) {
     const press = document.createElement("button");
@@ -517,6 +528,7 @@ const longPicture = (screen, { header, pictures, menu = [], site, presses = [] }
   if (header) {
     const head = document.createElement("div");
     head.className = "head";
+    head.style.cssText = `height:${headHeight}px;margin-bottom:-${headHeight}px`;
     add(header, head);
     page.append(head);
     // Links over the words in the picture of the header.
@@ -785,7 +797,7 @@ const setUpScreens = () => {
         screen.classList.add("live", "waking", "arriving");
         // Woken by the page scrolling. The cover stays on until the scrolling has rested or the mouse
         // moves, so that scrolling on moves the page and not the site on the screen.
-        screen.classList.toggle("held", !calm.matches && !strayed());
+        screen.classList.toggle("held", !calm.matches && !strayed() && performance.now() - scrolled < 500);
         hideLabel();
         aims.get(screen)(true);
       };

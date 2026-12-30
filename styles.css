@@ -831,8 +831,6 @@ main .wrap {
   position: sticky;
   z-index: 1;
   top: 0;
-  height: 89px;
-  margin-bottom: -89px;
 }
 .screen .head > :not(img) {
   position: absolute;
