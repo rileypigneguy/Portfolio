@@ -69,14 +69,14 @@
           <figure><a class="shot" href="/demos/barber/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-barber-2000-c21d8a1dc0.webp" srcset="/Assets/previews/scene-barber-960-d15c13b39a.webp 960w, /Assets/previews/scene-barber-2000-c21d8a1dc0.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Showing three barbers’ free times at once, without a calendar</p></summary>
+          <summary><h3>How I built it</h3><p>Showing three barbers’ free times at once, without a calendar</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>Each barber has their own free times, and they change from day to day. A calendar for each one would be a lot of tapping on a phone.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Toby” and not just “10 am”.</p><p>“Next free chair” reads from the same list as the booking form, so it’s never out of step. Pressing it fills in the day, the barber and the time.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>The days on offer are the next six the shop is open, going by the clock in Perth. Times that have already passed today are left out, Saturdays are shorter and public holidays are skipped. A longer cut needs a longer gap, so switching from a haircut to a cut and beard removes the times that no longer fit.</p><p>The pole is two pictures: stripes sliding behind the light on the glass. That keeps it smooth without a video, and it stays still for people who’ve asked their device for less movement.</p><p>The barber gets a page too: <a href="/demos/barber/diary/" target="_blank" rel="noopener">a diary</a> with a column for each chair. Book a cut and it’s there straight away, even if the diary is open in another tab, and that time can’t be booked twice. It’s a demo, so all of this stays in your own browser: nothing is sent, and the mobile number isn’t kept. A real shop would need a small database behind it.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>
-        </details>
+            </div></details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/second-coat/"><img src="/Assets/previews/scene-painter-960-98a4b82c89.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next demo</span><b>Second Coat</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

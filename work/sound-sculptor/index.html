@@ -69,14 +69,14 @@
           <figure><div class="shot"><img src="/Assets/previews/scene-sound-2000-285f82f6a0.webp" srcset="/Assets/previews/scene-sound-960-ede3e1bc55.webp 960w, /Assets/previews/scene-sound-2000-285f82f6a0.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Sound Sculptor store, showing a set of three pieces of classroom music and its price" decoding="async" loading="lazy" /></div><figcaption><span class="wide">The real website, on the screen. Move onto the picture, then scroll around.</span></figcaption></figure>
         </div>
         <details class="wrap built" id="built">
-          <summary><h3>How I built it</h3><p>Turning each payment into the right download, even when something goes wrong</p></summary>
+          <summary><h3>How I built it</h3><p>Turning each payment into the right download, even when something goes wrong</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>The music is downloaded, so there’s nobody packing a parcel who would notice a missed order. Every payment has to lead to the right files, once, even if the buyer closes the page early or an email doesn’t send.</p></dd></div>
             <div><dt>What I chose</dt><dd><p>The pages are plain HTML, and a small program on Cloudflare handles the orders. Payment happens on Stripe’s own checkout page, so card details never touch the site.</p><p>Orders are kept in a database and the music in private storage. Each buyer gets a signed link to their files that stops working after a set time.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>The site can hear about a payment twice: once from Stripe, and once when the buyer lands on the thank-you page. Either can come first. So it asks Stripe directly whether the order is paid, and keeps one record per checkout, so nobody ends up with two orders or two emails.</p><p>Emails wait in a queue. If one fails, it’s tried again, with a longer gap each time. If an order is refunded in full, its link stops working.</p><p>The page for recovering lost files gives the same answer whether or not an email address has bought anything, so it can’t be used to find out who has.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>JavaScript</li><li>Cloudflare Workers</li><li>D1 database</li><li>R2 storage</li><li>Stripe</li><li>Resend</li></ul></dd></div>
           </dl>
-        </details>
+            </div></details>
       </section>
       <div class="wrap">
         <a class="next" href="/work/danielle-thompson/"><img src="/Assets/previews/scene-danielle-960-79f1d8777a.webp" width="960" height="540" alt="" decoding="async" loading="lazy" /><span><span class="kind">Next project</span><b>Danielle Thompson</b></span><span class="button">Read the story<span aria-hidden="true"> →</span></span></a>

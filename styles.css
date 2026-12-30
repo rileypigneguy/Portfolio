@@ -1102,7 +1102,6 @@ figcaption {
 .built {
   margin-top: clamp(44px, 5vw, 72px);
   border-block: 1px solid #b3b1ad;
-  interpolate-size: allow-keywords;
 }
 .built summary {
   position: relative;
@@ -1281,6 +1280,22 @@ figcaption {
   margin-top: auto;
   border-radius: 4px;
 }
+/* Rows that open. The answer's height grows as a grid row, from 0fr to 1fr, because Firefox can't move a height
+   to `auto` and jumped instead. It needs exactly one thing inside, with no padding or border above or below. */
+:is(.offer details, .own details, .built)::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+:is(.offer details, .own details, .built)[open]::details-content {
+  grid-template-rows: 1fr;
+}
+:is(.offer details, .own details, .built) > :not(summary) {
+  min-height: 0;
+  overflow: hidden;
+}
 /* What I do and what it costs. One row is open at a time, the cheapest first. */
 .offer .wrap {
   display: grid;
@@ -1311,7 +1326,6 @@ figcaption {
 .offer ol > li {
   border-top: 1px solid #b3b1ad;
   counter-increment: step;
-  interpolate-size: allow-keywords;
 }
 .offer details {
   transition: background 0.35s;
@@ -1339,16 +1353,6 @@ figcaption {
 .offer summary:hover h3 {
   color: var(--ember);
 }
-.offer details::details-content {
-  height: 0;
-  overflow: clip;
-  transition:
-    height 0.35s ease,
-    content-visibility 0.35s allow-discrete;
-}
-.offer details[open]::details-content {
-  height: auto;
-}
 .offer [open] {
   background: var(--panel);
 }
@@ -1356,12 +1360,18 @@ figcaption {
   background: var(--paper);
 }
 .offer ul {
-  padding: 2px 24px 28px calc(44px + clamp(14px, 1.6vw, 24px));
+  padding: 0 24px 0 calc(44px + clamp(14px, 1.6vw, 24px));
 }
 .offer ul li {
   position: relative;
   max-width: 58ch;
   padding: 5px 0 5px 22px;
+}
+.offer ul li:first-child {
+  margin-top: 2px;
+}
+.offer ul li:last-child {
+  margin-bottom: 28px;
 }
 .offer ul li::before {
   content: "";
@@ -1438,22 +1448,9 @@ h2 + .year {
 .own {
   margin-top: clamp(28px, 3vw, 44px);
   border-bottom: 1px solid #b3b1ad;
-  interpolate-size: allow-keywords;
 }
 .own details {
   border-top: 1px solid #b3b1ad;
-}
-.own details::details-content,
-.built::details-content {
-  height: 0;
-  overflow: clip;
-  transition:
-    height 0.35s ease,
-    content-visibility 0.35s allow-discrete;
-}
-.own details[open]::details-content,
-.built[open]::details-content {
-  height: auto;
 }
 .own summary {
   position: relative;
@@ -1798,5 +1795,8 @@ h2 + .year {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+  details::details-content {
+    transition: none !important;
   }
 }
