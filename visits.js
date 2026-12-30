@@ -1,6 +1,6 @@
 // Counts visits, demo use and enquiries, so Riley can see what works. No names, messages or IP
 // addresses: only a random id that ties one visit's steps together and lapses after 30 minutes.
-// Loaded by every page and demo. `api/visit.mjs` stores the steps and `api/weekly.mjs` emails a summary.
+// Loaded by every page and demo. The steps are stored by `contact-worker/` and emailed weekly.
 (() => {
   const KEY = "visit";
   const OFF = "visits-off";
@@ -77,7 +77,7 @@
   // `demo` is given by the walkthroughs on the trade pages, which aren't inside a demo.
   window.visits = {
     finished: (name = demo) => count("finish", name),
-    // Goes with an enquiry, which `api/contact.mjs` counts once its email is accepted. Null: don't count it.
+    // Goes with an enquiry, which the Worker counts once its email is accepted. Null: don't count it.
     enquiry: () => {
       if (!visit) return null;
       touch();

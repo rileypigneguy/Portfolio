@@ -3,11 +3,6 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "crons": [
-    { "path": "/api/weekly", "schedule": "0 0 * * *" },
-    { "path": "/api/weekly", "schedule": "0 5 * * *" },
-    { "path": "/api/weekly", "schedule": "0 12 * * *" }
-  ],
   "redirects": [
     {
       "source": "/index.html",

@@ -1,66 +1,66 @@
-// The contact form. Emails each message to Riley, then counts it as an enquiry.
-import { sendEmail } from "./_lib/email.mjs";
-import { addEnquiry } from "./_lib/visits.mjs";
-
+// Keep the existing email service and its secret in Cloudflare during the move.
+const WORKER_URL =
+  "https://riley-portfolio-contact.soundsculptor-riley.workers.dev/";
+// Compatibility with the currently deployed Worker's origin allowlist.
+const WORKER_ORIGIN = "https://rileypigneguy.github.io";
 const SITE_ORIGINS = [
   "https://rileypigneguy.com",
   "https://riley-pigneguy-portfolio.vercel.app",
 ];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// Real people take a few seconds to write a message; instant submissions are bots.
-const MIN_FILL_MS = 2500;
 
 export default async function handler(req, res) {
-  const fail = (status, error) => res.status(status).json({ ok: false, error });
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return fail(405, "Method not allowed.");
+    return res.status(405).json({ ok: false, error: "Method not allowed." });
   }
   const allowedOrigins = new Set(SITE_ORIGINS);
-  for (const hostname of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) {
+  for (const hostname of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+  ]) {
     if (hostname) allowedOrigins.add(`https://${hostname}`);
   }
   if (!allowedOrigins.has(req.headers.origin)) {
-    return fail(403, "This form only works from Riley's portfolio.");
+    return res
+      .status(403)
+      .json({
+        ok: false,
+        error: "This form only works from Riley's portfolio.",
+      });
+  }
+  const body =
+    typeof req.body === "string" ? req.body : JSON.stringify(req.body ?? {});
+  if (Buffer.byteLength(body, "utf8") > 20000) {
+    return res
+      .status(413)
+      .json({ ok: false, error: "That message is too long." });
   }
   let payload;
   try {
-    payload = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) ?? {};
+    payload =
+      typeof req.body === "string" ? JSON.parse(req.body) : req.body ?? {};
   } catch {
-    return fail(400, "Invalid request.");
+    return res.status(400).json({ ok: false, error: "Invalid request." });
   }
-  if (Buffer.byteLength(JSON.stringify(payload), "utf8") > 20000) {
-    return fail(413, "That message is too long.");
+  const name = String(payload.name ?? "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .trim();
+  if (!name) {
+    return res.status(400).json({ ok: false, error: "Please enter your name." });
   }
-
-  // Bots fill the hidden field or submit instantly: accept quietly and send nothing.
-  if (payload.website || Number(payload.elapsed) < MIN_FILL_MS) {
-    return res.status(200).json({ ok: true });
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Origin: WORKER_ORIGIN },
+      body,
+      signal: AbortSignal.timeout(10000),
+    });
+    return res.status(response.status).json(await response.json());
+  } catch {
+    console.error("Contact email service unavailable");
+    return res
+      .status(502)
+      .json({ ok: false, error: "The message couldn't be sent right now." });
   }
-
-  const name = clean(payload.name, 100);
-  const email = clean(payload.email, 320);
-  const message = clean(payload.message, 5000, true);
-  if (!name) return fail(400, "Please enter your name.");
-  if (!message) return fail(400, "Please write a message first.");
-  if (!EMAIL_PATTERN.test(email)) return fail(400, "Please enter a valid email so I can reply.");
-
-  const sent = await sendEmail({
-    reply_to: email,
-    subject: `Portfolio message from ${name}`,
-    text: `${message}\n\n— ${name} <${email}>\nSent from the contact form on rileypigneguy.com`,
-  }).catch((error) => console.error("Contact email service unavailable:", error));
-  if (!sent) return fail(502, "The message couldn't be sent right now.");
-
-  // The message has gone, so a problem with the count must not look like a failure.
-  await addEnquiry(payload.visit).catch((error) => console.error("Enquiry not counted:", error));
-  return res.status(200).json({ ok: true });
-}
-
-// Trim, cap the length, and strip control characters. Single-line fields also
-// lose line breaks, so a name can't smuggle extra lines into the subject.
-function clean(value, maxLength, multiline = false) {
-  const pattern = multiline ? /[\u0000-\u0008\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g;
-  return String(value ?? "").replace(pattern, " ").trim().slice(0, maxLength);
 }
