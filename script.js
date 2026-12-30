@@ -121,10 +121,7 @@ const swell = (host, fill) => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
-    // Over the demos the sunset goes on into dusk, the ground they stand on.
-    const dusk = getComputedStyle(host).getPropertyValue("--dusk");
-    paint.addColorStop(dusk ? 0.45 : 0.85, colours.getPropertyValue("--ember"));
-    if (dusk) paint.addColorStop(0.86, dusk);
+    paint.addColorStop(0.85, colours.getPropertyValue("--ember"));
     draw(calm.matches ? 0 : performance.now());
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {

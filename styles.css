@@ -594,14 +594,9 @@ main .wrap {
 }
 
 /* The demos aren't real clients, so they get a different place and a different shape: the swell
-   rises and darkens from sunset to dusk and they stand on that, two by two. Riley wants the break
-   between the two kinds of work to be stark, but found four colourful sites clashing on red. */
-.demos,
-.ebb {
-  --dusk: #34130c;
-}
+   rises into solid colour and they stand on it, two by two. Riley wants the break
+   between the two kinds of work to be stark. */
 .demos {
-  background: var(--dusk);
   padding-bottom: clamp(60px, 7vw, 110px);
 }
 .tiles {
@@ -621,7 +616,7 @@ main .wrap {
   flex: 1;
 }
 .tile .kind {
-  color: #f3a06f;
+  color: #fff;
   font-weight: 550;
 }
 /* One more than an even number gets a row of its own. */
@@ -632,7 +627,7 @@ main .wrap {
   aspect-ratio: 16 / 9;
 }
 .demos .button {
-  --fill: var(--ember);
+  --fill: var(--ink);
   background: #fff;
   color: var(--ink);
 }
