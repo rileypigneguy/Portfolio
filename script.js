@@ -35,6 +35,64 @@ if (places.length > 2) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+// The choices only appear once the gallery works. Without JS all four sites are visible.
+const picker = document.querySelector(".demo-picker");
+if (picker) {
+  const choices = [...picker.querySelectorAll("button")];
+  const samples = choices.map((button) => document.getElementById(button.getAttribute("aria-controls")));
+  const status = document.createElement("span");
+  status.className = "visually-hidden";
+  status.setAttribute("role", "status");
+  picker.append(status);
+
+  const choose = (index, userAction) => {
+    samples.forEach((sample, i) => {
+      choices[i].setAttribute("aria-pressed", i === index);
+      sample.hidden = i !== index;
+    });
+    if (!userAction) return;
+    const current = samples[index];
+    status.textContent = current.querySelector("h3").textContent + ". " + current.querySelector("p").textContent;
+    // Keep the choice on a trip to the industry page and back, without filling browser history.
+    const url = new URL(location.href);
+    url.searchParams.set("example", current.id.slice("sample-".length));
+    url.hash = "demos";
+    history.replaceState(history.state, "", url);
+    if (!calm.matches)
+      current.animate([{ opacity: 0.55, translate: "0 6px" }, { opacity: 1, translate: "0 0" }], { duration: 260 });
+  };
+  const restore = () => {
+    const key = new URLSearchParams(location.search).get("example");
+    choose(Math.max(0, samples.findIndex((sample) => sample.id === "sample-" + key)), false);
+  };
+  choices.forEach((button, i) => button.addEventListener("click", () => {
+    if (samples[i].hidden) choose(i, true);
+  }));
+  restore();
+  addEventListener("popstate", restore);
+  picker.hidden = false;
+}
+
+// Turn a postcard by tapping, clicking or using the keyboard. Reveal the first note once.
+const postcards = document.querySelectorAll(".flip");
+for (const card of postcards) {
+  card.disabled = false;
+  card.addEventListener("click", () => {
+    card.setAttribute("aria-pressed", card.getAttribute("aria-pressed") !== "true");
+  });
+}
+if (postcards.length && !calm.matches) {
+  const first = postcards[0];
+  first.setAttribute("aria-pressed", "false");
+  const reveal = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    reveal.disconnect();
+    first.setAttribute("aria-pressed", "true");
+  }, { threshold: 0.7 });
+  first.addEventListener("click", () => reveal.disconnect(), { once: true });
+  reveal.observe(first);
+}
+
 let zooming = false; // true while a screen's picture moves in or out (see `hold`)
 // Swell: stripes that start hair-thin and thicken as they come closer. They move with time,
 // with scrolling, and rise around the pointer. With reduced motion they are drawn once.
@@ -745,6 +803,7 @@ const setUpScreens = () => {
   );
   for (const shot of document.querySelectorAll(".shot")) {
     const picture = shot.querySelector("img");
+    const showcase = !!shot.closest(".sample");
     const name = picture.getAttribute("src").match(/scene-(\w+?)-/)?.[1];
     if (!screens[name]) continue;
     const layer = document.createElement("div");
@@ -789,15 +848,15 @@ const setUpScreens = () => {
       const spot = { screen, w, h, corners: details.corners, turn: 0 };
       const flat = () => {
         const [across, down] = [view.clientWidth, view.clientHeight];
-        // The whole device, edges included. A phone in a tall tile would be too small to read like
-        // that, so there it is shown at its real size, or as wide as fits, and runs off the bottom.
+        // Leave the device in the room at rest. In the demo chooser, zoom in enough
+        // to read the site, with any content below the frame reachable by scrolling.
         const wide = across / (w * 1.12);
-        const tile = h > w * 2 && down > across;
-        const whole = Math.min(wide, down / (h * (h > w ? 1.09 : 1.15)));
-        // In a very wide, low picture, come close enough for the room to reach both sides.
-        const scale = Math.max(tile ? Math.min(wide, 1) : whole, across / (h * 2.8));
+        const whole = down / (h * (h > w ? 1.09 : 1.15));
+        const close = h > w * 2 ? 0.82 : 0.65;
+        const fit = Math.min(wide, showcase ? Math.max(whole, close) : whole);
+        const scale = Math.max(fit, across / (h * 2.8));
         const edge = (across - w * scale) / 2;
-        const top = Math.max((down - h * scale) / 2, tile ? Math.min(edge, 30) : 0);
+        const top = Math.max((down - h * scale) / 2, showcase ? Math.min(edge, 18) : 0);
         const [right, bottom] = [across - edge, top + h * scale];
         // What runs off the bottom needs room to scroll to its end.
         const hidden = Math.max(0, (bottom - down) / scale);
@@ -823,6 +882,7 @@ const setUpScreens = () => {
       // Leave room to scroll to the end of a tall screen. Done ahead of time, because laying the
       // site out again as the zoom starts would make it stutter.
       spot.pad = () => {
+        if (!view.clientWidth) return;
         const { hidden } = flat();
         const inside = screen.firstChild?.contentDocument?.documentElement ?? screen.firstChild;
         if (inside) inside.style.paddingBottom = `${hidden}px`;
@@ -924,6 +984,7 @@ const setUpScreens = () => {
     // The picture is cropped to fit its box, so work out where the corners have ended up.
     const place = () => {
       const [boxW, boxH] = [picture.clientWidth, picture.clientHeight];
+      if (!boxW || !boxH) return; // The demo is currently hidden.
       const scale = Math.max(boxW / 16, boxH / 9);
       const [width, height] = [scale * 16, scale * 9];
       const [px, py] = getComputedStyle(picture).objectPosition.split(" ").map(parseFloat);
