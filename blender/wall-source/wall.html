@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(/Assets/fonts/mona-sans.woff2);font-weight:200 900}
+body{margin:0;overflow:hidden}
+#f{position:relative;overflow:hidden}#sw{position:absolute;inset:0}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.card{position:absolute;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 80px #5a120055,0 4px 14px #5a120033}
+.tab{height:52px;display:flex;align-items:center;gap:9px;padding:0 22px;background:#f1efeb;position:relative}
+.tab i{width:13px;height:13px;border-radius:9px;background:#cbc7c0}
+.tab b{position:absolute;left:50%;transform:translateX(-50%);height:34px;padding:0 22px;border-radius:17px;background:#fff;color:#2a2725;font:550 17px/34px M;white-space:nowrap}
+.tall .tab i{display:none}.tall .tab{height:40px}.tall .tab b{height:28px;font-size:14px;line-height:28px;padding:0 16px}.tall .card{border-radius:26px}
+.pg{position:relative;overflow:hidden}.pg img{display:block;position:absolute;left:0;top:0;width:100%}.pg iframe{border:0;display:block}
+#cur{position:absolute;left:0;top:0;width:40px;height:40px;opacity:0;transform-origin:0 0;filter:drop-shadow(0 4px 6px #0006)}
+.tall #cur{width:44px;height:44px;border-radius:50%;background:#b9aea699;box-shadow:0 0 0 2px #fff,0 4px 16px #0005;filter:none;transform-origin:50% 50%}.tall #cur path{display:none}
+#ring{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;opacity:0;box-shadow:0 0 0 1.5px #0004,inset 0 0 0 1.5px #0004}
+</style><div id=f><canvas id=sw></canvas><div id=cam></div><div id=ring></div><svg id=cur viewBox="0 0 24 24"><path d="M4 1.5v18.2l4.6-4.3 3 6.9 3.4-1.5-3-6.7h6.4z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div><script>
+const TALL=__TALL__,W=TALL?640:1200,H=800,K=TALL?'t':'w';
+const cl=x=>Math.max(0,Math.min(1,x)),E=u=>{u=cl(u);return u*u*u*(u*(u*6-15)+10)},lerp=(a,b,u)=>a+(b-a)*u,O=u=>1-(1-cl(u))**3;
+document.body.className=TALL?'tall':'';f.style.cssText=`width:${W}px;height:${H}px`;
+sw.width=W*2;sw.height=H*2;sw.style.cssText=`width:${W}px;height:${H}px`;
+// A card: its page is PW by PH, under a tab with the site's name.
+const PW=TALL?390:1280,PH=TALL?560:800,TB=TALL?40:52,CH=PH+TB,GX=TALL?46:130,GY=TALL?46:130;
+const NAME={cafe:'Early Tern, demo website',barber:'Three Chairs, demo website',painter:'Second Coat, demo website',averley:'Averley, demo website',dan:'daniellethompson.au',sound:'thesoundsculptor.com.au'};
+// The wall, column by column. In capitals: the six the camera stops at, which are used.
+const WALL=[['averley1','barber3','sound:2560','painter1'],['painter2','CAFE','AVERLEY','barber2'],['cafe3','BARBER','SOUND','cafe2'],['averley2','DAN','PAINTER','averley3'],['cafe1','barber1','painter1','dan:2300']];
+const PAGE={CAFE:'/demos/cafe/',BARBER:'/demos/barber/',PAINTER:'/demos/painter/',AVERLEY:'/demos/averley/'};
+const S={};
+WALL.forEach((col,i)=>col.forEach((c,j)=>{const [key,y0=0]=c.split(':'),n=key.toLowerCase(),base=n.replace(/\d/,''),x=i*(PW+GX),y=j*(CH+GY)+(i%2?-1:1)*CH*.17;
+ const d=document.createElement('div');d.className='card';d.style.cssText=`left:${x}px;top:${y}px;width:${PW}px;height:${CH}px`;
+ const live=PAGE[key],long=base=='dan'||base=='sound';
+ d.innerHTML=`<div class=tab><i></i><i></i><i></i><b>${NAME[base]}</b></div><div class=pg style="height:${PH}px">${live?`<iframe width=${PW} height=${PH} src="${live}"></iframe>`:long?`<img class=long src="/__p/${K}-${base}.png" style="transform:translateY(${-y0}px)"><img src="/__p/${K}-${base}-head.png">`:`<img src="/__p/${K}-${n}.png">`}</div>`;
+ cam.append(d);if(key==key.toUpperCase())S[key]={x:x+PW/2,y:y+CH/2,l:x,t:y+TB,fr:d.querySelector('iframe'),img:d.querySelector('.long'),scrolls:[],taps:[]}}));
+const near=TALL?Math.min(W*.92/PW,H*.92/CH):Math.min(W*.86/PW,H*.88/CH);
+const mid={x:(5*PW+4*GX)/2,y:(4*CH+3*GY)/2},far=TALL?.44:.27;
+const STOPS=__STOPS__,ACTS=__ACTS__,END=__END__;
+// Where the camera is: x, y, zoom. Between stops it draws back, so the neighbours come into view, and settles again.
+function where(t){let a={...mid,z:far},t0=0;
+ for(const [n,from,to] of STOPS){const b=n=='all'?{...mid,z:far}:{x:S[n].x,y:S[n].y,z:near};
+  if(t<from){if(t<=t0)return a;const u=(t-t0)/(from-t0),e=E(u),wide=a.z==far||b.z==far;return{x:lerp(a.x,b.x,e),y:lerp(a.y,b.y,e),z:wide?Math.exp(lerp(Math.log(a.z),Math.log(b.z),e)):near*(1-(TALL?.38:.46)*Math.sin(Math.PI*E(u))**1.4)}}
+  if(t<=to)return{...b,z:b.z*(1+.012*(b.z==far?0:(t-from)/(to-from)))};a={...b,z:b.z*(b.z==far?1:1.012)};t0=to}return a}
+const q=ACTS.map(a=>({k:a[0],s:S[a[1]],t:a[2],q:a[3],v:a[4]||{}})).sort((a,b)=>a.t-b.t);
+function seek(t){
+ const x=sw.getContext('2d');x.setTransform(2,0,0,2,0,0);x.fillStyle='#e8431f';x.fillRect(0,0,W,H);x.strokeStyle='#ff9a4d';
+ const c=where(t),w0=Math.PI*2/END; // the stripes come back to where they began when the film loops
+ for(let k=-4;k<24;k++){x.lineWidth=20-k*.55;x.beginPath();for(let X=-20;X<=W+20;X+=12){const y=k*46+Math.sin(X/290+t*w0*2+k*.24)*38+Math.sin(X/131-t*w0*3+k*.4)*11-(c.y-mid.y)*.03;X<0?x.moveTo(X,y):x.lineTo(X,y)}x.stroke()}
+ cam.style.transform=`translate(${W/2-c.x*c.z}px,${H/2-c.y*c.z}px) scale(${c.z})`;
+ let cu=0,rg=0;
+ for(const a of q){const w=a.s.fr?.contentWindow,D=w?.document;
+  if(a.k=='tap'&&!a.done&&t>=a.t-.6){if(!a.at){const g=D.querySelector(a.q).getBoundingClientRect();a.at=[a.s.l+g.x+g.width*(a.v.x??.5),a.s.t+g.y+g.height*(a.v.y??.6)];a.s.taps.push(a)}if(t>=a.t){a.done=1;D.querySelector(a.q).click()}}
+  if(a.k=='scroll'&&!a.done&&t>=a.t){a.done=1;const l=a.s.scrolls.at(-1);a.from=l?l.to:0;a.to=typeof a.q=='number'?a.q:D.querySelector(a.q).getBoundingClientRect().top+w.scrollY-(a.v.off||0);a.s.scrolls.push(a)}}
+ for(const s of Object.values(S)){let y=0;for(const a of s.scrolls)y=lerp(a.from,a.to,E((t-a.t)/(a.v.l||1)));
+  if(s.img)s.img.style.transform=`translateY(${-y}px)`;
+  else{const w=s.fr.contentWindow,D=w.document;w.scrollTo({top:y,behavior:'instant'});w.__t=t;if(w.__w&&t-w.__w[0]>=.47){const g=w.__w[1];w.__w=0;g()}
+   for(const an of D.getAnimations()){const dur=an.effect.getComputedTiming().duration;an.pause();if(dur>2000)an.currentTime=t*1000;else{an._t??=t;an.currentTime=(t-an._t)*1000}}}
+  const n=s.taps.filter(a=>t<a.t+.45),a=n[0]||s.taps.at(-1);if(a&&t<a.t+.9){const i=s.taps.indexOf(a),p=s.taps[i-1],v=t-a.t,p0=p?p.at:[a.at[0]+PW*.16,a.at[1]+PH*.22],m=E((v+.55)/.45),px=lerp(p0[0],a.at[0],m)*c.z+W/2-c.x*c.z,py=lerp(p0[1],a.at[1],m)*c.z+H/2-c.y*c.z,pr=Math.max(0,1-Math.abs(v)/.11);
+   cu=cl(Math.min(p?1:(v+.6)/.2,(.9-v)/.25));if(TALL){cu=cl(Math.min((v+.5)/.2,(.4-v)/.25));cur.style.transform=`translate(${px-22}px,${py-22}px) scale(${1-.2*pr})`}else cur.style.transform=`translate(${px-7}px,${py-3}px) scale(${1-.16*pr})`;
+   if(v>0&&v<.45){rg=(1-v/.45)*.9;ring.style.transform=`translate(${px}px,${py}px) scale(${.35+O(v/.45)})`}}}
+ cur.style.opacity=cu;ring.style.opacity=rg}
+</script>

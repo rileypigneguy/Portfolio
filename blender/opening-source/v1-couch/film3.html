@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(/Assets/fonts/mona-sans.woff2);font-weight:200 900}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1920px;height:1080px}
+.s{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.b{display:flex;align-items:center;justify-content:space-between;font:600 14px M;position:relative;box-sizing:border-box}
+.b i{width:21px;height:9px;border:1.5px solid;border-radius:4px;position:relative}.b i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.b u{position:absolute;left:143px;top:11px;width:104px;height:28px;border-radius:20px;background:#000}
+iframe{border:0;display:block}
+.d{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px;border-radius:50%;opacity:0;background:#a2978888;box-shadow:0 0 0 1.5px #fffa,0 3px 14px #0004}
+.lock{position:absolute;inset:0;color:#fff;font-family:M;text-align:center;background:radial-gradient(120% 60% at 50% 108%,#ff7a45 0,#c5361a 28%,#5b1712 55%,#190b12 82%,#0c0910 100%)}
+.lock b{display:block;font-weight:600;font-size:21px;margin-top:104px;opacity:.9}.lock strong{display:block;font-weight:560;font-size:104px;line-height:1;letter-spacing:-.04em;margin-top:4px}
+.lock:after{content:"";position:absolute;left:128px;bottom:9px;width:134px;height:5px;border-radius:3px;background:#fffc}
+.off{position:absolute;inset:0;background:#030303}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 52%,#ffffff0d 52.3%,#ffffff05 74%,#fff0 74.3%)}
+#v{position:absolute;inset:0;background:radial-gradient(120% 120% at 60% 45%,#0000 55%,#0006)}#k{position:absolute;inset:0;background:#0b0808;opacity:0}
+</style><img id=bg><div id=scr class=s></div><div id=v></div><div id=k></div>
+<script>
+const WHICH="__WHICH__",Q=__CORNERS__,FPS=24;
+const onto=(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]])=>{const[ax,ay,bx,by]=[x1-x2,y1-y2,x3-x2,y3-y2],[sx,sy]=[x0-x1+x2-x3,y0-y1+y2-y3],det=ax*by-bx*ay,g=(sx*by-bx*sy)/det,k=(ax*sy-sx*ay)/det;const A=[x1-x0+g*x1,y1-y0+g*y1,0,g].map(n=>n/w),D=[x3-x0+k*x3,y3-y0+k*y3,0,k].map(n=>n/h);return`matrix3d(${[...A,...D,0,0,1,0,x0,y0,0,1]})`};
+const E=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(u*6-15)+10)},clamp=x=>Math.max(0,Math.min(1,x));
+const c=.2,a_=1/(c*c+2*c*(1-c)/3),F=u=>u<=0?0:u>=1?1:u<c?a_*u*u:a_*c*c+2*a_*c*(1-c)/3*(1-(1-(u-c)/(1-c))**3);
+const click=q=>D=>D.querySelector(q).click(),val=(q,v)=>D=>{const e=D.querySelector(q);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},slot='button[aria-label="10 am with Dev"]',cut='input[value="Cut and beard"]';
+const land=b=>D=>{const w=D.defaultView,K='three-chairs-bookings',l=JSON.parse(w.localStorage.getItem(K)||'[]');l.push(b);w.localStorage.setItem(K,JSON.stringify(l));w.dispatchEvent(new StorageEvent('storage',{key:K}))};
+const S={night:{w:390,h:848,bar:46,r:56,page:'/demos/barber/',ink:['#050505','#f0e8da'],time:'9:47',end:16.25,
+  acts:[['scroll',4.2,1.5,'#cuts-title',-70],['tap',6.2,cut,'label',click(cut)],['scroll',7.0,1.6,'#chair-title',-60],['tap',9.1,slot,0,click(slot)],['scroll',9.8,1.4,'.confirm',-150],['tap',11.45,'#book-name',0],['type',11.7,.4,'#book-name','Sam'],['tap',12.3,'#book-mobile',0],['type',12.5,.75,'#book-mobile','0491 570 156'],['tap',13.6,'.confirm .button',0,click('.confirm .button')]]},
+ shop:{w:1130,h:820,bar:28,r:12,page:'/demos/barber/diary/',ink:['#0a0a0a','#f0e8da'],time:'8:52',end:12.75,
+  acts:__LANDS__.map(([t,b])=>['tap',t,'body',0,land(b),1])}}[WHICH];
+scr.style.cssText+=`;width:${S.w}px;height:${S.h}px;border-radius:${S.r}px;background:${S.ink[0]}`;
+scr.innerHTML=`<div class=b style="height:${S.bar}px;padding:0 ${S.w>500?22:34}px;background:${S.ink[0]};color:${S.ink[1]};font-size:${S.w>500?14:15}px">${S.time}${S.w>500?'':'<u></u>'}<i></i></div><iframe width=${S.w} height=${S.h-S.bar} src="${S.page}"></iframe><div class=d></div>${S.w>500?'':'<div class=lock><b>Tuesday 12 January</b><strong>9:47</strong></div><div class=off></div>'}<div class=shine></div>`;
+const win=()=>scr.children[1].contentWindow,dot=scr.querySelector('.d'),lock=scr.querySelector('.lock'),off=scr.querySelector('.off');
+const scrolls=[],taps=[],typed=[];let queue=S.acts.map(x=>x[0]=='scroll'?{k:x[0],t:x[1],l:x[2],q:x[3],off:x[4]}:x[0]=='tap'?{k:'tap',t:x[1],q:x[2],up:x[3],run:x[4],quiet:x[5]}:{k:'type',t:x[1],l:x[2],q:x[3],text:x[4]});
+const early=x=>x.t-(x.k=='tap'?.3:0);
+function seek(s){const D=win().document;
+ for(const x of queue){if(early(x)>s||x.done)continue;
+  if(x.k=='tap'){if(!x.seen){x.seen=1;if(!x.quiet)taps.push(x)}if(x.t<=s){x.done=1;for(const y of typed)if(!y.done){val(y.q,y.text)(D);y.done=1}x.run?.(D)}}
+  else{x.done=1;if(x.k=='type')typed.push({...x,done:0});else{const max=D.documentElement.scrollHeight-win().innerHeight,last=scrolls.at(-1);scrolls.push({...x,from:last?last.to:0,to:Math.max(0,Math.min(max,D.querySelector(x.q).getBoundingClientRect().top+win().scrollY+x.off))})}}}
+ for(const x of typed)if(!x.done){const n=Math.min(x.text.length,Math.ceil(x.text.length*(s-x.t)/x.l+.01));val(x.q,x.text.slice(0,n))(D);x.done=n==x.text.length}
+ let top=0,o=0,dx=0,dy=0,sc=1;
+ for(const x of scrolls){const u=(s-x.t)/x.l;top=x.from+(x.to-x.from)*F(u);const v=s-x.t;if(v<x.l*c+.18){o=clamp(Math.min((v+.05)/.12,(x.l*c+.18-v)/.18));dx=S.w*.64;const d=x.to-x.from;dy=S.h*.72-d*F(Math.min(u,c))*(d>700?.6:1)}}
+ win().scrollTo({top,behavior:'instant'});
+ for(const x of taps){const v=s-x.t;if(v<.35){let e=D.querySelector(x.q);if(x.up)e=e.closest(x.up);x.at??=(()=>{const g=e.getBoundingClientRect();return[g.x+Math.min(g.width*.62,g.width-24),g.y+g.height/2]})();o=clamp(Math.min((v+.3)/.2,(.35-v)/.2));dx=x.at[0];dy=x.at[1]+S.bar;sc=1-.22*Math.max(0,1-Math.abs(v)/.14)}}
+ if(lock){const u=E((s-3.15)/.6);lock.style.transform=`translateY(${-u*102}%)`;lock.style.borderRadius=`0 0 ${40*Math.min(1,u*8)}px ${40*Math.min(1,u*8)}px`;off.style.opacity=1-E((s-1)/.35);if(s>2.85&&s<3.65){o=clamp(Math.min((s-2.85)/.2,(3.65-s)/.25));dx=S.w*.6;dy=S.h*.86-u*S.h*.62}}
+ dot.style.opacity=o;dot.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
+ for(const a of D.getAnimations()){const T=a.effect.getComputedTiming().duration;if(T>2000){a.pause();a.currentTime=s*1000}else{a._t??=s;a.pause();a.currentTime=(s-a._t)*1000}}
+ const f=s*FPS,i=Math.min(Q.length-2,Math.floor(f)),u=f-i,q=Q[i].map((p,k)=>[(p[0]+(Q[i+1][k][0]-p[0])*u)*1920,(p[1]+(Q[i+1][k][1]-p[1])*u)*1080]);
+ scr.style.transform=onto(S.w,S.h,q);
+ const vis=q.some(p=>p[0]>0&&p[0]<1920);let bl=0;if(WHICH=='shop')bl=(1-E((s-1.2)/1.6))*13;scr.style.filter=bl>.2?`blur(${bl}px)`:'none';scr.style.visibility=vis?'visible':'hidden';
+ k.style.opacity=WHICH=='night'?0:E((s-S.end+.5)/.5)}
+</script>

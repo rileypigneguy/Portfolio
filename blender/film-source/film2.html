@@ -1,0 +1,98 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(/Assets/fonts/mona-sans.woff2);font-weight:200 900}
+body{margin:0;width:1920px;height:1080px;overflow:hidden}
+#room{position:absolute;left:0;top:0;width:3840px;height:2160px;transform-origin:0 0}
+#room>img{position:absolute;width:3840px;height:2160px}
+.s{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.b{display:flex;align-items:center;justify-content:space-between;font:600 14px M;position:relative;box-sizing:border-box}
+.b i{width:21px;height:9px;border:1.5px solid;border-radius:4px;position:relative}.b i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+iframe{border:0;display:block}
+.d{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px;border-radius:50%;opacity:0}
+</style><div id=room><img src="/__room.png"></div>
+<script>
+const Q=__CORNERS__, FILM="__FILM__";
+const onto=(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]])=>{const[ax,ay,bx,by]=[x1-x2,y1-y2,x3-x2,y3-y2],[sx,sy]=[x0-x1+x2-x3,y0-y1+y2-y3],det=ax*by-bx*ay,g=(sx*by-bx*sy)/det,k=(ax*sy-sx*ay)/det;const A=[x1-x0+g*x1,y1-y0+g*y1,0,g].map(n=>n/w),D=[x3-x0+k*x3,y3-y0+k*y3,0,k].map(n=>n/h);return`matrix3d(${[...A,...D,0,0,1,0,x0,y0,0,1]})`};
+const px=Q.map(q=>q.corners.map(([x,y])=>[x*3840,y*2160]));
+const mid=c=>[0,1].map(i=>c.reduce((s,q)=>s+q[i],0)/4), lean=c=>Math.atan2(c[2][0]+c[3][0]-c[0][0]-c[1][0],c[2][1]+c[3][1]-c[0][1]-c[1][1]);
+const M=px.map(mid),L=px.map(lean),deg=Math.PI/180;
+// a view: device i, offset, zoom, extra turn in degrees
+const V=(i,dx,dy,z,t)=>[M[i][0]+dx,M[i][1]+dy,z,L[i]+t*deg], W=[1920,1080,.5,0];
+const phone=i=>({i,w:390,h:848,bar:46,r:56}),tablet=i=>({i,w:820,h:1130,bar:28,r:21});
+const click=q=>D=>D.querySelector(q).click();
+const val=(q,v)=>D=>{const e=D.querySelector(q);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const slot=(l,n)=>`button[aria-label="${l} with ${n}"]`;
+const films={
+get chairs(){const slot='[data-slots=Toby] button';return{page:'barber',bar:['#080809','#efe9dc'],dot:'#b9aea699',end:19,devs:[phone(0)],
+  cams:[[0,W],[.6,W],[2.6,V(0,-60,-60,.98,4)],[6.0,V(0,30,-40,1.02,1.5)],[10.0,V(0,60,-10,1.06,-1.5)],[15.6,V(0,-40,20,1.02,1)],[18.2,W],[19,W]],
+  acts:[['scroll',2.8,1.5,'#cuts ul',-80],['tap',5.0,'[data-cut="Cut and beard"]',0,click('[data-cut="Cut and beard"]')],
+   ['scroll',5.6,1.6,'.chips',-80],['tap',7.9,'[name=day][value="2"]','label',click('[name=day][value="2"]')],['scroll',8.3,.9,'.team',-120],['tap',9.6,slot,0,click(slot)],
+   ['scroll',10.2,1.5,'.confirm',-150],['tap',11.9,'#book-name',0],['type',12.1,.45,'#book-name','Sam'],['tap',12.7,'#book-mobile',0],['type',12.9,.8,'#book-mobile','0491 570 156'],
+   ['tap',14.05,'.confirm .button',0,click('.confirm .button')],['back',16.0,2.0]]}},
+ get coat(){const sw=n=>`[data-swatches] [data-name="${n}"]`,add=n=>`[data-room="${n}"] button:last-child`;return{page:'painter',bar:['#fff','#1b1f1d'],dot:'#11111138',end:20,devs:[tablet(0),phone(1)],
+  cams:[[0,W],[.6,W],[2.5,V(1,-140,-10,1.04,4)],[7.4,V(1,-110,20,1.1,2)],[9.2,V(0,40,-60,.96,-2)],[13.4,V(0,60,-30,1.0,-.5)],[16.8,V(0,-40,-20,.98,1.5)],[19.0,W],[20,W]],
+  acts:[['tap',2.9,sw('Red Dirt'),0,click(sw('Red Dirt')),1,'both'],['tap',4.0,sw('Deep Water'),0,click(sw('Deep Water')),1,'both'],
+   ['scroll',5.0,1.3,'.rooms h3',-80,1],['tap',6.7,add('Kitchen'),0,click(add('Kitchen')),1,'both'],['tap',7.3,add('Living area'),0,click(add('Living area')),1,'both'],
+   ['scroll',8.3,1.4,'.rooms h3',-100,0],['tap',10.3,'[name=ceilings]','label',click('[name=ceilings]'),0,'both'],
+   ['scroll',11.1,1.1,'.guide',-170,0],['type',12.4,.4,'.guide [name=name]','Alex',0],['type',12.85,.6,'.guide [name=phone]','0491 570 157',0],['type',13.5,.4,'.guide [name=suburb]','Morley',0],['tap',14.25,'.send',0,click('.send'),0],
+   ['back',16.9,1.9,0],['back',16.6,1.6,1]]}},
+ // The phone orders, and the tablet is the kitchen's screen.
+ get cafe(){return{page:'cafe',css:'header [data-note]{visibility:hidden}',bar:['#ffd45e','#3b1230'],dot:'#3b123044',end:20,devs:[{...tablet(0),page:'cafe/orders',barc:['#3b1230','#ffd45e']},phone(1)],
+  cams:[[0,W],[.6,W],[2.5,V(1,-140,-10,1.04,4)],[8.6,V(1,-110,20,1.1,2)],[10.6,V(0,20,-160,.98,-2)],[13.0,V(0,40,-140,1.04,-.5)],[14.8,V(1,-120,-40,1.08,2)],[16.6,V(1,-110,-20,1.1,1)],[19.0,W],[20,W]],
+  acts:[['scroll',2.7,1.3,'.plates',-90,1],['tap',4.4,'.hero [data-add=avo]',0,click('.hero [data-add=avo]'),1],['scroll',5.1,1.3,'.top ul',-90,1],['tap',6.7,'.top [data-add=benedict]',0,click('.top [data-add=benedict]'),1],
+   ['tap',7.5,'[data-bar]',0,click('[data-bar]'),1],['type',8.3,.35,'[data-order] [name=name]','Sam',1],['tap',9.35,'[data-send]',0,click('[data-send]'),1],
+   ['tap',11.9,'.mine button',0,click('.mine button'),0],['tap',13.2,'.mine button',0,click('.mine button'),0],['back',17.2,1.4,1]]}},
+
+ // The phone looks up the menu, the tablet the hours. `pages` are laid on top of each other, and 'page' swaps them.
+ get averley(){const G=['#22352c','#f0f2ef'],B=['#f0f2ef','#22352c'];return{page:'averley',bar:G,dot:'#22352c44',end:20,devs:[{i:0,w:1130,h:820,bar:28,r:21,pages:['averley','averley/visit'],bars:[G,B]},{...phone(1),pages:['averley','averley/menu'],bars:[G,B]}],
+  cams:[[0,W],[.6,W],[2.6,V(1,220,-20,1.04,-3)],[8.8,V(1,190,20,1.1,-1.5)],[10.8,V(0,-10,-10,.95,1.5)],[16.4,V(0,20,10,1.0,.2)],[18.9,W],[20,W]],
+  acts:[['scroll',2.7,1.4,'.day',-250,1],['tap',4.9,'header nav a',0,()=>{},1],['page',5.05,1,1],['scroll',5.8,1.3,'#breakfast',-84,1],['scroll',7.5,1.3,'#lunch',-84,1],
+   ['tap',11.0,'header nav a:last-child',0,()=>{}],['page',11.15,1],['scroll',11.8,1.4,'.visit',-120],['scroll',13.5,1.3,'#groups',-60],
+   ['type',14.7,.3,'[data-ask] [name=name]','Grace'],['type',15.05,.4,'[data-ask] [name=reach]','0491 570 156'],['type',15.5,.02,'[data-ask] [name=day]','2027-01-16'],['type',15.65,.2,'[data-ask] [name=people]','12'],['tap',16.3,'[data-ask] .button',0,click('[data-ask] .button')]]}},
+
+ // The two real sites, run from their own code on this machine. The Sound Sculptor's leaves out every part that names a person.
+ get sound(){const play='[aria-controls=audio-saxophone]';return{src:'http://localhost:4181/',bar:['#faf6f0','#2a1a33'],dot:'#2a1a3338',end:20.5,devs:[tablet(0),phone(1)],
+  css:'.brand-type small,.hero-lede,.hero-actions .text-link,.site-nav a[href="#about"],.about-section,.credentials-section,.site-footer{display:none!important}.reveal{opacity:1!important;transform:none!important}',
+  cams:[[0,W],[.5,W],[2.4,V(0,10,-60,.94,3)],[5.6,V(0,-10,-20,.98,1.5)],[7.6,V(0,60,20,1.2,0)],[9.9,V(0,80,10,1.24,-1.5)],[12.0,V(1,120,-30,1.08,3)],[16.6,V(1,90,20,1.12,.5)],[19.3,W],[20.5,W]],
+  acts:[['tap',2.75,'.hero-actions .button',0,()=>{}],['jump',2.95,1.2,'#resources',-20],['scroll',5.3,1.6,'.products-section .shell',-90],
+   ['tap',7.7,play,0,D=>{const b=D.querySelector(play);b.classList.add('is-playing');b.querySelector('[data-audio-icon]').textContent='Ⅱ';b.querySelector('[data-audio-status]').textContent='Playing demo';b.dataset.from=7.7}],
+   ['scroll',11.0,1.5,'.bundle-card',-110,1],['scroll',13.0,1.5,'.bundle-card .button-primary',-520,1],['tap',15.1,'.bundle-card .button-primary',0,D=>{D.querySelector('.bundle-card .button-primary').textContent='Opening secure checkout…'},1],
+   ['back',17.3,1.8,0],['back',17.3,1.8,1]],
+  tick(s,D){const b=D.querySelector(play+'.is-playing');if(b)b.querySelector('[data-audio-time]').textContent=`0:${String(Math.floor(Math.max(0,s-7.7))).padStart(2,0)} / 0:22`}}},
+ get danielle(){return{src:'http://localhost:4180/',bar:['#fff','#111'],dot:'#11111138',end:21,devs:[{i:0,w:1130,h:820,bar:28,r:21},phone(1)],
+  cams:[[0,W],[.5,W],[2.4,V(0,30,-30,.92,-2)],[6.4,V(0,-20,20,.97,-.5)],[8.4,V(1,-120,-20,1.06,-3)],[13.6,V(1,-90,10,1.1,-1)],[15.6,V(0,20,0,.95,1)],[17.6,V(0,0,10,.95,0)],[19.8,W],[21,W]],
+  acts:[['scroll',2.7,1.5,'#close-yet-far',-88],['scroll',4.7,1.6,'#unsaid',-88],
+   ['tap',8.8,'header a[href="/#archive"]',0,()=>{},1],['jump',9.0,1.4,'#archive',-92,1],['scroll',10.9,1.5,'#archive',300,1],['scroll',12.6,1.4,'#archive',900,1],
+   ['tap',15.5,'header a[href="/#about"]',0,()=>{}],['jump',15.7,1.2,'#about',-88],['back',18.0,1.7,0],['back',18.0,1.7,1]]}},
+}, film=films[FILM];
+film.devs.forEach(d=>{const e=document.createElement('div');e.className='s';e.style.cssText=`width:${d.w}px;height:${d.h}px;border-radius:${d.r}px;background:${film.bar[0]}`;
+ const big=d.w>500;e.innerHTML=`<div class=b style="height:${d.bar}px;padding:0 ${big?22:34}px;background:${(d.barc??film.bar)[0]};color:${(d.barc??film.bar)[1]};font-size:${big?14:15}px">9:41${big?'':'<u style="position:absolute;left:143px;top:11px;width:104px;height:28px;border-radius:20px;background:#000"></u>'}<i></i></div>${(d.pages??[d.page??film.page]).map((q,i)=>`<iframe width=${d.w} height=${d.h-d.bar} src="${film.src??`/demos/${q}/`}"${d.pages?` style="position:absolute;top:${d.bar}px;left:0;visibility:${i?'hidden':'visible'}"`:''}></iframe>`).join('')}<div class=d style="background:${film.dot};box-shadow:0 0 0 1.5px #fffa,0 3px 14px #0004"></div>`;
+ e.style.transform=onto(d.w,d.h,px[d.i]);room.append(e);d.el=e;d.dot=e.lastElementChild;d.on=0;d.scrolls=[];d.taps=[];Object.defineProperty(d,'win',{get:()=>e.children[1+d.on].contentWindow})});
+const E=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(u*6-15)+10)};
+const cam=t=>{const c=film.cams;let i=0;while(i<c.length-2&&t>=c[i+1][0])i++;const[a,A]=c[i],[b,B]=c[i+1];const u=E((t-a)/(b-a)),m=A.map((v,k)=>k==2?Math.exp(Math.log(v)+(Math.log(B[2])-Math.log(v))*u):v+(B[k]-v)*u);if(FILM=='coat'&&a==7.4)m[2]*=1-.2*Math.sin(Math.PI*u);return m};
+const c=.2,a=1/(c*c+2*c*(1-c)/3);const F=u=>u<=0?0:u>=1?1:u<c?a*u*u:a*c*c+2*a*c*(1-c)/3*(1-(1-(u-c)/(1-c))**3);
+// everything that happens, in order. Each entry runs once, so a film can start in the middle.
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+let queue=null;const typed=[];
+function setup(){queue=film.acts.map(x=>{const k=x[0];return k=='scroll'||k=='jump'?{k,t:x[1],l:x[2],q:x[3],off:x[4],d:x[5]??0}:k=='tap'?{k,t:x[1],q:x[2],up:x[3],run:x[4],d:x[5]??0,both:x[6]}:k=='page'?{k,t:x[1],n:x[2],d:x[3]??0}:k=='type'?{k,t:x[1],l:x[2],q:x[3],text:x[4],d:x[5]??0}:{k,t:x[1],l:x[2],d:x[3]??0}}).sort((x,y)=>x.t-y.t)}
+const abs=(d,q)=>d.win.document.querySelector(q).getBoundingClientRect().top+d.win.scrollY;
+function seek(s){if(!queue)setup();
+ while(queue.length&&queue[0].t-(queue[0].k=='tap'?.3:0)<=s){const x=queue[0],d=film.devs[x.d];
+  if(x.k=='tap'){if(!x.seen){x.seen=1;d.taps.push(x)}if(x.t>s){const nxt=queue.findIndex(y=>y.t<=s);if(nxt<0)break;queue.unshift(...queue.splice(nxt,1));continue}
+   for(const y of typed)if(!y.done){val(y.q,y.text)(film.devs[y.d].win.document);y.done=true}
+  if(x.run)(x.both?film.devs:[d]).forEach(e=>x.run(e.win.document))}
+  if(x.k=='page'){d.on=x.n;[...d.el.querySelectorAll('iframe')].forEach((f,i)=>f.style.visibility=i==x.n?'visible':'hidden');Object.assign(d.el.firstElementChild.style,{background:d.bars[x.n][0],color:d.bars[x.n][1]});d.scrolls.push({...x,l:.01,from:0,to:0})}
+  if(x.k=='type')typed.push(x);
+  if(x.k=='scroll'||x.k=='jump'||x.k=='back'){const last=d.scrolls.at(-1);const max=d.win.document.documentElement.scrollHeight-d.win.innerHeight;d.scrolls.push({...x,from:last?last.to:0,to:x.k=='back'?0:Math.max(0,Math.min(max,abs(d,x.q)+x.off))})}
+  queue.shift()}
+ for(const x of typed)if(!x.done){const n=Math.min(x.text.length,Math.ceil(x.text.length*(s-x.t)/x.l+.01));val(x.q,x.text.slice(0,n))(film.devs[x.d].win.document);x.done=n==x.text.length}
+ for(const d of film.devs){let top=0,o=0,dx=0,dy=0,sc=1;
+  for(const x of d.scrolls){const u=(s-x.t)/x.l;top=x.from+(x.to-x.from)*(x.k=='scroll'?F(u):E(u));if(x.k!='scroll')continue;const v=s-x.t;if(v<x.l*c+.18){o=clamp(Math.min((v+.05)/.12,(x.l*c+.18-v)/.18));dx=d.w*.64;const D=x.to-x.from;dy=d.h*.72-D*F(Math.min(u,c))*(D>700?.6:1)}}
+  d.win.scrollTo({top,behavior:'instant'});
+  for(const x of d.taps){const v=s-x.t;if(v<.35){x.at??=(()=>{let e=d.win.document.querySelector(x.q);if(x.up)e=e.closest(x.up);const g=e.getBoundingClientRect();return[g.x+Math.min(g.width*.62,g.width-24),g.y+g.height/2]})();o=clamp(Math.min((v+.3)/.2,(.35-v)/.2));dx=x.at[0];dy=x.at[1]+d.bar;sc=1-.22*Math.max(0,1-Math.abs(v)/.14)}}
+  d.dot.style.opacity=o;d.dot.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`}
+ window.scrollTo(0,0);
+ if(film.tick)for(const d of film.devs)film.tick(s,d.win.document);
+ // CSS animations (the turning pole) follow the film's clock, stretched to a whole number of turns.
+ for(const d of film.devs)for(const a of d.win.document.getAnimations()){const T=a.effect.getComputedTiming().duration;a.pause();if(T<2000){a._t??=s;a.currentTime=(s-a._t)*1000}else a.currentTime=s*1000*Math.round(film.end*1000/T)*T/(film.end*1000)}
+ const[x,y,z,r]=cam(s),C=Math.cos(r)*z,S=Math.sin(r)*z;room.style.transform=`matrix(${C},${S},${-S},${C},${960-C*x+S*y},${540-S*x-C*y})`}
+</script>
