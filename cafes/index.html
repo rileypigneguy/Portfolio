@@ -37,63 +37,99 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
+        <a href="/#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
     </header>
     <div class="page-top">
       <div class="wrap">
-        <h1>Websites for <em>cafes</em></h1>
-        <p class="lead">Hi, I’m Riley, a web developer in Perth. Most people looking you up are hungry and on their phone. Your website should give them the menu, the hours and how to get there, quickly.</p>
-        <div class="actions"><a class="button" href="/demos/cafe/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#contact">Get <em>in touch</em></a></div>
+        <h1>Websites for <em>cafés</em></h1>
+        <p class="lead">I build websites for Perth cafés. Give people a menu they can read on the way over, or let them order ahead and see when to collect.</p>
+        <div class="actions"><a class="button" href="#averley">Menu &amp; hours</a><a class="link" href="#early-tern">Order ahead</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell>
-        <div class="wrap">
-          <figure id="film" data-film>
+      <section class="example" id="averley" aria-labelledby="averley-title">
+        <div class="wrap example-head">
+          <p class="kind">Fictional business</p>
+          <h2 id="averley-title">Averley <em>demo</em></h2>
+          <a class="link" href="/demos/averley/" target="_blank" rel="noopener">Try Averley ↗</a>
+        </div>
+        <div class="swell" id="film" data-swell>
+          <div class="wrap">
+            <figure id="averley-film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-593b492ef8.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
+              <source src="/Assets/previews/film-averley-960-2cb5d74a5b.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/Assets/previews/film-averley-1600-574615b13d.mp4" type="video/mp4" />
+            </video>
+          </figure>
+          </div>
+        </div>
+        <div class="wrap example-body">
+          <div>
+            <h3>Can we still get breakfast?</h3>
+            <p>Averley shows what’s being served right now, using the time in Perth. A visitor can check the menu before leaving home and find the entrance when they arrive.</p>
+            <p>For this garden café, three pages are enough. The photographs set the mood, and the menu and directions are always a tap away.</p>
+            <a class="button" href="/cafes/?demo=averley#contact">Ask about a menu site</a>
+          </div>
+          <div class="shots">
+          <figure><a class="shot" href="/demos/averley/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-averley-2000-d659d75211.webp" srcset="/Assets/previews/scene-averley-960-9d336b3db7.webp 960w, /Assets/previews/scene-averley-2000-d659d75211.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Averley homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+        </div>
+        </div>
+        <details class="wrap built" id="averley-built">
+          <summary><h3>How I built it</h3><p>A site with one moving part, the time in Perth</p></summary><div>
+          <dl>
+            <div><dt>The problem</dt><dd><p>With no ordering and nothing to play with, there’s nowhere for a weak page to hide. The photos, the type and the spacing have to do the work, on a phone as well as on a big screen.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>Three HTML pages that share one stylesheet and one short script. There’s no framework, no database and nothing to log in to, so there’s very little that can break or need updating.</p><p>The menu is written into the page as text, not uploaded as a PDF. It’s readable on a phone without zooming, and search engines can read it too.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The script works out the day and time in Perth, not where the visitor is, and checks again every 30 seconds. From that one answer it sets the opening line, the marker on the day, “Serving now” and today’s row. On a Monday afternoon it says the cafe opens on Wednesday, because Tuesday is its day off.</p><p>Without JavaScript, the opening line falls back to the plain hours, so nobody is told the wrong thing.</p><p>The other was the first screen. The words sit in the photo, so the photo darkens towards the bottom until it becomes the green of the next section. That keeps the words readable whichever part of the photo ends up behind them.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+            </div></details>
+      </section>
+      <section class="example" id="early-tern" aria-labelledby="early-tern-title">
+        <div class="wrap example-head">
+          <p class="kind">Fictional business</p>
+          <h2 id="early-tern-title">Early Tern <em>demo</em></h2>
+          <a class="link" href="/demos/cafe/" target="_blank" rel="noopener">Try Early Tern ↗</a>
+        </div>
+        <div class="extra-film">
+          <div class="wrap">
+            <figure id="early-tern-film" data-film>
             <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-9a264b52d1.webp" aria-label="Early Tern being used on a phone on a breakfast table. Someone orders breakfast, and the order appears on the kitchen’s tablet. No sound.">
               <source src="/Assets/previews/film-cafe-960-7fe2834a85.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-cafe-1600-dd3cfaedc7.mp4" type="video/mp4" />
             </video>
           </figure>
+          </div>
         </div>
-      </div>
-      <div class="wrap note"><p>Early Tern is a fictional business with a working website.</p><a href="/work/early-tern/">Read the story behind it</a></div>
-      <section class="band rows" aria-labelledby="bits-title">
-        <div class="wrap">
-          <h2 id="bits-title">What your site <em>could do</em></h2>
-          <ul><li><h3>A menu that’s easy to read</h3><p>Real text, not a PDF to pinch and zoom. People can filter it by what they can eat.</p></li><li><h3>Hours that look after themselves</h3><p>The page checks the time in Perth and says whether you’re open right now.</p></li><li><h3>Orders before they walk in</h3><p>Customers order ahead and choose a time. It comes up on a screen in your kitchen.</p></li></ul>
+        <div class="wrap example-body">
+          <div>
+            <h3>Can I pick it up on the way?</h3>
+            <p>At Early Tern the menu doubles as the order form. A customer can filter by dietary needs, check the price and choose a collection time before they leave for work.</p>
+            <p>Place a practice order and open the <a href="/demos/cafe/orders/" target="_blank" rel="noopener">kitchen screen</a> in this browser. Mark the order ready and check the customer’s screen. The two views share orders only in this browser.</p>
+            <a class="button" href="/cafes/?demo=cafe#contact">Ask about ordering</a>
+          </div>
+          <div class="shots">
+          <figure><a class="shot" href="/demos/cafe/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-cafe-2000-8b93c48499.webp" srcset="/Assets/previews/scene-cafe-960-6c9d56b2fb.webp 960w, /Assets/previews/scene-cafe-2000-8b93c48499.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-        <div class="wrap shots">
-          <figure><a class="shot" href="/demos/cafe/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-cafe-2000-8b93c48499.webp" srcset="/Assets/previews/scene-cafe-960-6c9d56b2fb.webp 960w, /Assets/previews/scene-cafe-2000-8b93c48499.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Early Tern demo website" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-      </section>
-      <section class="band pair" aria-labelledby="pair-title">
-        <div class="wrap">
-          <h2 id="pair-title">Keep it simple, or <em>take orders</em></h2>
-          <ul>
-          <li>
-            <a class="shot" href="/demos/averley/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/Assets/previews/pair-averley-1200-e9505be370.webp" srcset="/Assets/previews/pair-averley-640-165954b591.webp 640w, /Assets/previews/pair-averley-1200-e9505be370.webp 1200w" sizes="(max-width: 900px) 100vw, 640px" width="1200" height="800" alt="" decoding="async" loading="lazy" /></a>
-            <h3>Averley</h3>
-            <p>The menu, the hours, how to get there and a way to get in touch, on three pages. This is the kind of site that starts at $750.</p>
-            <div class="links"><a class="button" href="/demos/averley/" target="_blank" rel="noopener">Open Averley</a><a class="link play" href="/work/averley/#film">Watch the film<span class="visually-hidden">: Averley</span></a></div>
-          </li>
-          <li>
-            <a class="shot" href="/demos/cafe/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/Assets/previews/pair-tern-1200-b905b0a01b.webp" srcset="/Assets/previews/pair-tern-640-462c4df6c7.webp 640w, /Assets/previews/pair-tern-1200-b905b0a01b.webp 1200w" sizes="(max-width: 900px) 100vw, 640px" width="1200" height="800" alt="" decoding="async" loading="lazy" /></a>
-            <h3>Early Tern</h3>
-            <p>Everything on one page, with ordering ahead and a screen for the kitchen. I’d give you a price for one like this once I know how you work.</p>
-            <div class="links"><a class="button" href="/demos/cafe/" target="_blank" rel="noopener">Open Early Tern</a><a class="link play" href="/work/early-tern/#film">Watch the film<span class="visually-hidden">: Early Tern</span></a></div>
-          </li>
-          </ul>
-        </div>
+        <details class="wrap built" id="early-tern-built">
+          <summary><h3>How I built it</h3><p>Getting an order from a phone to the kitchen and back</p></summary><div>
+          <dl>
+            <div><dt>The problem</dt><dd><p>An order has two sides. The customer wants to know it arrived, and the kitchen wants to see what to make and when. Both need to be looking at the same thing.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>Each page is HTML with its own CSS and a little JavaScript, and no framework, so there’s very little to download.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The order reads its names and prices from that same menu, so a price only ever has to be changed in one place.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>Pickup times come from the opening hours, going by the clock in Perth and not the visitor’s. When the cafe is shut, the page offers the next morning it’s open, skipping the Monday it’s closed.</p><p>The ordering page and the kitchen’s screen share one list of orders, and each hears when the other changes it. That’s how the order drops in, and how the phone finds out it’s being made. It’s a demo, so the list stays in your own browser and nothing is sent. A real cafe would need a small database behind it.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+            </div></details>
       </section>
       <section class="band real" aria-labelledby="real-title">
         <div class="wrap">
           <a class="shot" href="/work/sound-sculptor/" tabindex="-1" aria-hidden="true"><img src="/Assets/previews/scene-sound-2000-21f9e8dd6b.webp" srcset="/Assets/previews/scene-sound-960-a3579043f5.webp 960w, /Assets/previews/scene-sound-2000-21f9e8dd6b.webp 2000w" sizes="(max-width: 900px) 100vw, 760px" width="2000" height="1125" alt="" decoding="async" loading="lazy" /></a>
           <div>
             <h2 id="real-title">The Sound <em>Sculptor</em></h2>
-            <p>A live online store. The job is the same for a cafe: show what’s on offer and make it easy to buy.</p>
+            <p>For this online music shop, I put a playable sample beside each price so teachers can listen before buying.</p>
             <a class="link" href="/work/sound-sculptor/">Read the story</a>
           </div>
           <figure class="quote"><blockquote><p>“Riley created a magnificent website precisely following all my requirements … The website was completed on time and suited my needs very well. I highly recommend Riley to create a website.”</p></blockquote><figcaption><a href="/work/danielle-thompson/">Danielle Thompson</a>, on the site I made for her</figcaption></figure>
@@ -113,7 +149,7 @@
         <div class="wrap">
           <div>
             <h2 id="price-title">What it <em>costs</em></h2>
-            <p>A simple site starts at <b>$750</b>, and you know the full cost before I start.</p>
+            <p>A menu, hours and directions start at <b>$750</b>. I quote interactive filters, ordering and payments separately.</p>
             <a class="button" href="#contact">Get a price</a>
           </div>
           <ol>
@@ -127,15 +163,15 @@
       <section class="band faq" aria-labelledby="faq-title">
         <div class="wrap">
           <h2 id="faq-title">Common <em>questions</em></h2>
-          <div><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
+          <div><details><summary>Can I start with a menu and add ordering later?</summary><p>Yes. We can start with your food, hours and location. When you’re ready, we’ll look at your till and how the kitchen handles orders before I quote the next step.</p></details><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
         </div>
       </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap contact-grid">
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
-            <h2 id="contact-title">Tell me about <em>your cafe</em></h2>
-            <p>Your message comes straight to me, and I do the whole job myself. <a href="/about/">More about me</a></p>
+            <h2 id="contact-title">Tell me about <em>your café</em></h2>
+            <p>Send me your café’s name and menu link. Would you like people to browse, order ahead or both? <a href="/about/">More about me</a></p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>

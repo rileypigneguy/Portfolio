@@ -37,6 +37,7 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
+        <a href="/#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -44,30 +45,47 @@
     <div class="page-top">
       <div class="wrap">
         <h1>Websites for <em>tradies</em></h1>
-        <p class="lead">Hi, I’m Riley, a web developer in Perth. People often ask for a few quotes and go with whoever makes it easy. Your website can collect the details while you’re on the job.</p>
-        <div class="actions"><a class="button" href="/demos/painter/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#contact">Get <em>in touch</em></a></div>
+        <p class="lead">I build websites for Perth tradies. Show the jobs you want more of and get the suburb, photos and scope while you’re still on site.</p>
+        <div class="actions"><a class="button" href="/demos/painter/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell>
-        <div class="wrap">
-          <figure id="film" data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-214d87120d.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone taps the rooms to paint, watches the price change and asks for a quote. No sound.">
+      <section class="example" id="second-coat" aria-labelledby="second-coat-title">
+        <div class="wrap example-head">
+          <p class="kind">Fictional business</p>
+          <h2 id="second-coat-title">Second Coat <em>demo</em></h2>
+          <a class="link" href="/demos/painter/" target="_blank" rel="noopener">Try Second Coat ↗</a>
+        </div>
+        <div class="swell" id="film" data-swell>
+          <div class="wrap">
+            <figure id="second-coat-film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-painter-poster-214d87120d.webp" aria-label="Second Coat being used on a phone and a tablet, next to paint tins and colour cards. Someone changes the colour of the wall, adds up the rooms and asks for a quote. No sound.">
               <source src="/Assets/previews/film-painter-960-c679510e17.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-painter-1600-6f4ff6f9ee.mp4" type="video/mp4" />
             </video>
           </figure>
+          </div>
         </div>
-      </div>
-      <div class="wrap note"><p>Second Coat is a fictional business with a working website.</p><a href="/work/second-coat/">Read the story behind it</a></div>
-      <section class="band rows" aria-labelledby="bits-title">
-        <div class="wrap">
-          <h2 id="bits-title">What your site <em>could do</em></h2>
-          <ul><li><h3>Quote requests worth reading</h3><p>People tell you what they need, where and when, so you know if it’s worth the drive.</p></li><li><h3>A guide price, if you want one</h3><p>Let people work out a rough figure themselves, so the first call isn’t about the budget.</p></li><li><h3>Your finished jobs, up front</h3><p>Photos with what was done, how long it took and what it cost. Your number is always one tap away.</p></li></ul>
+        <div class="wrap example-body">
+          <div>
+            <h3>What would it cost to paint this room?</h3>
+            <p>Try a colour on the wall, then change the area and condition to see how preparation affects the estimate. The colours and prices are a guide. The demo sends nothing.</p>
+            <p>A painter could receive the measurements, wall condition, colour, photos and estimate together. For a different trade, I’d start with the questions you ask before driving out to a job.</p>
+            <a class="button" href="/tradies/?demo=painter#contact">Plan my quote form</a>
+          </div>
+          <div class="shots">
+          <figure><a class="shot" href="/demos/painter/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-painter-2000-b9fb622950.webp" srcset="/Assets/previews/scene-painter-960-848592ab7b.webp 960w, /Assets/previews/scene-painter-2000-b9fb622950.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-        <div class="wrap shots">
-          <figure><a class="shot" href="/demos/painter/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-painter-2000-b9fb622950.webp" srcset="/Assets/previews/scene-painter-960-848592ab7b.webp 960w, /Assets/previews/scene-painter-2000-b9fb622950.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Second Coat demo website" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
+        <details class="wrap built" id="second-coat-built">
+          <summary><h3>How I built it</h3><p>Painting the wall in a photo, live</p></summary><div>
+          <dl>
+            <div><dt>The problem</dt><dd><p>Changing the colour of a wall in a photo is easy to do badly. Fill it with flat colour and it looks like a sticker, because the shadows and the texture disappear.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>There’s only one photo. I evened out its wall to nearly white, and made a second picture that marks where the wall is. The page lays the chosen colour over that part and lets the shadows show through, so any colour works, with no extra photos to load.</p><p>It’s one page of HTML, CSS and JavaScript, with no framework. The painter’s rates sit together in one short list, so putting a price up means changing one number.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The edges took the most care: a timber shelf, trailing leaves and a lantern all sit against the wall. The new colour rolls in from the left over the old one, and pale colours switch the words on top to dark so they stay easy to read.</p><p>The first version priced by the room, which isn’t how painters work. Now there’s a cost for setting up, then a rate for each square metre, and more if the wall has cracks or flaking paint. It says “about”, because nobody can give a fixed price before seeing the walls. Most people don’t know their square metres either, so they can put in a length and height, and the wall is drawn to scale beside a door to check it looks right.</p><p>Any colour can go on the wall, but a screen can’t show paint exactly, so the page asks for the paint’s name or code and says there’ll be a test patch. If something is missing when the form is sent, the page says what it is and goes to it.</p><p>The prices are samples, and nothing is sent, because it’s a demo.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+            </div></details>
       </section>
       <section class="band real" aria-labelledby="real-title">
         <div class="wrap">
@@ -94,7 +112,7 @@
         <div class="wrap">
           <div>
             <h2 id="price-title">What it <em>costs</em></h2>
-            <p>A simple site starts at <b>$750</b>, and you know the full cost before I start.</p>
+            <p>Show your work, service area and contact form from <b>$750</b>. I quote photo uploads and custom estimates separately.</p>
             <a class="button" href="#contact">Get a price</a>
           </div>
           <ol>
@@ -108,15 +126,15 @@
       <section class="band faq" aria-labelledby="faq-title">
         <div class="wrap">
           <h2 id="faq-title">Common <em>questions</em></h2>
-          <div><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
+          <div><details><summary>Do I have to show prices?</summary><p>No. If you need to inspect the job first, the form can collect the details you need to decide on a visit.</p></details><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
         </div>
       </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap contact-grid">
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
             <h2 id="contact-title">Tell me about <em>your business</em></h2>
-            <p>Your message comes straight to me, and I do the whole job myself. <a href="/about/">More about me</a></p>
+            <p>What trade are you in, where do you work and what do you need to know before quoting? <a href="/about/">More about me</a></p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>

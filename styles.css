@@ -40,8 +40,10 @@
 *::after {
   box-sizing: border-box;
 }
-html {
+html:focus-within:not(:has(#contact:target)) {
   scroll-behavior: smooth;
+}
+html {
   scroll-padding-top: var(--bar);
 }
 body {
@@ -1220,38 +1222,76 @@ figcaption {
   margin-top: 12px;
 }
 
-/* How it works: three steps, each with what it takes from the customer and a picture. */
-/* Two demos beside each other, on the page for cafes: a simple site, and one that takes orders. */
-.pair ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
-  margin-top: clamp(36px, 4vw, 60px);
+.example {
+  padding-top: 24px;
 }
-.pair li {
+.example + .example {
+  padding-top: clamp(48px, 7vw, 108px);
+}
+.example-head {
   display: flex;
-  flex-direction: column;
-  align-items: start;
-}
-.pair h3 {
-  margin: 22px 0 10px;
-  font-size: clamp(34px, 3.2vw, 48px);
-}
-.pair p {
-  max-width: 48ch;
-  margin-bottom: 22px;
-}
-.pair .links {
   align-items: center;
-  gap: 8px 24px;
-  margin-top: auto;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 18px;
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 760px) {
-  .pair ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
+.example-head {
+  padding-block: 24px 32px;
 }
+.example-head .kind {
+  flex-basis: 100%;
+}
+.example .swell {
+  min-height: 0;
+}
+.example .swell .wrap, .extra-film {
+  padding-bottom: clamp(36px, 5vw, 76px);
+}
+.extra-film > .wrap {
+  max-width: min(1320px, (100svh - var(--bar) - 40px) * 16 / 9);
+}
+.example-body {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(32px, 5vw, 80px);
+}
+.example-body p {
+  margin: 18px 0 24px;
+  max-width: 52ch;
+}
+.example-body .shots {
+  margin-top: 0;
+  align-self: center;
+}
+.service-list {
+  margin-top: 24px;
+}
+.service-list a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  text-decoration: none;
+  font-weight: 550;
+}
+.service-list span {
+  grid-column: 1;
+  font-weight: 400;
+  color: var(--soft);
+}
+.service-list a::after {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  content: "→";
+}
+.service-list a:hover {
+  color: var(--ember);
+}
+#contact {
+  scroll-margin-top: 24px;
+}
+
 .how ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1693,11 +1733,39 @@ h2 + .year {
   .tiles {
     row-gap: 52px;
   }
-  .site-header nav a:not(.button, [href$="about/"], [href="#about"]) {
-    display: none;
+  .contact-grid {
+    row-gap: 28px;
+  }
+  .contact-copy > p {
+    margin-block: 14px;
+    font-size: 17px;
+  }
+  .example-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root {
+    --bar: 102px;
+  }
+  .site-header {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    grid-template-rows: 58px 42px;
+    row-gap: 0;
+  }
+  .site-header .name {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: start;
   }
   .site-header nav {
-    gap: 18px;
+    display: contents;
+  }
+  .site-header nav .button {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: end;
+  }
+  .site-header nav a:not(.button) {
+    grid-row: 2;
+    font-size: 15px;
   }
   .hero h1 {
     font-size: clamp(44px, 14.6vw, 130px);
@@ -1737,9 +1805,8 @@ h2 + .year {
   .name {
     font-size: clamp(21px, 7vw, 28px);
   }
-  .site-header,
-  .site-header nav {
-    gap: clamp(8px, 3vw, 14px);
+  .site-header {
+    column-gap: clamp(8px, 3vw, 14px);
   }
   .site-header .button {
     padding-inline: clamp(13px, 4.5vw, 18px);
@@ -1799,7 +1866,7 @@ h2 + .year {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within:not(:has(#contact:target)) {
     scroll-behavior: auto;
   }
   *,

@@ -37,6 +37,7 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
+        <a href="/#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -44,30 +45,47 @@
     <div class="page-top">
       <div class="wrap">
         <h1>Websites for <em>barbers</em></h1>
-        <p class="lead">Hi, I’m Riley, a web developer in Perth. You can’t answer the phone with clippers in your hand. Your website can take the booking, show your prices and let people choose who cuts their hair.</p>
-        <div class="actions"><a class="button" href="/demos/barber/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#contact">Get <em>in touch</em></a></div>
+        <p class="lead">Let people check prices and book their next cut while you’re busy with a client. I build websites for Perth barbers around the way each shop takes bookings.</p>
+        <div class="actions"><a class="button" href="/demos/barber/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
-      <div class="swell" data-swell>
-        <div class="wrap">
-          <figure id="film" data-film>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-e19e35717c.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut, a day and a time, and books it. No sound.">
+      <section class="example" id="three-chairs" aria-labelledby="three-chairs-title">
+        <div class="wrap example-head">
+          <p class="kind">Fictional business</p>
+          <h2 id="three-chairs-title">Three Chairs <em>demo</em></h2>
+          <a class="link" href="/demos/barber/" target="_blank" rel="noopener">Try Three Chairs ↗</a>
+        </div>
+        <div class="swell" id="film" data-swell>
+          <div class="wrap">
+            <figure id="three-chairs-film" data-film>
+            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-e19e35717c.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut from a photo, a day and a time, and books it. No sound.">
               <source src="/Assets/previews/film-barber-960-81d5196ebb.mp4" type="video/mp4" media="(max-width: 700px)" />
               <source src="/Assets/previews/film-barber-1600-3526d2b32f.mp4" type="video/mp4" />
             </video>
           </figure>
+          </div>
         </div>
-      </div>
-      <div class="wrap note"><p>Three Chairs is a fictional business with a working website.</p><a href="/work/three-chairs/">Read the story behind it</a></div>
-      <section class="band rows" aria-labelledby="bits-title">
-        <div class="wrap">
-          <h2 id="bits-title">What your site <em>could do</em></h2>
-          <ul><li><h3>Booking that runs itself</h3><p>Customers see who’s free next, and pick a cut, a barber and a time. No phone calls in the middle of a cut.</p></li><li><h3>Prices where people look</h3><p>Every cut, how long it takes and what it costs, without having to ask.</p></li><li><h3>A look that’s yours</h3><p>Your shop has a feel to it. The site should too, not a template with your logo on top.</p></li></ul>
+        <div class="wrap example-body">
+          <div>
+            <h3>When can I get a haircut?</h3>
+            <p>The next free chair is the first thing you see. Pick a cut and the times change to fit it. Each barber’s work sits beside their availability, so a new customer can choose who to book with.</p>
+            <p>Make a practice booking, then open the <a href="/demos/barber/diary/" target="_blank" rel="noopener">shop diary</a> in this browser to see it in the barber’s day. Bookings stay in this browser.</p>
+            <a class="button" href="/barbers/?demo=barber#contact">Talk about bookings</a>
+          </div>
+          <div class="shots">
+          <figure><a class="shot" href="/demos/barber/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-barber-2000-5974b3d4e2.webp" srcset="/Assets/previews/scene-barber-960-40a2a126c8.webp 960w, /Assets/previews/scene-barber-2000-5974b3d4e2.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
-        <div class="wrap shots">
-          <figure><a class="shot" href="/demos/barber/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-barber-2000-5974b3d4e2.webp" srcset="/Assets/previews/scene-barber-960-40a2a126c8.webp 960w, /Assets/previews/scene-barber-2000-5974b3d4e2.webp 2000w" sizes="(max-width: 900px) 100vw, 1320px" width="2000" height="1125" alt="The Three Chairs demo website" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
+        <details class="wrap built" id="three-chairs-built">
+          <summary><h3>How I built it</h3><p>Showing three barbers’ free times at once, without a calendar</p></summary><div>
+          <dl>
+            <div><dt>The problem</dt><dd><p>Each barber has their own free times, and they change from day to day. A calendar for each one would be a lot of tapping on a phone.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>It’s one page of HTML with its own CSS and JavaScript, and no framework. Every time is an ordinary button, so booking also works with a keyboard, and a screen reader says “10 am with Toby” and not just “10 am”.</p><p>“Next free chair” reads from the same list as the booking form, so it’s never out of step. Pressing it fills in the day, the barber and the time.</p></dd></div>
+            <div><dt>The tricky part</dt><dd><p>The days on offer are the next six the shop is open, going by the clock in Perth. Times that have already passed today are left out, Saturdays are shorter and public holidays are skipped. A longer cut needs a longer gap, so switching from a haircut to a cut and beard removes the times that no longer fit.</p><p>The pole is two pictures: stripes sliding behind the light on the glass. That keeps it smooth without a video, and it stays still for people who’ve asked their device for less movement.</p><p>The barber gets a page too: <a href="/demos/barber/diary/" target="_blank" rel="noopener">a diary</a> with a column for each chair. Book a cut and it’s there straight away, even if the diary is open in another tab, and that time can’t be booked twice. It’s a demo, so all of this stays in your own browser: nothing is sent, and the mobile number isn’t kept. A real shop would need a small database behind it.</p></dd></div>
+            <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
+          </dl>
+            </div></details>
       </section>
       <section class="band real" aria-labelledby="real-title">
         <div class="wrap">
@@ -94,7 +112,7 @@
         <div class="wrap">
           <div>
             <h2 id="price-title">What it <em>costs</em></h2>
-            <p>A simple site starts at <b>$750</b>, and you know the full cost before I start.</p>
+            <p>Show cuts, prices and hours from <b>$750</b>. I can link to your existing booking service. I quote custom scheduling separately.</p>
             <a class="button" href="#contact">Get a price</a>
           </div>
           <ol>
@@ -108,15 +126,15 @@
       <section class="band faq" aria-labelledby="faq-title">
         <div class="wrap">
           <h2 id="faq-title">Common <em>questions</em></h2>
-          <div><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
+          <div><details><summary>Can I keep my booking system?</summary><p>Yes. Send me your booking link. I’ll check whether it can sit inside your site or works better as a direct link.</p></details><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
         </div>
       </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap contact-grid">
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
             <h2 id="contact-title">Tell me about <em>your barbershop</em></h2>
-            <p>Your message comes straight to me, and I do the whole job myself. <a href="/about/">More about me</a></p>
+            <p>How do people book now? Tell me your shop’s name and what you’d like to make easier. <a href="/about/">More about me</a></p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
