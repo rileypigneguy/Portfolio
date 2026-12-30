@@ -10,7 +10,7 @@
     <link rel="icon" href="/demos/cafe/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/demos/shared.css" />
-    <link rel="stylesheet" href="/demos/pair.css?v=paired-1" />
+    <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
     <style>
       @font-face {
         font-family: "Bricolage Grotesque";
@@ -568,7 +568,7 @@
         overscroll-behavior: contain;
       }
       dialog:has([data-done]:not([hidden])) {
-        width: min(930px, 100%);
+        width: min(1120px, 100%);
       }
       [data-done] .demo-invite {
         width: 100%;
@@ -1064,8 +1064,9 @@
       </div>
     </dialog>
 
-    <script src="/demos/cafe/shop.js"></script>
-    <script src="/demos/cafe/pair.js?v=paired-2"></script>
+    <script src="/demos/cafe/shop.js?v=counter-1"></script>
+    <script src="/demos/pair.js?v=counter-1"></script>
+    <script src="/demos/cafe/pair.js?v=counter-1"></script>
     <script>
       const $ = (q, from = document) => from.querySelector(q);
       const $$ = (q, from = document) => [...from.querySelectorAll(q)];

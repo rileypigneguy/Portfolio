@@ -134,15 +134,10 @@
       </aside>
     </div>
     <noscript><p style="padding: 40px; color: #fff">This screen needs JavaScript to show the orders.</p></noscript>
-    <script src="../shop.js"></script>
+    <script src="../shop.js?v=counter-1"></script>
     <script>
       const STEPS = ["Start making it", "It’s ready", "Ready, on the counter"];
-      const { first, label } = service();
-      const samples = [
-        { no: 45, name: "Priya", time: `${clock(first)}, ${label}`, items: ["2 × Flat white", "1 × Almond croissant"], step: 1 },
-        { no: 46, name: "Tom", time: `${clock(first + 5)}, ${label}`, items: ["1 × Bacon and egg muffin", "1 × Long black"], step: 0 },
-        { no: 47, name: "Office on Level 2", time: `${clock(first + 20)}, ${label}`, items: ["6 × Butter croissant", "4 × Latte", "2 × Sticky chai"], step: 0 },
-      ];
+      const samples = sampleTickets();
       const seen = new Set();
       function show() {
         const mine = orders().reverse();

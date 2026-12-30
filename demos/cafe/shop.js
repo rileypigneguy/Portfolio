@@ -40,3 +40,13 @@ const keep = (list) => {
     return false;
   }
 };
+
+// The counter preview and full kitchen start with the same morning rush.
+function sampleTickets() {
+  const { first, label } = service();
+  return [
+    { no: 45, name: "Priya", time: `${clock(first)}, ${label}`, items: ["2 × Flat white", "1 × Almond croissant"], step: 1 },
+    { no: 46, name: "Tom", time: `${clock(first + 5)}, ${label}`, items: ["1 × Bacon and egg muffin", "1 × Long black"], step: 0 },
+    { no: 47, name: "Office on Level 2", time: `${clock(first + 20)}, ${label}`, items: ["6 × Butter croissant", "4 × Latte", "2 × Sticky chai"], step: 0 },
+  ];
+}

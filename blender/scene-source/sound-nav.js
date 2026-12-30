@@ -1,0 +1,6 @@
+// Where the buttons and links sit on the long picture of The Sound Sculptor, for `buys` in script.js.
+// Needs its `public` folder served on port 4181, like long.js.
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:770},reducedMotion:'reduce'});await p.goto('http://localhost:4181/',{waitUntil:'networkidle'});
+await p.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,150))}scrollTo({top:0,behavior:'instant'})});
+await p.addStyleTag({content:'.site-header,.hero,.about-section,.credentials-section,.site-footer,.skip-link{display:none!important}html,body{padding-top:0!important}'});await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>document.documentElement.scrollHeight),JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('a,button,summary,input,select')].filter(a=>a.offsetWidth&&getComputedStyle(a).visibility!='hidden').map(a=>{const r=a.getBoundingClientRect();return[a.tagName,(a.textContent||a.value).trim().replace(/\s+/g,' ').slice(0,40),a.getAttribute('href'),Math.round(r.x),Math.round(r.y+scrollY),Math.round(r.width),Math.round(r.height)]}))).replace(/\],/g,'],\n'));await b.close()})()

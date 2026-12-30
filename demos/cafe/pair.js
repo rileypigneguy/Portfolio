@@ -2,10 +2,9 @@
 const cafePair = (() => {
   const root = document.querySelector("[data-pair]");
   const walkthrough = root.closest("[data-walkthrough]");
-  root.innerHTML = `
-    <div class="pair-customer">
-      <div class="pair-head"><b>Customer</b><span>Early Tern</span></div>
+  const follow = mountCounter(root, "Early Tern", "Kitchen tablet", `
       <div data-choose>
+        <div class="pair-title">Order ahead</div>
         <div class="pair-meals" role="group" aria-label="Choose an item"></div>
         <label class="pair-field">Pick up <select aria-label="Pickup time"></select></label>
         <button class="pair-action" type="button" data-place></button>
@@ -18,20 +17,38 @@ const cafePair = (() => {
         <div role="status" data-status></div>
         <button type="button" class="pair-again">Try another order</button>
       </div>
-    </div>
-    <div class="pair-owner">
-      <div class="pair-head"><b>Kitchen</b><a target="_blank" rel="noopener" href="/demos/cafe/orders/">Full queue</a></div>
-      <div class="pair-ticket">
-        <div class="pair-line"><strong data-k-name>Next order</strong><b data-number></b></div>
-        <div data-pickup>Waiting for a customer</div>
-        <ul data-food><li>Place an order to see the items and pickup time here.</li></ul>
-        <button type="button" class="pair-action" data-progress hidden></button>
+    `, `
+      <div class="pair-head"><b>Kitchen orders</b><a target="_blank" rel="noopener" href="/demos/cafe/orders/">Full queue</a></div>
+      <div class="pair-queue">
+        <div class="pair-ticket" hidden>
+          <div class="pair-line"><strong data-k-name></strong><b data-number></b></div>
+          <div data-pickup></div>
+          <ul data-food></ul>
+          <button type="button" class="pair-action" data-progress></button>
+        </div>
+        <div data-previous></div>
       </div>
-    </div>`;
+    `);
   const get = (selector) => root.querySelector(selector);
   const progress = get("[data-progress]");
   const again = get(".pair-again");
   let mine;
+  const samples = sampleTickets();
+  function queue() {
+    const tickets = [...orders().reverse().filter(o => o.at !== mine?.at), ...samples];
+    get("[data-previous]").replaceChildren(...tickets.slice(0, mine ? 1 : 3).map(order => {
+      const row = document.createElement("div");
+      row.className = "pair-row";
+      row.innerHTML = `<b></b><span></span><i></i><div></div>`;
+      const [name, time, status, items] = row.children;
+      name.textContent = "#" + order.no + "  " + order.name;
+      time.textContent = order.time;
+      status.textContent = ["New", "Preparing", "Ready"][order.step];
+      items.textContent = order.items.join("  ·  ");
+      return row;
+    }));
+  }
+  queue();
   function update() {
     const step = mine.step;
     get("[data-number]").textContent = "#" + mine.no;
@@ -43,7 +60,9 @@ const cafePair = (() => {
     get("[data-total-line]").textContent = mine.time + " · " + money(mine.total) + " at the counter";
     get("[data-status]").textContent = ["Your order is with the kitchen.", "The kitchen is making your order.", "Ready for pickup. Show your order number at the counter."][step];
     root.querySelectorAll(".pair-progress span").forEach((s, i) => s.classList.toggle("reached", i <= step));
-    progress.hidden = false;
+    get(".pair-ticket").hidden = false;
+    get(".pair-owner").setAttribute("aria-label", "Kitchen tablet, order #" + mine.no);
+    queue();
     progress.textContent = ["Start making it", "Mark ready", "Ready for pickup ✓"][step];
     progress.disabled = step === 2;
   }
@@ -57,18 +76,17 @@ const cafePair = (() => {
     again.hidden = !walkthrough;
     root.classList.add("arrived");
     update();
-    if (walkthrough) {
-      progress.focus({ preventScroll: true });
-      root.scrollIntoView({ block: "nearest" });
-    }
+    follow(true, walkthrough && progress);
   }
   progress.addEventListener("click", () => {
     mine.step++;
     keep(orders().map(o => o.at === mine.at ? mine : o));
     update();
+    if (mine.step === 2) follow(false, walkthrough && again);
   });
   addEventListener("storage", e => {
-    if (!mine || e.key !== KEY) return;
+    if (e.key !== KEY) return;
+    if (!mine) return queue();
     const latest = orders().find(o => o.at === mine.at);
     if (latest) {
       mine = latest;
@@ -104,21 +122,21 @@ const cafePair = (() => {
     }
     // Initial selection isn't a visit to this example. Don't fire a synthetic click.
     chooseMeal(meals[0]);
-    get("[data-place]").onclick = () => place("Alex", select.value, ["1 × " + meal[1]], meal[2]);
+    get("[data-place]").onclick = () => {
+      const names = ["Alex", "Jo", "Charlie", "Kim", "Sam"];
+      const next = (orders().at(-1)?.no ?? 47) - 47;
+      place(names[next % names.length], select.value, ["1 × " + meal[1]], meal[2]);
+    };
     again.onclick = () => {
       mine = null;
       root.classList.remove("arrived");
       get("[data-choose]").hidden = false;
       get("[data-receipt]").hidden = true;
-      get("[data-k-name]").textContent = "Next order";
-      get("[data-number]").textContent = "";
-      get("[data-pickup]").textContent = "Waiting for a customer";
-      const hint = document.createElement("li");
-      hint.textContent = "Place another order to see the next ticket here.";
-      get("[data-food]").replaceChildren(hint);
-      progress.hidden = true;
+      get(".pair-ticket").hidden = true;
+      get(".pair-owner").setAttribute("aria-label", "Kitchen tablet");
+      queue();
       pickup();
-      get(".pair-meals button").focus();
+      follow(false, get(".pair-meals button"));
     };
     walkthrough.hidden = false;
   }

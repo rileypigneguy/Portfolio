@@ -1,0 +1,71 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(/Assets/fonts/mona-sans.woff2);font-weight:200 900}
+body{margin:0;overflow:hidden;background:#000}
+#f{position:relative;overflow:hidden}
+.shot,.shot>*{position:absolute;left:0;top:0}.shot{inset:0;overflow:hidden;visibility:hidden}
+iframe{border:0;display:block;background:#fff}
+.site{transform-origin:0 0}
+.ph{width:900px;height:1500px;transform-origin:0 0;filter:drop-shadow(0 50px 60px #0007)}
+.ph img{position:absolute;inset:0}
+.scr{position:absolute;left:0;top:0;width:390px;height:848px;border-radius:52px;overflow:hidden;transform-origin:0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 32px;font:600 15px M;position:relative;box-sizing:border-box}
+.bar i{width:21px;height:9px;border:1.5px solid;border-radius:4px;position:relative}.bar i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.bar u{position:absolute;left:143px;top:10px;width:104px;height:28px;border-radius:20px;background:#000}
+.dot{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px;border-radius:50%;opacity:0;background:#b9aea699;box-shadow:0 0 0 2px #fff,0 4px 16px #0005}
+.glass{position:absolute;inset:0;background:linear-gradient(112deg,#fff0 56%,#ffffff12 56.3%,#ffffff05 78%,#fff0 78.3%)}
+#cur{position:absolute;left:0;top:0;width:42px;height:42px;opacity:0;transform-origin:0 0;filter:drop-shadow(0 4px 6px #0006)}
+body.tall #cur{width:44px;height:44px;border-radius:50%;background:#b9aea699;box-shadow:0 0 0 2px #fff,0 4px 16px #0005;filter:none;transform-origin:50% 50%}body.tall #cur path{display:none}
+#ring{position:absolute;left:0;top:0;width:80px;height:80px;margin:-40px;border-radius:50%;border:3px solid #fff;box-sizing:border-box;opacity:0;box-shadow:0 0 0 1.5px #0004,inset 0 0 0 1.5px #0004}
+</style><div id=f></div><script>
+const TALL=__TALL__,CORN=__CORN__,W=__W__,H=__H__;
+const E=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(u*6-15)+10)},cl=x=>Math.max(0,Math.min(1,x)),O=u=>1-(1-cl(u))**3;
+const onto=(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]])=>{const[ax,ay,bx,by]=[x1-x2,y1-y2,x3-x2,y3-y2],[sx,sy]=[x0-x1+x2-x3,y0-y1+y2-y3],det=ax*by-bx*ay,g=(sx*by-bx*sy)/det,k=(ax*sy-sx*ay)/det;const A=[x1-x0+g*x1,y1-y0+g*y1,0,g].map(n=>n/w),D=[x3-x0+k*x3,y3-y0+k*y3,0,k].map(n=>n/h);return`matrix3d(${[...A,...D,0,0,1,0,x0,y0,0,1]})`};
+document.body.classList.toggle('tall',TALL);f.style.cssText=`width:${W}px;height:${H}px`;
+const P='/demos/painter/',BA='/demos/barber/',DI='/demos/barber/diary/',C='/demos/cafe/',A='/demos/averley/',K='/demos/cafe/orders/';
+const INK={[P]:['#fff','#1b1f1d'],[BA]:['#080809','#efe9dc'],[C]:['#ffd45e','#3b1230'],[A]:['#26352c','#f3f1e8']};
+// Every page used, once per appearance: wide ones fill the frame, the others are on a phone.
+const S={};
+const site=(id,page,phone)=>S[id]={id,page,phone,scrolls:[],taps:[],types:[]};
+site('p',P);site('b',BA);site('d',DI);site('bp',BA,'left');site('c',C);site('k',K);site('cp',C,'right');site('p3',P,'left');site('b3',BA,'front');site('c3',C,'right');site('a3',A,'front');site('p2',P);
+const T=__TIMES__;
+const swell=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.style.cssText=`width:${W}px;height:${H}px`;c.id='sw';return c};
+// Which shot shows what. cam: [time, x, y, zoom], x and y as a part of the page's window. ph: where a phone stands.
+const SH=__SHOTS__;
+const ACTS=__ACTS__;
+for(const sh of SH){const d=document.createElement('div');d.className='shot';d.style.background=sh.bg||'#000';sh.el=d;f.append(d);if(sh.swell)d.append(swell());
+ for(const id of sh.sites){const s=S[id];s.sh=sh;const el=document.createElement('div');s.el=el;const [bg,ink]=INK[s.page]||[];
+  if(s.phone){el.className='ph';el.innerHTML=`<img src="/__p/${s.phone}.png"><div class=scr style="transform:${onto(390,848,CORN[s.phone].map(([x,y])=>[x*900,y*1500]))};background:${bg}"><div class=bar style="background:${bg};color:${ink}">${sh.time||'9:12'}<u></u><i></i></div><iframe width=390 height=802></iframe><div class=dot></div><div class=glass></div></div>`}
+  else{el.className='site';if(sh.card)el.style.cssText='border-radius:'+18/sh.card[4]+'px;overflow:hidden;box-shadow:0 20px 70px #0006';el.innerHTML=`<iframe width=${sh.card?sh.card[0]:W} height=${sh.card?sh.card[1]:H}></iframe>`}
+  d.append(el);s.fr=el.querySelector('iframe');s.fr.src=s.page}}
+f.insertAdjacentHTML('beforeend','<div id=ring></div><svg id=cur viewBox="0 0 24 24"><path d="M4 1.5v18.2l4.6-4.3 3 6.9 3.4-1.5-3-6.7h6.4z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>');
+const q=ACTS.map(a=>({k:a[0],s:S[a[1]],t:a[2],q:a[3],v:a[4],x:a[5]})).sort((a,b)=>a.t-b.t);
+const early=x=>x.t-(x.k=='tap'?.55:0);
+const lerp=(a,b,u)=>a+(b-a)*u;
+const CX={};
+function seek(t){
+ for(const a of q){if(a.done||early(a)>t)continue;const w=a.s.fr.contentWindow,D=w.document;
+  if(a.k=='tap'){if(!a.seen){a.seen=1;const e=D.querySelector(a.q),g=(a.v?.of?e.closest(a.v.of):e).getBoundingClientRect();a.at=[g.x+g.width*(a.v?.x??.5),g.y+g.height*(a.v?.y??.6)];a.s.taps.push(a)}if(a.t<=t){a.done=1;const e=D.querySelector(a.q);if(!a.v?.look)e.click();}}
+  else if(a.k=='scroll'){a.done=1;const box=a.x?D.querySelector(a.x):null;const max=D.documentElement.scrollHeight-w.innerHeight;const l=a.s.scrolls.at(-1);a.from=l?l.to:0;a.to=typeof a.q=='number'?a.q:Math.max(0,Math.min(max,D.querySelector(a.q).getBoundingClientRect().top+w.scrollY-(a.v?.off??0)));a.l=a.v?.l??1;a.s.scrolls.push(a)}
+  else if(a.k=='type'||a.k=='slide'){a.done=1;a.s.types.push(a)}
+  else if(a.k=='js'){a.done=1;(new Function('D','w',a.q))(D,w)}}
+ f.querySelectorAll('.dot').forEach(d=>d.style.opacity=0);let cu=0,rg=0;
+ let now=SH.filter(s=>t>=s.t);const top=now.at(-1);
+ SH.forEach((s,i)=>{const nx=SH[i+1],vis=t>=s.t&&(!nx||t<nx.t+.5);s.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  const u=i&&!s.cut?E((t-s.t)/.5):1,o=nx&&!nx.cut?E((t-nx.t)/.5):0;s.el.style.transform=`translateY(${(1-u)*H-o*H*.28}px)`;s.off=(1-u)*H-o*H*.28;
+  if(s.swell){const c=s.el.firstChild,x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.fillStyle='#e8431f';x.fillRect(0,0,W,H);x.strokeStyle='#ff9a4d';for(let k=-3;k<20;k++){x.lineWidth=26-k*1.2;x.beginPath();for(let X=-20;X<=W+20;X+=16){const y=k*62+Math.sin(X/300+t*.55+k*.24)*46+Math.sin(X/131-t*.4+k*.4)*14;X<0?x.moveTo(X,y):x.lineTo(X,y)}x.stroke()}}
+  for(const id of s.sites){const st=S[id],w=st.fr.contentWindow,D=w.document;
+   let y=0;for(const a of st.scrolls)y=lerp(a.from,a.to,E((t-a.t)/a.l));w.scrollTo({top:y,behavior:'instant'});w.__t=t;if(w.__w&&t-w.__w[0]>=.47){const g=w.__w[1];w.__w=0;g()}
+   for(const a of st.types){if(a.over)continue;if(a.v.to!=null){const e=D.querySelector(a.q),u=E((t-a.t)/a.x);e.value=lerp(a.v.from,a.v.to,u);e.dispatchEvent(new Event('input',{bubbles:true}));if(u>=1)a.over=1;continue}if(t-a.t>(a.x||.4)+.1)a.over=1;const e=D.querySelector(a.q);e.value=a.v.slice(0,Math.ceil(a.v.length*cl((t-a.t)/(a.x||.4))));e.dispatchEvent(new Event('input',{bubbles:true}))}
+   for(const an of D.getAnimations()){const dur=an.effect.getComputedTiming().duration;an.pause();if(dur>2000)an.currentTime=t*1000;else{an._t??=t;an.currentTime=(t-an._t)*1000}}
+   const near=st.taps.filter(a=>t<a.t+.5||a===st.taps.at(-1));const a=near[0],prev=st.taps[st.taps.indexOf(a)-1];
+   if(st.phone){const [x0,y0,sc,r=0]=keys(s.ph[id],t);const bob=Math.sin(t*1.1+(id.charCodeAt(0)))*5;st.el.style.transform=`translate(${x0*W-450*sc}px,${y0*H-750*sc+bob}px) scale(${sc}) rotate(${r}deg)`;
+    if(a){const v=t-a.t,d=st.el.querySelector('.dot');if(v>-.35&&v<.4){d.style.opacity=cl(Math.min((v+.35)/.2,(.4-v)/.25));d.style.transform=`translate(${a.at[0]}px,${a.at[1]+46}px) scale(${1-.25*Math.max(0,1-Math.abs(v)/.14)})`}}}
+   else{const [k,X,Y]=s.card?[s.card[4],s.card[2],s.card[3]]:[1,0,0];st.el.style.transform=`translate(${X}px,${Y}px) scale(${k})`;
+    if(a&&s===top){const v=t-a.t,p0=prev&&prev.sh!==0?prev.at:[a.at[0]+(TALL?60:260),a.at[1]+(TALL?120:240)],m=E((v+.5)/.42);const px=(lerp(p0[0],a.at[0],m))*k+X,py=(lerp(p0[1],a.at[1],m))*k+Y+s.off;cu=prev?1:cl((v+.55)/.2);const press=Math.max(0,1-Math.abs(v)/.11);
+     if(TALL){cu=cl(Math.min((v+.5)/.2,(.45-v)/.25));cur.style.transform=`translate(${px-22}px,${py-22}px) scale(${1-.2*press})`}else cur.style.transform=`translate(${px-8}px,${py-3}px) scale(${1-.16*press})`;
+     if(!a.v?.still&&v>0&&v<.45){ring.style.opacity=(1-v/.45)*.9;ring.style.transform=`translate(${px}px,${py}px) scale(${.35+O(v/.45)})`;rg=1}}}
+  }});
+ cur.style.opacity=cu;if(!rg)ring.style.opacity=0}
+// Smoothly through keys, stopping at each.
+function keys(ks,t){if(t<=ks[0][0])return ks[0].slice(1);for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const a=ks[i-1],b=ks[i],lin=b.lin??0,u=(t-a[0])/(b[0]-a[0]),e=E(u);return a.slice(1).map((v,j)=>lerp(v,b[j+1]??0,e))}return ks.at(-1).slice(1)}
+</script>

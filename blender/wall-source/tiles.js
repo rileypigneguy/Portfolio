@@ -1,0 +1,15 @@
+// The still pages on the wall: one picture per place on a page, for wide windows (w-*) and phones (t-*).
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const D='http://localhost:4174/demos/';
+const hide='.demo-bar{display:none!important}*{animation-play-state:paused!important}html{scroll-behavior:auto!important}';
+// Never name the person behind The Sound Sculptor.
+const clean=require('/home/user/Portfolio/blender/scene-source/sound-clean.js');
+const only=process.argv[2];const L=only?[]:[['cafe1',D+'cafe/','#menu'],['cafe2',D+'cafe/','#visit'],['cafe3',D+'cafe/orders/',0],['barber1',D+'barber/','#cuts'],['barber2',D+'barber/','#shop'],['barber3',D+'barber/diary/',0],['painter1',D+'painter/','#work'],['painter2',D+'painter/','.plan'],['averley1',D+'averley/menu/',0],['averley2',D+'averley/visit/',0],['averley3',D+'averley/','.day'],['cafe0',D+'cafe/',0],['barber0',D+'barber/',0],['painter0',D+'painter/',0],['averley0',D+'averley/',0]];
+for(const [k,w,h] of [['w',1280,800],['t',390,560]]){
+ for(const [n,u,to] of L){const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:k=='w'?1.5:2,reducedMotion:'reduce'});await p.clock.setFixedTime(new Date('2027-01-13T01:12:00Z'));await p.goto(u,{waitUntil:'networkidle'});await p.addStyleTag({content:hide});
+  await p.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}});await p.evaluate(to=>{scrollTo(0,0);if(to)scrollTo(0,document.querySelector(to).getBoundingClientRect().top-(document.querySelector('header')?.offsetHeight||0)*({'.plan':1.9,'#menu':1.05,'#visit':1}[to]??.6))},to);await p.waitForTimeout(500);await p.screenshot({path:`${k}-${n}.png`});await p.close()}
+ for(const [n,port] of [['dan',4180],['sound',4181]].filter(x=>!only||x[0]==only)){const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:k=='w'?2:3,reducedMotion:'reduce'});await p.goto(`http://localhost:${port}/`,{waitUntil:'networkidle'});const who=n=='sound'&&await clean.parts(p);if(who)await clean(p);
+  await p.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,200))}scrollTo({top:0,behavior:'instant'})});await p.waitForLoadState('networkidle');await p.waitForTimeout(1000);
+  if(who)console.log(k,'names a person:',await clean.named(p,who));
+  {const hh=await p.evaluate(()=>document.querySelector('header').offsetHeight);console.log(k,n,'head',hh,await p.evaluate(()=>document.querySelector('#resources')?.offsetTop));await p.screenshot({path:`${k}-${n}-head.png`,clip:{x:0,y:0,width:w,height:hh}});await p.evaluate(()=>document.querySelector('header').style.visibility='hidden')}
+  const H=await p.evaluate(()=>document.documentElement.scrollHeight);await p.screenshot({path:`${k}-${n}.png`,fullPage:true,clip:{x:0,y:0,width:w,height:Math.min(H,k=='w'?4000:3200)}});console.log(k,n,H);await p.close()}}
+await b.close()})()
