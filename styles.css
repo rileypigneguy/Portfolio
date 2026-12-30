@@ -813,6 +813,13 @@ main .wrap {
 .ask a:hover {
   background: var(--ember);
 }
+/* While a screen has the scroll, the page keeps still (script.js). */
+:root {
+  scrollbar-gutter: stable;
+}
+:root.caught {
+  overflow: hidden;
+}
 /* A clear cover catches the mouse until the screen is awake. */
 .screen::after {
   content: "";
@@ -820,7 +827,7 @@ main .wrap {
   z-index: 2;
   inset: 0;
 }
-.screen.live:not(.waking, .held)::after {
+.screen.live:not(.waking)::after {
   display: none;
 }
 .screen img {
