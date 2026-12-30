@@ -596,7 +596,7 @@ const tell = () => {
   const top = y + 14 + height > innerHeight - 8 ? y - 6 - height : y + 14;
   label.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
   // On a screen at once. Around it, not until the mouse has had time to reach the screen.
-  if (text.startsWith("Click")) label.classList.add("on");
+  if (text.startsWith("Scroll")) label.classList.add("on");
   else coming ||= setTimeout(() => label.classList.add("on"), 150);
 };
 const used = (screen) => {
@@ -627,9 +627,16 @@ const wakers = new Map(); // for each picture, what wakes the screen under the m
 const setUpScreens = () => {
   // As the page scrolls, a picture wakes the moment it passes under the mouse and goes back once it
   // has gone past. The browser is slow to say what is under a still mouse, so work it out here.
+  // Once the scrolling has rested for half a second, a mouse left on a screen can scroll the site on it.
+  // (Firefox itself keeps a still mouse on the page for 1.5 seconds after the last turn of the wheel.)
+  let resting;
   const scrolling = () => {
     scrolled = performance.now();
     parked = undefined;
+    clearTimeout(resting);
+    resting = setTimeout(() => {
+      for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
+    }, 500);
   };
   addEventListener("wheel", scrolling, { passive: true, capture: true });
   addEventListener(
@@ -776,7 +783,7 @@ const setUpScreens = () => {
         fill();
         sleep(screen);
         screen.classList.add("live", "waking", "arriving");
-        // Woken by the page scrolling. The cover stays on until the scrolling has paused and the mouse
+        // Woken by the page scrolling. The cover stays on until the scrolling has rested or the mouse
         // moves, so that scrolling on moves the page and not the site on the screen.
         screen.classList.toggle("held", !calm.matches && !strayed());
         hideLabel();
@@ -788,7 +795,7 @@ const setUpScreens = () => {
         used(screen);
       });
       screen.addEventListener("wheel", () => used(screen), { passive: true });
-      screen.dataset.message = `Click and scroll to ${details.demo ? "try it" : "look around"}`;
+      screen.dataset.message = "Scroll to look around";
       layer.append(screen, face);
       return spot;
     });
