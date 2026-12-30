@@ -1244,7 +1244,7 @@ form.addEventListener("submit", async (event) => {
       );
     form.reset();
     startedAt = 0;
-    say(`Note received. I’ll get back to you at ${email}.`, "ok");
+    say(`Thanks for your message. I’ll reply to ${email}, usually within 24 hours.`, "ok");
   } catch (error) {
     say(
       `${error instanceof TypeError || error.name === "TimeoutError" ? "Couldn’t reach the email service." : error.message} You can also email ${EMAIL} directly.`,
