@@ -221,7 +221,7 @@
     </aside>
     <main>
       <header>
-        <h1>The diary</h1>
+        <h1>Shop calendar</h1>
         <p role="status" data-total></p>
       </header>
       <nav aria-label="Days" data-days></nav>
@@ -240,10 +240,10 @@
     </div>
     <noscript><p>The diary needs JavaScript.</p></noscript>
 
-    <script src="/demos/barber/shop.js"></script>
+    <script src="/demos/barber/shop.js?v=paired-1"></script>
     <script>
       "use strict";
-      const days = openDays(6);
+      const days = openDays(7);
       const box = document.querySelector("[data-day]");
       const tabs = document.querySelector("[data-days]");
       const done = new Set(); // ticked off since the page opened
@@ -276,6 +276,8 @@
             return tab;
           }),
         );
+        const activeDay = tabs.querySelector('[aria-pressed="true"]');
+        tabs.scrollLeft = activeDay.offsetLeft - (tabs.clientWidth - activeDay.offsetWidth) / 2;
         const [first, close] = openHours(date);
         const row = (hour) => (hour - first) * 2 + 2; // under the names
         let count = 0;
@@ -318,7 +320,7 @@
         box.replaceChildren(...cells);
         document
           .querySelector("[data-total]")
-          .replaceChildren(make("b", {}, format(date, { weekday: "long", day: "numeric", month: "long" })), make("br"), `${count} booked, $${sum.toLocaleString()}`);
+          .replaceChildren(make("b", {}, format(date, { weekday: "long", day: "numeric", month: "long" })), make("br"), `${count} booked, $${sum.toLocaleString()} in services`);
       }
       // Fires when the booking page is open in another tab, so the diary fills in as you watch.
       addEventListener("storage", (event) => {

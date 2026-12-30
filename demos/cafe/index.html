@@ -10,6 +10,7 @@
     <link rel="icon" href="/demos/cafe/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/pair.css?v=paired-1" />
     <style>
       @font-face {
         font-family: "Bricolage Grotesque";
@@ -566,6 +567,12 @@
         color: var(--plum);
         overscroll-behavior: contain;
       }
+      dialog:has([data-done]:not([hidden])) {
+        width: min(930px, 100%);
+      }
+      [data-done] .demo-invite {
+        width: 100%;
+      }
       dialog[open] {
         animation: in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
@@ -716,40 +723,6 @@
       .error {
         color: #b3260a;
         font-weight: 700;
-      }
-      .ticket {
-        margin: 10px 0 24px;
-        padding: 26px 22px;
-        border-radius: 16px;
-        background: var(--butter);
-      }
-      .ticket h3 {
-        font-size: 44px;
-        font-stretch: 75%;
-        margin-bottom: 10px;
-      }
-      .ticket ul {
-        margin-top: 18px;
-        padding-top: 14px;
-        border-top: 1px solid var(--plum);
-      }
-      .where {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        margin-bottom: 26px;
-        font-weight: 600;
-        font-size: 16px;
-      }
-      .where li {
-        padding-top: 10px;
-        border-top: 5px solid #3b123026;
-        color: var(--soft);
-        transition: border-color 0.4s;
-      }
-      .where .done {
-        border-color: #1b8a4b;
-        color: var(--plum);
       }
       .bar {
         display: none;
@@ -1079,11 +1052,9 @@
         </div>
       </form>
       <div class="order" data-done hidden tabindex="-1">
-        <header><h2>Got it</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
-        <div class="ticket"><h3 data-ticket-title></h3><p data-ticket-when></p><ul data-ticket-items></ul></div>
-        <ul class="where" aria-label="Where your order is up to" data-where><li class="done">Sent</li><li>Being made</li><li>Ready</li></ul>
-        <a class="button" href="/demos/cafe/orders/" target="_blank" rel="noopener">Open the kitchen screen ↗</a>
-        <small data-kitchen>Start the order in the kitchen tab, then come back here to see the status change. This demo stays in your browser.</small>
+        <header><h2 id="receipt-title">Order received</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
+        <div class="pair cafe-pair" data-pair></div>
+        <small>Demo only. Change the ticket status to update the customer’s screen.</small>
         <aside class="demo-invite" aria-label="Web design by Riley">
           <strong>Could your café take orders before the morning rush?</strong>
           <span>Menu sites start at $750. I quote ordering and kitchen screens separately.</span>
@@ -1092,7 +1063,8 @@
       </div>
     </dialog>
 
-    <script src="shop.js"></script>
+    <script src="/demos/cafe/shop.js"></script>
+    <script src="/demos/cafe/pair.js?v=paired-2"></script>
     <script>
       const $ = (q, from = document) => from.querySelector(q);
       const $$ = (q, from = document) => [...from.querySelectorAll(q)];
@@ -1207,6 +1179,7 @@
       }
       for (const b of $$("[data-open-order]"))
         b.addEventListener("click", () => {
+          dialog.setAttribute("aria-labelledby", "order-title");
           done.hidden = true;
           form.hidden = false;
           times();
@@ -1219,33 +1192,22 @@
         form.elements.name.value = "Alex";
         $("[data-send]").focus();
       });
-      let mine;
+
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const name = form.elements.name.value.trim();
         $("[data-error]").textContent = name ? "" : "Add a name, so we know who to call.";
         if (!name) return form.elements.name.focus();
         const items = [...order].map(([id, line]) => `${line.n} × ${menu[id].name}${line.milk ? `, ${MILKS[line.milk].split(",")[0].toLowerCase()} milk` : ""}`);
-        const past = orders();
-        mine = { no: 48 + past.length, name, time: form.elements.time.value, items, total: sum(), step: 0, at: Date.now() };
-        if (!keep([...past, mine])) $("[data-kitchen]").textContent = "Storage is off. The kitchen screen will show sample orders only.";
-        $("[data-ticket-title]").textContent = `Thanks, ${name.split(" ")[0]}`;
-        $("[data-ticket-when]").textContent = `Order ${mine.no}. Ready at ${mine.time}. ${money(mine.total)} at the counter.`;
-        $("[data-ticket-items]").replaceChildren(...items.map((textContent) => make("li", { textContent })));
+        cafePair.place(name, form.elements.time.value, items, sum());
+        dialog.setAttribute("aria-labelledby", "receipt-title");
         order.clear();
         show();
         form.hidden = true;
         done.hidden = false;
         done.focus();
         dialog.scrollTop = 0;
-        follow();
       });
-      // When the kitchen moves the order along, this page follows.
-      function follow() {
-        const now = orders().find((o) => o.at === mine?.at);
-        $$("[data-where] li").forEach((li, i) => li.classList.toggle("done", i <= (now?.step ?? 0)));
-      }
-      addEventListener("storage", follow);
 
       const filters = $("[data-filters]");
       filters.hidden = false;

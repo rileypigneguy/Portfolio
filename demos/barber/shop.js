@@ -92,3 +92,15 @@ const free = (date, hour, minutes, chair) => {
   const end = endOf(hour, minutes);
   return end <= openHours(date)[1] && !booked(date, chair).some((b) => b.hour < end && hour < endOf(b.hour, SERVICES[b.cut].minutes));
 };
+const [nowHour, nowMinute] = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
+const now = nowHour + nowMinute / 60;
+const isToday = (date) => iso(date) === perthToday;
+
+// When one barber could start this cut on a day. Today's have to be at least ten minutes away.
+const timesOn = (date, minutes, chair) => {
+  const [first, close] = openHours(date);
+  const list = [];
+  for (let hour = first; hour < close; hour += 0.5) if ((!isToday(date) || hour > now + 1 / 6) && free(date, hour, minutes, chair)) list.push(hour);
+  return list;
+};
+const bookingDays = () => openDays(7).filter((date) => !isToday(date) || BARBERS.some((_, chair) => timesOn(date, 30, chair).length)).slice(0, 6);

@@ -1153,10 +1153,37 @@ const demoMessages = {
   barber: "Hi Riley, I tried Three Chairs. Could we talk about online bookings for my barbershop?",
   painter: "Hi Riley, I tried Second Coat. Could we talk about a quote form that collects the details I need before a site visit?",
 };
-const fromDemo = new URLSearchParams(location.search).get("demo");
+// Keep in-page navigation in the same document, including the live walkthrough
+// and any draft the visitor has already started.
 const messageField = document.querySelector("#contact-message");
-if (messageField && !messageField.value && Object.hasOwn(demoMessages, fromDemo))
-  messageField.value = demoMessages[fromDemo];
+let suggested = "";
+let edited = false;
+messageField.addEventListener("input", () => { edited = true; });
+function rememberExample(key) {
+  if (!Object.hasOwn(demoMessages, key)) return;
+  const url = new URL(location.href);
+  if (url.searchParams.get("demo") !== key) {
+    url.searchParams.set("demo", key);
+    history.replaceState(history.state, "", url);
+  }
+  if (!edited && (!messageField.value || messageField.value === suggested)) {
+    suggested = demoMessages[key];
+    messageField.value = suggested;
+  }
+}
+function restoreExample() {
+  const example = document.getElementById(location.hash.slice(1))?.dataset.example;
+  rememberExample(example || new URLSearchParams(location.search).get("demo"));
+}
+restoreExample();
+addEventListener("hashchange", restoreExample);
+addEventListener("popstate", restoreExample);
+for (const example of document.querySelectorAll("[data-example]")) {
+  example.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("a, button, select, video")) rememberExample(example.dataset.example);
+  });
+}
 
 const copy = document.querySelector("[data-copy]");
 let copyTimer;

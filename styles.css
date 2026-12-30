@@ -1590,11 +1590,64 @@ figcaption {
   margin-top: 12px;
 }
 
+.example-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.example-choices a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+  padding: 8px 20px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.example-choices a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.walkthrough {
+  margin-bottom: clamp(32px, 4vw, 60px);
+}
+.walkthrough > p {
+  margin-bottom: 20px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  text-wrap: balance;
+}
+.walk-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.walk-end span {
+  font-size: 15px;
+  color: var(--soft);
+}
+.walk-end a { color: #ae331b; }
+@media (max-width: 460px) {
+  .example-choices {
+    width: 100%;
+    gap: 8px;
+  }
+  .example-choices a {
+    padding: 8px 6px;
+    font-size: 15px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
 .example {
   padding-top: 24px;
 }
 .example + .example {
-  padding-top: clamp(48px, 7vw, 108px);
+  margin-top: clamp(32px, 5vw, 80px);
 }
 .example-head {
   display: flex;
@@ -1605,7 +1658,34 @@ figcaption {
   border-top: 1px solid var(--line);
 }
 .example-head {
-  padding-block: 24px 32px;
+  padding-block: 20px 24px;
+}
+.example:has(.walkthrough) .example-head {
+  padding-bottom: 16px;
+}
+.example-head h2 {
+  word-spacing: .035em;
+}
+.example-head [target="_blank"]::after {
+  display: inline-block;
+  content: "→";
+  transform: rotate(-45deg);
+  margin-left: 5px;
+}
+@media (max-width: 780px) {
+  .example-head .actions {
+    gap: 6px 20px;
+    font-size: 15px;
+  }
+  .example-head {
+    padding-top: 14px;
+    gap: 6px;
+  }
+  .example-head h2 {
+    font-size: clamp(36px, 9.5vw, 48px);
+  }
+  .example-head .kind { font-size: 14px; }
+  .walkthrough > p { margin-bottom: 14px; }
 }
 .example-head .kind {
   flex-basis: 100%;

@@ -25,9 +25,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=paired-1" />
     <link rel="preload" href="/Assets/previews/film-barber-poster-e19e35717c.webp" as="image" fetchpriority="high" />
-    <script defer src="/script.js"></script>
+    <link rel="stylesheet" href="/demos/pair.css?v=paired-1" />
+    <script defer src="/script.js?v=paired-1"></script>
+    <script defer src="/demos/barber/shop.js?v=paired-1"></script>
+    <script defer src="/demos/barber/pair.js?v=paired-1"></script>
   </head>
 
   <body>
@@ -37,7 +40,7 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
-        <a href="/#price">Services</a>
+        <a href="#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -46,17 +49,25 @@
       <div class="wrap">
         <h1>Websites for <em>barbers</em></h1>
         <p class="lead">Let people check prices and book their next cut while you’re busy with a client. I build websites for Perth barbers around the way each shop takes bookings.</p>
-        <div class="actions"><a class="button" href="/demos/barber/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#price">Pricing from $750</a></div>
+        <div class="actions"><a class="button" href="#three-chairs">Try a booking ↓</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
-      <section class="example" id="three-chairs" aria-labelledby="three-chairs-title">
+      <section class="example" data-example="barber" id="three-chairs" aria-labelledby="three-chairs-title">
         <div class="wrap example-head">
           <p class="kind">Fictional business</p>
-          <h2 id="three-chairs-title">Three Chairs <em>demo</em></h2>
+          <h2 id="three-chairs-title">Three Chairs <em>bookings</em></h2>
           <div class="actions">
-            <a class="link" href="/demos/barber/" target="_blank" rel="noopener">Try Three Chairs ↗</a>
+            <a class="link" href="/demos/barber/" target="_blank" rel="noopener">Open full demo</a>
             <a class="link" href="?demo=barber#price">See pricing ↓</a>
+          </div>
+        </div>
+        <div class="wrap walkthrough" hidden data-walkthrough>
+          <p>Book a haircut and watch the shop calendar and the day’s total update together.</p>
+          <div class="pair barber-pair" data-pair></div>
+          <div class="walk-end">
+            <span>Simulation in this browser. Booking systems are quoted separately.</span>
+            <a class="link" href="/barbers/?demo=barber#contact">Ask about bookings →</a>
           </div>
         </div>
         <div class="swell" id="film" data-swell>
@@ -73,7 +84,7 @@
           <div>
             <h3>When can I get a haircut?</h3>
             <p>The next free chair is the first thing you see. Pick a cut and the times change to fit it. Each barber’s work sits beside their availability, so a new customer can choose who to book with.</p>
-            <p>Make a practice booking, then open the <a href="/demos/barber/diary/" target="_blank" rel="noopener">shop diary</a> in this browser to see it in the barber’s day. Bookings stay in this browser.</p>
+            <p>Customers can fill gaps after hours, when no one’s there to take a call. Already using a booking service? I’ll check how it could work with your site.</p>
             <a class="button" href="/barbers/?demo=barber#contact">Talk about bookings</a>
           </div>
           <div class="shots">

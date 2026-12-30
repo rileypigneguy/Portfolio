@@ -25,9 +25,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=paired-1" />
     <link rel="preload" href="/Assets/previews/film-painter-poster-214d87120d.webp" as="image" fetchpriority="high" />
-    <script defer src="/script.js"></script>
+    <script defer src="/script.js?v=paired-1"></script>
   </head>
 
   <body>
@@ -37,7 +37,7 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
-        <a href="/#price">Services</a>
+        <a href="#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -46,16 +46,16 @@
       <div class="wrap">
         <h1>Websites for <em>tradies</em></h1>
         <p class="lead">I build websites for Perth tradies. Show the jobs you want more of and get the suburb, photos and scope while you’re still on site.</p>
-        <div class="actions"><a class="button" href="/demos/painter/" target="_blank" rel="noopener">Try the demo</a><a class="link" href="#price">Pricing from $750</a></div>
+        <div class="actions"><a class="button" href="#second-coat">See the estimator ↓</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
-      <section class="example" id="second-coat" aria-labelledby="second-coat-title">
+      <section class="example" data-example="painter" id="second-coat" aria-labelledby="second-coat-title">
         <div class="wrap example-head">
           <p class="kind">Fictional business</p>
           <h2 id="second-coat-title">Second Coat <em>demo</em></h2>
           <div class="actions">
-            <a class="link" href="/demos/painter/" target="_blank" rel="noopener">Try Second Coat ↗</a>
+            <a class="link" href="/demos/painter/" target="_blank" rel="noopener">Open full demo</a>
             <a class="link" href="?demo=painter#price">See pricing ↓</a>
           </div>
         </div>
@@ -72,7 +72,7 @@
         <div class="wrap example-body">
           <div>
             <h3>What would it cost to paint this room?</h3>
-            <p>Try a colour on the wall, then change the area and condition to see how preparation affects the estimate. The colours and prices are a guide. The demo sends nothing.</p>
+            <p>Try a colour on the wall, then change the area and condition to see how preparation affects the estimate. Choose “See what the painter receives” to preview the job without entering personal details. The colours and prices are a guide.</p>
             <p>A painter could receive the measurements, wall condition, colour, photos and estimate together. For a different trade, I’d start with the questions you ask before driving out to a job.</p>
             <a class="button" href="/tradies/?demo=painter#contact">Plan my quote form</a>
           </div>

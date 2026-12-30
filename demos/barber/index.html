@@ -12,6 +12,7 @@
     <link rel="preload" href="/Assets/demo-images/barber-hero-wide.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
     <link rel="preload" href="/Assets/demo-images/barber-hero.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/pair.css?v=paired-1" />
     <style>
       @font-face {
         font-family: "Grenze Gotisch";
@@ -452,11 +453,6 @@
       .confirm p:empty {
         display: none;
       }
-      .diary-link {
-        display: inline-block;
-        font-weight: 700;
-        margin-bottom: 6px;
-      }
       .confirm:has([data-booked]:not([hidden])) > :is(label, button, .demo-help) {
         display: none;
       }
@@ -783,7 +779,7 @@
           <div class="demo-help">Demo only. No text will be sent. <button type="button" data-sample>Use sample details</button></div>
           <p role="status" data-note></p>
           <div data-booked hidden>
-            <a class="diary-link" href="/demos/barber/diary/" target="_blank" rel="noopener">See your booking in the shop diary ↗</a>
+            <div class="pair barber-pair" data-pair></div>
             <aside class="demo-invite" aria-label="Web design by Riley">
               <strong>Want customers to book while you’re cutting hair?</strong>
               <span>Show your cuts and prices from $750. I quote custom bookings separately.</span>
@@ -828,7 +824,8 @@
     </main>
     <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</footer>
 
-    <script src="/demos/barber/shop.js"></script>
+    <script src="/demos/barber/shop.js?v=paired-1"></script>
+    <script src="/demos/barber/pair.js?v=paired-1"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -849,18 +846,7 @@
         el.append(...children);
         return el;
       };
-      const [nowHour, nowMinute] = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Perth", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
-      const now = nowHour + nowMinute / 60;
-      const isToday = (date) => iso(date) === perthToday;
-
-      // When one barber could start this cut on a day. Today's have to be at least ten minutes away.
-      const timesOn = (date, minutes, chair) => {
-        const [first, close] = openHours(date);
-        const list = [];
-        for (let hour = first; hour < close; hour += 0.5) if ((!isToday(date) || hour > now + 1 / 6) && free(date, hour, minutes, chair)) list.push(hour);
-        return list;
-      };
-      const days = openDays(7).filter((date) => !isToday(date) || BARBERS.some((_, chair) => timesOn(date, 30, chair).length)).slice(0, 6);
+      const days = bookingDays();
       const dayName = (date) => {
         const ahead = Math.round((date - dayAhead(0)) / 864e5);
         return ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : format(date, { weekday: "long" });
@@ -950,7 +936,14 @@
       }
       function drawNext() {
         const offers = BARBERS.map((_, chair) => firstFree(chair)).filter(Boolean);
-        if (!offers.length) return;
+        if (!offers.length) {
+          $("[data-next-title]").textContent = "Fully booked";
+          $("[data-next-who]").textContent = "Try a walk-in or check back for cancellations.";
+          $("[data-chairs]").hidden = true;
+          $("[data-next]").textContent = "Check the week";
+          $("[data-next]").onclick = null;
+          return;
+        }
         const best = offers.reduce((a, b) => (b.at < a.at ? b : a));
         const when = dayName(best.date);
         const short = clock(best.hour);
@@ -1008,18 +1001,28 @@
           note.textContent = "Add a mobile number for the reminder text.";
           form.elements.mobile.focus();
         } else {
-          const stored = save({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name });
+          const booking = { day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name };
+          if (!free(day(), slot.hour, SERVICES[service()].minutes, BARBERS.indexOf(slot.barber))) {
+            drawTimes();
+            drawNext();
+            note.textContent = "That time has just been taken. Pick another free time.";
+            return;
+          }
+          barberPair.reserve(booking);
           const when = `${clock(slot.hour)} ${dayName(day())} with ${slot.barber}`;
           slot = null;
           drawTimes(); // that time is taken now
           drawNext();
           summary.textContent = `You’re in, ${name.split(" ")[0]}. ${when}.`;
-          note.textContent = stored ? "The diary now shows your cut, the time and the barber. Only this browser can see it." : "Storage is off. The diary will show sample bookings only.";
           confirmation.hidden = false;
-          $(".diary-link").textContent = stored ? "See your booking in the shop diary ↗" : "View the sample diary ↗";
           goTo($("#confirm"), 120);
           summary.focus({ preventScroll: true });
         }
+      });
+      addEventListener("storage", (event) => {
+        if (event.key !== KEY) return;
+        if (confirmation.hidden) drawTimes();
+        drawNext();
       });
       drawTimes();
       drawNext();
