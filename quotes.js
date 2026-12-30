@@ -1,5 +1,6 @@
 // Trying out other ways to show the two quotes, with a switch to compare them. Only until Riley picks one.
-const ways = ["As it is now", "Two cards on a table", "One line on a wave", "Pick a name", "Rows that open", "Beside the form"];
+{
+const ways = ["As it is now", "Two cards on a table", "One line on a wave", "Pick a name", "Rows that open", "Beside the form", "A note in each picture", "One huge line", "Messages on phones", "Postcards that flip"];
 const parts = [...document.querySelectorAll("[data-way]")];
 const bar = document.createElement("div");
 bar.className = "switch";
@@ -7,16 +8,35 @@ bar.setAttribute("role", "group");
 bar.setAttribute("aria-label", "Ways to show the quotes");
 bar.innerHTML = `<span></span>${ways.map((name, i) => `<button type="button"${i ? "" : ' class="now"'} aria-label="${name}">${i || "Now"}</button>`).join("")}`;
 document.body.append(bar);
+// 6. The clients' own pictures change to the ones with a note standing in them.
+const noted = {
+  "scene-sound": ["scene-sound-note-960-48d069e7a7.webp", "scene-sound-note-2000-c28eaf8291.webp"],
+  "scene-danielle": ["scene-danielle-note-960-b8cb447191.webp", "scene-danielle-note-2000-b288421168.webp"],
+};
+const pictures = Object.entries(noted).map(([name, [small, big]]) => {
+  const img = document.querySelector(`#work img[src*="${name}"]`);
+  return { img, was: [img.srcset, img.src], now: [`/Assets/previews/${small} 960w, /Assets/previews/${big} 2000w`, `/Assets/previews/${big}`] };
+});
+const notes = (on) => {
+  for (const { img, was, now } of pictures) {
+    const [srcset, src] = on ? now : was;
+    if (img.srcset === srcset) continue;
+    img.srcset = srcset;
+    img.src = src;
+  }
+};
 const show = (way, go) => {
   for (const part of parts) part.hidden = +part.dataset.way !== way;
+  notes(way === 6);
   bar.firstChild.textContent = ways[way];
   [...bar.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", i === way));
   const url = new URL(location);
   url.searchParams.set("quotes", way);
   history.replaceState(null, "", url);
   if (!go) return;
-  const part = parts.find((el) => +el.dataset.way === way);
-  const box = part.getBoundingClientRect();
+  // the last one, because in way 6 that is Danielle’s picture, with the real quote
+  const part = parts.findLast((el) => +el.dataset.way === way);
+  const box = (part.closest("article") ?? part).getBoundingClientRect();
   scrollTo({ top: scrollY + box.top - Math.max(90, (innerHeight - box.height) / 2), behavior: "instant" });
 };
 bar.addEventListener("click", ({ target }) => {
@@ -28,7 +48,7 @@ show(ways[asked] ? +asked : 1, asked !== null);
 if (asked !== null) addEventListener("load", () => show(ways[asked] ? +asked : 1, true));
 
 // 3. The words of the one you leave drop away and the other’s come up, one after another.
-const names = [...document.querySelectorAll(".who button")];
+const names = [...document.querySelectorAll(".pick .who button")];
 const said = [...document.querySelectorAll(".said figure")];
 for (const p of document.querySelectorAll(".said blockquote p"))
   p.innerHTML = p.textContent.split(" ").map((w, n) => `<i style="--n:${n}">${w}</i>`).join(" ");
@@ -41,6 +61,60 @@ names.forEach((b, i) => {
   b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && pick(i));
 });
 pick(0);
+
+// 7. One line as wide as the page. The letters ride the swell.
+const huge = document.querySelector(".huge");
+const lines = [...huge.querySelectorAll(".line")];
+for (const p of lines) p.innerHTML = p.textContent.split(" ").map((w) => `<span style="white-space:nowrap">${[...w].map((c) => `<i>${c === "\u00a0" ? "&nbsp;" : c}</i>`).join("")}</span>`).join(" ");
+const fit = () => {
+  if (huge.hidden) return;
+  for (const p of lines) {
+    if (p.hidden) continue;
+    p.style.setProperty("--fit", "100px");
+    const range = document.createRange();
+    range.selectNodeContents(p);
+    p.style.setProperty("--fit", `${(97 * p.clientWidth) / range.getBoundingClientRect().width}px`);
+  }
+};
+document.fonts.ready.then(() => new ResizeObserver(fit).observe(huge));
+const says = [...huge.querySelectorAll(".who button")];
+const say = (i) => {
+  says.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  lines.forEach((p, n) => (p.hidden = n !== i));
+  fit();
+};
+says.forEach((b, i) => {
+  b.addEventListener("click", () => say(i));
+  b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && say(i));
+});
+let riding = 0;
+const rideLetters = (now) => {
+  for (const p of lines)
+    if (!p.hidden) {
+      const size = parseFloat(getComputedStyle(p).fontSize);
+      [...p.querySelectorAll("i")].forEach((el, n) => (el.style.transform = `translateY(${(size * 0.05 * (Math.sin(n * 0.42 - now / 900) + 0.45 * Math.sin(n * 0.87 + now / 1500))).toFixed(2)}px)`));
+    }
+  riding = requestAnimationFrame(rideLetters);
+};
+if (!calm.matches)
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(riding);
+    if (e.isIntersecting) riding = requestAnimationFrame(rideLetters);
+  }).observe(huge);
+
+// 9. A postcard turns over when the mouse moves onto it, or with a tap. The first turns by itself once, to
+// show that they do.
+const cards = [...document.querySelectorAll(".flip")];
+for (const card of cards) {
+  const turn = (over) => card.setAttribute("aria-pressed", over ?? card.getAttribute("aria-pressed") !== "true");
+  card.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && turn(true));
+  card.addEventListener("click", () => turn());
+}
+new IntersectionObserver(([e], me) => {
+  if (!e.isIntersecting) return;
+  me.disconnect();
+  setTimeout(() => cards[0].setAttribute("aria-pressed", true), 900);
+}, { threshold: 0.6 }).observe(cards[0]);
 
 // 2. Both quotes on one line, carried along by the wave. It waits while the mouse is on it, and can be
 // dragged. With reduced motion the quotes stay as plain text.
@@ -152,3 +226,4 @@ if (!calm.matches)
     canvas.addEventListener("pointermove", (e) => held && (at = held.at + held.x - e.clientX));
     for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => (held = null));
   });
+}
