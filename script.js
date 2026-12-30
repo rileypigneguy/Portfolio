@@ -877,17 +877,16 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   film.controls = false;
   film.addEventListener("play", show);
   film.addEventListener("pause", show);
-  if (figure !== opening) film.addEventListener("click", press);
+  film.addEventListener("click", press);
   toggle.addEventListener("click", press);
   show();
-  if (figure === opening) opening.querySelector(".onward").before(toggle);
-  else figure.append(toggle);
+  (figure.querySelector("figcaption") ?? figure).append(toggle);
   new IntersectionObserver(
     ([{ isIntersecting }]) => {
       if (!isIntersecting) film.pause();
       else if (!stopped)
         film.play().catch((error) => {
-          if (error.name !== "NotAllowedError" || figure === opening) return;
+          if (error.name !== "NotAllowedError" || opening?.contains(figure)) return;
           film.controls = true;
           film.removeEventListener("click", press);
           toggle.remove();
@@ -897,20 +896,18 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   ).observe(film);
 }
 
-// The opening film. Its words follow its clock, and the colour around it follows the website being shown.
-// It opens over the whole window. Scrolling shrinks it, in step, until the menu shows above and the page below;
-// a click, or the end of the film, does the same scroll for the visitor. The scroll is never held.
+// The line under the opening film follows its clock, naming the website being shown.
 if (opening && !calm.matches) {
-  const stage = opening.querySelector(".stage");
   const film = opening.querySelector("video");
   const lines = [...opening.querySelectorAll("[data-from]")];
   const follow = () => {
-    const now = film.currentTime;
+    let shown = false;
     for (const line of lines) {
-      const on = now >= line.dataset.from && now < line.dataset.to;
+      const on = film.currentTime >= line.dataset.from && film.currentTime < line.dataset.to;
       line.toggleAttribute("data-on", on);
-      if (on && line.dataset.ground) stage.style.setProperty("--ground", line.dataset.ground);
+      shown ||= on;
     }
+    opening.classList.toggle("showing", shown);
     if (!film.paused) requestAnimationFrame(follow);
   };
   film.addEventListener("playing", () => {
@@ -919,69 +916,9 @@ if (opening && !calm.matches) {
   });
   // A slow connection gets the lighter film.
   if (/2g|3g/.test(navigator.connection?.effectiveType)) {
-    for (const source of film.querySelectorAll("[data-heavy]:not(:only-of-type)")) source.remove();
+    for (const source of film.querySelectorAll("[data-heavy]")) source.remove();
     film.load();
   }
-
-  let seen = false; // the page has been shown once, so the film needn't do it again
-  let rise = 0;
-  let last;
-  const shrink = () => {
-    const far = rise ? Math.min(Math.max(scrollY / rise, 0), 1) : 1;
-    if (far === last) return;
-    last = far;
-    const tall = stage.offsetHeight;
-    const top = header.offsetHeight + 10;
-    const scale = 1 - (far * (top + rise)) / tall;
-    stage.style.transform = far ? `translateY(${top * far}px) scale(${scale})` : "";
-    stage.style.borderRadius = `${(10 * far) / scale}px`;
-    opening.classList.toggle("small", far === 1);
-    if (far === 1) seen = true;
-  };
-  const measure = () => {
-    rise = opening.offsetHeight - stage.offsetHeight;
-    last = undefined;
-    shrink();
-  };
-  measure();
-  addEventListener("resize", measure);
-  addEventListener("scroll", shrink, { passive: true });
-
-  let gliding = 0;
-  const glide = (to) => {
-    const from = scrollY;
-    const start = performance.now();
-    const id = ++gliding;
-    const step = (now) => {
-      if (id !== gliding) return;
-      const t = Math.min(Math.max((now - start) / 900, 0), 1);
-      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-      scrollTo({ top: from + (to - from) * eased, behavior: "instant" });
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  // Anything the visitor does takes over at once.
-  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
-    addEventListener(type, () => gliding++, { passive: true, capture: true });
-
-  const small = () => scrollY >= rise - 1;
-  opening.querySelector(".film").addEventListener("click", () => glide(small() ? 0 : rise));
-  opening.querySelector(".onward").addEventListener("click", (event) => {
-    if (small()) return;
-    event.preventDefault();
-    glide(rise);
-  });
-  // The menu is behind the film until it shrinks, so reaching it by keyboard shows it.
-  header.addEventListener("focusin", () => {
-    if (!small()) glide(rise);
-  });
-  film.loop = false;
-  film.addEventListener("ended", () => {
-    if (!seen && scrollY < 8) glide(rise);
-    film.currentTime = 0;
-    film.play();
-  });
 }
 
 // Buttons answer the mouse: colour spreads from where it comes in, and the words ride a small wave.

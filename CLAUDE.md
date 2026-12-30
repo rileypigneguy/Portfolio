@@ -30,13 +30,14 @@ Riley Pigneguy's personal portfolio site. Live at https://riley-pigneguy-portfol
 - Respect reduced-motion settings (handled in both `styles.css` and `script.js`), and keep content readable without JavaScript.
 - Gallery images are served from `Assets/previews/` as 640 and 1200 wide WebP, named `<name>-<width>-<hash>.webp`. They are cached as immutable, so a changed image needs a new hash in its filename and updated references in the pages that use it.
 
-## The opening film (branch `film-first`)
+## The opening film (branch `film-wall`)
 
-- An experiment Riley asked for: the homepage opens straight on a film (`.opening`, before the "Hi, I'm Riley" heading). Riley's note on the first one, a man booking on his couch: "more engaging showing off the website and not just some guys house". So the websites are the film: they fill the frame, large and readable, with their best features in use and no rooms.
-- Riley then asked for it full screen, sharp, with nothing cut off, shrinking on its own or on a click or scroll to show the rest. So it opens over the whole window, menu included, and shrinks in step with the first stretch of scrolling (`--rise`), keeping its shape, until the menu shows above and "Hi, I'm Riley" below. A click on it, "See the rest", or the end of the first showing does the same scroll for the visitor, and any wheel, touch or key takes over. The scroll is never held.
-- There are four films, for four shapes of window: `laptop`, `wide`, `ultra` and `tall` (phones). The sides are never cropped; a shorter window only loses the film's foot, below `safe` in `shots.js` (the same as `--ratio` in `styles.css`), so nothing that matters goes below that line. Each has a sharp copy (2560 or 3200 wide, 1080 for phones) and a lighter one, chosen by the `media` on each `source`, and by `script.js` on slow connections.
-- It is filmed in a browser from the real demo pages, frame by frame. Scripts: `redesign/opening-source/` in the project's shared files (`shots.js` is the timeline; `run.sh`, then `encode.sh`, then `publish.py opening`; about ten minutes). The only 3D render is the empty phone. It already shows the painter's new page.
-- The words are real text on a card at the foot: `data-from` and `data-to` in seconds in `index.html`, with `data-ground`, the colour shown beside the film where the window is too short for its full width. They must fit on one line on a 320px phone. The button beside them opens the demo being shown ("Try the cafe site"; "Try the cafe's" read as a mistake). It is silent, loops, and has a Pause button. With reduced motion it is one still under the menu.
+- The homepage opens on who Riley is, with a film beside it (`.opening`, `.reel`). Riley's note on the full-window film before it: "its not obvious enough to viewers that there seeing a video demo of sites, its too confusing and doesnt communicate that its a portfolio". That one is kept on the branch `film-first`, and its files (`opening-*`) are not used here.
+- It is modelled on the video of Kyne Jang's Ervy case study, at Riley's request: a wall of web pages on cards over the swell; the camera stops at one, draws back so its neighbours show, and glides to the next. It starts and ends on the whole wall, so it says "portfolio" at once. Both real sites and all four demos get a stop, each doing something, and every card has a browser bar with its name, with "demo website" on the made-up ones.
+- The film always keeps its shape (3:2, or 4:5 for phones, filmed from the phone layouts) and is never cropped. Words go around it, never on it. The line below it names the site being shown, says whether it is a demo or live, and links to it (`data-from` and `data-to`, in seconds; only say what is true of each).
+- The Sound Sculptor's pages leave out every part that names a person (`tiles.js` hides them and checks).
+- Scripts: `redesign/wall-source/` in the project's shared files (`README.md` there). It shows the demos as they are, so redo it if one changes its look.
+- It is silent, loops, and has a Pause button. With reduced motion it is one still of the wall.
 
 ## Demos
 

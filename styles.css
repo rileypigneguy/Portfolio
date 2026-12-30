@@ -336,7 +336,7 @@ main .wrap {
 }
 @media (min-width: 901px) {
   .hero + main .swell {
-    --climb: 72svh;
+    --climb: 0px;
     --bleed: 190px;
   }
 }
@@ -971,231 +971,121 @@ figcaption {
 .film-toggle:hover {
   color: var(--ember);
 }
-/* The opening film on the homepage. It fills the window, over the menu, and shrinks under it as the page is
-   scrolled (script.js), uncovering the heading below. There are four films, one for each shape of window.
-   A film is as wide as the window, or a little less where the window is short, so its sides are never cut off;
-   only its foot is, below `--safe`, where nothing matters. `--ratio` is the film's width over that height. */
+/* The top of the homepage: who Riley is on one side, and on the other a film of a wall of websites, in a
+   frame that always keeps its shape. The line under the film says which website is being shown (script.js). */
 .opening {
-  --ratio: 2.411;
-  --words: 92px; /* kept free at the foot for the words */
-  --rise: 0px; /* how far the page scrolls while the film shrinks */
-  --tall: calc(100svh - var(--bar));
-  position: relative;
-  height: calc(var(--tall) + var(--rise));
+  --film: min(63vw, (100svh - var(--bar) - 128px) * 1.5, 1300px);
+  --all: min(1840px, 100vw - 2 * var(--gutter));
+  --gap: clamp(28px, 3vw, 56px);
 }
-.stage {
+.page-top.opening .wrap {
+  display: grid;
+  grid-template: "name film" 1fr "note film" 1fr / minmax(0, 1fr) var(--film);
+  column-gap: var(--gap);
+  width: var(--all);
+  padding-block: clamp(14px, 2.6svh, 32px) clamp(20px, 4svh, 48px);
+}
+.opening h1 {
+  grid-area: name;
+  align-self: end;
+  font-size: clamp(44px, (var(--all) - var(--film) - var(--gap)) / 6.3, 124px);
+}
+.opening .hero-note {
+  grid-area: note;
+}
+.opening figure {
+  grid-area: film;
+  align-self: center;
+}
+.reel {
   position: relative;
-  height: var(--tall);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--ground, #fff);
+  border-radius: 10px;
+  background: var(--ember);
 }
-.film {
-  width: min(100%, (var(--tall) - var(--words)) * var(--ratio));
-  margin-inline: auto;
-  position: relative;
-}
-.film img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.opening[data-film] video {
+.reel img,
+.opening [data-film] video {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
   border-radius: 0;
+}
+/* A border in the film's own colour, so pale pages running off the edge don't eat into the frame. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 clamp(6px, 0.7vw, 11px) #e8431f;
+  pointer-events: none;
+}
+.opening video {
   visibility: hidden;
 }
 .opening.playing video {
   visibility: visible;
 }
-@media (max-aspect-ratio: 1749/1000) {
-  .opening {
-    --ratio: 2;
-    /* Squarer than the film, such as a tablet on its side: the words go under it. */
-    --tall: min(100svh - var(--bar), 62.5vw + 100px);
-  }
-}
-@media (min-aspect-ratio: 215/100) {
-  .opening {
-    --ratio: 2.899;
-  }
-}
-@media (max-aspect-ratio: 4/5) {
-  .opening {
-    --ratio: 0.736;
-    --words: 134px;
-    --tall: calc(100svh - var(--bar));
-  }
-}
-/* The still picture has the swell behind it. */
-@media (prefers-reduced-motion: reduce) {
-  .opening {
-    --ground: #e8431f;
-  }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .opening {
-    --rise: clamp(104px, 14svh, 150px);
-    --tall: 100svh;
-    z-index: 6;
-    margin-block: calc(-1 * var(--bar)) calc(-1 * var(--rise));
-    pointer-events: none;
-  }
-  .stage {
-    position: sticky;
-    top: 0;
-    transform-origin: 50% 0;
-    box-shadow: 0 10px 60px rgb(0 0 0 / 0.16);
-    pointer-events: auto;
-    will-change: transform;
-  }
-  .film {
-    cursor: pointer;
-  }
-  /* Once it is small, the menu goes over it. */
-  .opening.small {
-    z-index: 2;
-  }
-  .opening + .page-top.hero .wrap {
-    padding-top: clamp(20px, 3svh, 32px);
-  }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 801/1000) and (max-aspect-ratio: 16/10) {
-  .opening {
-    --tall: min(100svh, 62.5vw + 100px);
-  }
-}
-.told {
-  position: absolute;
-  inset: auto 0 14px;
-  display: flex;
+.opening figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 32px;
-  width: min(1180px, 100% - 2 * var(--gutter));
-  min-height: 68px;
-  margin-inline: auto;
-  padding: 10px 10px 10px 26px;
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 8px 40px rgb(0 0 0 / 0.22);
+  gap: 16px;
+  min-height: 48px;
+  margin-top: 12px;
 }
-.told p {
-  font: clamp(25px, min(2.6vw, 4.6svh), 42px) / 1 var(--serif);
+.opening figcaption p {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+}
+.opening figcaption b {
+  font: 27px/1.2 var(--serif);
   letter-spacing: -0.02em;
 }
-.told em {
-  color: var(--ember);
+.opening figcaption p[data-from] {
+  visibility: hidden;
+  opacity: 0;
 }
-.told .actions {
-  display: flex;
-  flex: none;
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin: 0;
+.opening figcaption p[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s;
 }
-.lines {
-  display: none;
-}
-.playing .gist {
-  display: none;
-}
-.playing .lines,
-.playing .tries {
-  display: grid;
-  align-items: center;
-}
-.tries .button:not(:first-child) {
-  display: none;
-}
-.playing .tries .button {
-  display: inline-flex;
-  grid-area: 1 / 1;
+.opening.showing .gist {
   visibility: hidden;
 }
-.playing .tries .button[data-on] {
-  visibility: visible;
-}
-.lines p {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateY(0.22em);
-  transition:
-    opacity 0.3s,
-    transform 0.6s var(--ease);
-}
-.lines p[data-on] {
-  opacity: 1;
-  transform: none;
-}
-.opening .film-toggle,
-.onward {
+.opening .film-toggle {
   position: static;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-width: 78px;
-  min-height: 48px;
-  padding-inline: 18px;
+  grid-area: 1 / 2;
   border: 1px solid var(--line);
-  border-radius: 99px;
   background: none;
-  white-space: nowrap;
-  text-decoration: none;
 }
-.onward:hover {
-  color: var(--ember);
-}
-.onward::after {
-  content: "";
-  width: 9px;
-  height: 9px;
-  margin-top: -5px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  rotate: 45deg;
-}
-@media (max-width: 1080px) {
-  .onward {
-    min-width: 48px;
-    padding: 0;
+@media (max-width: 900px) {
+  .opening {
+    --film: 100%;
   }
-  .onward span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .page-top.opening .wrap {
+    grid-template: "name" "film" "note" / minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  .opening h1 {
+    font-size: clamp(44px, 12.4vw, 104px);
+  }
+  .opening .hero-note {
+    margin-top: 6px;
   }
 }
-@media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .told {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    width: calc(100% - 20px);
-    min-height: 0;
-    inset-block-end: 10px;
-    padding: 12px;
+/* Phones get a taller film of the sites' phone layouts. */
+@media (max-width: 600px) {
+  .reel {
+    aspect-ratio: 4 / 5;
   }
-  .told p {
-    padding-left: 4px;
-    font-size: clamp(16px, min(5.6vw, 4svh), 40px);
-    white-space: nowrap;
-  }
-  .tries {
-    flex: 1;
-  }
-  .tries .button {
-    width: 100%;
-    padding-inline: 12px;
-  }
-  .opening .film-toggle {
-    min-width: 72px;
-    padding: 0;
+  .opening figcaption {
+    align-items: start;
   }
 }
 /* The way to a film from the homepage. */
