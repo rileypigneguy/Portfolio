@@ -18,8 +18,8 @@ addEventListener("scroll", updateHeader, { passive: true });
 const places = [...header.querySelectorAll('nav a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
-// The quotes and "Working with me" aren’t on the menu, so nothing is marked there.
-places.splice(-1, 0, [null, document.querySelector("#words, #price") ?? document.body]);
+// Clear the active link over the testimonial.
+places.splice(-1, 0, [null, document.querySelector("#words") ?? document.body]);
 if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
@@ -596,6 +596,7 @@ const message = () => {
   if (screen) return !tried && (calm.matches || screen.matches(".live")) ? screen.dataset.message : "";
   const to = under?.closest(".shot")?.getAttribute("href") ?? "";
   if (to.startsWith("/demos/")) return "Open the demo";
+  if (to.includes("/#") && !to.startsWith("/work/")) return "Explore the project";
   return to.startsWith("/work/") ? "Read the story" : "";
 };
 const tell = () => {
@@ -1086,10 +1087,10 @@ for (const button of document.querySelectorAll(".button, .copy-button")) {
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {
-  cafe: "Hi Riley, I had a look at the cafe demo and I’d like something similar for ",
-  averley: "Hi Riley, I had a look at Averley, the simpler cafe demo, and I’d like something similar for ",
-  barber: "Hi Riley, I had a look at the barber demo and I’d like something similar for ",
-  painter: "Hi Riley, I had a look at the painter demo and I’d like something similar for ",
+  cafe: "Hi Riley, I’d like to take pickup orders at my café, ",
+  averley: "Hi Riley, I like Averley. I’d like a menu and opening hours for my café, ",
+  barber: "Hi Riley, I’d like to discuss bookings for my barbershop, ",
+  painter: "Hi Riley, I’d like to collect job details through a quote form for my business, ",
 };
 const fromDemo = new URLSearchParams(location.search).get("demo");
 if (Object.hasOwn(demoMessages, fromDemo ?? ""))
