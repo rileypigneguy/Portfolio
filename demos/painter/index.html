@@ -1205,6 +1205,7 @@
         }
       }
     </style>
+    <script defer src="/visits.js"></script>
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
@@ -1806,6 +1807,7 @@
       $("[data-preview]").addEventListener("click", () => showBrief(true));
       function showBrief(sample) {
         if (!quote) return;
+        if (!sample) window.visits?.finished();
         const KINDS = { inside: "Inside walls", brick: "Outside, brick or render", timber: "Outside, timber" };
         const SHAPES = { sound: "sound", cracks: "cracked", flaking: "flaking" };
         const inside = quote.kind === "inside";

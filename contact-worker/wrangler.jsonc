@@ -9,5 +9,16 @@
     "ALLOWED_ORIGINS": "https://rileypigneguy.github.io,http://localhost:4173,http://127.0.0.1:4173",
     "RESEND_TO_EMAIL": "riley.pigneguy@gmail.com",
     "RESEND_FROM_EMAIL": "Riley Pigneguy Portfolio <onboarding@resend.dev>"
-  }
+  },
+  // Visit steps, for the weekly summary. Create the table with
+  // `npx wrangler d1 migrations apply portfolio-visits --remote`.
+  "d1_databases": [
+    {
+      "binding": "VISITS",
+      "database_name": "portfolio-visits",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // The summary goes out on Mondays at 00:00 UTC, 8 am in Perth.
+  "triggers": { "crons": ["0 0 * * MON"] }
 }

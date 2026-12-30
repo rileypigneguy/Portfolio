@@ -72,6 +72,16 @@ Add a card in `index.html` and a page in `work/`, keep the "Next project" links 
 - `api/contact.mjs` deliberately sends the old `https://rileypigneguy.github.io` origin, because the Worker's allowlist expects it. Change both sides together.
 - The Worker is deployed separately, with `npx wrangler deploy` from `contact-worker/`.
 
+## Counting visits
+
+- `visits.js` is loaded by every page and demo (not the forwarding pages in `work/`). It sends each step of a visit to `api/visit.mjs`, which passes it to the Worker (`contact-worker/src/visits.js`). The Worker keeps the steps in a Cloudflare D1 table and emails Riley a summary every Monday at 8 am, Perth time.
+- Steps: `page`, `try` (something in a demo was used), `finish` (ordered, booked, asked for a quote, or opened Averley's menu), `start` (typed in the contact form) and `sent` (counted by the Worker once the email is accepted).
+- Links in emails carry a tag for the batch, not the business: `/tradies/?from=painters-jan` (small letters, numbers and dashes).
+- Only rileypigneguy.com and the vercel.app address count; previews don't. Riley opens `/?visits=off` once in each browser, on both addresses, to be left out (`/?visits=on` undoes it).
+- Never store names, messages or IP addresses: the line under every contact form promises that.
+- A new page or demo needs the script tag, and its name in `PAGES` or `DEMOS` in the Worker, or it isn't counted. A new demo also calls `window.visits?.finished()` when its task is done.
+- After a change to the table, run `npx wrangler d1 migrations apply portfolio-visits --remote` from `contact-worker/` before deploying the Worker.
+
 ## Versions
 
 Each design version Riley is shown is kept on its own branch, `redesign-v1` onwards. Don't change those branches. When a new version is ready to show, push it to the next number as well as the working branch.

@@ -3,7 +3,10 @@ const WORKER_URL =
   "https://riley-portfolio-contact.soundsculptor-riley.workers.dev/";
 // Compatibility with the currently deployed Worker's origin allowlist.
 const WORKER_ORIGIN = "https://rileypigneguy.github.io";
-const SITE_ORIGIN = "https://riley-pigneguy-portfolio.vercel.app";
+const SITE_ORIGINS = [
+  "https://rileypigneguy.com",
+  "https://riley-pigneguy-portfolio.vercel.app",
+];
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -11,7 +14,7 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ ok: false, error: "Method not allowed." });
   }
-  const allowedOrigins = new Set([SITE_ORIGIN]);
+  const allowedOrigins = new Set(SITE_ORIGINS);
   for (const hostname of [
     process.env.VERCEL_URL,
     process.env.VERCEL_BRANCH_URL,
