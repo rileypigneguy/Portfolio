@@ -7,7 +7,7 @@ const html=fs.readFileSync(D+'wall.html','utf8').replace('__TALL__',tall).replac
 await p.route('**/__film',r=>r.fulfill({contentType:'text/html',body:html}));await p.route('**/__p/*',r=>r.fulfill({path:D+r.request().url().split('/').pop()}));
 await p.route(/\/demos\/.*\/$/,async r=>{const x=await r.fetch();r.fulfill({response:x,body:(await x.text()).replace('turning = setTimeout(words, 470)','window.__w = [window.__t, words]').replace('setInterval(drift, 2600)','0')})});
 await p.goto('http://localhost:4174/__film',{waitUntil:'networkidle'});
-for(const f of p.frames().slice(1)){await f.addStyleTag({content:'.demo-bar{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}*{transition:none!important;outline-color:transparent!important}'});await f.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))})}
+for(const f of p.frames().slice(1)){await f.addStyleTag({content:'.demo-bar{display:none!important}:root{--demo-height:0px!important}html{scrollbar-width:none;scroll-behavior:auto!important}*{transition:none!important;outline-color:transparent!important}'});await f.evaluate(async()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))})}
 await p.waitForTimeout(500);
 const go=t=>p.evaluate(async t=>{seek(t);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},t);
 const shot=async t=>{await go(t);return p.screenshot({type:'jpeg',quality:mode=='stills'?85:96})};

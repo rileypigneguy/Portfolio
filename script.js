@@ -504,7 +504,7 @@ const demoPage = (screen, { demo, start }) => {
   frame.addEventListener("load", () => {
     const page = frame.contentDocument;
     const style = page.createElement("style");
-    style.textContent = ".demo-bar{display:none!important}html{--demo-height:0px;scrollbar-width:none}";
+    style.textContent = ".demo-bar{display:none!important}:root{--demo-height:0px!important;scrollbar-width:none}";
     page.head.append(style);
     if (start) {
       const { top } = page.querySelector(start).getBoundingClientRect();

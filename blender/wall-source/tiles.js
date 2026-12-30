@@ -1,6 +1,6 @@
 // The still pages on the wall: one picture per place on a page, for wide windows (w-*) and phones (t-*).
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const D='http://localhost:4174/demos/';
-const hide='.demo-bar{display:none!important}*{animation-play-state:paused!important}html{scroll-behavior:auto!important}';
+const hide='.demo-bar{display:none!important}:root{--demo-height:0px!important}*{animation-play-state:paused!important}html{scroll-behavior:auto!important}';
 // Never name the person behind The Sound Sculptor.
 const clean=require('/home/user/Portfolio/blender/scene-source/sound-clean.js');
 const only=process.argv[2];const L=only?[]:[['cafe1',D+'cafe/','#menu'],['cafe2',D+'cafe/','#visit'],['cafe3',D+'cafe/orders/',0],['barber1',D+'barber/','#cuts'],['barber2',D+'barber/','#shop'],['barber3',D+'barber/diary/',0],['painter1',D+'painter/','#work'],['painter2',D+'painter/','.plan'],['averley1',D+'averley/menu/',0],['averley2',D+'averley/visit/',0],['averley3',D+'averley/','.day'],['cafe0',D+'cafe/',0],['barber0',D+'barber/',0],['painter0',D+'painter/',0],['averley0',D+'averley/',0]];
