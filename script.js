@@ -469,8 +469,15 @@ const demoPage = (screen, { demo, start }) => {
       const scale = box.width / frame.clientWidth;
       follow(box.left + event.clientX * scale, box.top + event.clientY * scale, event.pointerType);
     });
-    for (const type of ["pointerdown", "wheel"])
-      page.addEventListener(type, () => used(screen), { passive: true });
+    page.addEventListener("pointerdown", () => used(screen), { passive: true });
+    page.addEventListener(
+      "wheel",
+      (event) => {
+        used(screen);
+        giveBack(screen, event);
+      },
+      { passive: true },
+    );
     // The painter's two phones show one visit, so what is tapped on one shows on the other.
     page.addEventListener("click", () => {
       for (const other of screen.parentElement.querySelectorAll("iframe"))
@@ -560,16 +567,9 @@ const hold = (on) => {
   zooming = on;
   dispatchEvent(new Event("zooming"));
 };
-// When the page last scrolled, where the mouse is, and where it settled after that scroll. A hand
-// trembling on the wheel isn't a move, so `strayed` only counts more than 12 pixels after a pause.
-let scrolled = -1000;
 let mouse = { x: 0, y: 0, type: "" };
-let parked;
-const strayed = () => parked && Math.hypot(mouse.x - parked.x, mouse.y - parked.y) > 12;
 const follow = (x, y, type) => {
   mouse = { x, y, type };
-  if (!parked || performance.now() - scrolled < 300) parked = mouse;
-  if (strayed()) for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
   tell();
 };
 // A message beside the mouse says what can be done with the picture under it. On a screen it goes
@@ -612,7 +612,6 @@ const tell = () => {
   else coming ||= setTimeout(() => label.classList.add("on"), 150);
 };
 const used = (screen) => {
-  if (screen.matches(".held")) return;
   tried = screen.closest(".view");
   hideLabel();
 };
@@ -629,34 +628,109 @@ const aims = new Map(); // for each screen, what moves its picture in (true) and
 const sleep = (except) => {
   for (const screen of document.querySelectorAll(".screen.live"))
     if (screen !== except) {
-      screen.classList.remove("live", "waking", "arriving", "held");
+      screen.classList.remove("live", "waking", "arriving");
       screen.querySelector(".ask")?.remove();
       aims.get(screen)(false);
+      if (caught === screen) release();
     }
 };
+// Wherever the mouse is on a picture, the wheel scrolls the site on its screen, from the first moment
+// and even in the middle of scrolling the page. Browsers keep a scroll with whatever it began on, so
+// a picture that arrives under the mouse mid-scroll catches it: the page is kept still and the wheel is
+// passed on by hand, until it has rested long enough for the browser to start afresh.
+let caught; // the screen that has the scroll
+let resting;
+const release = () => {
+  clearTimeout(resting);
+  caught = undefined;
+  document.documentElement.classList.remove("caught");
+};
+const rest = () => {
+  clearTimeout(resting);
+  resting = setTimeout(release, 1600); // Firefox needs 1.5 seconds
+};
+const inner = (screen) => screen.firstChild?.contentDocument?.scrollingElement ?? screen.firstChild;
+const glides = new Map(); // for each site being scrolled by hand, where it is on its way to
+const pass = (screen, by) => {
+  const site = inner(screen);
+  const end = site.scrollHeight - site.clientHeight;
+  const from = glides.get(site) ?? site.scrollTop;
+  const to = Math.min(Math.max(from + by, 0), end);
+  if (Math.abs(to - from) < 1 && Math.abs(to - site.scrollTop) < 2) return false; // it's at its end
+  used(screen);
+  if (glides.has(site)) return glides.set(site, to);
+  glides.set(site, to);
+  let at = site.scrollTop;
+  let last = performance.now();
+  const step = (now) => {
+    const goal = glides.get(site);
+    at += (goal - at) * (1 - Math.exp(-Math.max(now - last, 0) / 60));
+    last = now;
+    if (Math.abs(goal - at) < 0.5) {
+      at = goal;
+      glides.delete(site);
+    } else requestAnimationFrame(step);
+    site.scrollTo({ top: at, behavior: "instant" });
+  };
+  return requestAnimationFrame(step);
+};
+// At its end a site gives the scroll back to the page. Browsers only do that after a pause, so if the
+// page hasn't moved by itself, move it by hand.
+let owed = 0;
+const giveBack = (screen, event) => {
+  if (event.ctrlKey || caught || glides.has(inner(screen))) return;
+  const site = inner(screen);
+  const by = pixels(event);
+  const left = by > 0 ? site.scrollHeight - site.clientHeight - site.scrollTop : site.scrollTop;
+  if (left > 1 || !by) return;
+  const before = scrollY;
+  if (!owed)
+    setTimeout(() => {
+      if (scrollY === before) scrollBy({ top: owed, behavior: "smooth" });
+      owed = 0;
+    }, 80);
+  owed += by;
+};
+const pixels = (event) => event.deltaY * [1, 18, innerHeight][event.deltaMode];
 // On phones the screens would be too small to use, so there the pictures stay plain links.
 const wakers = new Map(); // for each picture, what wakes the screen under the mouse or nearest to it
 const setUpScreens = () => {
   // As the page scrolls, a picture wakes the moment it passes under the mouse and goes back once it
   // has gone past. The browser is slow to say what is under a still mouse, so work it out here.
-  // Once the scrolling has rested for half a second, a mouse left on a screen can scroll the site on it.
-  // (Firefox itself keeps a still mouse on the page for 1.5 seconds after the last turn of the wheel.)
-  let resting;
-  const scrolling = () => {
-    scrolled = performance.now();
-    parked = undefined;
-    clearTimeout(resting);
-    resting = setTimeout(() => {
-      for (const screen of document.querySelectorAll(".held")) screen.classList.remove("held");
-    }, 500);
+  let wheeled = -1000;
+  let down = 0;
+  addEventListener(
+    "wheel",
+    (event) => {
+      wheeled = performance.now();
+      down = Math.sign(event.deltaY) || down;
+      if (!caught) return;
+      rest();
+      if (event.ctrlKey || inner(caught)?.contains(event.target)) return;
+      if (event.target.closest?.(".view")?.contains(caught)) return; // the picture passes it on
+      if (pass(caught, pixels(event))) return;
+      release(); // the site is at its end, so the page goes on
+      scrollBy({ top: pixels(event), behavior: "smooth" });
+    },
+    { passive: true, capture: true },
+  );
+  // Keep the page still under a picture that has just caught the scroll, with all of it in the window.
+  const catchScroll = (view, screen) => {
+    const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    const { top, bottom } = view.getBoundingClientRect();
+    const [above, below] = [top - header - 16, bottom - innerHeight + 16];
+    const by = down > 0 ? Math.max(0, Math.min(above, below)) : Math.min(0, Math.max(above, below));
+    caught = screen;
+    document.documentElement.classList.add("caught");
+    scrollTo({ top: scrollY + by, behavior: "smooth" });
+    rest();
   };
-  addEventListener("wheel", scrolling, { passive: true, capture: true });
   addEventListener(
     "scroll",
     () => {
-      scrolling();
       if (mouse.type !== "mouse") return;
       const { x, y } = mouse;
+      if (document.elementFromPoint(x, y)?.closest(".site-header")) return;
       let found;
       for (const [view, wake] of wakers) {
         const box = view.getBoundingClientRect();
@@ -795,15 +869,12 @@ const setUpScreens = () => {
         fill();
         sleep(screen);
         screen.classList.add("live", "waking", "arriving");
-        // Woken by the page scrolling. The cover stays on until the scrolling has rested or the mouse
-        // moves, so that scrolling on moves the page and not the site on the screen.
-        screen.classList.toggle("held", !calm.matches && !strayed() && performance.now() - scrolled < 500);
+        if (performance.now() - wheeled < 500) catchScroll(view, screen);
         hideLabel();
         aims.get(screen)(true);
       };
       screen.addEventListener("click", () => {
         spot.wake();
-        screen.classList.remove("held");
         used(screen);
       });
       screen.addEventListener("wheel", () => used(screen), { passive: true });
@@ -833,8 +904,22 @@ const setUpScreens = () => {
     wakers.set(view, wake);
     view.addEventListener("pointerover", over);
     view.addEventListener("pointermove", over);
-    // Someone who scrolls while it is still moving in is on their way down the page.
-    view.addEventListener("wheel", () => view.querySelector(".waking")?.classList.add("held"), { passive: true });
+    // Around the screen, and on it while it is still moving in, the wheel has to be passed on by hand.
+    view.addEventListener(
+      "wheel",
+      (event) => {
+        const screen = view.querySelector(".screen.live");
+        if (!screen || event.ctrlKey || !event.deltaY) return;
+        if (inner(screen)?.contains(event.target)) return giveBack(screen, event);
+        if (pass(screen, pixels(event))) {
+          if (event.cancelable) event.preventDefault();
+        } else if (caught) {
+          release();
+          scrollBy({ top: pixels(event), behavior: "smooth" });
+        }
+      },
+      { passive: false },
+    );
     // The picture is cropped to fit its box, so work out where the corners have ended up.
     const place = () => {
       const [boxW, boxH] = [picture.clientWidth, picture.clientHeight];
