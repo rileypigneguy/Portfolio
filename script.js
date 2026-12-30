@@ -121,7 +121,10 @@ const swell = (host, fill) => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
-    paint.addColorStop(0.85, colours.getPropertyValue("--ember"));
+    // Over the demos the sunset goes on into dusk, the ground they stand on.
+    const dusk = getComputedStyle(host).getPropertyValue("--dusk");
+    paint.addColorStop(dusk ? 0.45 : 0.85, colours.getPropertyValue("--ember"));
+    if (dusk) paint.addColorStop(0.86, dusk);
     draw(calm.matches ? 0 : performance.now());
   }).observe(canvas);
   new IntersectionObserver(([entry]) => {
@@ -363,7 +366,7 @@ const screens = {
       size: [820, 1130],
       bar: 28,
       top: "bar-cafe-2460-1b1cd5ebe8.webp",
-      face: "face-cafe0-2400-23bea7a5be.webp",
+      face: "face-cafe0-2400-afd456d4e4.webp",
       radius: 21,
       corners: [[32.29, 17.0], [62.51, 8.96], [70.26, 82.76], [38.22, 91.83]],
       demo: "/demos/cafe/",
@@ -374,7 +377,7 @@ const screens = {
       size: [820, 1130],
       bar: 28,
       top: "bar-averley-2460-43c889affb.webp",
-      face: "face-averley0-2400-2d3eaa1d7a.webp",
+      face: "face-averley0-2400-683fce7bbd.webp",
       radius: 21,
       corners: [[38.51, 10.43], [66.3, 10.75], [64.41, 81.17], [35.85, 78.74]],
       demo: "/demos/averley/",
@@ -385,7 +388,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-barber-1170-32e667b606.webp",
-      face: "face-barber0-2400-5199fa3191.webp",
+      face: "face-barber0-2400-0051d4a5c1.webp",
       radius: 57,
       corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
       demo: "/demos/barber/",
@@ -396,7 +399,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-painter-1170-215266ba25.webp",
-      face: "face-painter0-2400-5364d08c70.webp",
+      face: "face-painter0-2400-a282f5ad82.webp",
       radius: 57,
       corners: [[30.13, 17.33], [46.5, 16.53], [48.84, 80.57], [32.39, 82.81]],
       demo: "/demos/painter/",
@@ -405,7 +408,7 @@ const screens = {
       size: [390, 848],
       bar: 46,
       top: "bar-painter-1170-215266ba25.webp",
-      face: "face-painter1-2400-70499348e2.webp",
+      face: "face-painter1-2400-5c48baecbd.webp",
       radius: 57,
       corners: [[53.17, 15.05], [69.23, 15.4], [68.33, 78.0], [52.18, 77.02]],
       demo: "/demos/painter/",
