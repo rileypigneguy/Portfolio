@@ -25,10 +25,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=paired-1" />
+    <link rel="stylesheet" href="/styles.css?v=films-1" />
     <link rel="preload" href="/Assets/previews/film-barber-poster-e19e35717c.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
-    <script defer src="/script.js?v=paired-1"></script>
+    <link rel="stylesheet" href="/industry-films.css?v=1" />
+    <script defer src="/script.js?v=films-1"></script>
+    <script defer src="/industry-films.js?v=1"></script>
     <script defer src="/demos/barber/shop.js?v=paired-1"></script>
     <script defer src="/demos/pair.js?v=counter-1"></script>
     <script defer src="/demos/barber/pair.js?v=counter-1"></script>
@@ -71,14 +73,22 @@
             <a class="link" href="/barbers/?demo=barber#contact">Ask about bookings →</a>
           </div>
         </div>
-        <div class="swell" id="film" data-swell>
-          <div class="wrap">
-            <figure id="three-chairs-film" data-film data-ring>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-e19e35717c.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut from a photo, a day and a time, and books it. No sound.">
-              <source src="/Assets/previews/film-barber-960-81d5196ebb.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-barber-1600-3526d2b32f.mp4" type="video/mp4" />
-            </video>
-          </figure>
+        <div class="film-block" id="film">
+          <div class="film-stage" id="three-chairs-film">
+            <div class="wrap film-layout">
+              <div class="film-label">
+                <span class="film-brand">Three Chairs</span>
+                <h3>Booking a <em>haircut</em></h3>
+                <span class="film-length">19 sec film</span>
+                <a class="link film-try" href="#three-chairs">Try a booking</a>
+              </div>
+              <figure data-film data-ring>
+                <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-barber-poster-e19e35717c.webp" aria-label="Three Chairs being used on a phone, on a towel between a barber’s tools. Someone picks a cut from a photo, a day and a time, and books it. No sound.">
+                  <source src="/Assets/previews/film-barber-960-81d5196ebb.mp4" type="video/mp4" media="(max-width: 700px)" />
+                  <source src="/Assets/previews/film-barber-1600-3526d2b32f.mp4" type="video/mp4" />
+                </video>
+              </figure>
+            </div>
           </div>
         </div>
         <div class="wrap example-body">

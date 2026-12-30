@@ -200,7 +200,8 @@ const swell = (host, fill) => {
     pointer.until = performance.now() + 900;
   });
 };
-swell(document.querySelector("[data-swell]"), (near) =>
+const openingSwell = document.querySelector("[data-swell]");
+if (openingSwell) swell(openingSwell, (near) =>
   near < 0.7 ? 0.1 + near * 0.7 : 0.59 - ((near - 0.7) / 0.3) * 0.5,
 );
 // The stripes thicken into solid colour under the demos and the form. After the demos the same
@@ -1054,13 +1055,14 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   const press = () => {
     stopped = !film.paused;
     if (stopped) film.pause();
-    else film.play();
+    else film.play().catch(playbackError);
   };
   film.controls = false;
   film.addEventListener("play", show);
   film.addEventListener("pause", show);
   if (round) {
     film.addEventListener("playing", fill);
+    film.addEventListener("seeked", () => { if (film.paused) fill(); });
     film.addEventListener("ended", () => {
       stopped = true; // so scrolling back to it doesn't start it again
       show();
@@ -1071,16 +1073,18 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   toggle.addEventListener("click", press);
   show();
   (figure.querySelector("figcaption") ?? figure).append(toggle);
+  function playbackError(error) {
+    // A quick pause, or leaving the viewport during loading, cancels play().
+    if (error.name === "AbortError" || opening?.contains(figure)) return;
+    film.controls = true;
+    film.removeEventListener("click", press);
+    toggle.remove();
+  }
   new IntersectionObserver(
-    ([{ isIntersecting }]) => {
-      if (!isIntersecting) film.pause();
-      else if (!stopped)
-        film.play().catch((error) => {
-          if (error.name !== "NotAllowedError" || opening?.contains(figure)) return;
-          film.controls = true;
-          film.removeEventListener("click", press);
-          toggle.remove();
-        });
+    (entries) => {
+      // Deep links and late layout changes can queue both exit and entry together.
+      if (!entries.at(-1).isIntersecting) film.pause();
+      else if (!stopped) film.play().catch(playbackError);
     },
     { threshold: 0.35 },
   ).observe(film);
@@ -1180,7 +1184,7 @@ addEventListener("hashchange", restoreExample);
 addEventListener("popstate", restoreExample);
 for (const example of document.querySelectorAll("[data-example]")) {
   example.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.target.closest(".film-review")) return;
     if (event.target.closest("a, button, select, video")) rememberExample(example.dataset.example);
   });
 }

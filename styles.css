@@ -1690,15 +1690,6 @@ figcaption {
 .example-head .kind {
   flex-basis: 100%;
 }
-.example .swell {
-  min-height: 0;
-}
-.example .swell .wrap, .extra-film {
-  padding-bottom: clamp(36px, 5vw, 76px);
-}
-.extra-film > .wrap {
-  max-width: min(1320px, (100svh - var(--bar) - 40px) * 16 / 9);
-}
 .example-body {
   display: grid;
   grid-template-columns: 2fr 3fr;
