@@ -25,10 +25,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=paired-1" />
+    <link rel="stylesheet" href="/styles.css?v=films-1" />
     <link rel="preload" href="/Assets/previews/film-cafe-poster-9a264b52d1.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
-    <script defer src="/script.js?v=paired-1"></script>
+    <link rel="stylesheet" href="/industry-films.css?v=1" />
+    <script defer src="/script.js?v=films-1"></script>
+    <script defer src="/industry-films.js?v=1"></script>
     <script defer src="/demos/cafe/shop.js?v=counter-1"></script>
     <script defer src="/demos/pair.js?v=counter-1"></script>
     <script defer src="/demos/cafe/pair.js?v=counter-1"></script>
@@ -70,14 +72,22 @@
             <a class="link" href="?demo=averley#price">See pricing ↓</a>
           </div>
         </div>
-        <div class="swell" id="film" data-swell>
-          <div class="wrap">
-            <figure id="averley-film" data-film data-ring>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-593b492ef8.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
-              <source src="/Assets/previews/film-averley-960-2cb5d74a5b.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-averley-1600-574615b13d.mp4" type="video/mp4" />
-            </video>
-          </figure>
+        <div class="film-block" id="film">
+          <div class="film-stage" id="averley-film">
+            <div class="wrap film-layout">
+              <div class="film-label">
+                <span class="film-brand">Averley</span>
+                <h3>Planning a <em>café visit</em></h3>
+                <span class="film-length">20 sec film</span>
+                <a class="link film-try" href="/demos/averley/visit/" target="_blank" rel="noopener">Check the hours</a>
+              </div>
+              <figure data-film data-ring>
+                <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-593b492ef8.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
+                  <source src="/Assets/previews/film-averley-960-2cb5d74a5b.mp4" type="video/mp4" media="(max-width: 700px)" />
+                  <source src="/Assets/previews/film-averley-1600-574615b13d.mp4" type="video/mp4" />
+                </video>
+              </figure>
+            </div>
           </div>
         </div>
         <div class="wrap example-body">
@@ -121,14 +131,22 @@
             <a class="link" href="/cafes/?demo=cafe#contact">Ask about ordering →</a>
           </div>
         </div>
-        <div class="extra-film">
-          <div class="wrap">
-            <figure id="early-tern-film" data-film data-ring>
-            <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-9a264b52d1.webp" aria-label="Early Tern being used on a phone on a breakfast table. Someone orders breakfast, and the order appears on the kitchen’s tablet. No sound.">
-              <source src="/Assets/previews/film-cafe-960-7fe2834a85.mp4" type="video/mp4" media="(max-width: 700px)" />
-              <source src="/Assets/previews/film-cafe-1600-dd3cfaedc7.mp4" type="video/mp4" />
-            </video>
-          </figure>
+        <div class="film-block">
+          <div class="film-stage" id="early-tern-film">
+            <div class="wrap film-layout">
+              <div class="film-label">
+                <span class="film-brand">Early Tern</span>
+                <h3>Ordering <em>breakfast</em></h3>
+                <span class="film-length">20 sec film</span>
+                <a class="link film-try" href="#early-tern">Try an order</a>
+              </div>
+              <figure data-film data-ring>
+                <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-cafe-poster-9a264b52d1.webp" aria-label="Early Tern being used on a phone on a breakfast table. Someone orders breakfast, and the order appears on the kitchen’s tablet. No sound.">
+                  <source src="/Assets/previews/film-cafe-960-7fe2834a85.mp4" type="video/mp4" media="(max-width: 700px)" />
+                  <source src="/Assets/previews/film-cafe-1600-dd3cfaedc7.mp4" type="video/mp4" />
+                </video>
+              </figure>
+            </div>
           </div>
         </div>
         <div class="wrap example-body">
