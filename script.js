@@ -503,7 +503,7 @@ const demoPage = (screen, { demo, start }) => {
   frame.addEventListener("load", () => {
     const page = frame.contentDocument;
     const style = page.createElement("style");
-    style.textContent = ".demo-bar{display:none!important}html{scrollbar-width:none}";
+    style.textContent = ".demo-bar{display:none!important}html{--demo-height:0px;scrollbar-width:none}";
     page.head.append(style);
     if (start) {
       const { top } = page.querySelector(start).getBoundingClientRect();
@@ -512,7 +512,7 @@ const demoPage = (screen, { demo, start }) => {
     // Links that leave the demo open in the whole window, not on the little screen.
     // Links within it are scrolled to by hand, or the browser would move the homepage as well.
     for (const link of page.links) {
-      if (link.pathname !== demo) link.target = "_top";
+      if (link.pathname !== demo && link.target !== "_blank") link.target = "_top";
       else if (link.hash.length > 1)
         link.addEventListener("click", (event) => {
           event.preventDefault();
@@ -1148,14 +1148,15 @@ for (const button of document.querySelectorAll(".button, .copy-button")) {
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {
-  cafe: "Hi Riley, I’d like to take pickup orders at my café, ",
-  averley: "Hi Riley, I like Averley. I’d like a menu and opening hours for my café, ",
-  barber: "Hi Riley, I’d like to discuss bookings for my barbershop, ",
-  painter: "Hi Riley, I’d like to collect job details through a quote form for my business, ",
+  cafe: "Hi Riley, I tried Early Tern. Could we talk about pickup orders and a kitchen screen for my café?",
+  averley: "Hi Riley, I liked Averley. Could you quote a simple site with our menu, opening hours and directions?",
+  barber: "Hi Riley, I tried Three Chairs. Could we talk about online bookings for my barbershop?",
+  painter: "Hi Riley, I tried Second Coat. Could we talk about a quote form that collects the details I need before a site visit?",
 };
 const fromDemo = new URLSearchParams(location.search).get("demo");
-if (Object.hasOwn(demoMessages, fromDemo ?? ""))
-  document.querySelector("#contact-message").value = demoMessages[fromDemo];
+const messageField = document.querySelector("#contact-message");
+if (messageField && !messageField.value && Object.hasOwn(demoMessages, fromDemo))
+  messageField.value = demoMessages[fromDemo];
 
 const copy = document.querySelector("[data-copy]");
 let copyTimer;

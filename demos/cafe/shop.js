@@ -35,7 +35,8 @@ const orders = () => {
 const keep = (list) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(list.slice(-12)));
+    return true;
   } catch {
-    // Private windows may not allow it. The ordering page still says thanks.
+    return false;
   }
 };

@@ -111,11 +111,13 @@
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/demos/cafe/">← Back to the cafe’s site</a>
-      <p>Demo site, not a real business</p>
+      <a class="demo-return" href="/demos/cafe/">←&nbsp;<span>Customer demo</span><span class="demo-short">Demo</span></a>
+      <p>Demo only · Fictional business</p>
       <div>
-        <a href="/cafes/#early-tern">Café websites</a>
-        <a href="/cafes/?demo=cafe#contact">Want one like this?</a>
+        <a class="demo-more" href="/?example=cafe#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+        <a class="demo-industry" href="/cafes/?demo=cafe#early-tern">Café&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/cafes/?demo=cafe#price">Pricing</a>
+        <a class="demo-enquire" href="/cafes/?demo=cafe#contact">Ask Riley</a>
       </div>
     </aside>
     <header>
@@ -123,6 +125,13 @@
       <p data-note>This is the screen behind the counter. Order on the cafe’s site and it lands here. Press the button and the customer sees it’s being made.</p>
     </header>
     <main data-tickets></main>
+    <div class="wrap demo-outro">
+      <aside class="demo-invite" aria-label="Web design by Riley">
+        <strong>Want pickup orders to land in your kitchen?</strong>
+        <span>Menu sites start at $750. I quote ordering and kitchen screens separately.</span>
+        <div><a href="/cafes/?demo=cafe#contact">Ask Riley about your site →</a><a href="/cafes/?demo=cafe#price">See pricing</a></div>
+      </aside>
+    </div>
     <noscript><p style="padding: 40px; color: #fff">This screen needs JavaScript to show the orders.</p></noscript>
     <script src="../shop.js"></script>
     <script>

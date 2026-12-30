@@ -26,7 +26,7 @@
         --line: #dcdcd6;
         --pale: #f4f3ef;
         --round: 14px;
-        scroll-padding-top: 90px;
+        scroll-padding-top: calc(90px + var(--demo-height));
       }
       body {
         background: #fff;
@@ -78,7 +78,7 @@
       header {
         position: sticky;
         z-index: 4;
-        top: 0;
+        top: var(--demo-height);
         background: #fff;
       }
       header .wrap {
@@ -803,7 +803,8 @@
       }
       .guide {
         position: sticky;
-        top: 96px;
+        /* A long brief must scroll far enough to reach its last link. */
+        top: min(calc(96px + var(--demo-height)), 100dvh - var(--guide-height, 0px) - 16px);
         padding: 28px;
         border-radius: 20px;
         background: #fff;
@@ -1207,11 +1208,12 @@
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/?example=painter#demos">← Riley’s demos</a>
-      <p>Demo site, not a real business</p>
+      <a class="demo-return" href="/?example=painter#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+      <p>Demo only · Fictional business</p>
       <div>
-        <a href="/tradies/#second-coat">Trade websites</a>
-        <a href="/tradies/?demo=painter#contact">Want one like this?</a>
+        <a class="demo-industry" href="/tradies/?demo=painter#second-coat">Trade&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/tradies/?demo=painter#price">Pricing</a>
+        <a class="demo-enquire" href="/tradies/?demo=painter#contact">Ask Riley</a>
       </div>
     </aside>
     <header>
@@ -1353,6 +1355,9 @@
               <dl class="sums" data-sums></dl>
               <output data-price>About $1,010</output>
               <p data-howlong></p>
+              <div class="demo-help">
+                <button type="button" data-preview>See what the painter receives →</button>
+              </div>
               <div class="chip"><i></i><span data-chosen>Colour not picked yet</span><a href="#top" data-choose>Pick one</a></div>
               <label class="field">Name<input name="name" maxlength="60" autocomplete="off" /></label>
               <div class="pair">
@@ -1367,10 +1372,15 @@
             </div>
             <div class="sent" data-sent hidden tabindex="-1">
               <h3 data-thanks>Thanks. We’ll call you.</h3>
-              <p>This is what lands in the painter’s inbox, before anyone gets in the van.</p>
+              <p>Here’s the brief a painter could receive. This is a demo and nothing was sent.</p>
               <dl data-mail></dl>
               <div class="photos" data-photos></div>
               <button type="button" data-again>Change something</button>
+              <aside class="demo-invite" aria-label="Web design by Riley">
+                <strong>What would you like to know before quoting?</strong>
+                <span>Sites with a contact form start at $750. I quote custom estimates and photo uploads separately.</span>
+                <div><a href="/tradies/?demo=painter#contact">Ask Riley about quote forms →</a><a href="/tradies/?demo=painter#price">See pricing</a></div>
+              </aside>
             </div>
           </div>
         </form>
@@ -1502,6 +1512,7 @@
 
       // Someone picked: their colour is rolled on, and stays.
       const settle = () => {
+        show(false);
         picked = true;
         clearInterval(cycle);
       };
@@ -1635,6 +1646,10 @@
         outside: "No tape? A big step is about a metre. Walk once around the house, and use about 5.4 metres high for two storeys. Leave the doors and windows in.",
       };
       const form = $("[data-quote]");
+      const guide = $(".guide");
+      new ResizeObserver(() => {
+        guide.style.setProperty("--guide-height", guide.offsetHeight + "px");
+      }).observe(guide);
       const f = form.elements;
       const count = { doors: 0, windows: 0 };
       const dollars = (n) => "$" + n.toLocaleString("en-AU");
@@ -1657,7 +1672,9 @@
       }
       let quote = null;
       const within = (el) => Math.min(Number(el.max), Math.max(0, Number(el.value) || 0));
-      function total() {
+      function total(event) {
+        // A resize only redraws the diagram. Edits retire the previous brief.
+        if (!event) show(false);
         const kind = f.kind.value;
         const inside = kind === "inside";
         const shape = f.shape.value;
@@ -1696,6 +1713,7 @@
         $("[data-tip]").textContent = byArea ? "Length times height, with the doors and windows left in. Cutting in around them takes as long as painting them." : TIPS[inside ? "inside" : "outside"];
         $("[data-sums]").replaceChildren(...lines.map(([what, cost]) => pairOf(what, dollars(cost))));
         $("[data-price]").textContent = quote ? `About ${dollars(sum)}` : "Add a size";
+        $("[data-preview]").disabled = !quote;
         $("[data-peek]").textContent = $("[data-price]").textContent;
         $("[data-howlong]").textContent = quote ? `${days} ${days === 1 ? "day" : "days"} for the two of us, GST included.` : "Put in a length, and the price shows here.";
         $("[data-error]").textContent = "";
@@ -1764,10 +1782,11 @@
         $("[data-added]").textContent = pics.length ? `${pics.length} ${pics.length === 1 ? "photo" : "photos"} added. Change` : "Add photos of the walls (helps a lot)";
       });
 
-      const show = (sent) => {
+      function show(sent) {
         $("[data-ask]").hidden = sent;
         $("[data-sent]").hidden = !sent;
-      };
+        $("[data-error]").textContent = "";
+      }
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const error = $("[data-error]");
@@ -1782,6 +1801,11 @@
             f[field].focus();
             return;
           }
+        showBrief(false);
+      });
+      $("[data-preview]").addEventListener("click", () => showBrief(true));
+      function showBrief(sample) {
+        if (!quote) return;
         const KINDS = { inside: "Inside walls", brick: "Outside, brick or render", timber: "Outside, timber" };
         const SHAPES = { sound: "sound", cracks: "cracked", flaking: "flaking" };
         const inside = quote.kind === "inside";
@@ -1794,24 +1818,28 @@
         ].filter(Boolean);
         const hex = getComputedStyle(root).getPropertyValue("--pick").trim();
         const rows = [
-          ["From", `${f.name.value}, ${f.suburb.value}`],
-          ["Mobile", f.phone.value],
+          ["From", sample ? "Alex, Maylands (sample)" : `${f.name.value}, ${f.suburb.value}`],
+          ...(!sample ? [["Mobile", f.phone.value]] : []),
           ["Walls", `${KINDS[quote.kind]}, ${quote.m2} m²${byArea ? "" : ` (${metres(quote.run)} × ${metres(quote.high)} m)`}, ${SHAPES[quote.shape]}`],
           ...(also.length ? [["Also", also.join(", ")]] : []),
           ["Colour", !picked ? "Not picked yet, bring the cards" : colour === "your colour" ? `Not named. Close to ${hex}, bring the cards` : colour],
           ...(files.files.length ? [["Photos", String(Math.min(6, files.files.length))]] : []),
-          ["Saw", `About ${dollars(quote.sum)}, ${quote.days} ${quote.days === 1 ? "day" : "days"}`],
-          ["Bring", `About ${Math.ceil((quote.m2 * 2) / 12)} litres for two coats`],
+          ["Estimate", `About ${dollars(quote.sum)}, ${quote.days} ${quote.days === 1 ? "day" : "days"}`],
+          ["Paint", `About ${Math.ceil((quote.m2 * 2) / 12)} litres for two coats`],
         ];
         $("[data-mail]").replaceChildren(...rows.map((row) => pairOf(...row)));
-        $("[data-thanks]").textContent = `Thanks, ${f.name.value.trim().split(" ")[0]}. We’ll call you.`;
+        $("[data-thanks]").textContent = sample ? "The painter’s inbox" : "Your sample enquiry";
         show(true);
         $("[data-sent]").focus({ preventScroll: true });
         // Not scrollIntoView, which would also move the homepage when the demo is on a screen there.
-        const box = $(".guide").getBoundingClientRect();
-        if (box.top < 80) scrollBy({ top: box.top - 90 });
+        const box = guide.getBoundingClientRect();
+        const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        if (box.top < clearance || box.top > innerHeight * 0.4) scrollBy({ top: box.top - clearance });
+      }
+      $("[data-again]").addEventListener("click", () => {
+        show(false);
+        $("[data-preview]").focus({ preventScroll: true });
       });
-      $("[data-again]").addEventListener("click", () => show(false));
     </script>
   </body>
 </html>

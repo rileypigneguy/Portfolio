@@ -23,7 +23,7 @@
         --plum: #3b1230;
         --soft: #7b5a6d;
         --cream: #fff8e4;
-        scroll-padding-top: 90px;
+        scroll-padding-top: calc(90px + var(--demo-height));
       }
       body {
         background: var(--butter);
@@ -81,7 +81,7 @@
       header {
         position: sticky;
         z-index: 4;
-        top: 0;
+        top: var(--demo-height);
         background: var(--butter);
       }
       header .wrap {
@@ -898,11 +898,13 @@
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/?example=cafe#demos">← Riley’s demos</a>
-      <p>Demo site, not a real business</p>
+      <a class="demo-return" href="/?example=cafe#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+      <p>Demo only · Fictional business</p>
       <div>
-        <a href="/cafes/#early-tern">Café websites</a>
-        <a href="/cafes/?demo=cafe#contact">Want one like this?</a>
+        <a class="demo-more" href="/demos/cafe/orders/" target="_blank" rel="noopener">Kitchen screen ↗</a>
+        <a class="demo-industry" href="/cafes/?demo=cafe#early-tern">Café&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/cafes/?demo=cafe#price">Pricing</a>
+        <a class="demo-enquire" href="/cafes/?demo=cafe#contact">Ask Riley</a>
       </div>
     </aside>
     <header>
@@ -1069,6 +1071,7 @@
         <div class="pick" data-pick>
           <fieldset><legend data-when>Pick up</legend><div class="times" data-times></div></fieldset>
           <label>Name for the order<input name="name" maxlength="40" autocomplete="off" /></label>
+          <div class="demo-help"><button type="button" data-sample>Use a sample name</button></div>
           <p class="error" role="alert" data-error></p>
           <p class="total"><span>Total</span><span data-total></span></p>
           <button class="button" type="submit" data-send>Send it to the kitchen</button>
@@ -1079,8 +1082,13 @@
         <header><h2>Got it</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
         <div class="ticket"><h3 data-ticket-title></h3><p data-ticket-when></p><ul data-ticket-items></ul></div>
         <ul class="where" aria-label="Where your order is up to" data-where><li class="done">Sent</li><li>Being made</li><li>Ready</li></ul>
-        <a class="button" href="/demos/cafe/orders/">See it on the kitchen’s screen</a>
-        <small>That’s the other half of the website: the screen the cafe works from.</small>
+        <a class="button" href="/demos/cafe/orders/" target="_blank" rel="noopener">Open the kitchen screen ↗</a>
+        <small data-kitchen>Start the order in the kitchen tab, then come back here to see the status change. This demo stays in your browser.</small>
+        <aside class="demo-invite" aria-label="Web design by Riley">
+          <strong>Could your café take orders before the morning rush?</strong>
+          <span>Menu sites start at $750. I quote ordering and kitchen screens separately.</span>
+          <div><a href="/cafes/?demo=cafe#contact">Ask Riley about your site →</a><a href="/cafes/?demo=cafe#price">See pricing</a></div>
+        </aside>
       </div>
     </dialog>
 
@@ -1207,6 +1215,10 @@
       for (const b of $$("[data-close]")) b.addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
 
+      $("[data-sample]").addEventListener("click", () => {
+        form.elements.name.value = "Alex";
+        $("[data-send]").focus();
+      });
       let mine;
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -1216,7 +1228,7 @@
         const items = [...order].map(([id, line]) => `${line.n} × ${menu[id].name}${line.milk ? `, ${MILKS[line.milk].split(",")[0].toLowerCase()} milk` : ""}`);
         const past = orders();
         mine = { no: 48 + past.length, name, time: form.elements.time.value, items, total: sum(), step: 0, at: Date.now() };
-        keep([...past, mine]);
+        if (!keep([...past, mine])) $("[data-kitchen]").textContent = "Storage is off. The kitchen screen will show sample orders only.";
         $("[data-ticket-title]").textContent = `Thanks, ${name.split(" ")[0]}`;
         $("[data-ticket-when]").textContent = `Order ${mine.no}. Ready at ${mine.time}. ${money(mine.total)} at the counter.`;
         $("[data-ticket-items]").replaceChildren(...items.map((textContent) => make("li", { textContent })));
@@ -1225,6 +1237,7 @@
         form.hidden = true;
         done.hidden = false;
         done.focus();
+        dialog.scrollTop = 0;
         follow();
       });
       // When the kitchen moves the order along, this page follows.

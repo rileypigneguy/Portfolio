@@ -47,6 +47,14 @@ if (over) {
 }
 
 const form = document.querySelector("[data-ask]");
+form?.querySelector("[data-sample]").addEventListener("click", () => {
+  const fields = form.elements;
+  fields.name.value = "Alex";
+  fields.reach.value = "alex@example.com";
+  fields.people.value = "8";
+  fields.more.value = "Could we book a table for a birthday breakfast at 9 am?";
+  fields.day.focus();
+});
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
   const missing = ["name", "reach"].find((field) => !form.elements[field].value.trim());

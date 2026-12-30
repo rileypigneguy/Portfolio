@@ -19,7 +19,7 @@
   --serif: "Hedvig Serif", Georgia, serif;
 }
 html {
-  scroll-padding-top: 96px;
+  scroll-padding-top: calc(96px + var(--demo-height));
 }
 body {
   background: var(--brick);
@@ -96,7 +96,7 @@ img {
 header {
   position: sticky;
   z-index: 4;
-  top: 0;
+  top: var(--demo-height);
   background: var(--brick);
 }
 header .wrap {
@@ -416,7 +416,7 @@ header.over .state.open::before {
 }
 .card aside {
   position: sticky;
-  top: 110px;
+  top: calc(110px + var(--demo-height));
   display: grid;
   gap: 24px;
 }

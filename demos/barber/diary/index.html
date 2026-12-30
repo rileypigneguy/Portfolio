@@ -210,11 +210,13 @@
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/demos/barber/">← Back to the booking page</a>
-      <p>Demo site, not a real business</p>
+      <a class="demo-return" href="/demos/barber/">←&nbsp;<span>Customer demo</span><span class="demo-short">Demo</span></a>
+      <p>Demo only · Fictional business</p>
       <div>
-        <a href="/barbers/#three-chairs">Barber websites</a>
-        <a href="/barbers/?demo=barber#contact">Want one like this?</a>
+        <a class="demo-more" href="/?example=barber#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+        <a class="demo-industry" href="/barbers/?demo=barber#three-chairs">Barber&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/barbers/?demo=barber#price">Pricing</a>
+        <a class="demo-enquire" href="/barbers/?demo=barber#contact">Ask Riley</a>
       </div>
     </aside>
     <main>
@@ -229,6 +231,13 @@
       <p>What the barbers see. Bookings made on the <a href="/demos/barber/#cuts">booking page</a> land here straight away. The other customers are made up.</p>
       <button type="button" data-clear>Clear my bookings</button>
     </footer>
+    <div class="wrap demo-outro">
+      <aside class="demo-invite" aria-label="Web design by Riley">
+        <strong>Would this diary work for your shop?</strong>
+        <span>Show your cuts and prices from $750. I quote custom bookings separately.</span>
+        <div><a href="/barbers/?demo=barber#contact">Ask Riley about your site →</a><a href="/barbers/?demo=barber#price">See pricing</a></div>
+      </aside>
+    </div>
     <noscript><p>The diary needs JavaScript.</p></noscript>
 
     <script src="/demos/barber/shop.js"></script>

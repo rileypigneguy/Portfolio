@@ -44,7 +44,7 @@
         --line: #38373a;
         --wall: #949ca3;
         --side: clamp(18px, 3vw, 44px);
-        scroll-padding-top: 76px;
+        scroll-padding-top: calc(76px + var(--demo-height));
       }
       body {
         background: var(--black);
@@ -89,7 +89,7 @@
       header {
         position: sticky;
         z-index: 4;
-        top: 0;
+        top: var(--demo-height);
         display: flex;
         align-items: center;
         gap: 30px;
@@ -446,7 +446,21 @@
         background: var(--black);
         color: #fff;
       }
-      .confirm p {
+      .confirm [data-booked], .confirm .demo-help, .confirm p {
+        grid-column: 1 / -1;
+      }
+      .confirm p:empty {
+        display: none;
+      }
+      .diary-link {
+        display: inline-block;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .confirm:has([data-booked]:not([hidden])) > :is(label, button, .demo-help) {
+        display: none;
+      }
+      .confirm:has([data-booked]:not([hidden])) h3 {
         grid-column: 1 / -1;
       }
 
@@ -566,7 +580,8 @@
           display: none;
         }
         .wordmark {
-          font-size: 36px;
+          gap: 9px;
+          font-size: min(9.2vw, 36px);
         }
         /* On a phone the words come first, and the photo's wall fades up into the wall behind them. */
         .hero {
@@ -696,11 +711,13 @@
   </head>
   <body>
     <aside class="demo-bar" aria-label="About this demo">
-      <a href="/?example=barber#demos">← Riley’s demos</a>
-      <p>Demo site, not a real business</p>
+      <a class="demo-return" href="/?example=barber#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+      <p>Demo only · Fictional business</p>
       <div>
-        <a href="/barbers/#three-chairs">Barber websites</a>
-        <a href="/barbers/?demo=barber#contact">Want one like this?</a>
+        <a class="demo-more" href="/demos/barber/diary/" target="_blank" rel="noopener">Shop diary ↗</a>
+        <a class="demo-industry" href="/barbers/?demo=barber#three-chairs">Barber&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/barbers/?demo=barber#price">Pricing</a>
+        <a class="demo-enquire" href="/barbers/?demo=barber#contact">Ask Riley</a>
       </div>
     </aside>
     <header>
@@ -763,7 +780,16 @@
           <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
           <label>Mobile<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
           <button class="button" type="submit">Book it</button>
-          <p role="status" data-note>Demo only. Your booking stays in this browser.</p>
+          <div class="demo-help">Demo only. No text will be sent. <button type="button" data-sample>Use sample details</button></div>
+          <p role="status" data-note></p>
+          <div data-booked hidden>
+            <a class="diary-link" href="/demos/barber/diary/" target="_blank" rel="noopener">See your booking in the shop diary ↗</a>
+            <aside class="demo-invite" aria-label="Web design by Riley">
+              <strong>Want customers to book while you’re cutting hair?</strong>
+              <span>Show your cuts and prices from $750. I quote custom bookings separately.</span>
+              <div><a href="/barbers/?demo=barber#contact">Ask Riley about your site →</a><a href="/barbers/?demo=barber#price">See pricing</a></div>
+            </aside>
+          </div>
         </div>
       </form>
 
@@ -809,7 +835,12 @@
       const form = $("[data-book]");
       const summary = $("[data-summary]");
       const note = $("[data-note]");
-      const NOTE = note.textContent;
+      const confirmation = $("[data-booked]");
+      $("[data-sample]").addEventListener("click", () => {
+        form.elements.name.value = "Alex";
+        form.elements.mobile.value = "0491 570 006";
+        form.querySelector('[type="submit"]').focus();
+      });
       let slot = null;
 
       const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
@@ -906,7 +937,7 @@
         }
       };
       // Not scrollIntoView, which would also move the homepage when the demo is on a screen there.
-      const goTo = (el, gap) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - gap });
+      const goTo = (el, gap) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - Math.max(gap, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) });
       function take(offer) {
         form.elements.service.value = "Haircut";
         form.elements.day.value = String(offer.i);
@@ -950,7 +981,8 @@
       function update() {
         const cut = `${service()}, $${SERVICES[service()].price}.`;
         summary.textContent = slot ? `${cut} ${slot.barber}, ${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)}.` : `${cut} Pick a time above.`;
-        note.textContent = NOTE;
+        note.textContent = "";
+        confirmation.hidden = true;
       }
       for (const button of document.querySelectorAll("[data-cut]"))
         button.addEventListener("click", () => {
@@ -965,6 +997,7 @@
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         const name = form.elements.name.value.trim();
+        confirmation.hidden = true;
         if (!slot) {
           note.textContent = "Pick a time first.";
           form.querySelector(".slots button")?.focus();
@@ -975,13 +1008,16 @@
           note.textContent = "Add a mobile number for the reminder text.";
           form.elements.mobile.focus();
         } else {
-          save({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name });
+          const stored = save({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name });
           const when = `${clock(slot.hour)} ${dayName(day())} with ${slot.barber}`;
           slot = null;
           drawTimes(); // that time is taken now
           drawNext();
           summary.textContent = `You’re in, ${name.split(" ")[0]}. ${when}.`;
-          note.replaceChildren("It’s in the shop’s diary already. ", make("a", { href: "/demos/barber/diary/" }, "See what the barber sees"), ". (Demo only, kept in this browser.)");
+          note.textContent = stored ? "The diary now shows your cut, the time and the barber. Only this browser can see it." : "Storage is off. The diary will show sample bookings only.";
+          confirmation.hidden = false;
+          $(".diary-link").textContent = stored ? "See your booking in the shop diary ↗" : "View the sample diary ↗";
+          goTo($("#confirm"), 120);
           summary.focus({ preventScroll: true });
         }
       });

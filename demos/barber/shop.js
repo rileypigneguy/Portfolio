@@ -55,8 +55,9 @@ const saved = () => {
 const save = (booking) => {
   try {
     localStorage.setItem(KEY, JSON.stringify([...saved(), booking]));
+    return true;
   } catch {
-    // Private windows may not allow it. The booking page still says thanks.
+    return false;
   }
 };
 // Made-up customers. The same date always gives the same ones, so both pages agree.
