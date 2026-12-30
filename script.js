@@ -961,15 +961,31 @@ else roomy.addEventListener("change", setUpScreens, { once: true });
 
 // The films on the story and trade pages play by themselves while they are on screen, and only load then.
 // With reduced motion, or if the browser won't start them, they keep the normal video controls.
+// With `data-ring` the button is a circle: a ring fills as the film plays, and at the end it offers to
+// play it again instead of looping.
+const ring = `<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle class="time" cx="26" cy="26" r="23" pathLength="100"/>
+  <path class="pause" d="M21.5 19v14M30.5 19v14"/><path class="play" d="M22 18.5v15L34 26z"/><path class="again" d="M33.9 23.2a8.4 8.4 0 1 0 .3 5M34.6 17.6v5.8h-5.8"/></svg>`;
 for (const figure of document.querySelectorAll("[data-film]")) {
   if (calm.matches) continue;
   const film = figure.querySelector("video");
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "film-toggle";
+  const round = figure.hasAttribute("data-ring");
+  if (round) {
+    toggle.classList.add("round");
+    toggle.innerHTML = ring;
+    film.loop = false;
+  }
   const show = () => {
-    toggle.textContent = film.paused ? "Play" : "Pause";
-    toggle.setAttribute("aria-label", `${toggle.textContent} the film`);
+    const word = film.paused ? "Play" : "Pause";
+    if (round) toggle.dataset.next = film.ended ? "again" : word.toLowerCase();
+    else toggle.textContent = word;
+    toggle.setAttribute("aria-label", `${word} the film${film.ended ? " again" : ""}`);
+  };
+  const fill = () => {
+    toggle.style.setProperty("--time", film.ended ? 1 : film.currentTime / film.duration || 0);
+    if (!film.paused) requestAnimationFrame(fill);
   };
   // By the visitor, so scrolling back doesn't start it again. Someone saving data starts it themselves.
   let stopped = Boolean(navigator.connection?.saveData);
@@ -981,6 +997,14 @@ for (const figure of document.querySelectorAll("[data-film]")) {
   film.controls = false;
   film.addEventListener("play", show);
   film.addEventListener("pause", show);
+  if (round) {
+    film.addEventListener("playing", fill);
+    film.addEventListener("ended", () => {
+      stopped = true; // so scrolling back to it doesn't start it again
+      show();
+      fill();
+    });
+  }
   film.addEventListener("click", press);
   toggle.addEventListener("click", press);
   show();

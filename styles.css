@@ -983,6 +983,51 @@ figcaption {
 .film-toggle:hover {
   color: var(--ember);
 }
+/* A circle that fills as the film plays, with what pressing it does in the middle. */
+.film-toggle.round {
+  width: 56px;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+}
+.film-toggle svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.film-toggle circle {
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.film-toggle .time {
+  stroke: var(--ember);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc((1 - var(--time, 0)) * 100px);
+  stroke-linecap: butt;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.film-toggle .play {
+  fill: currentColor;
+}
+.film-toggle path {
+  display: none;
+}
+.film-toggle[data-next="pause"] .pause,
+.film-toggle[data-next="play"] .play,
+.film-toggle[data-next="again"] .again {
+  display: block;
+}
+@media (max-width: 900px) {
+  .film-toggle.round {
+    width: 44px;
+    height: 44px;
+  }
+}
 /* The top of the homepage: who Riley is on one side, and on the other a film of a wall of websites, in a
    frame that always keeps its shape. The line under the film says which website is being shown (script.js). */
 .opening {
