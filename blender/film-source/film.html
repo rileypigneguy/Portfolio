@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(/Assets/fonts/mona-sans.woff2);font-weight:200 900}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#c98a50}
+#room{position:absolute;left:0;top:0;width:3840px;height:2160px;transform-origin:0 0}
+#room>img{position:absolute;width:3840px;height:2160px}
+.s{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#f7e6d9}
+.b{display:flex;align-items:center;justify-content:space-between;background:#f0c3a8;color:#3a2a22;font:600 14px M;position:relative;box-sizing:border-box}
+.b i{width:21px;height:9px;border:1.5px solid;border-radius:4px;position:relative}.b i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+iframe{border:0;display:block}
+.d{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px;border-radius:50%;background:#38231a38;box-shadow:0 0 0 1.5px #fffa,0 3px 14px #38231a40;opacity:0}
+</style><div id=room><img src="/__room.png">
+<div class=s id=t style="width:820px;height:1130px;border-radius:21px"><div class=b style="height:28px;padding:0 22px">9:41<i></i></div><iframe width=820 height=1102 src="/demos/cafe/"></iframe><div class=d></div></div>
+<div class=s id=p style="width:390px;height:848px;border-radius:56px"><div class=b style="height:46px;padding:0 34px;font-size:15px">9:41<u style="position:absolute;left:143px;top:11px;width:104px;height:28px;border-radius:20px;background:#000"></u><i></i></div><iframe width=390 height=802 src="/demos/cafe/"></iframe><div class=d></div></div></div>
+<script>
+const Q=__CORNERS__;
+const onto=(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]])=>{const[ax,ay,bx,by]=[x1-x2,y1-y2,x3-x2,y3-y2],[sx,sy]=[x0-x1+x2-x3,y0-y1+y2-y3],det=ax*by-bx*ay,g=(sx*by-bx*sy)/det,k=(ax*sy-sx*ay)/det;const A=[x1-x0+g*x1,y1-y0+g*y1,0,g].map(n=>n/w),D=[x3-x0+k*x3,y3-y0+k*y3,0,k].map(n=>n/h);return`matrix3d(${[...A,...D,0,0,1,0,x0,y0,0,1]})`};
+const px=Q.map(q=>q.corners.map(([x,y])=>[x*3840,y*2160]));
+t.style.transform=onto(820,1130,px[0]);p.style.transform=onto(390,848,px[1]);
+const mid=c=>[0,1].map(i=>c.reduce((s,q)=>s+q[i],0)/4), lean=c=>Math.atan2(c[2][0]+c[3][0]-c[0][0]-c[1][0],c[2][1]+c[3][1]-c[0][1]-c[1][1]);
+const [tm,pm]=px.map(mid),[ta,pa]=px.map(lean), deg=Math.PI/180;
+// cameras: middle of the view in picture pixels, zoom, turn
+const W=[1920,1080,.5,0], P=[pm[0]-150,pm[1]+10,1.06,pa+4*deg], P2=[pm[0]-110,pm[1]+20,1.11,pa+2.5*deg],
+ T=[tm[0]+40,tm[1]-215,.98,ta-2*deg], T2=[tm[0]+70,tm[1]-110,1.03,ta-.5*deg], T3=[tm[0]-40,tm[1]-110,1.0,ta+1.5*deg];
+const E=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(u*6-15)+10)};
+const cams=[[0,W],[.7,W],[2.7,P],[7.5,P2],[9.3,T],[13.7,T2],[17.1,T3],[19.4,W],[20,W]];
+const cam=t=>{let i=0;while(i<cams.length-2&&t>=cams[i+1][0])i++;const[a,A]=cams[i],[b,B]=cams[i+1];const u=E((t-a)/(b-a)),m=A.map((v,k)=>k==2?Math.exp(Math.log(v)+(Math.log(B[2])-Math.log(v))*u):v+(B[k]-v)*u);if(A===P2)m[2]*=1-.2*Math.sin(Math.PI*u);return m};
+const c=.2,a=1/(c*c+2*c*(1-c)/3);const F=u=>u<=0?0:u>=1?1:u<c?a*u*u:a*c*c+2*a*c*(1-c)/3*(1-(1-(u-c)/(1-c))**3);
+// flicks: start, length, from, to, finger x,y
+const fl={p:[[2.9,1.5,0,340,250,640],[4.95,1.35,340,1010,260,660],[6.0,1.5,1010,1452,245,620]],t:[[9.0,1.7,0,858,560,860],[12.35,1.6,858,1215,600,800],[14.3,1.9,1215,2375,585,900]]};
+const back={p:[17.0,1.9,1452],t:[17.3,1.9,2375]};
+const tap=11.35;
+const docs={};
+function seek(s){
+ const[x,y,z,r]=cam(s);const C=Math.cos(r)*z,S=Math.sin(r)*z;
+ room.style.transform=`matrix(${C},${S},${-S},${C},${960-C*x+S*y},${540-S*x-C*y})`;
+ for(const k of ['p','t']){const el=window[k],w=el.children[1].contentWindow,d=el.children[2];let top=0,o=0,dx=0,dy=0,sc=1;
+  for(const[q,l,f,to,fx,fy]of fl[k]){const u=(s-q)/l;if(u>0)top=f+(to-f)*F(u);const v=s-q;if(v>-.18&&v<l*c+.18){o=Math.min(1,(v+.18)/.18,(l*c+.18-v)/.18);dx=fx;dy=fy-(to-f)*F(Math.min(u,c))*(to-f>700?.6:1);}}
+  const[q,l,f]=back[k];if(s>q)top=f*(1-E((s-q)/l));
+  if(k=='t'){const v=s-tap;if(v>-.3&&v<.35){o=Math.min(1,(v+.3)/.2,(.35-v)/.2);const g=w.document.querySelector('button[data-diet=gf]').getBoundingClientRect();dx=g.x+g.width/2;dy=28+g.y+g.height/2;sc=1-.22*Math.max(0,1-Math.abs(v)/.14)}
+   const gf=s>tap&&s<18;const D=w.document;D.querySelectorAll('[data-diet]').forEach(e=>{if(e.tagName=='BUTTON')e.setAttribute('aria-pressed',String(e.dataset.diet==(gf?'gf':'')));});
+   [...D.querySelectorAll('.card li')].forEach((e,i)=>{const m=e.dataset.diet.split(' ').includes('gf');e.style.opacity=m?1:1-.8*E((s-tap-.03*i)/.35)*(1-E((s-17.6)/.4))})}
+  w.scrollTo({top,behavior:'instant'});d.style.opacity=o;d.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;}
+}
+</script>

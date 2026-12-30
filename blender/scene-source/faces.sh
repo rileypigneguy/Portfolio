@@ -1,0 +1,1 @@
+cd /tmp/sc; for t in "danielle 0" "sound 0" "cafe 0" "barber 0" "painter 0" "painter 1"; do set -- $t; FACE=$2 /tmp/bv/bin/python face.py $1 2400 64 /tmp/sc/N-$1$2 2>&1 | grep -E "Error:|TIME"; python3 comp3.py N-$1$2 N2-$1$2.png; done; echo ALLDONE
