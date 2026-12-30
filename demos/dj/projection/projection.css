@@ -252,6 +252,8 @@ html {
   top: calc(912 * var(--u));
 }
 .plane.tall .hint {
+  width: min-content;
+  white-space: normal;
   left: calc(284 * var(--u));
   top: calc(452 * var(--u));
   font-size: calc(15 * var(--u));

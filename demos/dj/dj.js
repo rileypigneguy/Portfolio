@@ -26,6 +26,7 @@ try {
 }
 const decks = [0, 1].map(() => ({ play: new Deck(), record: null, arm: REST, lift: 1, still: 1, turn: 0, off: 0, grab: null, loading: false, seek: null }));
 const mix = { fade: 0.5, filter: [0, 0], echo: [false, false], sync: true, pitch: [0, 0] };
+let waiting = false; // true while the left record turns by itself, before the browser allows any sound
 let live = false; // true once the worklet is reporting, and so in charge of the physics
 
 const file = (id) => `/demos/dj/records/${id}.mp3`;
@@ -81,6 +82,11 @@ async function fetchRecord(i) {
 }
 // The first tap anywhere on the decks turns the sound on.
 async function wake() {
+  if (waiting) {
+    waiting = false;
+    tell(0, { motor: true });
+    buttons();
+  }
   const first = !sound.ctx;
   const ready = sound.wake();
   if (!first) return ready;
@@ -109,7 +115,7 @@ function stop(i) {
   tell(i, { motor: false, thrown: false });
   buttons();
 }
-const press = (i) => (running(i) ? stop(i) : start(i));
+const press = (i) => (waiting && !i ? wake() : running(i) ? stop(i) : start(i));
 function fade(x) {
   mix.fade = clamp(x);
   sound.crossfade(mix.fade);
@@ -137,10 +143,11 @@ function speed(i, x) {
 function buttons() {
   for (const i of [0, 1]) {
     const on = running(i);
-    if (stage) stage.on[i] = on ? 1 : 0;
+    const mute = waiting && !i;
+    if (stage) stage.on[i] = on && !mute ? 1 : 0;
     $$(`[data-play="${i}"]`).forEach((b) => {
-      b.textContent = on ? (decks[i].loading ? "loading" : "stop") : "play";
-      b.setAttribute("aria-label", `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
+      b.textContent = mute ? "sound on" : on ? (decks[i].loading ? "loading" : "stop") : "play";
+      b.setAttribute("aria-label", mute ? "Turn the sound on" : `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
     });
   }
   // A record that is on a deck sits further out of its sleeve, and turns while it plays.
@@ -465,6 +472,7 @@ function step(dt, now) {
   let push = 0;
   decks.forEach((d, i) => {
     const { play } = d;
+    if (waiting) play.pos = RECORDS[d.record].cue * BAR; // the needle stays at the good part until it can be heard
     if (!live) for (let n = 0; n < 4; n++) play.step(dt / 4);
     // The arm: carried by a hand, riding the groove, or parked.
     const goal = d.seek ?? (play.needle ? grooveAt(play.pos / (64 * BAR)) : REST);
@@ -534,7 +542,7 @@ function frame(now) {
   if (n !== shown) root.style.setProperty("--neg", (shown = n));
   if (!stage) return;
   // Away from the decks, with nothing playing, half the frames are plenty.
-  if (!seen && !root.classList.contains("playing") && frames++ % 2) return;
+  if (!seen && (waiting || !root.classList.contains("playing")) && frames++ % 2) return;
   show(dt, now);
   // If the machine can't keep up, draw fewer dots rather than fewer frames.
   if (dt > 0.03) slow++;
@@ -585,6 +593,7 @@ $$("[data-any]").forEach((b) =>
   b.addEventListener("click", () => {
     const id = b.dataset.any;
     const on = decks.findIndex((d) => d.record === id);
+    if (on === 0 && waiting) return auto.stop(), wake();
     if (on >= 0 && running(on)) return auto.stop(), stop(on);
     const i = on >= 0 ? on : !running(0) ? 0 : !running(1) ? 1 : mix.fade > 0.5 ? 0 : 1;
     $(`[data-put="${i}"][data-record="${id}"]`).click();
@@ -619,6 +628,32 @@ if (stage) {
     root.classList.add("still");
     stage = null;
   }
+}
+// The left record is already on when the page opens. The name is seen whole for a moment, then it turns.
+// Browsers hold sound back until the first click, tap or key, so that is when the music comes in;
+// where one allows it sooner, it plays at once. With reduced motion nothing starts by itself.
+if (!still.matches) {
+  waiting = true;
+  tell(0, { needle: true });
+  buttons();
+  const tap = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
+  $(".hint").textContent = projected ? `${tap} for sound` : `${tap} anywhere for sound.`;
+  setTimeout(() => waiting && (tell(0, { motor: true }), buttons()), 1100);
+  // Not from a link that leaves the page, nor from someone filling in the form.
+  const first = (e) => {
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    if (waiting && !e.target.closest?.('form, a:not([href^="#"])')) wake();
+  };
+  addEventListener("click", first);
+  addEventListener("keydown", first);
+  (async () => {
+    if (document.hidden) await new Promise((done) => document.addEventListener("visibilitychange", done, { once: true }));
+    const probe = new AudioContext();
+    await Promise.race([probe.resume(), new Promise((done) => setTimeout(done, 800))]).catch(() => {});
+    const allowed = probe.state === "running";
+    probe.close();
+    if (allowed && waiting) wake();
+  })();
 }
 // Fetch what is further down while the visitor is still up here: pictures first, in order, then the two
 // records on the decks, so the music never holds a picture up and the first press still plays at once.
