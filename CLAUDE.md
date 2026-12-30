@@ -9,7 +9,8 @@ See [MARKET.md](MARKET.md) for Perth competitor research and pricing ideas under
 - Plain HTML, CSS and JavaScript: `index.html`, `styles.css`, `script.js`. No framework and no build step; keep it that way.
 - Hosted on Vercel. Redirects and cache headers are in `vercel.json`; files kept out of the deployment are in `.vercelignore`.
 - `blender/` holds the scripts that render the scenes and films (see its `README.md`). It is not published. The large renders and stock photos they use stay in the project's shared files.
-- Contact form: `api/contact.mjs` (Vercel Function) forwards to `contact-worker/` (Cloudflare Worker), which sends the email through Resend.
+- Contact form: `api/contact.mjs` (Vercel Function) sends the email through Resend.
+- Visit counts go to Supabase. `supabase/` holds the table and is not published.
 
 ## Conventions
 
@@ -69,19 +70,20 @@ Add a card in `index.html` and a page in `work/`, keep the "Next project" links 
 
 ## Contact form
 
-- Never commit keys. The Resend key is a Cloudflare secret, set with `npx wrangler secret put RESEND_API_KEY`.
-- `api/contact.mjs` deliberately sends the old `https://rileypigneguy.github.io` origin, because the Worker's allowlist expects it. Change both sides together.
-- The Worker is deployed separately, with `npx wrangler deploy` from `contact-worker/`.
+- Never commit keys. `RESEND_API_KEY` and `CONTACT_EMAIL` (where messages go) are settings in the Vercel project. Without them the form can't send.
+- Resend's shared sender (`onboarding@resend.dev`) only delivers to the address of the Resend account.
+- Older versions, and the live site until this one replaces it, send through a Cloudflare Worker (`riley-portfolio-contact`). Keep it running until then.
 
 ## Counting visits
 
-- `visits.js` is loaded by every page and demo (not the forwarding pages in `work/`). It sends each step of a visit to `api/visit.mjs`, which passes it to the Worker (`contact-worker/src/visits.js`). The Worker keeps the steps in a Cloudflare D1 table and emails Riley a summary every Monday at 8 am, Perth time.
-- Steps: `page`, `try` (something in a demo was used), `finish` (ordered, booked, asked for a quote, or opened Averley's menu), `start` (typed in the contact form) and `sent` (counted by the Worker once the email is accepted).
+- `visits.js` is loaded by every page and demo (not the forwarding pages in `work/`). It sends each step of a visit to `api/visit.mjs`, which stores it in Supabase. `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are settings in Vercel; the key can only call the three functions in `supabase/migrations/`, but keep it out of the page and this public repo.
+- `api/weekly.mjs` emails Riley a summary on Mondays between 8 and 9 am, Perth time. It runs three times a day, because Supabase pauses free projects after a quiet week. Vercel runs it only for the live site.
+- Steps: `page`, `try` (something in a demo was used), `finish` (ordered, booked, asked for a quote, or opened Averley's menu), `start` (typed in the contact form) and `sent` (counted by `api/contact.mjs` once the email is accepted).
 - Links in emails carry a tag for the batch, not the business: `/tradies/?from=painters-jan` (small letters, numbers and dashes).
 - Only rileypigneguy.com and the vercel.app address count; previews don't. Riley opens `/?visits=off` once in each browser, on both addresses, to be left out (`/?visits=on` undoes it).
 - Never store names, messages or IP addresses: the line under every contact form promises that.
-- A new page or demo needs the script tag, and its name in `PAGES` or `DEMOS` in the Worker, or it isn't counted. A new demo also calls `window.visits?.finished()` when its task is done.
-- After a change to the table, run `npx wrangler d1 migrations apply portfolio-visits --remote` from `contact-worker/` before deploying the Worker.
+- A new page or demo needs the script tag, and its name in `PAGES` or `DEMOS` in `api/_lib/visits.mjs`, or it isn't counted. A new demo also calls `window.visits?.finished()` when its task is done.
+- Change the table with a new file in `supabase/migrations/`, and apply it before the code that needs it goes live.
 
 ## Versions
 
