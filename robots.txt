@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://riley-pigneguy-portfolio.vercel.app/sitemap.xml
+Sitemap: https://rileypigneguy.com/sitemap.xml

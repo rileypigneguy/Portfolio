@@ -2,7 +2,7 @@
 
 My personal portfolio site, showing the projects I've built, where I study and how to get in touch.
 
-**Live:** [riley-pigneguy-portfolio.vercel.app](https://riley-pigneguy-portfolio.vercel.app/)
+**Live:** [rileypigneguy.com](https://rileypigneguy.com/)
 
 ![Portfolio screenshot](Assets/site-screenshot-preview.jpg)
 
