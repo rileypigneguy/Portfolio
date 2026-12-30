@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b
 const L=[['sound','thesoundsculptor.com.au','Assets/soundsculptor3.png',1.72],['danielle','daniellethompson.au','Assets/daniellethompson1.png',1.65],['cafe','Early Tern','demo',1.65],['barber','Nightjar','demo',1.65],['painter','Second Coat','demo',1.65]];
 for(const [n,label,src,asp] of L){const W=1400,H=Math.round(W/asp);let img;
  const bar=44;
- if(src=='demo'){const m=await b.newPage({viewport:{width:W,height:H-bar},deviceScaleFactor:2,reducedMotion:'reduce'});await m.goto('http://localhost:4173/demos/'+n+'/',{waitUntil:'networkidle'});await m.addStyleTag({content:'.demo-bar{display:none!important}.hero{height:100svh!important;max-height:none!important}'});await m.waitForTimeout(400);img=(await m.screenshot()).toString('base64');await m.close()}
+ if(src=='demo'){const m=await b.newPage({viewport:{width:W,height:H-bar},deviceScaleFactor:2,reducedMotion:'reduce'});await m.goto('http://localhost:4173/demos/'+n+'/',{waitUntil:'networkidle'});await m.addStyleTag({content:'.demo-bar{display:none!important}:root{--demo-height:0px!important}.hero{height:100svh!important;max-height:none!important}'});await m.waitForTimeout(400);img=(await m.screenshot()).toString('base64');await m.close()}
  else img=fs.readFileSync(src).toString('base64');
  const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:2});
  const crop=n=='danielle'?'width:1412px':'width:1400px';

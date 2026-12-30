@@ -4,7 +4,7 @@ const b=await chromium.launch({env:{...process.env,LANGUAGE:'en_AU',LANG:'en_AU.
 const html=fs.readFileSync('/tmp/f3/film2.html','utf8').replace('__FILM__',process.env.FILM).replace('__CORNERS__',fs.readFileSync(room+'.json','utf8'));
 await p.route('**/__film',r=>r.fulfill({contentType:'text/html',body:html}));await p.route('**/__room.png',r=>r.fulfill({path:room+'.png'}));
 await p.goto('http://localhost:4173/__film',{waitUntil:'networkidle'});
-for(const f of p.frames().slice(1)){await f.addStyleTag({content:(await p.evaluate(()=>film.css??''))+'.demo-bar{display:none!important}html{scrollbar-width:none;scroll-behavior:auto!important}*{transition:none!important;outline-color:transparent!important;caret-color:transparent!important}'});await f.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}await document.fonts.ready})}
+for(const f of p.frames().slice(1)){await f.addStyleTag({content:(await p.evaluate(()=>film.css??''))+'.demo-bar{display:none!important}:root{--demo-height:0px!important}html{scrollbar-width:none;scroll-behavior:auto!important}*{transition:none!important;outline-color:transparent!important;caret-color:transparent!important}'});await f.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}await document.fonts.ready})}
 await p.evaluate(()=>document.querySelector('img').decode());await p.waitForTimeout(500);
 const shot=async t=>{await p.evaluate(t=>new Promise(r=>{seek(t);requestAnimationFrame(()=>requestAnimationFrame(r))}),t);return p.screenshot({type:'jpeg',quality:96})};
 if(mode=='stills')for(const t of a)fs.writeFileSync(`/tmp/f3/s-${process.env.FILM}-${t}.jpg`,await shot(+t));
