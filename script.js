@@ -1184,7 +1184,7 @@ addEventListener("hashchange", restoreExample);
 addEventListener("popstate", restoreExample);
 for (const example of document.querySelectorAll("[data-example]")) {
   example.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.target.closest(".film-review")) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (event.target.closest("a, button, select, video")) rememberExample(example.dataset.example);
   });
 }
