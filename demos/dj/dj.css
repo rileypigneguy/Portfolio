@@ -1,5 +1,5 @@
-/* DJ Gorse. One idea: the page is a single worn slab under a low light, and everything big is cut into it.
-   stage.js draws the slab. Type is small, plain and set like a flyer. No cards, no rounded corners.
+/* DJ Gorse. The page is a single worn slab under a low light. The opening is thrown at it by a projector (landing.css),
+   and the big words further down are cut into it. projection.js draws both. Type is small, plain and set like a flyer. No cards, no rounded corners.
    --neg goes from 0 to 1 while a record is pulled backwards, and the page turns to its negative. */
 @font-face {
   font-family: "Besley";
@@ -113,36 +113,6 @@ section:not(.hero) {
   inset: 0;
   touch-action: pan-y;
 }
-.top {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr auto;
-  gap: 24px;
-  padding: 16px var(--side) 0;
-  line-height: 1.32;
-  pointer-events: none;
-}
-.top a {
-  pointer-events: auto;
-}
-.top > * > * {
-  display: block;
-  width: fit-content;
-}
-.top nav a:not(:hover) {
-  text-decoration: none;
-}
-.top .booking {
-  text-decoration: none;
-}
-.top .booking b {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-}
-.top .booking:hover b {
-  text-decoration-thickness: 3px;
-}
 .name {
   position: absolute;
   inset: 42% 0 auto;
@@ -157,12 +127,6 @@ section:not(.hero) {
 .still .slab {
   display: none;
 }
-.still .hero {
-  background: url("/demos/dj/cut/still.webp") center / cover;
-}
-.still .name {
-  clip-path: inset(50%);
-}
 .nojs {
   position: absolute;
   inset: auto var(--side) 80px;
@@ -170,7 +134,6 @@ section:not(.hero) {
 }
 .mark {
   position: absolute;
-  top: calc(var(--ky, 0px) - 45px);
   translate: -50% 0;
   font-size: 13px;
   pointer-events: none;
@@ -187,12 +150,6 @@ section:not(.hero) {
   align-items: baseline;
   white-space: nowrap;
 }
-.cue.one {
-  left: max(var(--side), calc(var(--x0, 0px) - var(--r, 0px)));
-}
-.cue.two {
-  right: max(var(--side), calc(100% - var(--x1, 100%) - var(--r, 0px)));
-}
 .hint {
   position: absolute;
   bottom: 24px;
@@ -202,9 +159,6 @@ section:not(.hero) {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.6s;
-}
-.ready:not(.live) .hint {
-  opacity: 1;
 }
 .ready:has(.controls summary:focus-visible) .hint {
   opacity: 0;
@@ -820,59 +774,12 @@ footer small {
 }
 /* A tall opening screen: one record above the other. */
 @media (max-aspect-ratio: 8/10) {
-  .hero {
-    height: calc(150px + 238vw);
-    max-height: none;
-  }
-  .top {
-    grid-template-columns: 1fr auto;
-    gap: 0 20px;
-    font-size: 15px;
-  }
-  .top nav,
-  .top .soon {
-    display: none;
-  }
-  .cue {
-    bottom: auto;
-    translate: 0 0;
-  }
-  .cue.one {
-    top: calc(var(--y0, 0px) + var(--r, 0px) * 0.98);
-    left: var(--side);
-  }
-  .cue.two {
-    top: calc(var(--y1, 0px) + var(--r, 0px) * 0.98);
-    right: auto;
-    left: var(--side);
-  }
-  .hint {
-    top: calc(var(--y0, 0px) - var(--r, 0px) - 40px);
-    bottom: auto;
-    left: var(--side);
-    translate: 0 0;
-    font-size: 15px;
-  }
-  .still .cue {
-    top: auto;
-    bottom: 40px;
-  }
-  .still .cue.one {
-    bottom: 84px;
-  }
-  .still .hero {
-    height: 100svh;
-  }
   .controls {
     bottom: 0;
   }
   .controls > div {
     flex-direction: column;
     gap: 14px;
-  }
-  .name {
-    top: 30%;
-    font-size: 17vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {

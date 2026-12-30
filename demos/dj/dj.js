@@ -1,5 +1,6 @@
 // DJ Gorse: the hands on the decks, and everything on the page that answers to them.
 import { grooveAt, partAt, REST } from "./stage.js";
+import { Projection } from "./projection.js";
 import { Sound } from "./sound.js";
 import { Deck, BAR } from "./player.js";
 import { RECORDS } from "./records.js";
@@ -14,19 +15,18 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const SIDES = ["Left", "Right"];
 
-// Two landings share everything but the picture they draw: the slab, and the projection (projection/index.html).
-const projected = root.dataset.landing === "projection";
-const { Stage } = await import(projected ? "./projection.js" : "./stage.js");
 let stage;
 try {
-  stage = new Stage(canvas);
+  stage = new Projection(canvas);
 } catch {
   // Without WebGL the opening screen is a still picture, and the buttons still play the records.
   root.classList.add("still");
 }
-const decks = [0, 1].map(() => ({ play: new Deck(), record: null, arm: REST, lift: 1, still: 1, turn: 0, off: 0, grab: null, loading: false, seek: null }));
+const decks = [0, 1].map(() => ({ play: new Deck(), record: null, arm: REST, lift: 1, still: 1, turn: 0, off: 0, grab: null, loading: true, wanted: false, seek: null }));
 const mix = { fade: 0.5, filter: [0, 0], echo: [false, false], sync: true, pitch: [0, 0] };
-let waiting = false; // true while the left record turns by itself, before the browser allows any sound
+let tried = false;
+let intro = Boolean(stage); // until something plays, the left record is one big button
+let woken = false;
 let live = false; // true once the worklet is reporting, and so in charge of the physics
 
 const file = (id) => `/demos/dj/records/${id}.mp3`;
@@ -59,6 +59,7 @@ function put(i, id) {
   tell(i, { needle: false });
   Object.assign(d.play, { pos: start, length: 64 * BAR });
   d.lift = 1;
+  d.loading = true;
   dress(i);
   if (sound.ctx) fetchRecord(i);
 }
@@ -66,56 +67,66 @@ async function fetchRecord(i) {
   const d = decks[i];
   const id = d.record;
   d.loading = true;
+  d.failed = false;
   buttons();
   try {
     const done = await sound.load(i, file(id), 64, RECORDS[id].cue * BAR);
     if (!done) return;
     d.loading = false;
+    if (d.wanted) tell(i, { motor: true, needle: true });
+    d.wanted = false;
     buttons();
-    if (d.play.needle) tell(i, { needle: true });
   } catch {
-    d.loading = false;
+    if (d.record !== id) return;
+    d.failed = true;
+    sound.records[i] = null;
+    if (!running(i)) return;
+    tried = true;
     stop(i);
     say(`${RECORDS[id].title} didn’t load. Check your connection and press play again.`);
-    sound.records[i] = null;
   }
 }
-// The first tap anywhere on the decks turns the sound on.
-async function wake() {
-  if (waiting) {
-    waiting = false;
-    tell(0, { motor: true });
-    buttons();
-  }
-  const first = !sound.ctx;
-  const ready = sound.wake();
-  if (!first) return ready;
+// The sound is built and both records are loaded ahead of time, silently.
+let prepared;
+const prepare = () =>
+  (prepared ??= sound.prepare().then(() => {
+    decks.forEach((d, i) => {
+      const { ang, pos, rate, motor, needle, held, target, pitch, length } = d.play;
+      sound.send({ type: "set", deck: i, values: { ang, pos, rate, motor, needle, held, target, pitch, length } });
+    });
+    sound.crossfade(mix.fade);
+    // The left one first: that is what the big button plays.
+    return fetchRecord(0).then(() => fetchRecord(1));
+  }));
+// The first tap on anything that makes a noise turns the sound on.
+function wake() {
+  if (!woken) prepare();
+  sound.wake();
+  woken = true;
   root.classList.add("live");
-  await ready;
-  decks.forEach((d, i) => {
-    const { ang, pos, rate, motor, needle, held, target, pitch, length } = d.play;
-    sound.send({ type: "set", deck: i, values: { ang, pos, rate, motor, needle, held, target, pitch, length } });
-    fetchRecord(i);
-  });
-  sound.crossfade(mix.fade);
 }
 
 /* ---------- what a deck does ---------- */
 
-const running = (i) => decks[i].play.motor && decks[i].play.needle;
+// A record that is still on its way counts as on, but doesn't turn until it can be heard.
+const running = (i) => (decks[i].play.motor || decks[i].wanted) && decks[i].play.needle;
 function start(i) {
   wake();
-  tell(i, { motor: true, needle: true, thrown: false });
+  const d = decks[i];
+  d.wanted = d.loading;
+  if (d.failed) fetchRecord(i);
+  tell(i, { motor: !d.loading, needle: true, thrown: false });
   // A record nobody can hear is no use.
   if (i && mix.fade < 0.2 && !running(0)) fade(0.5);
   if (!i && mix.fade > 0.8 && !running(1)) fade(0.5);
   buttons();
 }
 function stop(i) {
+  decks[i].wanted = false;
   tell(i, { motor: false, thrown: false });
   buttons();
 }
-const press = (i) => (waiting && !i ? wake() : running(i) ? stop(i) : start(i));
+const press = (i) => (running(i) ? stop(i) : start(i));
 function fade(x) {
   mix.fade = clamp(x);
   sound.crossfade(mix.fade);
@@ -143,11 +154,10 @@ function speed(i, x) {
 function buttons() {
   for (const i of [0, 1]) {
     const on = running(i);
-    const mute = waiting && !i;
-    if (stage) stage.on[i] = on && !mute ? 1 : 0;
+    if (stage) stage.on[i] = on ? 1 : 0;
     $$(`[data-play="${i}"]`).forEach((b) => {
-      b.textContent = mute ? "sound on" : on ? (decks[i].loading ? "loading" : "stop") : "play";
-      b.setAttribute("aria-label", mute ? "Turn the sound on" : `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
+      b.textContent = on ? (decks[i].loading ? "loading" : "stop") : "play";
+      b.setAttribute("aria-label", `${on ? "Stop" : "Play"} the ${SIDES[i].toLowerCase()} record`);
     });
   }
   // A record that is on a deck sits further out of its sleeve, and turns while it plays.
@@ -158,6 +168,11 @@ function buttons() {
     $$("[data-put]", li).forEach((b) => (b.textContent = `${+b.dataset.put === i ? "on the " : ""}${SIDES[b.dataset.put].toLowerCase()} deck`));
   });
   root.classList.toggle("playing", running(0) || running(1));
+  if (intro) {
+    $("[data-press-text]").textContent = running(0) ? "loading" : tried && decks[0].failed ? "try again" : "press play";
+    if (decks.some((d) => d.play.motor || d.play.held)) intro = false;
+  }
+  root.classList.toggle("intro", intro);
 }
 let touched = false;
 function hold(i, on) {
@@ -296,7 +311,7 @@ surface.addEventListener("touchstart", (e) => {
   for (const t of e.changedTouches) if (stage.pick(...stage.flat(t.clientX - r.left, t.clientY - r.top))) return e.preventDefault();
 }, { passive: false });
 // Phones only allow sound once a finger has lifted.
-for (const type of ["touchend", "click", "keydown"]) addEventListener(type, () => sound.ctx && sound.ctx.state !== "running" && sound.ctx.resume(), { passive: true });
+for (const type of ["touchend", "click", "keydown"]) addEventListener(type, () => woken && sound.ctx.state !== "running" && sound.ctx.resume(), { passive: true });
 surface.addEventListener("dblclick", (e) => {
   if (!stage) return;
   const what = stage.pick(...spot(e));
@@ -305,6 +320,7 @@ surface.addEventListener("dblclick", (e) => {
 
 /* ---------- the same controls for keyboards and screen readers ---------- */
 
+$("[data-press]").addEventListener("click", () => running(0) || start(0));
 $$("[data-play]").forEach((b) => b.addEventListener("click", () => (auto.stop(), press(+b.dataset.play))));
 $("[data-fade]").addEventListener("input", (e) => (auto.stop(), fade(e.target.value / 100)));
 $$("[data-dock-fade]").forEach((f) => f.addEventListener("input", () => (auto.stop(), fade(f.value / 100))));
@@ -472,7 +488,6 @@ function step(dt, now) {
   let push = 0;
   decks.forEach((d, i) => {
     const { play } = d;
-    if (waiting) play.pos = RECORDS[d.record].cue * BAR; // the needle stays at the good part until it can be heard
     if (!live) for (let n = 0; n < 4; n++) play.step(dt / 4);
     // The arm: carried by a hand, riding the groove, or parked.
     const goal = d.seek ?? (play.needle ? grooveAt(play.pos / (64 * BAR)) : REST);
@@ -517,6 +532,7 @@ function show(dt, now) {
     stage.pads[i] = mix.echo[i] ? 1 : 0;
     stage.loud[i] = quiet ? 0 : sound.levels[i];
   });
+  stage.intro += ((intro ? 1 : 0) - stage.intro) * (quiet ? 1 : 1 - Math.exp(-dt / 0.11));
   stage.fade = mix.fade;
   stage.neg = neg;
   stage.quiet = quiet;
@@ -542,7 +558,7 @@ function frame(now) {
   if (n !== shown) root.style.setProperty("--neg", (shown = n));
   if (!stage) return;
   // Away from the decks, with nothing playing, half the frames are plenty.
-  if (!seen && (waiting || !root.classList.contains("playing")) && frames++ % 2) return;
+  if (!seen && !root.classList.contains("playing") && frames++ % 2) return;
   show(dt, now);
   // If the machine can't keep up, draw fewer dots rather than fewer frames.
   if (dt > 0.03) slow++;
@@ -560,17 +576,7 @@ function lay() {
   heroTop = hero.getBoundingClientRect().top + scrollY;
   const w = hero.clientWidth;
   const h = hero.clientHeight;
-  const px = (name) => $(name)?.offsetHeight ?? 0;
-  stage.arrange({ view: [canvas.clientWidth, canvas.clientHeight], hero: [w, h], top: px(".top") + 18, bottom: 64 });
-  hero.style.setProperty("--r", `${stage.R}px`);
-  stage.deck.forEach((d, i) => {
-    hero.style.setProperty(`--x${i}`, `${d.x}px`);
-    hero.style.setProperty(`--y${i}`, `${d.y}px`);
-    hero.style.setProperty(`--kx${i}`, `${stage.knob[i][0]}px`);
-    hero.style.setProperty(`--px${i}`, `${stage.pad[i][0]}px`);
-  });
-  hero.style.setProperty("--ky", `${stage.knob[0][1]}px`);
-  hero.style.setProperty("--fy", `${stage.fader[1]}px`);
+  stage.arrange({ view: [canvas.clientWidth, canvas.clientHeight], hero: [w, h] });
   $$("[data-cut]").forEach((el) => {
     const r = el.getBoundingClientRect();
     cuts.set(el.dataset.cut, [r.left, r.top + scrollY, r.width, r.height]);
@@ -593,7 +599,6 @@ $$("[data-any]").forEach((b) =>
   b.addEventListener("click", () => {
     const id = b.dataset.any;
     const on = decks.findIndex((d) => d.record === id);
-    if (on === 0 && waiting) return auto.stop(), wake();
     if (on >= 0 && running(on)) return auto.stop(), stop(on);
     const i = on >= 0 ? on : !running(0) ? 0 : !running(1) ? 1 : mix.fade > 0.5 ? 0 : 1;
     $(`[data-put="${i}"][data-record="${id}"]`).click();
@@ -621,54 +626,24 @@ fade(0.5);
 buttons();
 if (stage) {
   lay();
+  stage.intro = 1;
   try {
-    await stage.load(new URL("./cut/", import.meta.url).href, stage.tall);
+    await stage.load(new URL("./cut/", import.meta.url).href);
     root.classList.add("ready");
   } catch {
     root.classList.add("still");
     stage = null;
+    intro = false;
+    buttons();
   }
 }
-// The left record is already on when the page opens. The name is seen whole for a moment, then it turns.
-// Browsers hold sound back until the first click, tap or key, so that is when the music comes in;
-// where one allows it sooner, it plays at once. With reduced motion nothing starts by itself.
-if (!still.matches) {
-  waiting = true;
-  tell(0, { needle: true });
-  buttons();
-  const tap = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
-  $(".hint").textContent = projected ? `${tap} for sound` : `${tap} anywhere for sound.`;
-  setTimeout(() => waiting && (tell(0, { motor: true }), buttons()), 1100);
-  // Not from a link that leaves the page, nor from someone filling in the form.
-  const first = (e) => {
-    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
-    if (waiting && !e.target.closest?.('form, a:not([href^="#"])')) wake();
-  };
-  addEventListener("click", first);
-  addEventListener("keydown", first);
-  (async () => {
-    if (document.hidden) await new Promise((done) => document.addEventListener("visibilitychange", done, { once: true }));
-    const probe = new AudioContext();
-    await Promise.race([probe.resume(), new Promise((done) => setTimeout(done, 800))]).catch(() => {});
-    const allowed = probe.state === "running";
-    probe.close();
-    if (allowed && waiting) wake();
-  })();
-}
-// Fetch what is further down while the visitor is still up here: pictures first, in order, then the two
-// records on the decks, so the music never holds a picture up and the first press still plays at once.
+// Fetch the rest while the visitor is still up here: the records on the decks, so that pressing play is instant,
+// and the pictures further down.
 if (!navigator.connection?.saveData) {
-  (async () => {
-    if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true }));
-    await Promise.all(
-      $$("main img").map((img) => {
-        const there = new Promise((done) => ["load", "error"].forEach((type) => img.addEventListener(type, done, { once: true })));
-        img.loading = "eager";
-        return img.complete || there;
-      }),
-    );
-    for (const d of decks) await sound.fetch(file(d.record)).catch(() => {});
-  })();
+  prepare();
+  const pictures = () => $$("main img").forEach((img) => (img.loading = "eager"));
+  if (document.readyState === "complete") pictures();
+  else addEventListener("load", pictures, { once: true });
 }
 requestAnimationFrame(frame);
 // For testing and for filming the page.

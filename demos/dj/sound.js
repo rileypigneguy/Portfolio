@@ -15,16 +15,19 @@ export class Sound {
     this.fade = 0.5;
     this.ctx = null;
   }
+  // Everything is built and loaded before anyone presses play, so the press itself can be instant.
+  prepare() {
+    return (this.ready ??= this.build());
+  }
   // Must be called from a tap or a key: browsers keep a page silent until then.
   wake() {
-    if (!this.ready) this.ready = this.build();
-    if (this.ctx?.state !== "running") this.ctx?.resume();
-    return this.ready;
+    const ready = this.prepare();
+    if (this.ctx.state !== "running") this.ctx.resume();
+    return ready;
   }
   async build() {
     if (navigator.audioSession) navigator.audioSession.type = "playback"; // so an iPhone's silent switch doesn't mute a page you asked for sound from
     const ctx = (this.ctx = new AudioContext({ latencyHint: "interactive" }));
-    ctx.resume();
     await ctx.audioWorklet.addModule(new URL("./player.js", import.meta.url));
     const node = (this.node = new AudioWorkletNode(ctx, "decks", { numberOfInputs: 0, numberOfOutputs: 2, outputChannelCount: [2, 2] }));
     node.port.onmessage = ({ data }) => this.onState(data);
@@ -65,7 +68,7 @@ export class Sound {
     return this.files.get(url);
   }
   async load(deck, url, bars, pos) {
-    await this.wake();
+    await this.prepare();
     const wanted = (this.records[deck] = url);
     const audio = await this.ctx.decodeAudioData((await this.fetch(url)).slice(0));
     if (this.records[deck] !== wanted) return false;

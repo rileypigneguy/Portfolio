@@ -18,6 +18,11 @@
       "source": "/Portfolio/:path*",
       "destination": "/:path*",
       "permanent": true
+    },
+    {
+      "source": "/demos/dj/projection",
+      "destination": "/demos/dj/",
+      "permanent": false
     }
   ],
   "headers": [

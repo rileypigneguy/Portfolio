@@ -173,8 +173,56 @@ html {
   font-size: calc(24 * var(--u));
   letter-spacing: 0.1em;
 }
-.ready:not(.live) .plane .hint {
+.live:not(.touched) .plane .hint {
   opacity: 1;
+}
+/* Before anything plays, the left record is one big button and the rest of the slide is dimmer. */
+.plane > * {
+  transition: opacity 0.35s;
+}
+.intro .plane > :not(.press-play) {
+  opacity: 0.62;
+}
+.intro .plane > :is(.hint, .cue.one, [data-title="0"]) {
+  opacity: 0;
+  visibility: hidden;
+}
+.plane .press-play {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(10 * var(--u));
+  width: calc(316 * var(--u));
+  height: calc(316 * var(--u));
+  border-radius: 50%;
+  translate: -50% -50%;
+  color: #111;
+  font-size: calc(43 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.plane .press-play i {
+  width: calc(96 * var(--u));
+  height: calc(108 * var(--u));
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+.plane .press-play:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.16em;
+}
+.plane .press-play:focus-visible {
+  outline: calc(5 * var(--u)) solid #f4f3f0;
+  outline-offset: calc(9 * var(--u));
+}
+html:not(.intro) .plane .press-play {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s, visibility 0s 0.12s;
 }
 @media (max-aspect-ratio: 8/10) {
   .hero {
@@ -251,6 +299,15 @@ html {
   left: calc(96 * var(--u));
   top: calc(912 * var(--u));
 }
+.plane.tall .press-play {
+  width: calc(236 * var(--u));
+  height: calc(236 * var(--u));
+  font-size: calc(33 * var(--u));
+}
+.plane.tall .press-play i {
+  width: calc(74 * var(--u));
+  height: calc(83 * var(--u));
+}
 .plane.tall .hint {
   width: min-content;
   white-space: normal;
@@ -302,7 +359,7 @@ html:not(.ready) .nojs {
 html:not(.ready) .plane nav {
   gap: 8px 28px;
 }
-html:not(.ready) .plane :is(.label, .mark, .hint) {
+html:not(.ready) .plane :is(.label, .mark, .hint, .press-play) {
   display: none;
 }
 @media (scripting: none) {

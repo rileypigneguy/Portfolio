@@ -1,7 +1,8 @@
-// The other landing: the name, the facts and two records thrown at a steep angle across the same wall by a projector.
+// The landing: the name, the facts and two records thrown at a steep angle across the same wall by a projector.
 // The records lie on the projector's glass, so whatever is done to one happens to the light:
 // the filter is the focus, echo is a double image, a scratch shoves the words, a pull back is the negative.
-import { NAMES, Stage, VERT } from "./stage.js";
+import { NAMES, Stage } from "./stage.js";
+import { BEAT } from "./player.js";
 
 const FRAG = `#version 300 es
 precision highp float;
@@ -9,7 +10,7 @@ uniform sampler2D plates, slab, name, book, late, marks, wall, waves;
 uniform vec2 size, hero, heroSize, plane, deck[2], pivot[2], tip[2], fader, knob[2], pad[2], start[2], light;
 uniform vec4 bookAt, lateAt, word[2], letter[7];
 uniform mat3 back;
-uniform float dpr, scroll, R, U, turn[2], lift[2], knobTurn[2], padDown[2], on[2], shove[2], gain[2], fade, faderWide, tall, neg, power, kick, bands[6], time, soft, loud[2];
+uniform float dpr, scroll, R, U, turn[2], lift[2], knobTurn[2], padDown[2], on[2], intro, beat, shove[2], gain[2], fade, faderWide, tall, neg, power, kick, bands[6], time, soft, loud[2];
 out vec4 ink;
 
 float hash(float n){ return fract(sin(n * 91.345) * 47453.5453); }
@@ -59,11 +60,13 @@ float disc(int i, vec2 p, float s){
     float wide = (.13 + .17 * amp + .17 * bands[int(mod(ring, 6.))] * loud[i]) * R * .59 / N;
     m = cover((f * R * .59 / N) - wide, s) * cover(gap - len, s) * step(.12, hash(cell * 5. + ring));
   }
-  m = max(m, cover(abs(r - 1.) * R - 1.1, s));
-  m = max(m, cover((r - .315) * R, s));
+  float whole = i == 0 ? intro : 0.;
+  m = max(m, cover(abs(r - 1.) * R - 1.1, s) * (1. - whole));
+  // Before anyone has pressed play, the left record is one solid disc of light: the button. It closes down to the label.
+  m = max(m, cover((r - mix(.315, 1. + beat, whole)) * R, s));
   vec2 u = q / R * .5 + .5; u.x = (u.x + float(i)) * .5;
   m = max(m, texture(marks, u).r * step(r, .97) * step(.34, r));
-  m *= 1. - cover(length(q) - .022 * R, s);
+  m *= 1. - cover(length(q) - .022 * R, s) * (1. - whole);
   return m * gain[i];
 }
 
@@ -121,6 +124,9 @@ void main(){
     for (int i = 0; i < 2; i++) if (padDown[i] > .01)
       for (int k = 1; k < 4; k++) m = max(m, slide(q - vec2(17., 7.) * U * float(k) * padDown[i], s1 + float(k) * U, thin) * padDown[i] * .55 / float(k));
 
+    // Until then everything else is held back, so the eye goes to the button.
+    m *= mix(1., mix(1., .6, intro), smoothstep(1.03, 1.05, length(q - deck[0]) / R));
+
     // What you can take hold of is light too, with a little dark kept round it.
     float t = 1e3, k = clamp(U, .6, 1.5);
     for (int i = 0; i < 2; i++){
@@ -130,12 +136,12 @@ void main(){
       g = (q - pad[i]) / k; c = padDown[i] > .5 ? length(g) - 12. : abs(length(g) - 10.) - 2.; t = min(t, c * k);
       g = (q - start[i]) / k; c = length(g) - 21.;
       float tri = max(-g.x - 5., abs(g.y) + g.x * .62 - 5.2), sq = max(abs(g.x), abs(g.y)) - 5.5;
-      t = min(t, max(c, -mix(tri, sq, on[i])) * k);
+      if (i == 1 || intro < .5) t = min(t, max(c, -mix(tri, sq, on[i])) * k);
     }
     vec2 g = (q - fader) / k; float rail = box(g, vec2(faderWide * .5 / k, 1.)), grip = box(g - vec2((fade - .5) * faderWide / k, 0.), vec2(6., 17.));
     t = min(t, min(grip, max(rail, 5. - grip)) * k);
     m *= smoothstep(1.5, 5., t);
-    m = max(m, cover(t, max(px * .75, .8)));
+    m = max(m, cover(t, max(px * .75, .8)) * mix(1., .6, intro));
     // Scratches on the slide let light through.
     vec2 u = q / plane; if (u == clamp(u, 0., 1.)) m = max(m, texture(wall, u).r);
     // Past the edge of the slide the light is bare.
@@ -212,15 +218,16 @@ function inverse([a, b, c, d, e, f, g, h, i]) {
   return [A, c * h - b * i, b * f - c * e, B, a * i - c * g, c * d - a * f, C, b * g - a * h, a * e - b * d].map((v) => v / det);
 }
 
-class Projection extends Stage {
+export class Projection extends Stage {
   static frag = FRAG;
-  static names = [...NAMES, "plane", "U", "word", "letter", "back", "shove", "gain"];
-  static files = ["words.webp", "words.webp"];
+  static names = [...NAMES, "plane", "U", "word", "letter", "back", "shove", "gain", "intro", "beat"];
   constructor(canvas) {
     super(canvas);
     this.push = [0, 0];
     this.was = [0, 0];
     this.tap = [0, 0];
+    this.intro = 0;
+    this.press = document.querySelector("[data-press]");
     this.slide = document.querySelector("[data-plane]");
     this.labels = [...document.querySelectorAll("[data-label]")];
   }
@@ -256,6 +263,8 @@ class Projection extends Stage {
       l.style.left = `${this.deck[i].x}px`;
       l.style.top = `${this.deck[i].y}px`;
     });
+    this.press.style.left = `${this.deck[0].x}px`;
+    this.press.style.top = `${this.deck[0].y}px`;
     this.resize(view, [dw, dh]);
   }
   flat(x, y) {
@@ -292,10 +301,12 @@ class Projection extends Stage {
     gl.uniformMatrix3fv(at.back, true, this.there);
     gl.uniform1fv(at.shove, this.push);
     gl.uniform1fv(at.gain, gain);
+    // The button breathes in time with the records.
+    gl.uniform1f(at.intro, this.intro);
+    gl.uniform1f(at.beat, this.quiet ? 0 : 0.045 * Math.exp(-((now / 1000 / BEAT) % 1) * 4) - 0.02);
     const pads = this.pads;
     this.pads = this.tap;
     super.draw(now, scroll, heroAt);
     this.pads = pads;
   }
 }
-export { Projection as Stage };

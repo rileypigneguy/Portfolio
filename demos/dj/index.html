@@ -11,11 +11,13 @@
     <link rel="preload" href="/Assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="/demos/dj/dj.js" />
     <link rel="modulepreload" href="/demos/dj/stage.js" />
+    <link rel="modulepreload" href="/demos/dj/projection.js" />
+    <link rel="preload" as="image" href="/demos/dj/cut/words.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/Assets/fonts/archivo-wide.woff2" crossorigin />
     <link rel="preload" as="image" href="/demos/dj/cut/slab.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/demos/dj/cut/name-wide.webp" media="(min-aspect-ratio: 8/10)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/demos/dj/cut/name-tall.webp" media="(max-aspect-ratio: 8/10)" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <link rel="stylesheet" href="/demos/dj/dj.css" />
+    <link rel="stylesheet" href="/demos/dj/landing.css" />
   </head>
     <body>
     <canvas class="slab" data-stage aria-hidden="true"></canvas>
@@ -30,23 +32,27 @@
     <main id="top">
       <section class="hero" aria-labelledby="name">
         <div class="surface" data-surface aria-hidden="true"></div>
-        <header class="top">
-          <p><b>DJ Gorse</b><span>techno, electro, acid</span><span>vinyl only</span><span>Perth, WA</span></p>
-          <nav aria-label="Main">
-            <a href="#records">Records</a>
-            <a href="#dates">Dates</a>
-            <a href="#gorse">Gorse</a>
-            <a href="#press">For venues</a>
-          </nav>
-          <p class="soon" data-soon><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></p>
-          <a class="booking" href="#book"><b>Book a night</b><span>$480, three hours</span></a>
-        </header>
         <h1 id="name" class="name">DJ Gorse</h1>
         <noscript><p class="nojs">The records and the booking form need JavaScript. The rest can be read without it.</p></noscript>
-        <p class="mark" style="left: var(--kx0)" aria-hidden="true">filter</p><p class="mark" style="left: var(--px0)" aria-hidden="true">echo</p><p class="mark" style="left: var(--px1)" aria-hidden="true">echo</p><p class="mark" style="left: var(--kx1)" aria-hidden="true">filter</p>
-        <div class="cue one"><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button><button type="button" data-next="0">change</button></div>
-        <div class="cue two"><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button><button type="button" data-next="1">change</button></div>
-        <p class="hint" aria-hidden="true">The records turn. Use your hands.</p>
+        <div class="plane" data-plane>
+          <p class="when soon" data-soon><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></p>
+          <a class="booking" href="#book"><b>book a night</b><span>$480 three hours</span></a>
+          <p class="what"><span>techno</span><span>electro</span><span>acid</span></p>
+          <p class="where"><span>vinyl only</span><span>perth</span><span>wa</span></p>
+          <nav aria-label="Main">
+            <a href="#records">records</a>
+            <a href="#dates">dates</a>
+            <a href="#gorse">gorse</a>
+            <a href="#press">for venues</a>
+          </nav>
+          <i class="label" data-label data-title="0" aria-hidden="true">Folding Chair</i>
+          <i class="label" data-label data-title="1" aria-hidden="true">Extension Cord</i>
+          <p class="mark m0" aria-hidden="true">filter</p><p class="mark m1" aria-hidden="true">echo</p><p class="mark m2" aria-hidden="true">echo</p><p class="mark m3" aria-hidden="true">filter</p>
+          <div class="cue one"><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button><button type="button" data-next="0">change</button></div>
+          <div class="cue two"><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button><button type="button" data-next="1">change</button></div>
+          <p class="hint" aria-hidden="true">spin them</p>
+          <button type="button" class="press-play" data-press><i aria-hidden="true"></i><span data-press-text>press play</span></button>
+        </div>
         <details class="controls">
           <summary>controls</summary>
           <div>
