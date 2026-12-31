@@ -44,3 +44,28 @@ Start by testing one clear offer. Before advertising instalments, decide the tot
 ## What to learn from the first three paying projects
 
 Track industry, the problem spotted, offer, replies, demo visits, enquiry starts, successful enquiries, quotes accepted, reasons lost, hours spent and ongoing support uptake. Keep outreach and website results separate. Few replies, visitors missing the form and buyers declining a quote call for different fixes. Review the numbers before lowering the price again or building another demo.
+
+## Tradie sales discussion
+
+Discussion notes for future planning. The offer, prices and demo remain unchanged.
+
+### Marketing feedback
+
+Riley’s starting point was a local business with a broken, dated or missing site. Customers may struggle to see past work, judge likely costs or request a quote. The strongest questions from the discussion were **“How does it increase revenue for a trades business?”** and **“How do you quantify it?”**
+
+The concern was that an attractive standalone site is hard to sell on its own. Competing for new search traffic can take months and ongoing work. The alternative raised was to sell automation for a recurring business task, perhaps through an owner dashboard, with a website as an optional addition.
+
+### Proposed test with painters
+
+Separate getting found from handling existing enquiries. A painter with few leads needs a different offer from one already getting referrals and spending evenings chasing details. A fully booked painter may value fewer wasted visits more than extra enquiries.
+
+1. Ask five painters to walk through their last three enquiries. Where did each come from? What was missing? How many calls or trips did it take to quote? Who followed up? What happened to the job?
+2. Show [Second Coat](demos/painter/index.html) at “See what the painter receives”. The simulated brief includes the suburb, wall area and condition, optional photos and a guide estimate. Ask what they could decide from that brief and what they would still need to ask. Check whether requiring too much detail would put customers off.
+3. Offer one paid pilot for the most frequent problem. If details are missing, send a useful job summary to the existing inbox. If quotes go unanswered, try a reminder for the owner in their existing tools. A link can work from a current site or a text message. Build a separate dashboard only if owners need a shared view of outstanding jobs and will pay for it.
+
+### Evidence and pricing
+
+- Record a baseline and compare similar periods. Track enquiries by source, usable requests, time spent chasing details, quotes sent and jobs won. Check whether fewer people finish the form. Separate changes in ads, seasonality and capacity. Portfolio demo clicks cannot establish client revenue.
+- For a break-even example, A$750 plus 12 months of optional A$25 care totals A$1,050. At A$350 left per additional job after direct costs, three extra jobs cover that amount. Include any custom build and running costs in the actual comparison. Count time saved separately unless it produces cash savings or extra paid work.
+- A$25 a month alone brings in A$300 over a full year before costs. This was floated as an introductory offer. The advertised A$25 is optional site management. Photo uploads, custom estimates and automation need separate pricing. A possible Melbourne referral arrangement remains exploratory.
+- The discussion cited an agency-reported example for AusCo Plumbing & Gas in Cannington, from 29 to 318 website enquiries per quarter in just over a year. The campaign also involved ads, Google listing improvements and service and suburb pages. The original source has not been verified here. Keep it out of sales copy. These figures establish neither website-only impact nor revenue earned by a Riley client.
