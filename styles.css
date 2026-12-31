@@ -25,6 +25,9 @@
   --panel: #ececea;
   --sand: #eee0cd;
   --crest-height: clamp(26px, 4.2vw, 64px);
+  /* Every swell is drawn this much past its far edge, into the section beside it, because its lines
+     rise around the mouse and were cut off flat there. */
+  --room: 72px;
   --line: #cfcfcc;
   --ink: #1d1b1b;
   --soft: #5c5755;
@@ -320,8 +323,8 @@ button {
   --bleed: clamp(50px, 7vw, 110px);
 }
 .swell canvas {
-  top: calc(-1 * var(--climb));
-  height: calc(100% + var(--climb) + var(--bleed) + 60px);
+  top: calc(-1 * var(--climb) - var(--room));
+  height: calc(100% + var(--room) + var(--climb) + var(--bleed) + 60px);
 }
 /* The swell runs on into the next section, behind its words. */
 main .wrap {
@@ -402,12 +405,15 @@ main .wrap {
 .contact.drawn,
 .demos.drawn {
   padding-top: calc(var(--rise) + 24px);
+  /* What shows between the stripes: the ground of the section above. It stops 2px early, under solid
+     colour, so no hairline can show where it ends. */
+  background: linear-gradient(var(--ground, var(--paper)) 0 0) top / 100% calc(var(--rise) - 2px) no-repeat var(--ember);
 }
 .contact canvas,
 .demos canvas {
+  top: calc(-1 * var(--room));
   bottom: auto;
-  height: var(--rise);
-  background: var(--paper);
+  height: calc(var(--rise) + var(--room));
 }
 .contact ::selection,
 .demos ::selection {
@@ -542,17 +548,18 @@ main .wrap {
 .words {
   position: relative;
   margin-top: clamp(-60px, -4vw, -20px);
-  padding-block: 112px 88px;
-  overflow: clip;
+  padding-block: 112px calc(88px + var(--crest-height) / 2);
+  overflow-x: clip;
 }
 .example + .words {
   margin-top: 0;
 }
 .words canvas {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--room)) 0 auto;
   width: 100%;
-  height: 100%;
+  height: calc(100% + var(--room));
+  pointer-events: none;
 }
 .words .wrap {
   position: relative;
@@ -994,6 +1001,8 @@ body:has(.flip:disabled) .post-head p {
   height: clamp(240px, 40svh, 420px);
 }
 .ebb canvas {
+  bottom: auto;
+  height: calc(100% + var(--room));
   transform: scaleY(-1);
 }
 .ebb + .band {
@@ -1809,12 +1818,16 @@ figcaption {
   margin-top: 0;
   align-self: center;
 }
+/* The industries run along the bottom, the full width, so the section is even whether the prices are
+   open or closed. */
 .service-list {
-  margin-top: 24px;
+  display: grid;
 }
 .service-list a {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 2px 12px;
   border-top: 1px solid var(--line);
   padding: 14px 0;
   text-decoration: none;
@@ -1832,6 +1845,25 @@ figcaption {
 }
 .service-list a:hover {
   color: var(--ember);
+}
+@media (min-width: 901px) {
+  .service-list {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.4vw, 36px);
+    margin-top: clamp(20px, 3vw, 44px);
+  }
+  .service-list a {
+    padding: 18px 0 0;
+    border-color: #b3b1ad;
+  }
+  .service-list span {
+    grid-column: 1 / -1;
+    text-wrap: balance;
+  }
+  .service-list a::after {
+    grid-area: 1 / 2;
+  }
 }
 #contact {
   scroll-margin-top: 24px;
@@ -1902,8 +1934,8 @@ figcaption {
 .sand + .band {
   padding-top: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
 }
-.sand + .contact canvas {
-  background: var(--sand);
+.sand + .contact {
+  --ground: var(--sand);
 }
 .how h3 {
   margin: 16px 0 14px;

@@ -107,6 +107,8 @@ const swell = (host, fill) => {
   const ctx = canvas.getContext("2d");
   const colours = getComputedStyle(document.documentElement);
   const pointer = { x: 0, y: 0, toX: 0, toY: 0, force: 0, until: 0 };
+  const flipped = host.matches(".ebb");
+  const room = parseFloat(colours.getPropertyValue("--room")); // space past the far edge, for lines the mouse lifts
   let width = 0,
     height = 0,
     lanes = 0,
@@ -121,7 +123,7 @@ const swell = (host, fill) => {
     const size = Math.min(36, 20 + width / 70);
     const narrow = Math.max(1, 700 / width);
     const floor = bleed ? height - bleed - 90 : height;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, -room, width, height + room);
     ctx.fillStyle = paint;
     // Where the edge of a lane sits at x. Neighbouring lanes are slightly out of step, which
     // is what bunches the stripes together and opens them out again.
@@ -170,13 +172,13 @@ const swell = (host, fill) => {
   new ResizeObserver(() => {
     const scale = Math.min(devicePixelRatio, 2);
     width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    climb = -canvas.offsetTop;
+    height = canvas.clientHeight - room;
+    climb = flipped ? 0 : -canvas.offsetTop - room;
     bleed = Math.max(height - climb - host.clientHeight - 60, 0);
     lanes = Math.round((height - climb - bleed) / 21);
     canvas.width = width * scale;
-    canvas.height = height * scale;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.height = (height + room) * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, room * scale);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
     paint.addColorStop(0.85, colours.getPropertyValue("--ember"));
@@ -191,8 +193,7 @@ const swell = (host, fill) => {
   addEventListener("pointermove", (event) => {
     const box = canvas.getBoundingClientRect();
     pointer.toX = event.clientX - box.left;
-    pointer.toY =
-      host.matches(".ebb") ? box.bottom - event.clientY : event.clientY - box.top;
+    pointer.toY = (flipped ? box.bottom - event.clientY : event.clientY - box.top) - room;
     if (pointer.force < 0.02) {
       pointer.x = pointer.toX;
       pointer.y = pointer.toY;
@@ -219,6 +220,7 @@ if (words) {
   const ctx = canvas.getContext("2d");
   const colours = getComputedStyle(document.documentElement);
   const lane = 38;
+  const room = parseFloat(colours.getPropertyValue("--room"));
   const pointer = { x: 0, y: 0, force: 0, until: 0 };
   const captions = [...words.querySelectorAll("figcaption")];
   let width = 0,
@@ -241,7 +243,7 @@ if (words) {
   };
   const draw = (now) => {
     const t = now / 1000 + scrollY / 500;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, -room, width, height + room);
     ctx.fillStyle = paint;
     for (const y of rows) {
       const here = gaps.filter((g) => y > g.top && y < g.bottom).sort((a, b) => a.from - b.from);
@@ -295,8 +297,8 @@ if (words) {
     width = home.width;
     height = home.height;
     canvas.width = width * scale;
-    canvas.height = height * scale;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.height = (height + room) * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, room * scale);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
     paint.addColorStop(0.7, colours.getPropertyValue("--ember"));
@@ -335,7 +337,9 @@ if (words) {
     rows = lines.filter((y, i) => lines.findIndex((other) => Math.abs(other - y) < 12) === i).sort((a, b) => a - b);
     for (let i = 1; i < rows.length; i++) if (rows[i] - rows[i - 1] > lane * 1.5) rows.splice(i, 0, rows[i - 1] + (rows[i] - rows[i - 1]) / Math.round((rows[i] - rows[i - 1]) / lane));
     while (rows[0] > lane * 1.4) rows.unshift(rows[0] - lane);
-    while (rows.at(-1) < height - lane * 1.4) rows.push(rows.at(-1) + lane);
+    // The last one stays clear of the sand, which rises into this section in a wave of its own.
+    const crest = parseFloat(getComputedStyle(words.nextElementSibling, "::before").height) || 0;
+    while (rows.at(-1) < height - crest - lane * 1.6) rows.push(rows.at(-1) + lane);
     draw(calm.matches ? 0 : performance.now());
   };
   document.fonts.ready.then(() => {
