@@ -26,8 +26,8 @@
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/legal.css" />
     <script defer src="/script.js"></script>
-    <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
 
@@ -44,81 +44,60 @@
       </nav>
     </header>
     <main class="legal wrap" id="main">
-      <header class="legal-header">
-        <nav aria-label="Legal">
-          <span>Legal</span>
-          <a href="/privacy/" aria-current="page">Privacy policy</a>
-          <a href="/terms/">Terms of use</a>
-        </nav>
+      <header>
         <h1>Privacy policy</h1>
-        <p>What I collect, how I use it and how you can ask me to delete it.</p>
-        <p class="legal-date">Last updated <time datetime="2026-12-31">31 December 2026</time></p>
+        <p>Last updated <time datetime="2026-12-31">31 December 2026</time></p>
       </header>
+      <p>I collect contact details when you send an enquiry and count visits without identifying visitors. I don’t sell personal information, run ads or use tracking cookies.</p>
+
       <section>
-        <h2>The short version</h2>
-        <div>
-          <ul>
-            <li>I see your name, email address and message only if you send them to me.</li>
-            <li>The site counts visits, but doesn’t record who you are.</li>
-            <li>There are no ads and no tracking cookies, and I don’t sell anyone’s details.</li>
-          </ul>
-        </div>
+        <h2>1. Contact enquiries</h2>
+        <p>The contact form sends your name, email address and message to my inbox. I use these details to respond to your enquiry and carry out any work we agree on. I don’t add you to a mailing list.</p>
+        <p>I keep correspondence as a record of our discussions. You can request deletion at any time by emailing <a href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>.</p>
       </section>
+
       <section>
-        <h2>Contact enquiries</h2>
-        <div>
-          <p>The contact form sends your name, email address and message to my inbox.</p>
-          <p>I use these details to reply to your enquiry and carry out any work we agree on. I don’t add you to a mailing list.</p>
-          <p>I keep messages as a record of our conversations. If you’d like me to delete yours, <a href="mailto:riley.pigneguy@gmail.com">email me</a> and I’ll do so.</p>
-        </div>
+        <h2>2. Website analytics</h2>
+        <p>I record which pages visitors open and when, whether they try or complete a demo and whether they start or submit the contact form. If you follow a link in an email from me, I may also record which email campaign the link came from.</p>
+        <p>A random identifier stored in your browser groups activity into a visit. After 30 minutes of inactivity, the next visit receives a new identifier. The visit record excludes your name, message and IP address.</p>
+        <p data-visit-preference hidden>
+          <span role="status"></span>
+          <button type="button"></button>
+        </p>
       </section>
+
       <section>
-        <h2>Counting visits</h2>
-        <div>
-          <p>To understand how people use the site, I count visits and record the following details.</p>
-          <ul>
-            <li>Which pages you opened and when</li>
-            <li>Whether you tried or finished a demo</li>
-            <li>Whether you started or submitted the contact form</li>
-            <li>Which group of emails a link came from, if you followed one from an email I sent</li>
-          </ul>
-          <p>These are tied together by a random number saved in your browser. After 30 minutes without activity it’s replaced by a new one on your next visit. Your name, message and IP address are not part of the count.</p>
-          <p>You can <a href="/privacy/?visits=off">turn counting off in this browser</a>, or <a href="/privacy/?visits=on">turn it back on</a>.</p>
-        </div>
+        <h2>3. Demo websites</h2>
+        <p>Information you enter in a demo stays in your browser. I can see whether a demo was tried or completed, but I don’t receive the contents of demo orders, bookings or enquiries. You can remove saved demo information by clearing this site’s data in your browser.</p>
       </section>
+
       <section>
-        <h2>Demo websites</h2>
-        <div>
-          <p>The demos feature fictional businesses. What you order, book or type stays in your browser and isn’t sent to me or anyone else. Clearing this site’s data in your browser removes it. For these activities, the visit count only records whether you tried or finished a demo.</p>
-        </div>
+        <h2>4. Service providers</h2>
+        <p>I use the following providers to operate this website and handle enquiries.</p>
+        <ul>
+          <li><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel</a> hosts the website and forwards contact form submissions.</li>
+          <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare</a> processes contact form submissions and stores visit records.</li>
+          <li><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noreferrer">Resend</a> delivers enquiries by email.</li>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a> hosts my email inbox.</li>
+        </ul>
+        <p>These providers may receive technical information such as your IP address and store information outside Australia, including in the United States.</p>
+        <p>I otherwise share your information only at your request or where required by law.</p>
       </section>
+
       <section>
-        <h2>Service providers</h2>
-        <div>
-          <p>These companies help me run the site and handle enquiries.</p>
-          <ul>
-            <li><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel</a> hosts the site and passes on the contact form</li>
-            <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare</a> handles the contact form and stores the visit count</li>
-            <li><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noreferrer">Resend</a> delivers messages from the form</li>
-            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a> provides my email inbox</li>
-          </ul>
-          <p>Like any web host, they may see technical details such as your IP address. They also store information outside Australia, including in the United States.</p>
-          <p>Otherwise I don’t share your details unless you ask me to or the law requires it.</p>
-        </div>
+        <h2>5. External websites</h2>
+        <p>This policy applies only to my website. Other websites linked from this site have their own privacy policies.</p>
       </section>
+
       <section>
-        <h2>Links to other sites</h2>
-        <div>
-          <p>This site links to my clients’ websites and a few others. They have their own privacy policies, and this one doesn’t cover them.</p>
-        </div>
+        <h2>6. Access, corrections and complaints</h2>
+        <p>To access, correct or delete your personal information, or to make a privacy complaint, email me at <a href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>.</p>
+        <p>The <a href="https://www.oaic.gov.au/privacy" target="_blank" rel="noreferrer">Office of the Australian Information Commissioner</a> provides information about your privacy rights in Australia.</p>
       </section>
+
       <section>
-        <h2>Questions and complaints</h2>
-        <div>
-          <p>Email me at <a href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a> to ask what I hold about you, correct it, have it deleted, or tell me something isn’t right.</p>
-          <p>The <a href="https://www.oaic.gov.au/privacy" target="_blank" rel="noreferrer">Office of the Australian Information Commissioner</a> explains your privacy rights in Australia.</p>
-          <p>If this policy changes, the new version will be on this page with a new date at the top.</p>
-        </div>
+        <h2>7. Changes to this policy</h2>
+        <p>I’ll publish any changes on this page and update the date above.</p>
       </section>
     </main>
     <footer class="site-footer">
@@ -135,7 +114,7 @@
       </div>
       <div class="footer-end">
         <span>© <span data-year>2026</span> Riley Pigneguy. All rights reserved. <span class="abn">ABN 91&nbsp;915&nbsp;602&nbsp;634</span></span>
-        <a href="/privacy/">Privacy policy</a>
+        <span aria-current="page">Privacy policy</span>
         <a href="/terms/">Terms of use</a>
         <a href="#top">Back to top</a>
       </div>

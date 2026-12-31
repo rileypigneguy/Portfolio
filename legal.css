@@ -1,0 +1,84 @@
+/* Show the new document immediately, without crossfading two pages of text. */
+::view-transition-group(*),
+::view-transition-new(*) {
+  animation: none;
+}
+::view-transition-old(*) {
+  display: none;
+}
+
+.legal {
+  max-width: 42rem;
+  padding-block: clamp(32px, 5vw, 72px) clamp(56px, 7vw, 96px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.legal header {
+  margin-bottom: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.legal h1 {
+  font-size: clamp(42px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.legal header p {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.legal h2 {
+  margin-block: 32px 8px;
+  font: 600 1.2rem/1.35 "Mona Sans", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+.legal :is(p, ul) + :is(p, ul) {
+  margin-top: 12px;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.legal li + li {
+  margin-top: 6px;
+}
+.legal button {
+  padding: 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+.legal :is(a, button) {
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+}
+.legal :is(a, button):hover {
+  color: var(--ember);
+}
+.legal + .site-footer {
+  border-top: 1px solid var(--line);
+}
+.footer-end [aria-current] {
+  color: var(--soft);
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link, [data-visit-preference] {
+    display: none;
+  }
+  .legal {
+    width: 100%;
+    padding: 0;
+    font-size: 11pt;
+  }
+  .legal h2 {
+    break-after: avoid;
+    margin-top: 16pt;
+  }
+  .legal p, .legal li {
+    orphans: 3;
+    widows: 3;
+  }
+}

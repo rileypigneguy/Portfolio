@@ -39,6 +39,28 @@
     );
   }
 
+  // The privacy page can save the same preference without a reload or a dialog.
+  const preference = document.querySelector("[data-visit-preference]");
+  if (preference) {
+    const status = preference.querySelector('[role="status"]');
+    const button = preference.querySelector("button");
+    const showPreference = () => {
+      const off = read(OFF) === true;
+      status.textContent = off
+        ? "You’ve opted out of visit counting in this browser."
+        : "You can opt out of visit counting in this browser.";
+      button.textContent = off ? "Allow visit counting" : "Opt out";
+    };
+    button.addEventListener("click", () => {
+      if (write(OFF, read(OFF) !== true)) showPreference();
+      else status.textContent = "This browser blocks storage, so your choice couldn’t be saved.";
+    });
+    showPreference();
+    preference.hidden = false;
+    addEventListener("pageshow", showPreference);
+    addEventListener("storage", showPreference);
+  }
+
   // Emails link to pages with ?from=<batch>, like /tradies/?from=painters-jan.
   const tag = (url.searchParams.get("from") ?? "").toLowerCase();
   const from = /^[a-z0-9-]{1,40}$/.test(tag) ? tag : "";
