@@ -63,13 +63,11 @@ section button,
   background: none;
   text-align: inherit;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
 }
 a:hover,
 section button:hover,
 .dock button:hover {
-  text-decoration-thickness: 3px;
+  --underline-drop: 0.42em;
 }
 [aria-pressed="true"] {
   text-decoration-style: wavy;
@@ -465,7 +463,7 @@ fieldset + fieldset,
 }
 .form .days .taken {
   text-decoration: line-through;
-  text-decoration-thickness: 2px;
+  --strike: 2px;
 }
 .form .days [aria-pressed="true"] {
   background: var(--bone);
@@ -500,7 +498,7 @@ fieldset + fieldset,
   opacity: 1;
 }
 .chips input:checked + span {
-  border-bottom: 3px solid;
+  text-decoration: underline;
   opacity: 1;
 }
 .chips input:focus-visible + span {
@@ -573,7 +571,6 @@ fieldset + fieldset,
 }
 .error {
   text-decoration: underline wavy;
-  text-underline-offset: 0.3em;
 }
 .total small {
   font-size: 15px;
