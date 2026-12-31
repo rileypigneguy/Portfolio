@@ -2,6 +2,8 @@ const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_p
 const [,,room,mode,...a]=process.argv;(async()=>{
 const b=await chromium.launch({env:{...process.env,LANGUAGE:'en_AU',LANG:'en_AU.UTF-8'},args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--lang=en-AU','--disable-web-security','--disable-features=IsolateOrigins,site-per-process','--disable-site-isolation-trials']});const p=await b.newPage({viewport:{width:1920,height:1080},locale:'en-AU'});await p.clock.setFixedTime(new Date('2027-01-06T01:41:00Z'));
 const dj=process.env.FILM=='dj';if(dj)await p.addInitScript({path:__dirname+'/dj-frame.js'});
+// The painter's page changes its words a moment into each swipe: keep that wait for the film's own clock.
+if(process.env.FILM=='coat')await p.addInitScript(()=>{const real=window.setTimeout;window.later=[];window.setTimeout=(run,ms,...a)=>ms==470?later.push({run,ms}):real(run,ms,...a);const stop=window.clearTimeout;window.clearTimeout=n=>{if(later[n-1])later[n-1].off=1;stop(n)}});
 const html=fs.readFileSync('/tmp/f3/film2.html','utf8').replace('__FILM__',process.env.FILM).replace('__CORNERS__',fs.readFileSync(room+'.json','utf8'));
 await p.route('**/__film',r=>r.fulfill({contentType:'text/html',body:html}));await p.route('**/__room.png',r=>r.fulfill({path:room+'.png'}));
 await p.goto('http://localhost:4173/__film',{waitUntil:'networkidle'});
