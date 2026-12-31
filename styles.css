@@ -1863,6 +1863,17 @@ figcaption {
   margin-top: auto;
   border-radius: 4px;
 }
+/* The cards share their rows, so "From you" starts at one height, just above the pictures. */
+@media (min-width: 901px) {
+  .how ol {
+    row-gap: 0;
+  }
+  .how li {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
 /* Rows that open. The answer's height grows as a grid row, from 0fr to 1fr, because Firefox can't move a height
    to `auto` and jumped instead. It needs exactly one thing inside, with no padding or border above or below. */
 :is(.offer details, .own details, .built)::details-content {
