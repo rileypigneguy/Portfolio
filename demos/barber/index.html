@@ -4,13 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#131210" />
     <title>Three Chairs Barbers, Mount Lawley | Demo website by Riley Pigneguy</title>
     <meta name="description" content="A demo barber website: see the next free chair, pick a barber and book it. Three Chairs Barbers is a made-up business." />
     <link rel="icon" href="/demos/barber/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/Assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/Assets/previews/barber-hero-wide-2600-be072db051.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
-    <link rel="preload" href="/Assets/previews/barber-hero-1200-4cb608af3c.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
+    <link rel="preload" href="/Assets/fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/demos/shared.css" />
     <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
     <style>
@@ -39,53 +37,54 @@
         font-display: swap;
       }
       :root {
-        --black: #080809;
-        --bone: #efe9dc;
-        --red: #c8161f;
-        --line: #38373a;
-        --wall: #949ca3;
-        --side: clamp(18px, 3vw, 44px);
-        scroll-padding-top: calc(76px + var(--demo-height));
+        --black: #131210;
+        --bone: #f3efe6;
+        --red: #b8151f;
+        --line: #13121026;
+        --quiet: #625d54;
+        --side: clamp(20px, 5vw, 80px);
+        --gap: clamp(80px, 11vw, 168px);
+        scroll-padding-top: calc(64px + var(--demo-height));
       }
       body {
-        background: var(--black);
-        color: var(--bone);
-        font: 500 18px/1.45 "Barlow", system-ui, sans-serif;
-        color-scheme: dark;
+        background: var(--bone);
+        color: var(--black);
+        font: 500 17px/1.6 "Barlow", system-ui, sans-serif;
       }
-      h1,
       h2,
-      h3,
-      .big {
-        font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-        font-weight: 700;
-        line-height: 0.88;
-        letter-spacing: -0.012em;
+      h3 {
+        font: 700 clamp(34px, 3.2vw, 46px)/1 "Barlow Condensed", "Arial Narrow", sans-serif;
         text-transform: uppercase;
       }
-      h2 {
-        font-size: clamp(54px, 7vw, 112px);
+      h3 {
+        font-size: 28px;
       }
       .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 60px;
-        padding: 10px 30px;
+        display: inline-block;
+        padding: 15px 28px;
         border: 0;
         background: var(--red);
         color: #fff;
-        font: 700 25px/1 "Barlow Condensed", sans-serif;
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
+        font: 700 17px/1.2 "Barlow", sans-serif;
+        text-align: center;
         text-decoration: none;
-        transition:
-          background 0.2s,
-          color 0.2s;
+        transition: background 0.2s;
       }
       .button:hover {
-        background: var(--bone);
-        color: var(--black);
+        background: #930d16;
+      }
+      /* One thin line, clear of p and y, on links and on buttons that look like links. */
+      .line {
+        padding: 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        text-decoration: underline 1px;
+        text-decoration-skip-ink: none;
+        text-underline-offset: 0.32em;
+      }
+      .line:hover {
+        color: var(--red);
       }
       header {
         position: sticky;
@@ -93,384 +92,228 @@
         top: var(--demo-height);
         display: flex;
         align-items: center;
-        gap: 30px;
-        height: 72px;
+        gap: 34px;
+        height: 64px;
         padding-inline: var(--side);
         background: var(--black);
+        color: var(--bone);
+        font-size: 16px;
       }
       .wordmark {
         display: flex;
         align-items: center;
-        gap: 13px;
+        gap: 11px;
         margin-right: auto;
-        font: 600 42px/1 "Grenze Gotisch", serif;
+        font: 600 30px/1 "Grenze Gotisch", serif;
         text-decoration: none;
         white-space: nowrap;
       }
       .mark {
         flex: none;
         width: auto;
-        height: 1.2em;
+        height: 38px;
+      }
+      /* The name is already on the photo, so the header only says it once that has gone. */
+      .wordmark span {
+        transition: opacity 0.25s;
+      }
+      .on-photo .wordmark span {
+        opacity: 0;
       }
       header a:not(.wordmark, .button) {
         text-decoration: none;
       }
       header a:not(.wordmark, .button):hover {
-        text-decoration: underline;
+        text-decoration: underline 1px;
       }
       header .button {
-        min-height: 46px;
-        padding-inline: 22px;
-        font-size: 22px;
+        padding: 10px 20px;
+        font-size: 16px;
       }
 
-      /* The words are on the shop's own wall: the photo's bare wall is carried on to the left to hold them. */
       .hero {
         position: relative;
-        height: min(clamp(500px, 100svh - 252px, 860px), 52vw);
-        background: var(--wall);
-        color: var(--black);
+        height: clamp(460px, 100svh - 64px - var(--demo-height), 1000px);
         overflow: hidden;
+        background: #4a4f52;
+        color: #fff;
       }
-      .hero picture img {
-        position: absolute;
-        inset: 0;
+      .hero img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 100% 24%;
+        object-position: 50% 0;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(transparent, #100f0ed9 78%);
       }
       .hero > div {
-        position: relative;
+        position: absolute;
+        z-index: 1;
+        inset: auto var(--side) clamp(28px, 5vh, 54px);
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        width: 47%;
-        height: 100%;
-        padding: 20px 0 20px var(--side);
-      }
-      .hero p {
-        max-width: 34ch;
-        font-size: clamp(19px, 1.55vw, 24px);
-        line-height: 1.35;
-      }
-      .hero .open {
-        font-weight: 700;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
       }
       h1 {
-        margin: 18px 0 22px;
-        font-size: clamp(70px, min(9.6vw, 14.5svh), 186px);
-        line-height: 0.84;
+        margin-left: -0.03em;
+        font: 600 clamp(64px, 8.6vw, 150px)/0.8 "Grenze Gotisch", serif;
+        letter-spacing: -0.01em;
       }
-      h1 span {
-        display: block;
-        white-space: nowrap;
-      }
-      .hero .button {
-        align-self: start;
-        margin: 24px 0 14px;
+      .hero p {
+        margin-top: 24px;
+        font-size: 19px;
+        line-height: 1.45;
       }
 
-      /* Three chairs, three barbers, and when each one is next free. */
-      .chairs {
+      .hello,
+      .prices {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        background: var(--black);
-      }
-      .chairs button {
-        display: grid;
-        grid-template-columns: 76px minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         align-items: center;
-        gap: 0 16px;
-        height: 110px;
-        padding: 0 var(--side) 0 clamp(14px, 2vw, 30px);
-        border: 0;
-        border-left: 1px solid var(--line);
-        background: none;
-        text-align: left;
-        line-height: 1.2;
-        transition: background 0.2s;
+        gap: 40px clamp(40px, 8vw, 130px);
+        padding: var(--gap) var(--side);
       }
-      .chairs li:first-child button {
-        padding-left: var(--side);
-        border: 0;
-      }
-      .chairs button {
-        width: 100%;
-      }
-      .chairs button:hover {
-        background: var(--red);
-        color: #fff;
-      }
-      .chairs img {
-        width: 76px;
-        height: 76px;
-        object-fit: cover;
-        object-position: 50% 0;
-      }
-      .chairs .big {
-        display: block;
-        font-size: 36px;
-        line-height: 1;
-      }
-      .chairs i {
-        font: 700 24px/1 "Barlow Condensed", sans-serif;
-        text-transform: uppercase;
-        border-bottom: 2px solid;
-      }
-
-      .band {
-        height: 20px;
-        overflow: hidden;
-      }
-      .band::before {
-        content: "";
-        display: block;
-        width: calc(100% + 160px);
-        height: 100%;
-        background: repeating-linear-gradient(115deg, var(--red) 0 36px, var(--bone) 36px 50px, var(--black) 50px 86px, var(--bone) 86px 100px);
-        animation: slide 5s linear infinite;
-      }
-      @keyframes slide {
-        to {
-          /* 100px of stripes, measured along the edge: 100 / sin(115deg). */
-          transform: translateX(-110.338px);
-        }
-      }
-
-      .cuts {
-        padding: clamp(60px, 7vw, 110px) var(--side) var(--side);
-        background: var(--bone);
-        color: var(--black);
-      }
-      .head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: end;
-        justify-content: space-between;
-        gap: 18px 50px;
-        margin-bottom: clamp(26px, 3.4vw, 50px);
-      }
-      .head p {
-        max-width: 34ch;
-        font-size: 20px;
-      }
-      .cuts ul {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 clamp(30px, 5vw, 84px);
-      }
-      .cuts button {
-        display: grid;
-        grid-template-columns: 132px minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 0 24px;
-        width: 100%;
-        height: 100%;
-        padding: 16px 0;
-        border: 0;
-        border-top: 2px solid var(--black);
-        background: none;
-        text-align: left;
-        line-height: 1.35;
-      }
-      .cuts img {
-        width: 132px;
-        height: 132px;
-        object-fit: cover;
-      }
-      .cuts .big {
-        display: block;
-        margin-bottom: 6px;
-        font-size: clamp(32px, 2.8vw, 42px);
-      }
-      .cuts button > span:last-child {
-        align-self: start;
-        padding-top: 14px;
-        text-align: right;
-      }
-      .cuts em {
-        font-style: normal;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      .cuts button:hover .big,
-      .cuts button:hover em {
-        color: var(--red);
-      }
-
-      .book {
-        padding: clamp(60px, 7vw, 110px) var(--side);
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .chips label {
-        position: relative;
-        padding: 11px 18px;
-        border: 1px solid #6d6a68;
-        cursor: pointer;
-      }
-      .chips b {
-        margin-left: 6px;
-      }
-      input[type="radio"] {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-      }
-      .chips label:has(:checked),
-      .days label:has(:checked) {
-        border-color: var(--bone);
-        background: var(--bone);
-        color: var(--black);
-      }
-      label:has([type="radio"]:focus-visible) {
-        outline: 3px solid var(--red);
-        outline-offset: 3px;
-      }
-      .days {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 8px;
-        margin: 14px 0;
-      }
-      .days label {
-        position: relative;
-        padding: 12px 6px;
-        border: 1px solid var(--line);
-        text-align: center;
-        cursor: pointer;
-      }
-      .days b {
-        display: block;
-        font: 700 34px/1 "Barlow Condensed", sans-serif;
-      }
-      /* Each barber, with their free times under them. */
-      .team {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-      .barber {
-        background: #171719;
-      }
-      .barber img {
+      .hello img {
         width: 100%;
         height: auto;
-        aspect-ratio: 6 / 5;
-        object-fit: cover;
-        object-position: 50% 0;
       }
-      .barber > div {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: end;
-        justify-content: space-between;
-        gap: 2px 14px;
-        padding: 18px 18px 14px;
+      .hello h2 {
+        margin-bottom: 22px;
       }
-      .barber h3 {
-        font-size: clamp(40px, 4vw, 60px);
+      .hello p {
+        max-width: 34ch;
+        font-size: 19px;
       }
-      .barber p {
-        color: #c4beb2;
-      }
-      .slots {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        padding: 0 18px 18px;
-      }
-      .slots button {
-        width: 100%;
-        height: 50px;
-        padding: 0;
-        border: 0;
-        background: #2a2a2d;
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .slots p {
-        padding: 0 0 10px;
-        color: #c4beb2;
-      }
-      .slots li:has(p) {
-        grid-column: 1 / -1;
-      }
-      .slots button:hover {
-        background: var(--bone);
-        color: var(--black);
-      }
-      .slots button[aria-pressed="true"] {
-        background: var(--red);
-        color: #fff;
-      }
-      .confirm {
-        display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-        gap: 14px;
-        align-items: end;
+      .hello p + p {
         margin-top: 14px;
-        padding: 24px;
-        background: var(--bone);
-        color: var(--black);
-      }
-      .confirm h3 {
-        align-self: center;
-        font-size: 36px;
-        line-height: 1;
-        outline: 0;
-      }
-      .confirm label {
-        font-weight: 700;
-      }
-      .confirm input {
-        display: block;
-        width: 100%;
-        min-height: 60px;
-        margin-top: 4px;
-        padding: 10px 14px;
-        border: 2px solid var(--black);
-        border-radius: 0;
-        background: #fff;
-        color: var(--black);
-        color-scheme: light;
-      }
-      .confirm .button:hover {
-        background: var(--black);
-        color: #fff;
-      }
-      .confirm [data-booked], .confirm .demo-help, .confirm p {
-        grid-column: 1 / -1;
-      }
-      .confirm p:empty {
-        display: none;
-      }
-      .confirm:has([data-booked]:not([hidden])) > :is(label, button, .demo-help) {
-        display: none;
-      }
-      .confirm:has([data-booked]:not([hidden])) h3 {
-        grid-column: 1 / -1;
       }
 
-      .first {
+      .prices {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+        align-items: start;
+        padding-top: 0;
+      }
+      .prices .head p {
+        max-width: 26ch;
+        margin-top: 18px;
+        color: var(--quiet);
+      }
+      .prices li {
+        border-bottom: 1px solid var(--line);
+      }
+      .prices li:first-child {
+        border-top: 1px solid var(--line);
+      }
+      .prices li button {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        grid-template-columns: minmax(0, 1fr) auto 3.2em;
+        gap: 0 24px;
+        align-items: baseline;
+        width: 100%;
+        padding: 19px 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        font-size: 21px;
+        line-height: 1.3;
+      }
+      .prices li button:hover {
+        color: var(--red);
+      }
+      .prices li span + span {
+        color: var(--quiet);
+        font-size: 16px;
+      }
+      .prices li [data-price] {
+        color: inherit;
+        font-size: 21px;
+        text-align: right;
+      }
+
+      .photos {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.05fr);
+        gap: 14px;
+      }
+      .photos img {
+        width: 100%;
+        height: clamp(240px, 44vw, 720px);
+        object-fit: cover;
+      }
+      .photos img:first-child {
+        object-position: 60% 30%;
+      }
+
+      .people {
+        padding: var(--gap) var(--side);
+      }
+      .people ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(18px, 3vw, 48px);
+        margin-top: clamp(28px, 4vw, 56px);
+      }
+      .people img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+      .people h3 {
+        margin: 20px 0 4px;
+      }
+      .people p {
+        color: var(--quiet);
+      }
+      .people .line {
+        margin-top: 10px;
+      }
+
+      .shop {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px clamp(30px, 6vw, 100px);
         align-items: center;
-        gap: 30px clamp(20px, 5vw, 90px);
-        padding: 0 var(--side) clamp(60px, 7vw, 110px);
+        padding: clamp(60px, 7vw, 110px) var(--side);
+        background: #080809;
+        color: var(--bone);
+      }
+      .shop h2 {
+        margin-bottom: 22px;
+      }
+      .shop p + p {
+        margin-top: 14px;
+      }
+      .shop dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 3px 0;
+      }
+      .shop dd {
+        white-space: nowrap;
+      }
+      .shop .today {
+        font-weight: 700;
+      }
+      .shop dl + p {
+        margin-top: 22px;
+      }
+      .shop .line:hover {
+        color: #fff;
+      }
+      a[href^="tel:"] {
+        white-space: nowrap;
       }
       /* The pole is two pictures: flat stripes sliding upwards, and over them the light on the glass. */
       .pole {
         position: relative;
-        width: min(100%, 440px);
+        width: min(100%, 300px);
         margin-inline: auto;
         aspect-ratio: 2 / 3;
       }
@@ -503,287 +346,267 @@
           transform: translateY(-29.914%);
         }
       }
-      .first ol {
-        margin-top: 40px;
-      }
-      .first li {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-        gap: 4px 30px;
-        padding: 20px 0;
-        border-top: 1px solid var(--line);
-        font-size: 20px;
-      }
-      .first li b {
-        font: 700 30px/1.05 "Barlow Condensed", sans-serif;
-        text-transform: uppercase;
+      footer {
+        padding: 26px var(--side);
+        border-top: 1px solid #ffffff26;
+        background: #080809;
+        color: #b9b3a7;
+        font-size: 15px;
       }
 
-      .shop {
+      /* Booking is its own step, in a panel that opens from every Book button. */
+      dialog {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(580px, 100%);
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        padding: 0 clamp(20px, 4vw, 44px) 40px;
+        border: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+        color: var(--black);
+      }
+      dialog::backdrop {
+        background: #0b0b0ca6;
+      }
+      dialog[open] {
+        animation: open 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes open {
+        from {
+          transform: translateX(60px);
+          opacity: 0;
+        }
+      }
+      dialog:has([data-booked]:not([hidden])) {
+        width: min(1040px, 100%);
+      }
+      .bar {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 0 14px;
+        background: #fff;
+      }
+      .bar h2 {
+        font-size: 34px;
+      }
+      .close {
+        width: 44px;
+        height: 44px;
+        margin-right: -12px;
+        border: 0;
+        background: none;
+        font-size: 30px;
+        line-height: 1;
+      }
+      dialog label,
+      .label {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      dialog :is(select, .confirm input) {
+        display: block;
+        width: 100%;
+        height: 52px;
+        margin-top: 6px;
+        padding: 0 14px;
+        border: 1px solid #a39d92;
+        border-radius: 0;
+        background-color: #fff;
+        font-weight: 500;
+      }
+      .days {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+        margin: 22px 0 8px;
+      }
+      .days label {
+        position: relative;
+        padding: 9px 2px;
+        border: 1px solid #d5d0c6;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: center;
+        cursor: pointer;
+      }
+      .days b {
+        display: block;
+        font-size: 20px;
+      }
+      .days input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .days label:has(:checked) {
+        border-color: var(--black);
+        background: var(--black);
+        color: #fff;
+      }
+      .days label:has(:focus-visible) {
+        outline: 3px solid var(--red);
+        outline-offset: 2px;
+      }
+      .barber {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 0 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid #e4dfd5;
+      }
+      .barber img {
+        grid-row: span 2;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .barber .label {
+        margin-bottom: 8px;
+      }
+      .slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .slots button {
+        min-width: 86px;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid #a39d92;
+        background: #fff;
+        font-size: 16px;
+      }
+      .slots p {
+        padding-bottom: 6px;
+        color: var(--quiet);
+      }
+      .slots li:has(p) {
+        width: 100%;
+      }
+      .slots button:hover {
+        border-color: var(--black);
+      }
+      .slots button[aria-pressed="true"] {
+        border-color: var(--red);
         background: var(--red);
         color: #fff;
       }
-      .shop img {
-        width: 100%;
-        height: clamp(300px, 46vw, 700px);
-        object-fit: cover;
-        object-position: 50% 42%;
-      }
-      .shop > div {
+      .confirm {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-        gap: 34px 80px;
-        padding: clamp(44px, 6vw, 90px) var(--side);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding-top: 24px;
       }
-      .shop h2 {
-        margin-bottom: 28px;
+      .confirm h3 {
+        font: 700 19px/1.4 "Barlow", sans-serif;
+        text-transform: none;
+        outline: 0;
       }
-      .shop p {
-        max-width: 38ch;
-        margin-top: 14px;
-        font-size: 21px;
-        line-height: 1.4;
+      .confirm > :is(h3, p, .button, .demo-help, [data-booked]) {
+        grid-column: 1 / -1;
       }
-      .shop dl div {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 14px 0;
-        border-top: 1px solid #ffffff80;
-        font-size: 20px;
+      .confirm p:empty {
+        display: none;
       }
-      .shop dd {
-        white-space: nowrap;
+      dialog:has([data-booked]:not([hidden])) :is(.pick, .confirm > label, .confirm > .button, .demo-help) {
+        display: none;
       }
-      .shop .today {
-        font-weight: 700;
-      }
-      .shop .today dt::after {
-        content: " (today)";
-      }
-      a[href^="tel:"] {
-        white-space: nowrap;
-      }
-      footer {
-        padding: 28px var(--side);
-      }
+
       @media (max-width: 860px) {
+        body {
+          font-size: 16px;
+        }
         header {
-          height: 64px;
-          gap: 14px;
+          height: 58px;
+          gap: 18px;
         }
         header a:not(.wordmark, .button) {
           display: none;
         }
-        .wordmark {
-          gap: 9px;
-          font-size: min(9.2vw, 36px);
-        }
-        /* On a phone the words come first, and the photo's wall fades up into the wall behind them. */
         .hero {
-          display: flex;
-          flex-direction: column-reverse;
-          height: auto;
-        }
-        .hero picture img {
-          position: static;
-          height: auto;
-          margin-top: -30px;
-          mask-image: linear-gradient(transparent, #000 80px);
+          height: clamp(460px, 100svh - 58px - var(--demo-height), 760px);
         }
         .hero > div {
-          z-index: 1;
           display: block;
-          width: auto;
-          height: auto;
-          padding: 20px var(--side) 0;
         }
         h1 {
-          margin: 10px 0 12px;
-          font-size: min(20vw, 150px);
+          font-size: min(21vw, 130px);
+        }
+        .hero p {
+          margin-top: 16px;
+          font-size: 18px;
         }
         .hero .button {
-          width: min(100%, 420px);
-          margin: 16px 0 12px;
+          display: block;
+          margin-top: 20px;
         }
-        .chairs button,
-        .chairs li:first-child button {
-          grid-template-columns: minmax(0, 1fr);
-          align-content: start;
-          gap: 4px;
-          height: 100%;
-          padding: 14px 6px 14px 12px;
-          font-size: 16px;
-        }
-        .chairs li:first-child button {
-          padding-left: var(--side);
-        }
-        .chairs img {
-          width: 60px;
-          height: 60px;
-        }
-        .chairs .big {
-          margin-top: 4px;
-          font-size: 29px;
-        }
-        .chairs i {
-          display: none;
-        }
-        .cuts ul {
+        .hello,
+        .prices {
           grid-template-columns: minmax(0, 1fr);
         }
-        .cuts button {
-          grid-template-columns: 84px minmax(0, 1fr) auto;
-          align-items: start;
-          gap: 0 14px;
-          padding: 14px 0;
-          font-size: 17px;
-        }
-        .cuts img {
-          width: 84px;
-          height: 84px;
-        }
-        .cuts .big {
-          margin-bottom: 4px;
-          font-size: 29px;
-        }
-        .cuts button > span:last-child {
+        .hello {
           padding-top: 0;
         }
-        .chips label {
-          padding: 9px 13px;
-          font-size: 17px;
+        .hello img {
+          width: 100vw;
+          max-width: none;
+          margin-left: calc(var(--side) * -1);
         }
-        .days {
-          gap: 4px;
+        .prices li button {
+          grid-template-columns: minmax(0, 1fr) auto;
+          padding: 15px 0;
+          font-size: 19px;
         }
-        .days label {
-          padding-inline: 0;
-          font-size: 16px;
+        .prices li [data-price] {
+          grid-area: 1 / 2 / 3;
+          align-self: center;
+          font-size: 19px;
         }
-        .days b {
-          font-size: 28px;
-        }
-        .shop img {
-          height: auto;
-        }
-        .confirm,
-        .first,
-        .shop > div {
+        .people ul {
           grid-template-columns: minmax(0, 1fr);
+          gap: 26px;
+        }
+        .people li {
+          display: grid;
+          grid-template-columns: 38% minmax(0, 1fr);
+          align-items: center;
+          gap: 0 20px;
+        }
+        .people h3 {
+          margin-top: 0;
+        }
+        .photos {
+          gap: 6px;
+        }
+        .shop {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 44px;
         }
         .pole {
-          order: 2;
-          width: 250px;
+          order: 3;
+          width: 190px;
         }
       }
-      @media (max-width: 600px) {
-        .team {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        /* On a phone each barber is a row: face on the left, times on the right. */
-        .barber {
-          display: grid;
-          grid-template-columns: 34% minmax(0, 1fr);
-        }
-        .barber img {
-          grid-row: span 2;
-          aspect-ratio: 2 / 3;
-        }
-        .barber > div {
-          padding: 14px 12px 10px;
-        }
-        .slots {
-          align-content: start;
-          padding: 0 12px 14px;
-          gap: 5px;
-        }
-        .slots button {
-          height: 44px;
-          font-size: 16px;
+      @media (prefers-reduced-motion: reduce) {
+        dialog[open] {
+          animation: none;
         }
       }
-
-      /* PREVIEW ONLY: three openings to pick from, at ?opening=1, 2 or 3. Without it the page is unchanged. */
-      .o1[hidden], .o2[hidden], .o3[hidden] { display: none; }
-      .o1, .o2, .o3 { position: relative; overflow: hidden; }
-      .o1 { --tall: clamp(460px, 100svh - 252px, 820px); height: var(--tall); background: var(--red); color: var(--bone); }
-      .o1 h1 { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; margin: 0; padding: calc(var(--tall) * 0.5 - 0.62em) var(--side) 0; font: 600 min(15.3vw, calc(var(--tall) * 0.5))/1 "Grenze Gotisch", serif; letter-spacing: -0.02em; text-transform: none; }
-      .o1 > img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 95%; transform: translateX(-50.5%); }
-      .o1 > div { position: absolute; bottom: clamp(22px, 4.4vh, 40px); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
-      .o1 .where { left: var(--side); max-width: 17em; }
-      .o1 .when { right: var(--side); display: grid; justify-items: end; gap: 12px; text-align: right; }
-      .o1 .button { background: var(--bone); color: var(--black); }
-      .o1 .button:hover { background: var(--black); color: var(--bone); }
-
-      .o2 { --tall: clamp(500px, 100svh - 142px, 860px); --lean: 74px; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 3fr); height: var(--tall); background: var(--black); }
-      .o2 > div { position: relative; z-index: 1; display: flex; flex-direction: column; padding: clamp(28px, 5vh, 54px) 0 clamp(28px, 5vh, 54px) var(--side); }
-      .o2 h1 { margin: 0; font-size: clamp(70px, min(8.4vw, 17svh), 160px); }
-      .o2 > div p { max-width: 15em; margin-top: auto; font-size: clamp(18px, 1.4vw, 21px); }
-      .o2 > div p + p { margin-top: 12px; }
-      .o2 ul { display: flex; margin-right: calc(var(--lean) * -1); }
-      .o2 li { flex: 1 1 0; min-width: 0; margin-left: calc(var(--lean) * -1); }
-      .o2 li:first-child { margin-left: 0; }
-      .o2 li button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; background: var(--ground); color: var(--ink); text-align: left; clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
-      .o2 img { position: absolute; bottom: 168px; left: 50%; width: auto; max-width: none; height: var(--high); transform: translateX(var(--shift)); transform-origin: 50% 100%; transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-      .o2 li button:hover img { scale: 1.035; }
-      .o2 li button > span { position: absolute; inset: auto 0 0; height: 168px; padding: 16px 84px 0 40px; background: var(--ground); font-size: 18px; line-height: 1.3; }
-      .o2 .big { display: block; font-size: clamp(54px, 5.4vw, 88px); }
-      .o2 b { display: block; margin-top: 8px; font-size: 20px; }
-      .o2 li button:hover b { text-decoration: underline; text-underline-offset: 4px; }
-      .o2 li button:focus-visible { outline: 4px solid; outline-offset: -8px; }
-      body[data-opening="2"] .chairs { display: none; }
-
-      .o3 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); min-height: clamp(540px, 100svh - 142px, 880px); background: var(--bone); color: var(--black); }
-      .o3 > div { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 36px) clamp(24px, 3.4vw, 56px) 10px var(--side); }
-      .o3 h1 { margin: 0; font: 700 clamp(19px, 1.6vw, 24px)/1.3 "Barlow", sans-serif; letter-spacing: 0; text-transform: none; }
-      .o3 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 30px; margin-bottom: clamp(12px, 2.2vh, 22px); font-size: clamp(18px, 1.5vw, 22px); }
-      .o3 ul { flex: 1; display: grid; grid-auto-rows: 1fr; }
-      .o3 li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 20px; width: 100%; height: 100%; padding: 4px 0; border: 0; border-top: 2px solid var(--black); background: none; text-align: left; font: 700 clamp(44px, min(5.2vw, 7.6svh), 88px)/0.95 "Barlow Condensed", sans-serif; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; }
-      .o3 small { font: 500 clamp(16px, 1.25vw, 19px)/1.3 "Barlow", sans-serif; letter-spacing: 0; grid-row: 2; text-transform: none; }
-      .o3 li button > span:last-child { grid-row: 1 / 3; grid-column: 2; font-size: 1.12em; }
-      .o3 li button:hover { color: var(--red); }
-      .o3 picture, .o3 > img { width: 100%; height: 100%; }
-      .o3 > img { position: absolute; right: 0; top: 0; width: 36.37%; object-fit: cover; object-position: 60% 0; }
-      body[data-opening="3"] .cuts { display: none; }
-
-      @media (max-width: 860px) {
-        .o1 { display: flex; flex-direction: column; height: auto; padding: 18px var(--side) 0; }
-        .o1 h1 { position: static; display: block; padding: 0; font-size: min(36vw, 230px); line-height: 0.74; }
-        .o1 h1 span { display: block; }
-        .o1 h1 span + span { text-align: right; }
-        .o1 > div { position: static; }
-        .o1 .where { order: 1; max-width: none; margin-top: 30px; }
-        .o1 .when { order: 2; justify-items: stretch; gap: 8px; margin-top: 12px; text-align: left; }
-        .o1 .when .button { order: -1; }
-        .o1 > img { order: 3; position: static; align-self: center; width: min(100%, 520px); height: auto; margin-top: 16px; transform: none; }
-
-        .o2 { display: block; height: auto; }
-        .o2 > div { padding: 20px var(--side) 18px; }
-        .o2 h1 { font-size: min(17vw, 120px); }
-        .o2 h1 span { display: inline; }
-        .o2 > div p { max-width: none; margin-top: 10px; }
-        .o2 > div p + p { margin-top: 2px; }
-        .o2 ul { display: block; margin: 0; }
-        .o2 li { height: 178px; margin: 0; }
-        .o2 li + li { margin-top: -22px; }
-        .o2 li button { clip-path: polygon(0 22px, 100% 0, 100% calc(100% - 22px), 0 100%); }
-        .o2 li:last-child button { clip-path: polygon(0 22px, 100% 0, 100% 100%, 0 100%); }
-        .o2 img { bottom: auto; top: 24px; left: auto; right: 0; height: var(--small); transform: none; }
-        .o2 li button > span { inset: 0 auto 0 0; height: auto; padding: 38px 0 0 var(--side); background: none; font-size: 17px; }
-        .o2 .big { font-size: 56px; }
-        .o2 b { margin-top: 2px; font-size: 18px; }
-
-        .o3 { display: flex; flex-direction: column-reverse; min-height: 0; }
-        .o3 > img { position: static; width: 100%; height: 84vw; object-position: 50% 0; }
-        .o3 > div { padding: 14px var(--side) 6px; }
-        .o3 .bar { display: block; margin-bottom: 12px; font-size: 18px; }
-        .o3 li button { min-height: 66px; padding: 7px 0 9px; font-size: 40px; }
-      }
-      .choose { position: fixed; z-index: 50; left: 50%; bottom: 14px; display: flex; align-items: center; gap: 4px; padding: 5px 5px 5px 16px; border-radius: 99px; background: #fff; color: #111; box-shadow: 0 4px 24px #0006; font: 500 15px/1 "Barlow", sans-serif; transform: translateX(-50%); white-space: nowrap; }
-      .choose a { min-width: 40px; padding: 12px; border-radius: 99px; text-align: center; text-decoration: none; }
-      .choose a:first-of-type { margin-left: 8px; }
-      .choose a[aria-current] { background: #111; color: #fff; }
     </style>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
@@ -799,100 +622,107 @@
         <a class="demo-enquire" href="/barbers/?demo=barber#contact">Ask Riley</a>
       </div>
     </aside>
-    <header>
-      <a class="wordmark" href="#top"><svg class="mark" viewBox="18 1 28 62" aria-hidden="true"><clipPath id="pole"><rect x="22" y="14" width="20" height="36"/></clipPath><rect x="19" y="8" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 8.400a8 7 0 0 1 16 0z" fill="currentColor"/><rect x="22" y="14" width="20" height="36" fill="currentColor"/><g clip-path="url(#pole)" stroke="#c8161f" stroke-width="6.2"><path d="M18 28 46 12M18 40 46 24M18 52 46 36"/></g><rect x="19" y="49.500" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 55.600a8 7 0 0 0 16 0z" fill="currentColor"/></svg>Three Chairs</a>
-      <a href="#cuts">Cuts and prices</a>
+    <header class="on-photo">
+      <a class="wordmark" href="#top" aria-label="Three Chairs"><svg class="mark" viewBox="18 1 28 62" aria-hidden="true"><clipPath id="pole"><rect x="22" y="14" width="20" height="36"/></clipPath><rect x="19" y="8" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 8.400a8 7 0 0 1 16 0z" fill="currentColor"/><rect x="22" y="14" width="20" height="36" fill="currentColor"/><g clip-path="url(#pole)" stroke="#c8161f" stroke-width="6.2"><path d="M18 28 46 12M18 40 46 24M18 52 46 36"/></g><rect x="19" y="49.500" width="26" height="6.500" rx="1.5" fill="currentColor"/><path d="M24 55.600a8 7 0 0 0 16 0z" fill="currentColor"/></svg><span>Three Chairs</span></a>
+      <a href="#cuts">Prices</a>
+      <a href="#barbers">Barbers</a>
       <a href="#shop">Find us</a>
-      <a href="tel:+61855500168">+61 8 5550 0168</a>
-      <a class="button" href="#book">Book</a>
+      <a class="button" href="#shop" data-open-book>Book</a>
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <picture>
-          <source srcset="/Assets/previews/barber-hero-wide-2600-be072db051.webp" media="(min-width: 861px)" width="2600" height="1352" />
-          <img src="/Assets/previews/barber-hero-1200-4cb608af3c.webp" srcset="/Assets/previews/barber-hero-280-62d93c5a39.webp 280w, /Assets/previews/barber-hero-400-98d9798962.webp 400w, /Assets/previews/barber-hero-640-d0f19055f1.webp 640w, /Assets/previews/barber-hero-1200-4cb608af3c.webp 1200w" sizes="100vw" width="1200" height="1350" alt="A barber and his customer laughing as they check a finished cut in a hand mirror" fetchpriority="high" />
+          <source srcset="/Assets/previews/barber-saturday-tall-1400-c9a012ff6b.webp" media="(max-width: 700px)" width="1400" height="1795" />
+          <img src="/Assets/previews/barber-saturday-2600-da3ed283fa.webp" srcset="/Assets/previews/barber-saturday-280-61aa87ca5e.webp 280w, /Assets/previews/barber-saturday-400-c201dacaec.webp 400w, /Assets/previews/barber-saturday-640-53837c9bb3.webp 640w, /Assets/previews/barber-saturday-960-2d4c7eb8cf.webp 960w, /Assets/previews/barber-saturday-1280-b90558c94c.webp 1280w, /Assets/previews/barber-saturday-1600-31f619dd59.webp 1600w, /Assets/previews/barber-saturday-2000-e9f4801728.webp 2000w, /Assets/previews/barber-saturday-2600-da3ed283fa.webp 2600w" sizes="100vw" alt="Inside the shop: a barber shakes out a cape beside his customer while another man waits by the window with the paper" fetchpriority="high" />
         </picture>
         <div>
-          <p class="open" data-open>Mount Lawley, Perth WA</p>
-          <h1 id="hero-title" data-next-title><span>Need a</span><span>haircut</span><span>this week?</span></h1>
-          <p data-next-who>A cut is $50 and takes half an hour. Pick a time, or walk in and we’ll fit you in when a chair is empty.</p>
-          <a class="button" href="#book" data-next>See free times</a>
+          <div>
+            <h1 id="hero-title">Three Chairs</h1>
+            <p>Barbershop in Mount Lawley, Perth<br /><span data-open></span></p>
+          </div>
+          <a class="button" href="#shop" data-open-book>Book a cut</a>
         </div>
       </section>
-        <section class="o1" data-o="1" aria-label="Three Chairs" hidden>
-          <h1><span>Three</span> <span>Chairs</span></h1>
-          <img src="/Assets/previews/barber-cut-pair-1700-7570e2e3b5.webp" srcset="/Assets/previews/barber-cut-pair-280-512716f866.webp 280w, /Assets/previews/barber-cut-pair-400-da1e266221.webp 400w, /Assets/previews/barber-cut-pair-640-c7399aaaf7.webp 640w, /Assets/previews/barber-cut-pair-960-b61e59a9c1.webp 960w, /Assets/previews/barber-cut-pair-1280-98d55c509f.webp 1280w, /Assets/previews/barber-cut-pair-1700-7570e2e3b5.webp 1700w" sizes="(max-width: 860px) 100vw, 50vw" alt="A barber and his customer laughing as they check a finished cut in a hand mirror" loading="lazy" />
-          <div class="where"><b>Barbers in Mount Lawley, Perth.</b><br /><span data-hours-now></span></div>
-          <div class="when"><span data-soonest></span><a class="button" href="#book" data-soonest-book>Book a haircut, $50</a></div>
-        </section>
-        <section class="o2" data-o="2" aria-label="Pick your barber" hidden>
-          <div>
-            <h1><span>Pick</span> <span>your</span> <span>barber</span></h1>
-            <p>A haircut is $50 with any of them. Book a time or just walk in.</p>
-            <p>Mount Lawley, Perth.<br /><span data-hours-now></span></p>
-          </div>
-          <ul>
-            <li style="--ground: var(--red); --ink: #fff; --high: min(62%, 530px); --shift: -46%; --small: 190px"><button type="button" data-with="Marcus"><img src="/Assets/previews/barber-cut-marcus-1400-9fe1a26121.webp" srcset="/Assets/previews/barber-cut-marcus-280-e39e6d747c.webp 280w, /Assets/previews/barber-cut-marcus-400-89af086243.webp 400w, /Assets/previews/barber-cut-marcus-640-14dbcb4362.webp 640w, /Assets/previews/barber-cut-marcus-960-2bef8def37.webp 960w, /Assets/previews/barber-cut-marcus-1400-9fe1a26121.webp 1400w" sizes="(max-width: 860px) 260px, 40vw" alt="Marcus, arms crossed, holding his clippers" loading="lazy" /><span><span class="big">Marcus</span>Fades and beards<b data-free></b></span></button></li>
-            <li style="--ground: var(--bone); --ink: var(--black); --high: min(66%, 560px); --shift: -50%; --small: 190px"><button type="button" data-with="Toby"><img src="/Assets/previews/barber-cut-toby-1400-b424ccb9f0.webp" srcset="/Assets/previews/barber-cut-toby-280-c4c4900303.webp 280w, /Assets/previews/barber-cut-toby-400-010ed1208c.webp 400w, /Assets/previews/barber-cut-toby-640-f306d634fe.webp 640w, /Assets/previews/barber-cut-toby-960-3b2875a78b.webp 960w, /Assets/previews/barber-cut-toby-1400-b424ccb9f0.webp 1400w" sizes="(max-width: 860px) 260px, 40vw" alt="Toby, smiling, in a black apron" loading="lazy" /><span><span class="big">Toby</span>Scissor cuts and longer hair<b data-free></b></span></button></li>
-            <li style="--ground: var(--wall); --ink: var(--black); --high: min(66%, 560px); --shift: -61%; --small: 190px"><button type="button" data-with="Jay"><img src="/Assets/previews/barber-cut-jay-1400-21b968c85f.webp" srcset="/Assets/previews/barber-cut-jay-280-da862fbb96.webp 280w, /Assets/previews/barber-cut-jay-400-3a0bf8ad64.webp 400w, /Assets/previews/barber-cut-jay-640-fadab7052f.webp 640w, /Assets/previews/barber-cut-jay-960-5ccfbf3db4.webp 960w, /Assets/previews/barber-cut-jay-1400-21b968c85f.webp 1400w" sizes="(max-width: 860px) 260px, 40vw" alt="Jay, in a red shirt" loading="lazy" /><span><span class="big">Jay</span>Kids and quick tidy-ups<b data-free></b></span></button></li>
-          </ul>
-        </section>
-        <section class="o3" data-o="3" aria-label="Cuts and prices" hidden>
-          <div>
-            <div class="bar"><h1>Barbers in Mount Lawley, Perth</h1><span data-hours-now></span></div>
-            <ul>
-            <li><button type="button" data-cut="Haircut"><span>Haircut</span><small>Clippers, scissors or both. 30 minutes</small><span data-price></span></button></li>
-            <li><button type="button" data-cut="Skin fade"><span>Skin fade</span><small>Faded to the skin by hand. 45 minutes</small><span data-price></span></button></li>
-            <li><button type="button" data-cut="Longer hair"><span>Longer hair</span><small>Cut with scissors, then dried. 45 minutes</small><span data-price></span></button></li>
-            <li><button type="button" data-cut="Cut and beard"><span>Cut and beard</span><small>Any cut, plus a razor line-up. 1 hour</small><span data-price></span></button></li>
-            <li><button type="button" data-cut="Hot towel shave"><span>Hot towel shave</span><small>Two hot towels, open razor. 30 minutes</small><span data-price></span></button></li>
-            <li><button type="button" data-cut="Kids under 12"><span>Kids under 12</span><small>Any style, fades too. 30 minutes</small><span data-price></span></button></li>
-            </ul>
-          </div>
-          <img src="/Assets/previews/barber-laugh-1500-a8d54c1028.webp" srcset="/Assets/previews/barber-laugh-280-af6acb39b6.webp 280w, /Assets/previews/barber-laugh-400-989efb50f0.webp 400w, /Assets/previews/barber-laugh-640-a67f3d7de1.webp 640w, /Assets/previews/barber-laugh-960-7d40e44a79.webp 960w, /Assets/previews/barber-laugh-1280-bc1fc76a4f.webp 1280w, /Assets/previews/barber-laugh-1500-a8d54c1028.webp 1500w" sizes="(max-width: 860px) 100vw, 37vw" alt="A barber laughing with a customer in a straw hat" loading="lazy" />
-        </section>
-      <ul class="chairs" aria-label="When each barber is next free" data-chairs hidden></ul>
-      <div class="band" aria-hidden="true"></div>
 
-      <section class="cuts" id="cuts" aria-labelledby="cuts-title">
+      <section class="hello" aria-labelledby="hello-title">
+        <img src="/Assets/previews/barber-mirror-1800-9c77a64be9.webp" srcset="/Assets/previews/barber-mirror-280-a78719b808.webp 280w, /Assets/previews/barber-mirror-400-63e60ed14b.webp 400w, /Assets/previews/barber-mirror-640-2672a499f8.webp 640w, /Assets/previews/barber-mirror-960-03aa7c01e1.webp 960w, /Assets/previews/barber-mirror-1280-9fe75724bb.webp 1280w, /Assets/previews/barber-mirror-1600-a84179278b.webp 1600w, /Assets/previews/barber-mirror-1800-9c77a64be9.webp 1800w" sizes="(max-width: 860px) 100vw, 52vw" alt="A customer in a straw hat smiling at his cut in a hand mirror" loading="lazy" />
+        <div>
+          <h2 id="hello-title">Walk in or book</h2>
+          <p>Walk in whenever we’re open and we’ll tell you the wait at the door.</p>
+          <p>Saturdays fill up, so it’s worth booking those, or any day you want a certain barber.</p>
+        </div>
+      </section>
+
+      <section class="prices" id="cuts" aria-labelledby="cuts-title">
         <div class="head">
-          <h2 id="cuts-title">Cuts and prices</h2>
-          <p>Same price with any of the three barbers. Pay by card or cash when you’re done.</p>
+          <h2 id="cuts-title">Prices</h2>
+          <p>Same price with any barber. Pay by card or cash when you’re done.</p>
         </div>
         <ul>
-          <li><button type="button" data-cut="Haircut"><img src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A man with short grey hair and a neat beard, seen from the side" loading="lazy" /><span><span class="big">Haircut</span>Clippers, scissors or both, with your neck shaved clean. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Skin fade"><img src="/Assets/previews/barber-skin-fade-560-3f0fa90bde.webp" srcset="/Assets/previews/barber-skin-fade-280-477625073b.webp 280w, /Assets/previews/barber-skin-fade-400-11f58126f4.webp 400w, /Assets/previews/barber-skin-fade-560-3f0fa90bde.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="The back of a head with sides faded to the skin" loading="lazy" /><span><span class="big">Skin fade</span>Down to the skin at the bottom, blended up by hand. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Longer hair"><img src="/Assets/previews/barber-long-hair-560-1ff461447b.webp" srcset="/Assets/previews/barber-long-hair-280-e8fa52fc4f.webp 280w, /Assets/previews/barber-long-hair-400-23bfc4f016.webp 400w, /Assets/previews/barber-long-hair-560-1ff461447b.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A smiling customer with fresh, shoulder-length waves" loading="lazy" /><span><span class="big">Longer hair</span>Cut with scissors, then dried, so you see how it sits before you go. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Cut and beard"><img src="/Assets/previews/barber-cut-beard-560-2f3dc73272.webp" srcset="/Assets/previews/barber-cut-beard-280-b39c581a0b.webp 280w, /Assets/previews/barber-cut-beard-400-23fa1e50fd.webp 400w, /Assets/previews/barber-cut-beard-560-2f3dc73272.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A man smiling, with short hair and a trimmed grey beard" loading="lazy" /><span><span class="big">Cut and beard</span>Any cut on this list, then the beard trimmed and lined with a razor. 1 hour.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Hot towel shave"><img src="/Assets/previews/barber-shave-560-6e83ccbbd3.webp" srcset="/Assets/previews/barber-shave-280-b1e332b860.webp 280w, /Assets/previews/barber-shave-400-e3f5f3c003.webp 400w, /Assets/previews/barber-shave-560-6e83ccbbd3.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A customer lying back for a razor shave" loading="lazy" /><span><span class="big">Hot towel shave</span>Two hot towels and an open razor. Come with two days’ growth. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Kids under 12"><img src="/Assets/previews/barber-kids-560-bb1e7c870b.webp" srcset="/Assets/previews/barber-kids-280-d2dcc33ab5.webp 280w, /Assets/previews/barber-kids-400-d7fdf2f683.webp 400w, /Assets/previews/barber-kids-560-bb1e7c870b.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A smiling boy in the barber’s chair with a fresh cut" loading="lazy" /><span><span class="big">Kids under 12</span>Any style, fades too. Booster seat here, and you can sit beside them. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Haircut"><span>Haircut</span><span>30 minutes</span><span data-price></span></button></li>
+          <li><button type="button" data-cut="Skin fade"><span>Skin fade</span><span>45 minutes</span><span data-price></span></button></li>
+          <li><button type="button" data-cut="Longer hair"><span>Longer hair</span><span>45 minutes</span><span data-price></span></button></li>
+          <li><button type="button" data-cut="Cut and beard"><span>Cut and beard</span><span>1 hour</span><span data-price></span></button></li>
+          <li><button type="button" data-cut="Hot towel shave"><span>Hot towel shave</span><span>30 minutes</span><span data-price></span></button></li>
+          <li><button type="button" data-cut="Kids under 12"><span>Kids under 12</span><span>30 minutes</span><span data-price></span></button></li>
         </ul>
       </section>
 
-      <form class="book" data-book novalidate id="book" aria-labelledby="chair-title">
-        <div class="head"><h2 id="chair-title">Pick a time</h2><p>These are the times still free. No deposit and no account, just a name and a mobile.</p></div>
-        <noscript><p>Online booking needs JavaScript. Call the shop on +61 8 5550 0168 instead.</p></noscript>
-        <div class="chips" role="radiogroup" aria-label="Haircut">
-          <label><input type="radio" name="service" value="Haircut" checked />Haircut<b data-price></b></label>
-          <label><input type="radio" name="service" value="Skin fade" />Skin fade<b data-price></b></label>
-          <label><input type="radio" name="service" value="Longer hair" />Longer hair<b data-price></b></label>
-          <label><input type="radio" name="service" value="Cut and beard" />Cut and beard<b data-price></b></label>
-          <label><input type="radio" name="service" value="Hot towel shave" />Hot towel shave<b data-price></b></label>
-          <label><input type="radio" name="service" value="Kids under 12" />Kids under 12<b data-price></b></label>
+      <div class="photos">
+        <img src="/Assets/previews/barber-ball-1800-d786b7a711.webp" srcset="/Assets/previews/barber-ball-280-cd99240054.webp 280w, /Assets/previews/barber-ball-400-a195bb2b1d.webp 400w, /Assets/previews/barber-ball-640-c916b088b7.webp 640w, /Assets/previews/barber-ball-960-a82fc9c24f.webp 960w, /Assets/previews/barber-ball-1280-094cff1a81.webp 1280w, /Assets/previews/barber-ball-1600-e3222691e9.webp 1600w, /Assets/previews/barber-ball-1800-d786b7a711.webp 1800w" sizes="60vw" alt="Jay handing a basketball to a boy who has just had his hair cut" loading="lazy" />
+        <img src="/Assets/previews/barber-cape-1400-f04fffcfba.webp" srcset="/Assets/previews/barber-cape-280-089f4daaba.webp 280w, /Assets/previews/barber-cape-400-b9a3d64b87.webp 400w, /Assets/previews/barber-cape-640-64b4da301a.webp 640w, /Assets/previews/barber-cape-960-7e5950206b.webp 960w, /Assets/previews/barber-cape-1400-f04fffcfba.webp 1400w" sizes="40vw" alt="Marcus fastening a cape around a customer’s neck" loading="lazy" />
+      </div>
+
+      <section class="people" id="barbers" aria-labelledby="people-title">
+        <h2 id="people-title">The barbers</h2>
+        <ul>
+          <li><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Fades and beards</p><button type="button" class="line" data-with="Marcus">Book with Marcus</button></div></li>
+          <li><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Scissor cuts and longer hair</p><button type="button" class="line" data-with="Toby">Book with Toby</button></div></li>
+          <li><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Kids’ cuts and tidy-ups</p><button type="button" class="line" data-with="Jay">Book with Jay</button></div></li>
+        </ul>
+      </section>
+
+      <section class="shop" id="shop" aria-labelledby="shop-title">
+        <div class="pole" aria-hidden="true">
+          <span><img src="/Assets/previews/pole-stripes-271-bf026b0663.webp" width="271" height="1043" alt="" /></span>
+          <img src="/Assets/previews/pole-light-1000-7426848334.webp" srcset="/Assets/previews/pole-light-280-368729f3ca.webp 280w, /Assets/previews/pole-light-400-23f5b3d601.webp 400w, /Assets/previews/pole-light-640-5095768e41.webp 640w, /Assets/previews/pole-light-1000-7426848334.webp 1000w" sizes="(max-width: 860px) 190px, 300px" width="1000" height="1500" alt="" loading="lazy" />
         </div>
-        <div class="days" role="radiogroup" aria-label="Day" data-days></div>
-        <div class="team">
-          <div class="barber"><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
-          <div class="barber"><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Best for scissor cuts and longer hair</p></div><ul class="slots" data-slots="Toby"></ul></div>
-          <div class="barber"><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
+        <div>
+          <h2 id="shop-title">Find us</h2>
+          <p>8 Example Lane<br />Mount Lawley WA 6050</p>
+          <p>One street back from Beaufort Street. Look for the pole. There’s free parking behind the shop.</p>
+          <p><a class="line" href="tel:+61855500168">+61 8 5550 0168</a></p>
+        </div>
+        <div>
+          <h2>Hours</h2>
+          <dl data-hours>
+            <div><dt>Tuesday to Friday</dt><dd>9 am to 6 pm</dd></div>
+            <div><dt>Saturday</dt><dd>8 am to 3 pm</dd></div>
+            <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
+          </dl>
+          <p>Running late? Ring us. We hold your chair for ten minutes.</p>
+        </div>
+      </section>
+    </main>
+    <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</footer>
+
+    <dialog id="book" aria-labelledby="book-title">
+      <form data-book novalidate>
+        <div class="bar"><h2 id="book-title">Book a cut</h2><button type="button" class="close" data-close aria-label="Close">×</button></div>
+        <div class="pick">
+          <label>Cut<select name="service"></select></label>
+          <div class="days" role="radiogroup" aria-label="Day" data-days></div>
+          <div class="barber"><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Marcus</div><ul class="slots" data-slots="Marcus"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Toby</div><ul class="slots" data-slots="Toby"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Jay</div><ul class="slots" data-slots="Jay"></ul></div>
         </div>
         <div class="confirm" id="confirm">
-          <h3 data-summary tabindex="-1">Haircut, $50. Pick a time above.</h3>
+          <h3 data-summary tabindex="-1"></h3>
           <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
           <label>Mobile<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
           <button class="button" type="submit">Book it</button>
-          <div class="demo-help">Demo only. No text will be sent. <button type="button" data-sample>Use sample details</button></div>
           <p role="status" data-note></p>
+          <div class="demo-help">Demo only. No text will be sent. <button type="button" class="line" data-sample>Use sample details</button></div>
           <div data-booked hidden>
             <div class="pair barber-pair" data-pair></div>
             <aside class="demo-invite" aria-label="Web design by Riley">
@@ -903,41 +733,7 @@
           </div>
         </div>
       </form>
-
-      <section class="first" aria-labelledby="first-title">
-        <div class="pole" aria-hidden="true">
-          <span><img src="/Assets/previews/pole-stripes-271-bf026b0663.webp" width="271" height="1043" alt="" /></span>
-          <img src="/Assets/previews/pole-light-1000-7426848334.webp" srcset="/Assets/previews/pole-light-280-368729f3ca.webp 280w, /Assets/previews/pole-light-400-23f5b3d601.webp 400w, /Assets/previews/pole-light-640-5095768e41.webp 640w, /Assets/previews/pole-light-1000-7426848334.webp 1000w" sizes="(max-width: 860px) 250px, min(36vw, 440px)" width="1000" height="1500" alt="" loading="lazy" />
-        </div>
-        <div>
-          <h2 id="first-title">Good to know</h2>
-          <ol>
-            <li><b>Not sure what to ask for?</b>Bring a photo of a cut you like, even an old one of you. We’ll tell you if it suits your hair before we start.</li>
-            <li><b>Running late?</b>We hold your chair for ten minutes. Ring us and we’ll swap you with whoever is waiting if we can.</li>
-            <li><b>Need to cancel?</b>It’s free up to two hours before. Use the link in your reminder text, no phone call needed.</li>
-            <li><b>Not happy with it?</b>Come back within a week and we’ll fix it for nothing.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="shop" id="shop" aria-labelledby="shop-title">
-        <img src="/Assets/previews/barber-room-2200-bedd878b1a.webp" srcset="/Assets/previews/barber-room-280-d333e39249.webp 280w, /Assets/previews/barber-room-400-6207045cc8.webp 400w, /Assets/previews/barber-room-640-5514df8979.webp 640w, /Assets/previews/barber-room-960-7d28790737.webp 960w, /Assets/previews/barber-room-1280-f0291849fa.webp 1280w, /Assets/previews/barber-room-1600-8533b8e925.webp 1600w, /Assets/previews/barber-room-2200-bedd878b1a.webp 2200w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 72vw, 100vw" width="2200" height="1269" alt="Inside the shop: a customer in the chair, two more waiting, and mirrors along a blue-grey wall" loading="lazy" />
-        <div>
-          <div>
-            <h2 id="shop-title">Find us</h2>
-            <p><b>8 Example Lane, Mount Lawley WA.</b> Look for the red and white pole, one street back from Beaufort Street.</p>
-            <p>Free parking behind the shop for an hour. Buses along Beaufort Street stop two minutes away.</p>
-            <p>No booking? Walk in, and we’ll tell you the wait at the door. Or ring first on <a href="tel:+61855500168">+61 8 5550 0168</a>.</p>
-          </div>
-          <dl data-hours>
-            <div><dt>Tuesday to Friday</dt><dd>9 am to 6 pm</dd></div>
-            <div><dt>Saturday</dt><dd>8 am to 3 pm</dd></div>
-            <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
-          </dl>
-        </div>
-      </section>
-    </main>
-    <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</footer>
+    </dialog>
 
     <script src="/demos/barber/shop.js?v=sizes-1"></script>
     <script src="/demos/pair.js?v=counter-1"></script>
@@ -962,27 +758,6 @@
         el.append(...children);
         return el;
       };
-      // PREVIEW ONLY: shows one of the three openings, and a switch between them.
-      const opening = new URLSearchParams(location.search).get("opening");
-      if (["0", "1", "2", "3"].includes(opening)) {
-        document.body.dataset.opening = opening;
-        if (opening !== "0") {
-          $(".hero").remove();
-          $(`[data-o="${opening}"]`).hidden = false;
-          if (opening === "3") {
-            $("#cuts").removeAttribute("id");
-            $(".o3").id = "cuts";
-          }
-        }
-        for (const el of document.querySelectorAll("[data-o][hidden]")) el.remove();
-        const bar = make("nav", { className: "choose", ariaLabel: "Openings to compare" }, "Opening");
-        for (const [n, text] of [["1", "1"], ["2", "2"], ["3", "3"], ["0", "Now"]]) {
-          const link = make("a", { href: `?opening=${n}` }, text);
-          if (n === opening) link.setAttribute("aria-current", "page");
-          bar.append(link);
-        }
-        document.body.append(bar);
-      }
       const days = bookingDays();
       const dayName = (date) => {
         const ahead = Math.round((date - dayAhead(0)) / 864e5);
@@ -996,16 +771,15 @@
       const day = () => days[Number(form.elements.day.value || 0)];
       const service = () => form.elements.service.value;
 
-      for (const el of document.querySelectorAll("[data-cut], .chips label")) el.querySelector("[data-price]").textContent = `$${SERVICES[el.dataset.cut ?? el.querySelector("input").value].price}`;
+      for (const el of document.querySelectorAll("[data-cut]")) el.querySelector("[data-price]").textContent = `$${SERVICES[el.dataset.cut].price}`;
+      for (const [name, { price }] of Object.entries(SERVICES)) form.elements.service.append(new Option(`${name}, $${price}`, name));
 
       // Open or closed right now, and any public holiday in the next week.
       const today = dayAhead(0);
       const shut = today.getUTCDay() < 2 || holiday(today);
       const [opens, closes] = openHours(today);
       const next = openDays(2).find((date) => !isToday(date) || now < opens);
-      const openLine = !shut && now >= opens && now < closes ? `. Open until ${clock(closes)}.` : `. Closed now, open ${dayName(next)} at ${clock(openHours(next)[0])}.`;
-      if ($("[data-open]")) $("[data-open]").textContent += openLine;
-      for (const el of document.querySelectorAll("[data-hours-now]")) el.textContent = openLine.slice(2);
+      $("[data-open]").textContent = !shut && now >= opens && now < closes ? `Open until ${clock(closes)}.` : `Closed now, open ${dayName(next)} at ${clock(openHours(next)[0])}.`;
       const hours = $("[data-hours]");
       if (!holiday(today)) hours.children[{ 6: 1, 0: 2, 1: 2 }[today.getUTCDay()] ?? 0].classList.add("today");
       for (let ahead = 0; ahead < 8; ahead++) {
@@ -1054,79 +828,46 @@
         update();
       }
 
-      // The first time each barber could do a haircut, for the opening.
-      const firstFree = (chair) => {
+      // The first time this barber could do a haircut.
+      const firstFree = (name) => {
         for (const [i, date] of days.entries()) {
-          const [hour] = timesOn(date, SERVICES.Haircut.minutes, chair);
-          if (hour) return { chair, name: BARBERS[chair], i, date, hour, at: i * 24 + hour };
+          const [hour] = timesOn(date, SERVICES.Haircut.minutes, BARBERS.indexOf(name));
+          if (hour) return { i, hour };
         }
       };
-      // Not scrollIntoView, which would also move the homepage when the demo is on a screen there.
-      const goTo = (el, gap) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - Math.max(gap, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) });
-      function take(offer) {
-        form.elements.service.value = "Haircut";
-        form.elements.day.value = String(offer.i);
-        slot = null;
-        drawTimes();
-        pick(offer.name, offer.hour);
-        const box = $("#confirm");
-        goTo(box, Math.max(80, (innerHeight - box.offsetHeight) / 2));
-        form.elements.name.focus({ preventScroll: true });
+      const panel = $("#book");
+      function openBook() {
+        if (!confirmation.hidden) {
+          confirmation.hidden = true;
+          update();
+        }
+        if (!panel.open) panel.showModal();
+        panel.scrollTo(0, 0);
       }
-      function drawNext() {
-        const offers = BARBERS.map((_, chair) => firstFree(chair)).filter(Boolean);
-        for (const button of document.querySelectorAll("[data-with]")) {
-          const offer = offers.find((o) => o.name === button.dataset.with);
-          button.querySelector("[data-free]").textContent = !offer ? "Booked out this week" : isToday(offer.date) ? `Free today at ${clock(offer.hour)}` : `Free ${dayName(offer.date)} at ${clock(offer.hour)}`;
-          button.onclick = offer ? () => take(offer) : null;
-        }
-        if (!offers.length) {
-          if (!$(".hero")) return;
-          $("[data-next-title]").textContent = "Fully booked";
-          $("[data-next-who]").textContent = "Try a walk-in or check back for cancellations.";
-          $("[data-chairs]").hidden = true;
-          $("[data-next]").textContent = "Check the week";
-          $("[data-next]").onclick = null;
-          return;
-        }
-        const best = offers.reduce((a, b) => (b.at < a.at ? b : a));
-        const when = dayName(best.date);
-        const short = clock(best.hour);
-        if ($("[data-soonest]")) $("[data-soonest]").textContent = `Next free chair: ${best.name}, ${isToday(best.date) ? "" : `${when} at `}${short}`;
-        if ($("[data-soonest-book]"))
-          $("[data-soonest-book]").onclick = (event) => {
-            event.preventDefault();
-            take(best);
-          };
-        if ($(".hero")) {
-        $("[data-next-title]").replaceChildren(make("span", {}, "Haircut"), " ", make("span", {}, `at ${short}`), " ", make("span", {}, `${when}?`));
-        $("[data-next-who]").textContent = `${best.name} has a free chair. It’s $${SERVICES.Haircut.price}, takes half an hour, and you pay when you’re done.`;
-        const link = $("[data-next]");
-        link.textContent = `Book ${short} with ${best.name}`;
-        link.onclick = (event) => {
+      for (const link of document.querySelectorAll("[data-open-book]"))
+        link.addEventListener("click", (event) => {
           event.preventDefault();
-          take(best);
-        };
-        }
-        const chairs = $("[data-chairs]");
-        chairs.hidden = false;
-        chairs.replaceChildren(
-          ...offers.map((offer) => {
-            const button = make(
-              "button",
-              { type: "button" },
-              make("img", { src: PORTRAITS[offer.name], width: 1000, height: 1000, alt: "" }),
-              make("span", {}, make("span", { className: "big" }, offer.name), isToday(offer.date) ? `Free at ${clock(offer.hour)}` : `Free ${dayName(offer.date)}, ${clock(offer.hour)}`),
-              make("i", {}, "Book"),
-            );
-            button.addEventListener("click", () => take(offer));
-            return make("li", {}, button);
-          }),
-        );
-      }
+          openBook();
+        });
+      for (const button of document.querySelectorAll("[data-with]"))
+        button.addEventListener("click", () => {
+          const first = firstFree(button.dataset.with);
+          form.elements.service.value = "Haircut";
+          if (first) form.elements.day.value = String(first.i);
+          drawTimes();
+          if (first) pick(button.dataset.with, first.hour);
+          openBook();
+        });
+      $("[data-close]").addEventListener("click", () => panel.close());
+      // A click on the page beside the panel closes it.
+      panel.addEventListener("click", (event) => {
+        if (event.target === panel && event.clientX < panel.getBoundingClientRect().left) panel.close();
+      });
+      if (location.hash === "#book") openBook();
+      new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
       function update() {
         const cut = `${service()}, $${SERVICES[service()].price}.`;
-        summary.textContent = slot ? `${cut} ${slot.barber}, ${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)}.` : `${cut} Pick a time above.`;
+        summary.textContent = slot ? `${cut} ${slot.barber}, ${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)}.` : `${cut} Pick a time.`;
         note.textContent = "";
         confirmation.hidden = true;
       }
@@ -1134,11 +875,11 @@
         button.addEventListener("click", () => {
           form.elements.service.value = button.dataset.cut;
           drawTimes();
-          goTo(form, 60);
+          openBook();
         });
 
       form.addEventListener("change", (event) => {
-        if (event.target.type === "radio") drawTimes();
+        if (["service", "day"].includes(event.target.name)) drawTimes();
       });
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -1157,7 +898,6 @@
           const booking = { day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name };
           if (!free(day(), slot.hour, SERVICES[service()].minutes, BARBERS.indexOf(slot.barber))) {
             drawTimes();
-            drawNext();
             note.textContent = "That time has just been taken. Pick another free time.";
             return;
           }
@@ -1165,20 +905,17 @@
           const when = `${clock(slot.hour)} ${dayName(day())} with ${slot.barber}`;
           slot = null;
           drawTimes(); // that time is taken now
-          drawNext();
           summary.textContent = `You’re in, ${name.split(" ")[0]}. ${when}.`;
           confirmation.hidden = false;
-          goTo($("#confirm"), 120);
+          panel.scrollTo(0, 0);
           summary.focus({ preventScroll: true });
         }
       });
       addEventListener("storage", (event) => {
         if (event.key !== KEY) return;
         if (confirmation.hidden) drawTimes();
-        drawNext();
       });
       drawTimes();
-      drawNext();
     </script>
   </body>
 </html>
