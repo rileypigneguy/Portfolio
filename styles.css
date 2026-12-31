@@ -1383,6 +1383,9 @@ figcaption {
 .opening .hero-note {
   grid-area: note;
 }
+.opening .hero-note .lead {
+  text-wrap: balance;
+}
 .opening figure {
   grid-area: film;
   align-self: center;
