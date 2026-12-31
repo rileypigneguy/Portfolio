@@ -4,6 +4,7 @@ body{margin:0;width:1920px;height:1080px;overflow:hidden}
 #room{position:absolute;left:0;top:0;width:3840px;height:2160px;transform-origin:0 0}
 #room>img{position:absolute;width:3840px;height:2160px}
 .s{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+/* The bar reaches 2px over the page, or a line can show where they meet */
 .b{display:flex;align-items:center;justify-content:space-between;font:600 14px M;position:relative;box-sizing:border-box}
 .b i{width:21px;height:9px;border:1.5px solid;border-radius:4px;position:relative}.b i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
 iframe{border:0;display:block}
@@ -75,7 +76,7 @@ get chairs(){const slot='[data-slots=Toby] button';return{page:'barber',bar:['#0
    ['tap',15.5,'header a[href="/#about"]',0,()=>{}],['jump',15.7,1.2,'#about',-88],['back',18.0,1.7,0],['back',18.0,1.7,1]]}},
 }, film=films[FILM];
 film.devs.forEach(d=>{const e=document.createElement('div');e.className='s';e.style.cssText=`width:${d.w}px;height:${d.h}px;border-radius:${d.r}px;background:${film.bar[0]}`;
- const big=d.w>500;e.innerHTML=`<div class=b style="height:${d.bar}px;padding:0 ${big?22:34}px;background:${(d.barc??film.bar)[0]};color:${(d.barc??film.bar)[1]};font-size:${big?14:15}px">9:41${big?'':'<u style="position:absolute;left:143px;top:11px;width:104px;height:28px;border-radius:20px;background:#000"></u>'}<i></i></div>${(d.pages??[d.page??film.page]).map((q,i)=>`<iframe width=${d.w} height=${d.h-d.bar} src="${film.src??`/demos/${q}/`}"${d.pages?` style="position:absolute;top:${d.bar}px;left:0;visibility:${i?'hidden':'visible'}"`:''}></iframe>`).join('')}<div class=d style="background:${film.dot};box-shadow:0 0 0 1.5px #fffa,0 3px 14px #0004"></div>`;
+ const big=d.w>500;e.innerHTML=`<div class=b style="height:${d.bar+2}px;margin-bottom:-2px;z-index:1;padding:0 ${big?22:34}px 2px;background:${(d.barc??film.bar)[0]};color:${(d.barc??film.bar)[1]};font-size:${big?14:15}px">9:41${big?'':'<u style="position:absolute;left:143px;top:11px;width:104px;height:28px;border-radius:20px;background:#000"></u>'}<i></i></div>${(d.pages??[d.page??film.page]).map((q,i)=>`<iframe width=${d.w} height=${d.h-d.bar} src="${film.src??`/demos/${q}/`}"${d.pages?` style="position:absolute;top:${d.bar}px;left:0;visibility:${i?'hidden':'visible'}"`:''}></iframe>`).join('')}<div class=d style="background:${film.dot};box-shadow:0 0 0 1.5px #fffa,0 3px 14px #0004"></div>`;
  e.style.transform=onto(d.w,d.h,px[d.i]);room.append(e);d.el=e;d.dot=e.lastElementChild;d.on=0;d.scrolls=[];d.taps=[];Object.defineProperty(d,'win',{get:()=>e.children[1+d.on].contentWindow})});
 const E=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(u*(u*6-15)+10)};
 const cam=t=>{const c=film.cams;let i=0;while(i<c.length-2&&t>=c[i+1][0])i++;const[a,A]=c[i],[b,B]=c[i+1];const u=E((t-a)/(b-a)),m=A.map((v,k)=>k==2?Math.exp(Math.log(v)+(Math.log(B[2])-Math.log(v))*u):v+(B[k]-v)*u);if(FILM=='coat'&&a==7.4)m[2]*=1-.2*Math.sin(Math.PI*u);return m};
