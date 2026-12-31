@@ -1178,9 +1178,9 @@ const demoMessages = {
 const messageField = document.querySelector("#contact-message");
 let suggested = "";
 let edited = false;
-messageField.addEventListener("input", () => { edited = true; });
+messageField?.addEventListener("input", () => { edited = true; });
 function rememberExample(key) {
-  if (!Object.hasOwn(demoMessages, key)) return;
+  if (!messageField || !Object.hasOwn(demoMessages, key)) return;
   const url = new URL(location.href);
   if (url.searchParams.get("demo") !== key) {
     url.searchParams.set("demo", key);
@@ -1207,7 +1207,7 @@ for (const example of document.querySelectorAll("[data-example]")) {
 
 const copy = document.querySelector("[data-copy]");
 let copyTimer;
-copy.addEventListener("click", async () => {
+copy?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(EMAIL);
     copy.textContent = "Copied";
@@ -1222,86 +1222,89 @@ copy.addEventListener("click", async () => {
   }
 });
 
+// The privacy and terms pages have no form.
 const form = document.querySelector(".contact-form");
-const status = form.querySelector(".form-status");
-const send = form.querySelector(".send-button");
-const sendLabel = form.querySelector("[data-send-label]");
-const fields = form.elements;
-let startedAt = 0;
-form.addEventListener("focusin", () => {
-  if (!startedAt) startedAt = performance.now();
-});
-const say = (text, tone = "") => {
-  status.textContent = text;
-  status.dataset.tone = tone;
-};
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (send.disabled) return;
-  const message = fields.message.value.trim(),
-    email = fields.email.value.trim(),
-    name = fields.name.value.trim();
-  fields.name.removeAttribute("aria-invalid");
-  fields.email.removeAttribute("aria-invalid");
-  fields.message.removeAttribute("aria-invalid");
-  if (!name) {
-    fields.name.setAttribute("aria-invalid", "true");
-    say("Add your name first.", "error");
-    fields.name.focus();
-    return;
-  }
-  if (!message) {
-    fields.message.setAttribute("aria-invalid", "true");
-    say("Write a message first.", "error");
-    fields.message.focus();
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    fields.email.setAttribute("aria-invalid", "true");
-    say("Add a valid email so I can reply.", "error");
-    fields.email.focus();
-    return;
-  }
-  send.disabled = true;
-  sendLabel.textContent = "Sending…";
-  form.setAttribute("aria-busy", "true");
-  say("Delivering your note…");
-  try {
-    const waited = startedAt ? performance.now() - startedAt : 0;
-    if (waited < 2600)
-      await new Promise((resolve) => setTimeout(resolve, 2600 - waited));
-    const response = await fetch(form.dataset.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        website: fields.website.value,
-        visit: window.visits ? window.visits.enquiry() : "unknown",
-        elapsed: Math.max(
-          2600,
-          Math.round(performance.now() - (startedAt || 0)),
-        ),
-      }),
-      signal: AbortSignal.timeout(15000),
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.ok)
-      throw new Error(
-        result.error || "Your message could not be sent right now.",
+if (form) {
+  const status = form.querySelector(".form-status");
+  const send = form.querySelector(".send-button");
+  const sendLabel = form.querySelector("[data-send-label]");
+  const fields = form.elements;
+  let startedAt = 0;
+  form.addEventListener("focusin", () => {
+    if (!startedAt) startedAt = performance.now();
+  });
+  const say = (text, tone = "") => {
+    status.textContent = text;
+    status.dataset.tone = tone;
+  };
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const message = fields.message.value.trim(),
+      email = fields.email.value.trim(),
+      name = fields.name.value.trim();
+    fields.name.removeAttribute("aria-invalid");
+    fields.email.removeAttribute("aria-invalid");
+    fields.message.removeAttribute("aria-invalid");
+    if (!name) {
+      fields.name.setAttribute("aria-invalid", "true");
+      say("Add your name first.", "error");
+      fields.name.focus();
+      return;
+    }
+    if (!message) {
+      fields.message.setAttribute("aria-invalid", "true");
+      say("Write a message first.", "error");
+      fields.message.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      fields.email.setAttribute("aria-invalid", "true");
+      say("Add a valid email so I can reply.", "error");
+      fields.email.focus();
+      return;
+    }
+    send.disabled = true;
+    sendLabel.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
+    say("Delivering your note…");
+    try {
+      const waited = startedAt ? performance.now() - startedAt : 0;
+      if (waited < 2600)
+        await new Promise((resolve) => setTimeout(resolve, 2600 - waited));
+      const response = await fetch(form.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          website: fields.website.value,
+          visit: window.visits ? window.visits.enquiry() : "unknown",
+          elapsed: Math.max(
+            2600,
+            Math.round(performance.now() - (startedAt || 0)),
+          ),
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok)
+        throw new Error(
+          result.error || "Your message could not be sent right now.",
+        );
+      form.reset();
+      startedAt = 0;
+      say(`Thanks for your message. I’ll reply to ${email}, usually within 24 hours.`, "ok");
+    } catch (error) {
+      say(
+        `${error instanceof TypeError || error.name === "TimeoutError" ? "Couldn’t reach the email service." : error.message} You can also email ${EMAIL} directly.`,
+        "error",
       );
-    form.reset();
-    startedAt = 0;
-    say(`Thanks for your message. I’ll reply to ${email}, usually within 24 hours.`, "ok");
-  } catch (error) {
-    say(
-      `${error instanceof TypeError || error.name === "TimeoutError" ? "Couldn’t reach the email service." : error.message} You can also email ${EMAIL} directly.`,
-      "error",
-    );
-  } finally {
-    send.disabled = false;
-    sendLabel.textContent = "Send message";
-    form.removeAttribute("aria-busy");
-  }
-});
+    } finally {
+      send.disabled = false;
+      sendLabel.textContent = "Send message";
+      form.removeAttribute("aria-busy");
+    }
+  });
+}

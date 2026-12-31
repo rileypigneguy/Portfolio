@@ -84,7 +84,8 @@
       return { id: visit.id, from: visit.from, page };
     },
   };
-  if (!visit) return;
+  // The privacy and terms pages aren't counted.
+  if (!visit || page === "privacy" || page === "terms") return;
 
   // A demo is tried once something in it is used. Only real clicks count, not the ones scripts make.
   // This also works on the homepage's screens, where the demos run in iframes.
