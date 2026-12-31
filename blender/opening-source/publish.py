@@ -37,3 +37,17 @@ if what=='opening':
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',f'/tmp/cut/{w}-{sizes[0]}.mp4','-frames:v','1','/tmp/cut/x.png'])
             im=Image.open('/tmp/cut/x.png').convert('RGB')
             for n in sizes: webp(im.resize((n,round(n*im.height/im.width)),Image.LANCZOS),f'opening-{w}-{k}-{n}')
+if what=='dj':   # DJ Gorse: scene, face, bar, film and the three steps, from /tmp/dj, /tmp/sc and /tmp/f3
+    D='/tmp/dj/';part=sys.argv[2:] or ['film','scene','face','steps']
+    if 'film' in part:
+        put('film-dj-1600','mp4',open('/tmp/f3/d-dj.mp4','rb').read());put('film-dj-960','mp4',open('/tmp/f3/m-dj.mp4','rb').read())
+        webp(Image.open('/tmp/f3/f-dj.png').convert('RGB').resize((1600,900),Image.LANCZOS),'film-dj-poster')
+    if 'scene' in part:
+        a=Image.open(D+'G2-dj.png').convert('RGB')
+        for w in (2000,960): webp(a.resize((w,w*9//16),Image.LANCZOS),f'scene-dj-{w}',88)
+        webp(Image.open('/tmp/sc/dj-screen.png').convert('RGB').crop((0,0,2800,88)),'bar-dj-2800',90)
+    if 'face' in part: webp(Image.open(D+'N2-dj0.png').convert('RGB'),'face-dj0-3000',86)
+    if 'steps' in part:
+        for i in (1,2,3):
+            a=Image.open(D+f'f-dj{i}-c.png').convert('RGB')
+            for w in (1200,640): webp(a.resize((w,round(w*a.height/a.width)),Image.LANCZOS),f'step-dj{i}-{w}')

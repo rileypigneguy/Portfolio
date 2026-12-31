@@ -14,7 +14,7 @@ The scripts behind the site's scenes, films and rendered pictures. Nothing here 
 | `steps-source/` | The three "How it works" pictures |
 | `quotes-source/` | Client quotes as cards, notes and phones |
 | `barber-source/` | Three Chairs' shop and turning pole |
-| `dj/` | The DJ demo's record sleeves and photos (that demo is on its own branch) |
+| `dj/` | The DJ demo's record sleeves and photos, the headphones and record in its scene and film (`props.py`), and the screens and sound levels its film needs |
 
 Most folders have a README with the steps.
 

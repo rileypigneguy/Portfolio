@@ -1,0 +1,369 @@
+/* The projected landing. Everything in .plane lies on the slide and is thrown at the wall by projection.js,
+   with the same transform as the picture. Its lengths are in --u, one unit of the slide. */
+@font-face {
+  font-family: "Archivo Wide";
+  src: url("/Assets/fonts/archivo-wide.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+html {
+  background: #2b2725;
+}
+.hero {
+  height: calc(100svh - var(--demo-height));
+  min-height: 620px;
+  overflow: clip;
+}
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  color: color-mix(in srgb, #111 calc(var(--neg) * 100%), #f4f3f0);
+  font: 700 calc(21 * var(--u, 1px)) / 1.12 "Archivo Wide", Arial, sans-serif;
+  text-transform: lowercase;
+  filter: blur(0.35px);
+  pointer-events: none;
+}
+.plane > * {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+.plane a,
+.plane button {
+  pointer-events: auto;
+}
+.plane span,
+.plane nav a {
+  display: block;
+  width: fit-content;
+}
+.plane a {
+  text-decoration: none;
+}
+.plane a:hover,
+.plane button {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+.plane button:hover {
+  text-decoration-thickness: 0.2em;
+}
+.plane .when {
+  left: calc(944 * var(--u));
+  top: calc(3 * var(--u));
+  font-size: calc(25 * var(--u));
+  letter-spacing: 0.09em;
+}
+.plane .when span:nth-child(1) {
+  margin-bottom: 0.12em;
+  font-size: 1.95em;
+  letter-spacing: 0.05em;
+}
+.plane .when span:nth-child(2) {
+  margin-left: 1.2em;
+}
+.plane .when span:nth-child(3) {
+  margin-left: 0.3em;
+  letter-spacing: 0.16em;
+}
+.plane .when span:nth-child(4) {
+  margin-left: 3.4em;
+}
+.plane .booking {
+  left: calc(690 * var(--u));
+  top: calc(486 * var(--u));
+  font-size: calc(25 * var(--u));
+  letter-spacing: 0.06em;
+}
+.plane .booking b {
+  display: block;
+  font-size: 1.72em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.16em;
+}
+.plane .booking span {
+  margin: 0.36em 0 0 1.5em;
+}
+.plane .booking:hover b {
+  text-decoration-thickness: 0.2em;
+}
+.plane .what {
+  left: calc(452 * var(--u));
+  top: calc(482 * var(--u));
+  letter-spacing: 0.17em;
+}
+.plane .what span:nth-child(2) {
+  margin-left: 2.4em;
+}
+.plane .what span:nth-child(3) {
+  margin-left: 0.7em;
+}
+.plane .where {
+  left: calc(16 * var(--u));
+  top: calc(262 * var(--u));
+  letter-spacing: 0.13em;
+}
+.plane .where span:nth-child(2) {
+  margin-left: 1.6em;
+}
+.plane .where span:nth-child(3) {
+  margin: -0.5em 0 0 6.6em;
+}
+.plane nav {
+  left: calc(716 * var(--u));
+  top: calc(634 * var(--u));
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: calc(8 * var(--u)) calc(30 * var(--u));
+  letter-spacing: 0.08em;
+}
+.plane nav a:nth-child(2n) {
+  translate: 0 calc(7 * var(--u));
+}
+.plane .label {
+  width: calc(74 * var(--u));
+  color: color-mix(in srgb, #f4f3f0 calc(var(--neg) * 100%), #111);
+  font-size: calc(12.5 * var(--u));
+  font-style: normal;
+  line-height: 0.95;
+  text-align: center;
+  white-space: normal !important;
+  translate: -50% calc(-50% - 22 * var(--u));
+  transform-origin: 50% calc(50% + 22 * var(--u));
+}
+.ready .plane .mark {
+  top: calc(602 * var(--u));
+  font-size: calc(13.5 * var(--u));
+  letter-spacing: 0.04em;
+}
+.plane .m0 { left: calc(448 * var(--u)); }
+.plane .m1 { left: calc(496 * var(--u)); }
+.plane .m2 { left: calc(544 * var(--u)); }
+.plane .m3 { left: calc(592 * var(--u)); }
+.plane .cue {
+  gap: 0.8em;
+  bottom: auto;
+  right: auto;
+  font-size: calc(20 * var(--u));
+  letter-spacing: 0.05em;
+}
+.plane .cue b,
+.plane .booking b {
+  font-weight: 700;
+}
+.plane .cue.one {
+  left: calc(60 * var(--u));
+  top: calc(740 * var(--u));
+}
+.plane .cue.two {
+  left: calc(666 * var(--u));
+  top: calc(748 * var(--u));
+}
+.plane .hint {
+  top: calc(372 * var(--u));
+  bottom: auto;
+  left: calc(16 * var(--u));
+  translate: none;
+  font-size: calc(24 * var(--u));
+  letter-spacing: 0.1em;
+}
+.live:not(.touched) .plane .hint {
+  opacity: 1;
+}
+/* Before anything plays, the left record is one big button and the rest of the slide is dimmer. */
+.plane > * {
+  transition: opacity 0.35s;
+}
+.intro .plane > :not(.press-play) {
+  opacity: 0.62;
+}
+.intro .plane > :is(.hint, .cue.one, [data-title="0"]) {
+  opacity: 0;
+  visibility: hidden;
+}
+.plane .press-play {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(10 * var(--u));
+  width: calc(316 * var(--u));
+  height: calc(316 * var(--u));
+  border-radius: 50%;
+  translate: -50% -50%;
+  color: #111;
+  font-size: calc(43 * var(--u));
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.plane .press-play i {
+  width: calc(96 * var(--u));
+  height: calc(108 * var(--u));
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+.plane .press-play:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.16em;
+}
+.plane .press-play:focus-visible {
+  outline: calc(5 * var(--u)) solid #f4f3f0;
+  outline-offset: calc(9 * var(--u));
+}
+html:not(.intro) .plane .press-play {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s, visibility 0s 0.12s;
+}
+@media (max-aspect-ratio: 8/10) {
+  .hero {
+    height: calc(1115 / 390 * 100vw);
+    max-height: none;
+  }
+}
+.plane.tall {
+  font-size: calc(14 * var(--u));
+}
+.plane.tall .when {
+  left: calc(218 * var(--u));
+  top: calc(26 * var(--u));
+  font-size: calc(11.6 * var(--u));
+  letter-spacing: 0.03em;
+}
+.plane.tall .when span {
+  margin-left: 0 !important;
+}
+.plane.tall .when span:nth-child(1) {
+  font-size: 1.62em;
+}
+.plane.tall .when span:nth-child(3) {
+  letter-spacing: 0;
+}
+.plane.tall .booking {
+  left: calc(14 * var(--u));
+  top: calc(296 * var(--u));
+  font-size: calc(15.5 * var(--u));
+}
+.plane.tall .what {
+  left: calc(262 * var(--u));
+  top: calc(318 * var(--u));
+}
+.plane.tall .what span:nth-child(2) {
+  margin-left: 0.9em;
+}
+.plane.tall .where {
+  left: calc(220 * var(--u));
+  top: calc(104 * var(--u));
+  letter-spacing: 0.02em;
+}
+.plane.tall .where span:nth-child(2) {
+  margin-left: 0.8em;
+}
+.plane.tall .where span:nth-child(3) {
+  margin: 0 0 0 0.2em;
+}
+.plane.tall nav {
+  display: none;
+}
+.plane.tall .label {
+  width: calc(56 * var(--u));
+  font-size: calc(9.5 * var(--u));
+  translate: -50% calc(-50% - 16 * var(--u));
+  transform-origin: 50% calc(50% + 16 * var(--u));
+}
+.ready .plane.tall .mark {
+  top: calc(962 * var(--u));
+  font-size: calc(12 * var(--u));
+}
+.plane.tall .m0 { left: calc(60 * var(--u)); }
+.plane.tall .m1 { left: calc(110 * var(--u)); }
+.plane.tall .m2 { left: calc(280 * var(--u)); }
+.plane.tall .m3 { left: calc(330 * var(--u)); }
+.plane.tall .cue {
+  font-size: calc(15 * var(--u));
+}
+.plane.tall .cue.one {
+  left: calc(14 * var(--u));
+  top: calc(642 * var(--u));
+}
+.plane.tall .cue.two {
+  left: calc(96 * var(--u));
+  top: calc(912 * var(--u));
+}
+.plane.tall .press-play {
+  width: calc(236 * var(--u));
+  height: calc(236 * var(--u));
+  font-size: calc(33 * var(--u));
+}
+.plane.tall .press-play i {
+  width: calc(74 * var(--u));
+  height: calc(83 * var(--u));
+}
+.plane.tall .hint {
+  width: min-content;
+  white-space: normal;
+  left: calc(284 * var(--u));
+  top: calc(452 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+
+/* ---------- without JavaScript or WebGL: the same words, set flat ---------- */
+@media (scripting: enabled) {
+  html:not(.ready, .still) .hero > * {
+    opacity: 0;
+  }
+}
+html:not(.ready) .hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  height: auto;
+  padding: 48px var(--side);
+  background: linear-gradient(12deg, #f4f3f0 14%, #1d1b1a 14.2%);
+}
+html:not(.ready) .name {
+  position: static;
+  clip-path: none;
+  color: #f4f3f0;
+  font: 700 17vw / 0.86 "Archivo Wide", Arial, sans-serif;
+  text-align: left;
+  text-transform: uppercase;
+}
+html:not(.ready) .plane {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 56px;
+  font-size: 18px;
+  padding-bottom: 20vw;
+}
+html:not(.ready) .plane > *,
+html:not(.ready) .nojs {
+  position: static;
+  font-size: 18px;
+}
+html:not(.ready) .nojs {
+  color: #f4f3f0;
+  text-align: left;
+}
+html:not(.ready) .plane nav {
+  gap: 8px 28px;
+}
+html:not(.ready) .plane :is(.label, .mark, .hint, .press-play) {
+  display: none;
+}
+@media (scripting: none) {
+  .plane .cue {
+    display: none;
+  }
+}

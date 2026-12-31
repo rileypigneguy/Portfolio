@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#4a4340" />
+    <title>DJ Gorse, vinyl DJ, Perth | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="A demo DJ website with two turntables you can spin, scratch and mix. DJ Gorse is made up, and the six records were made for this site." />
+    <link rel="icon" href="/demos/dj/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/Assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href="/demos/dj/dj.js" />
+    <link rel="modulepreload" href="/demos/dj/stage.js" />
+    <link rel="modulepreload" href="/demos/dj/projection.js" />
+    <link rel="preload" as="image" href="/demos/dj/cut/words.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/Assets/fonts/archivo-wide.woff2" crossorigin />
+    <link rel="preload" as="image" href="/demos/dj/cut/slab.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <link rel="stylesheet" href="/demos/dj/dj.css" />
+    <link rel="stylesheet" href="/demos/dj/landing.css" />
+    <script defer src="/visits.js"></script>
+  </head>
+    <body>
+    <canvas class="slab" data-stage aria-hidden="true"></canvas>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a class="demo-return" href="/?example=dj#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+      <p>Demo only · Made-up DJ</p>
+      <div>
+        <a class="demo-industry" href="/creatives/?demo=dj#dj-gorse">Creative&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/creatives/?demo=dj#price">Pricing</a>
+        <a class="demo-enquire" href="/creatives/?demo=dj#contact">Ask Riley</a>
+      </div>
+    </aside>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="name">
+        <div class="surface" data-surface aria-hidden="true"></div>
+        <h1 id="name" class="name">DJ Gorse</h1>
+        <noscript><p class="nojs">The records and the booking form need JavaScript. The rest can be read without it.</p></noscript>
+        <div class="plane" data-plane>
+          <p class="when soon" data-soon><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></p>
+          <a class="booking" href="#book"><b>book a night</b><span>$480 three hours</span></a>
+          <p class="what"><span>techno</span><span>electro</span><span>acid</span></p>
+          <p class="where"><span>vinyl only</span><span>perth</span><span>wa</span></p>
+          <nav aria-label="Main">
+            <a href="#records">records</a>
+            <a href="#dates">dates</a>
+            <a href="#gorse">gorse</a>
+            <a href="#press">for venues</a>
+          </nav>
+          <i class="label" data-label data-title="0" aria-hidden="true">Folding Chair</i>
+          <i class="label" data-label data-title="1" aria-hidden="true">Extension Cord</i>
+          <p class="mark m0" aria-hidden="true">filter</p><p class="mark m1" aria-hidden="true">echo</p><p class="mark m2" aria-hidden="true">echo</p><p class="mark m3" aria-hidden="true">filter</p>
+          <div class="cue one"><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button><button type="button" data-next="0">change</button></div>
+          <div class="cue two"><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button><button type="button" data-next="1">change</button></div>
+          <p class="hint" aria-hidden="true">spin them</p>
+          <button type="button" class="press-play" data-press><i aria-hidden="true"></i><span data-press-text>press play</span></button>
+        </div>
+        <details class="controls">
+          <summary>controls</summary>
+          <div>
+            <fieldset>
+              <legend>Left deck</legend>
+              <p><button type="button" data-nudge="0,-1">back</button><button type="button" data-nudge="0,1">forward</button></p>
+              <label>Filter<input type="range" min="-100" max="100" value="0" data-filter="0" /></label>
+              <label>Speed<input type="range" min="-8" max="8" step="0.1" value="0" data-speed="0" /></label>
+            </fieldset>
+            <fieldset>
+              <legend>Mixer</legend>
+              <label>Left record to right record<input type="range" min="0" max="100" value="50" data-fade /></label>
+              <label class="tick"><input type="checkbox" checked data-sync />Keep the two records in time</label>
+            </fieldset>
+            <fieldset>
+              <legend>Right deck</legend>
+              <p><button type="button" data-nudge="1,-1">back</button><button type="button" data-nudge="1,1">forward</button></p>
+              <label>Filter<input type="range" min="-100" max="100" value="0" data-filter="1" /></label>
+              <label>Speed<input type="range" min="-8" max="8" step="0.1" value="0" data-speed="1" /></label>
+            </fieldset>
+          </div>
+        </details>
+        <p class="sr" role="status" data-status></p>
+      </section>
+
+      <section class="records" id="records" aria-labelledby="records-title">
+        <h2 id="records-title">Six records</h2>
+        <p class="note">Pick one and put it on a deck. All made by Gorse, all at 126, so any two will mix.</p>
+        <ul>
+          <li data-sleeve="folding-chair">
+            <button type="button" class="sleeve" data-any="folding-chair" aria-label="Put Folding Chair on">
+              <span class="vinyl" aria-hidden="true"><i>Folding Chair</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/folding-chair-320.avif 320w, /demos/dj/photos/folding-chair-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/folding-chair-680.webp" srcset="/demos/dj/photos/folding-chair-320.webp 320w, /demos/dj/photos/folding-chair-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Folding Chair</h3>
+            <p>Galloping bass, something metal being dropped, and a robot with one word.</p>
+            <div><button type="button" data-put="0" data-record="folding-chair" aria-label="Put Folding Chair on the left deck">left deck</button><button type="button" data-put="1" data-record="folding-chair" aria-label="Put Folding Chair on the right deck">right deck</button></div>
+          </li>
+          <li data-sleeve="extension-cord">
+            <button type="button" class="sleeve" data-any="extension-cord" aria-label="Put Extension Cord on">
+              <span class="vinyl" aria-hidden="true"><i>Extension Cord</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/extension-cord-320.avif 320w, /demos/dj/photos/extension-cord-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/extension-cord-680.webp" srcset="/demos/dj/photos/extension-cord-320.webp 320w, /demos/dj/photos/extension-cord-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Extension Cord</h3>
+            <p>Acid. One line, turned up until it bites.</p>
+            <div><button type="button" data-put="0" data-record="extension-cord" aria-label="Put Extension Cord on the left deck">left deck</button><button type="button" data-put="1" data-record="extension-cord" aria-label="Put Extension Cord on the right deck">right deck</button></div>
+          </li>
+          <li data-sleeve="box-fan">
+            <button type="button" class="sleeve" data-any="box-fan" aria-label="Put Box Fan on">
+              <span class="vinyl" aria-hidden="true"><i>Box Fan</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/box-fan-320.avif 320w, /demos/dj/photos/box-fan-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/box-fan-680.webp" srcset="/demos/dj/photos/box-fan-320.webp 320w, /demos/dj/photos/box-fan-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Box Fan</h3>
+            <p>A low bass that goes round and round. Cowbell.</p>
+            <div><button type="button" data-put="0" data-record="box-fan" aria-label="Put Box Fan on the left deck">left deck</button><button type="button" data-put="1" data-record="box-fan" aria-label="Put Box Fan on the right deck">right deck</button></div>
+          </li>
+          <li data-sleeve="step-ladder">
+            <button type="button" class="sleeve" data-any="step-ladder" aria-label="Put Step Ladder on">
+              <span class="vinyl" aria-hidden="true"><i>Step Ladder</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/step-ladder-320.avif 320w, /demos/dj/photos/step-ladder-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/step-ladder-680.webp" srcset="/demos/dj/photos/step-ladder-320.webp 320w, /demos/dj/photos/step-ladder-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Step Ladder</h3>
+            <p>Dub techno. One chord, a tape echo, a floor that shakes.</p>
+            <div><button type="button" data-put="0" data-record="step-ladder" aria-label="Put Step Ladder on the left deck">left deck</button><button type="button" data-put="1" data-record="step-ladder" aria-label="Put Step Ladder on the right deck">right deck</button></div>
+          </li>
+          <li data-sleeve="paddling-pool">
+            <button type="button" class="sleeve" data-any="paddling-pool" aria-label="Put Paddling Pool on">
+              <span class="vinyl" aria-hidden="true"><i>Paddling Pool</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/paddling-pool-320.avif 320w, /demos/dj/photos/paddling-pool-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/paddling-pool-680.webp" srcset="/demos/dj/photos/paddling-pool-320.webp 320w, /demos/dj/photos/paddling-pool-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Paddling Pool</h3>
+            <p>Electro. Broken drums, rubber bass, bubbles.</p>
+            <div><button type="button" data-put="0" data-record="paddling-pool" aria-label="Put Paddling Pool on the left deck">left deck</button><button type="button" data-put="1" data-record="paddling-pool" aria-label="Put Paddling Pool on the right deck">right deck</button></div>
+          </li>
+          <li data-sleeve="milk-crate">
+            <button type="button" class="sleeve" data-any="milk-crate" aria-label="Put Milk Crate on">
+              <span class="vinyl" aria-hidden="true"><i>Milk Crate</i></span>
+              <picture><source type="image/avif" srcset="/demos/dj/photos/milk-crate-320.avif 320w, /demos/dj/photos/milk-crate-680.avif 680w" sizes="(max-width: 800px) 34vw, 21vw" /><img src="/demos/dj/photos/milk-crate-680.webp" srcset="/demos/dj/photos/milk-crate-320.webp 320w, /demos/dj/photos/milk-crate-680.webp 680w" sizes="(max-width: 800px) 34vw, 21vw" width="1100" height="1100" alt="" loading="lazy" decoding="async" /></picture>
+            </button>
+            <h3>Milk Crate</h3>
+            <p>Rave stabs and an organ. The big one, around midnight.</p>
+            <div><button type="button" data-put="0" data-record="milk-crate" aria-label="Put Milk Crate on the left deck">left deck</button><button type="button" data-put="1" data-record="milk-crate" aria-label="Put Milk Crate on the right deck">right deck</button></div>
+          </li>
+        </ul>
+        <h3 class="sub">Or let two of them play</h3>
+        <ol class="sets">
+          <li><b>6 pm</b><span>Paddling Pool into Box Fan</span><button type="button" data-set="doors" aria-label="Play the 6 pm mix">play</button></li>
+          <li><b>9 pm</b><span>Folding Chair into Milk Crate</span><button type="button" data-set="floor" aria-label="Play the 9 pm mix">play</button></li>
+          <li><b>12 am</b><span>Step Ladder into Extension Cord</span><button type="button" data-set="last" aria-label="Play the midnight mix">play</button></li>
+        </ol>
+      </section>
+
+      <section class="dates" id="dates" aria-labelledby="dates-title">
+        <picture class="film" data-near style="--tone: #634435"><source type="image/avif" srcset="/demos/dj/photos/street-800.avif 800w, /demos/dj/photos/street-1280.avif 1280w, /demos/dj/photos/street-2000.avif 2000w" sizes="100vw" /><img src="/demos/dj/photos/street-1280.webp" srcset="/demos/dj/photos/street-800.webp 800w, /demos/dj/photos/street-1280.webp 1280w, /demos/dj/photos/street-2000.webp 2000w" sizes="100vw" width="2200" height="1357" alt="Flash photo of a crowd on the street at night, one of them in white sunglasses, with car lights smeared behind" loading="lazy" decoding="async" /></picture>
+        <h2 id="dates-title">Dates</h2>
+        <p class="note">Free entry, all of them.</p>
+        <ol data-gigs>
+          <li><b>First Saturday</b><span>First Saturdays</span><span>basement bar, Northbridge</span><span>9 pm till 1 am</span></li>
+          <li><b>Third Sunday</b><span>Slow Sunday</span><span>brewery yard, Fremantle</span><span>3 pm till 7 pm</span></li>
+          <li><b>Last Friday</b><span>After Hours</span><span>record shop, Maylands</span><span>6 pm till 9 pm</span></li>
+        </ol>
+      </section>
+
+      <section class="gorse" id="gorse" aria-labelledby="gorse-title">
+        <figure><picture class="film" data-near style="--tone: #afa7a2"><source type="image/avif" srcset="/demos/dj/photos/gorse-480.avif 480w, /demos/dj/photos/gorse-800.avif 800w, /demos/dj/photos/gorse-1400.avif 1400w" sizes="(max-width: 800px) 84vw, 51vw" /><img src="/demos/dj/photos/gorse-800.webp" srcset="/demos/dj/photos/gorse-480.webp 480w, /demos/dj/photos/gorse-800.webp 800w, /demos/dj/photos/gorse-1400.webp 1400w" sizes="(max-width: 800px) 84vw, 51vw" width="1400" height="1718" alt="Gorse at the decks, one hand on the headphones, printed as a negative" loading="lazy" decoding="async" /></picture></figure>
+        <div>
+          <h2 id="gorse-title">Gorse</h2>
+          <p>Started in a backyard in Morley in 2019. One extension cord ran from the laundry and powered everything. The six records are named after what got carried out to it.</p>
+          <p>Two turntables and about 90 records. Bars, weddings, openings, warehouses. From 30 people to 400.</p>
+        </div>
+        <figure class="kerb"><picture class="film" data-near style="--tone: #514135"><source type="image/avif" srcset="/demos/dj/photos/kerb-480.avif 480w, /demos/dj/photos/kerb-800.avif 800w, /demos/dj/photos/kerb-1400.avif 1400w" sizes="(max-width: 800px) 88vw, 58vw" /><img src="/demos/dj/photos/kerb-800.webp" srcset="/demos/dj/photos/kerb-480.webp 480w, /demos/dj/photos/kerb-800.webp 800w, /demos/dj/photos/kerb-1400.webp 1400w" sizes="(max-width: 800px) 88vw, 58vw" width="2140" height="1467" alt="Flash photo of two people laughing outside at night, drinks in hand" loading="lazy" decoding="async" /></picture></figure>
+      </section>
+
+      <section class="book" id="book" aria-labelledby="book-title">
+        <div class="cut" data-cut="bookAt"></div>
+        <h2 id="book-title">Book</h2>
+        <p class="note">$480 for three hours. $120 for each hour after that. The whole price shows before you send anything.</p>
+        <form class="form" data-form novalidate>
+          <fieldset class="when">
+            <legend>Night</legend>
+            <div class="month">
+              <button type="button" data-month="-1" aria-label="Month before">←</button>
+              <b data-month-name aria-live="polite"></b>
+              <button type="button" data-month="1" aria-label="Month after">→</button>
+            </div>
+            <div class="days" data-days></div>
+            <p class="key"><span>Struck out: taken.</span></p>
+          </fieldset>
+          <div class="what">
+            <fieldset>
+              <legend>What</legend>
+              <div class="chips">
+                <label><input type="radio" name="kind" value="Bar or club" checked /><span>Bar or club</span></label>
+                <label><input type="radio" name="kind" value="Wedding" /><span>Wedding</span></label>
+                <label><input type="radio" name="kind" value="Party" /><span>Party</span></label>
+                <label><input type="radio" name="kind" value="Shop or gallery opening" /><span>Opening</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Hours</legend>
+              <div class="chips">
+                <label><input type="radio" name="hours" value="3" checked /><span>3</span></label>
+                <label><input type="radio" name="hours" value="4" /><span>4</span></label>
+                <label><input type="radio" name="hours" value="5" /><span>5</span></label>
+                <label><input type="radio" name="hours" value="6" /><span>6</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Already there</legend>
+              <div class="chips">
+                <label><input type="radio" name="gear" value="Has speakers and turntables" checked /><span>Speakers and turntables</span></label>
+                <label><input type="radio" name="gear" value="Has speakers only" /><span>Speakers only</span></label>
+                <label><input type="radio" name="gear" value="Has nothing" /><span>Nothing</span></label>
+              </div>
+            </fieldset>
+            <div class="fields">
+              <label>Name<input name="name" autocomplete="name" /></label>
+              <label>Email<input name="email" type="email" autocomplete="email" /></label>
+              <label class="wide">Where<input name="place" placeholder="Venue or suburb" /></label>
+            </div>
+          </div>
+          <div class="total">
+            <dl data-lines></dl>
+            <p class="sum"><span>Total</span><b data-sum aria-live="polite">$480</b></p>
+            <button class="ask">Ask for this night</button>
+            <p class="error" role="alert" data-error></p>
+            <small>Held for three days while you decide. 30% deposit after that.</small>
+          </div>
+        </form>
+        <div class="sent" data-sent tabindex="-1" hidden>
+          <h3 data-thanks></h3>
+          <dl data-mail></dl>
+          <p>This is a demo, so nothing was sent. On a real site, this is what would reach Gorse.</p>
+          <button type="button" data-again>change something</button>
+          <aside class="demo-invite" aria-label="Web design by Riley">
+            <strong>Want people to hear you, then book you?</strong>
+            <span>A site with your work, dates and a contact form starts at $750. I quote booking calendars and shops separately.</span>
+            <div><a href="/creatives/?demo=dj#contact">Ask Riley about a site →</a><a href="/creatives/?demo=dj#price">See pricing</a></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="press" id="press" aria-labelledby="press-title">
+        <picture class="film" data-near style="--tone: #484643"><source type="image/avif" srcset="/demos/dj/photos/floor-800.avif 800w, /demos/dj/photos/floor-1280.avif 1280w, /demos/dj/photos/floor-2000.avif 2000w" sizes="100vw" /><img src="/demos/dj/photos/floor-1280.webp" srcset="/demos/dj/photos/floor-800.webp 800w, /demos/dj/photos/floor-1280.webp 1280w, /demos/dj/photos/floor-2000.webp 2000w" sizes="100vw" width="2200" height="1469" alt="A packed dance floor at night in black and white, hair and arms in the air" loading="lazy" decoding="async" /></picture>
+        <h2 id="press-title">For venues</h2>
+        <div>
+          <h3>Words</h3>
+          <p data-bio>DJ Gorse plays techno, electro and acid in Perth, on vinyl only. Two turntables, about 90 records, nothing lined up beforehand. Resident at First Saturdays, Northbridge.</p>
+          <button type="button" data-copy>copy</button>
+          <h3>Photos</h3>
+          <p><a href="/demos/dj/press/dj-gorse-cutout.png" download>cut out, PNG</a><br /><a href="/demos/dj/press/dj-gorse-white.jpg" download>on white, JPG</a></p>
+        </div>
+        <div>
+          <h3>Needs</h3>
+          <ul>
+            <li>Two direct-drive turntables and a two-channel mixer, or $120 to bring them</li>
+            <li>A table that doesn’t bounce. If the floor moves, pavers under the legs</li>
+            <li>One monitor, close, on the left</li>
+            <li>40 minutes to set up, 20 to pack down</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stage plan</h3>
+          <svg viewBox="0 0 460 250" role="img" aria-label="Stage plan from above: a table 1.8 metres wide and 75 centimetres deep with two turntables and a mixer, one monitor speaker on the left and one power board behind.">
+              <g fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="95" y="55" width="270" height="92" />
+                <rect x="107" y="67" width="92" height="68" /><circle cx="148" cy="101" r="28" /><circle cx="148" cy="101" r="9" />
+                <rect x="209" y="67" width="42" height="68" />
+                <rect x="261" y="67" width="92" height="68" /><circle cx="302" cy="101" r="28" /><circle cx="302" cy="101" r="9" />
+                <path d="M40 172 l34 -20 l16 27 l-34 20 Z" /><rect x="200" y="22" width="60" height="13" />
+                <path d="M95 215 H365 M95 209 V221 M365 209 V221 M385 55 V147 M379 55 H391 M379 147 H391" />
+              </g>
+              <g font-size="13" fill="currentColor"><text x="230" y="238" text-anchor="middle">1.8 m, 90 cm high</text><text x="396" y="106">75 cm</text><text x="270" y="33">four power points</text><text x="30" y="222">monitor</text></g>
+            </svg>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="cut" data-cut="lateAt"></div>
+      <p><a href="mailto:hello@djgorse.example">hello@djgorse.example</a><a href="tel:+61855500174">+61 8 5550 0174</a><span>Perth, WA</span></p>
+      <small>DJ Gorse, the nights and the prices are made up. The music was made for this demo. Photos from Pexels.</small>
+    </footer>
+
+    <aside class="dock" aria-label="The decks">
+      <p><b data-title="0">Folding Chair</b><button type="button" data-play="0">play</button></p>
+      <input type="range" min="0" max="100" value="50" aria-label="Left record to right record" data-dock-fade />
+      <p><b data-title="1">Extension Cord</b><button type="button" data-play="1">play</button></p>
+      <a href="#book">Book</a>
+    </aside>
+
+    <script src="/demos/dj/book.js" type="module"></script>
+    <script src="/demos/dj/dj.js" type="module"></script>
+  </body>
+</html>
