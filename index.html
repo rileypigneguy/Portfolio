@@ -25,7 +25,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=value-1" />
+    <link rel="stylesheet" href="/styles.css?v=websites-1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -102,7 +102,7 @@
         ]
       }
     </script>
-    <script defer src="/script.js?v=value-1"></script>
+    <script defer src="/script.js?v=websites-1"></script>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
@@ -114,7 +114,17 @@
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#demos">Demos</a>
-        <a href="#price">Services</a>
+        <details class="website-menu">
+          <summary>Websites for</summary>
+          <ul class="website-menu-links">
+            <li><a href="/cafes/">Cafés</a></li>
+            <li><a href="/barbers/">Barbers</a></li>
+            <li><a href="/tradies/">Tradies</a></li>
+            <li><a href="/creatives/">Creatives</a></li>
+            <li><a href="#contact">Other projects</a></li>
+            <li class="website-menu-price"><a href="#price">Services &amp; pricing</a></li>
+          </ul>
+        </details>
         <a href="#about">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -128,7 +138,7 @@
         </h1>
         <div class="hero-note">
           <p class="lead">I help businesses put their best work forward and give more customers a reason to choose them.</p>
-          <div class="actions"><a class="button" href="#work">See my work</a><a class="link" href="#price">Services &amp; pricing</a></div>
+          <div class="actions"><a class="button" href="#work">See my work</a><a class="link" href="#websites">Websites for businesses</a></div>
         </div>
         <figure data-film aria-label="A film moving over a wall of websites Riley has made, stopping at six of them">
           <div class="reel">
@@ -174,6 +184,32 @@
 
           </article>
           </div>
+        </div>
+      </section>
+
+      <section class="band sand website-routes" id="websites" aria-labelledby="websites-title">
+        <div class="wrap">
+          <h2 id="websites-title">Websites for <em>your business</em></h2>
+          <p class="section-intro">Find examples and see what I can build for the way you work.</p>
+          <ul class="website-cards">
+            <li><a class="website-card" href="/cafes/">
+              <img src="/Assets/previews/scene-averley-400-191b829324.webp" srcset="/Assets/previews/scene-averley-400-191b829324.webp 400w, /Assets/previews/scene-averley-640-aacb396544.webp 640w" sizes="(max-width: 700px) 44vw, min(23vw, 320px)" alt="" width="640" height="360" loading="lazy" decoding="async" />
+              <div><h3>Cafés</h3><p>Show what’s on and let regulars order ahead.</p></div>
+            </a></li>
+            <li><a class="website-card" href="/barbers/">
+              <img src="/Assets/previews/scene-barber-400-cc74d125a6.webp" srcset="/Assets/previews/scene-barber-400-cc74d125a6.webp 400w, /Assets/previews/scene-barber-640-82ac59a99a.webp 640w" sizes="(max-width: 700px) 44vw, min(23vw, 320px)" alt="" width="640" height="360" loading="lazy" decoding="async" />
+              <div><h3>Barbers</h3><p>Let clients book a free chair while you work.</p></div>
+            </a></li>
+            <li><a class="website-card" href="/tradies/">
+              <img src="/Assets/previews/scene-painter-400-f0ce8562f8.webp" srcset="/Assets/previews/scene-painter-400-f0ce8562f8.webp 400w, /Assets/previews/scene-painter-640-a277024317.webp 640w" sizes="(max-width: 700px) 44vw, min(23vw, 320px)" alt="" width="640" height="360" loading="lazy" decoding="async" />
+              <div><h3>Tradies</h3><p>Get useful job details before you drive out.</p></div>
+            </a></li>
+            <li><a class="website-card" href="/creatives/">
+              <img src="/Assets/previews/scene-dj-400-bc1696425c.webp" srcset="/Assets/previews/scene-dj-400-bc1696425c.webp 400w, /Assets/previews/scene-dj-640-fbcaf74b04.webp 640w" sizes="(max-width: 700px) 44vw, min(23vw, 320px)" alt="" width="640" height="360" loading="lazy" decoding="async" />
+              <div><h3>Creatives</h3><p>Show your work, sell it or take bookings.</p></div>
+            </a></li>
+          </ul>
+          <p class="other-projects">Working on something else? <a href="#contact">Tell me about your project</a></p>
         </div>
       </section>
 
@@ -278,25 +314,22 @@
       </section>
       <div class="ebb"></div>
 
-      <section class="band offer" id="price" aria-labelledby="price-title">
+      <section class="band home-pricing" id="price" aria-labelledby="price-title">
         <div class="wrap">
-          <div>
-            <h2 id="price-title">Services <em>&amp; pricing</em></h2>
-            <p>You work directly with me, from the first sketch to launch. Sites start at <b>$750</b>. I quote custom features separately.</p>
+          <h2 id="price-title">Services <em>&amp; pricing</em></h2>
+          <div class="pricing-layout">
+            <div class="price-feature">
+              <h3>A new website</h3>
+              <p class="price-feature-amount">From $750</p>
+              <p>Up to five pages with your work, services and a contact form. Includes mobile design and Google Search setup. Domain fees are separate.</p>
+              <a class="button" href="#contact">Ask for a quote</a>
+            </div>
+            <dl class="price-options">
+              <div><dt>Custom features <span>By quote</span></dt><dd>Add bookings, online ordering, a shop or a quote form.</dd></div>
+              <div><dt>Existing site improvements <span>By quote</span></dt><dd>Fix slow pages, awkward mobile layouts or outdated information.</dd></div>
+              <div><dt>Hosting and updates <span>$25/month, optional</span></dt><dd>Hosting and up to 30 minutes of small updates each month.</dd></div>
+            </dl>
           </div>
-          <ol>
-              <li><details name="offer" open><summary><h3>A new website</h3><span>From $750</span></summary><ul><li>Your services, examples of your work and a clear way to get in touch</li><li>Up to five pages, designed for phones and larger screens</li><li>A contact form that sends enquiries to your inbox</li><li>Setup for Google Search and your web address (domain fees are separate)</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Bookings, shops and quote forms</h3><span>By quote</span></summary><ul><li>Let customers book a time while you’re working</li><li>Take orders or sell downloads through your own shop</li><li>Collect job details and give customers a guide price</li><li>I’ll confirm what’s included and the price before work begins</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Improve an existing site</h3><span>By quote</span></summary><ul><li>Send me your link and I’ll check what’s getting in the way</li><li>Speed up slow pages and fix awkward mobile layouts</li><li>Update outdated photos, prices and information</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Managing it for you</h3><span>$25 a month, optional</span></summary><ul><li>Hosting and keeping the site online</li><li>Up to 30 minutes of small changes a month, like new hours or prices</li><li>I quote anything bigger first</li><li>You can also take the site and host it yourself</li></ul></details></li>
-          </ol>
-          <nav class="service-list" aria-label="By industry">
-            <a href="/cafes/">Cafés <span>Help people plan a visit or order ahead</span></a>
-            <a href="/barbers/">Barbers <span>Take bookings while you work</span></a>
-            <a href="/tradies/">Tradies <span>Get job details before driving out</span></a>
-            <a href="/creatives/">Creatives <span>Sell your work or take bookings</span></a>
-            <a href="#contact">Other projects <span>Tell me what you need</span></a>
-          </nav>
         </div>
       </section>
       <section class="band how sand" id="how" aria-labelledby="how-title">

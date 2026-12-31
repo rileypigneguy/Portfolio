@@ -25,9 +25,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=websites-1" />
     <link rel="preload" href="/Assets/previews/film-sound-poster-689d566344.webp" as="image" fetchpriority="high" />
-    <script defer src="/script.js"></script>
+    <script defer src="/script.js?v=websites-1"></script>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
@@ -39,7 +39,17 @@
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
         <a href="/#demos">Demos</a>
-        <a href="/#price">Services</a>
+        <details class="website-menu">
+          <summary>Websites for</summary>
+          <ul class="website-menu-links">
+            <li><a href="/cafes/">Cafés</a></li>
+            <li><a href="/barbers/">Barbers</a></li>
+            <li><a href="/tradies/">Tradies</a></li>
+            <li><a href="/creatives/">Creatives</a></li>
+            <li><a href="/#contact">Other projects</a></li>
+            <li class="website-menu-price"><a href="/#price">Services &amp; pricing</a></li>
+          </ul>
+        </details>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>

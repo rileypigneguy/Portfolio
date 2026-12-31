@@ -13,11 +13,35 @@ const updateHeader = () => {
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
+const websiteMenu = header.querySelector(".website-menu");
+if (websiteMenu) {
+  const trigger = websiteMenu.querySelector("summary");
+  document.addEventListener("click", event => {
+    if (websiteMenu.open && !websiteMenu.contains(event.target)) websiteMenu.open = false;
+  });
+  websiteMenu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !websiteMenu.contains(event.relatedTarget)) websiteMenu.open = false;
+  });
+  websiteMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !websiteMenu.open) return;
+    websiteMenu.open = false;
+    trigger.focus();
+  });
+  websiteMenu.addEventListener("click", event => {
+    if (!event.target.closest("a") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    trigger.focus({ preventScroll: true });
+    websiteMenu.open = false;
+  });
+  window.addEventListener("pageshow", () => { websiteMenu.open = false; });
+}
+
 // On the homepage, mark the section you are in on the menu: the last one to have passed a line
 // a little above the middle of the window.
-const places = [...header.querySelectorAll('nav a[href^="#"]')]
+const places = [...header.querySelectorAll('nav > a[href^="#"], .website-menu-price a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
+const websiteRoutes = document.querySelector("#websites");
+if (websiteRoutes && websiteMenu) places.splice(1, 0, [websiteMenu.querySelector("summary"), websiteRoutes]);
 // Clear the active link over the testimonial.
 places.splice(-1, 0, [null, document.querySelector("#words") ?? document.body]);
 if (places.length > 2) {
