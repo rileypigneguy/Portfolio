@@ -95,9 +95,9 @@ const cafePair = (() => {
   });
   if (walkthrough) {
     const meals = [
-      ["avo", "Avo and eggs", 23],
-      ["pancakes", "Berry pancakes", 22],
-      ["iced", "Iced latte", 7.5],
+      ["/Assets/previews/cafe-avo-280-b74e9901f5.webp", "Avo and eggs", 23],
+      ["/Assets/previews/cafe-pancakes-280-7dca2659a3.webp", "Berry pancakes", 22],
+      ["/Assets/previews/cafe-iced-280-e4038d703f.webp", "Iced latte", 7.5],
     ];
     let meal;
     const select = get("select");
@@ -116,7 +116,7 @@ const cafePair = (() => {
     for (const item of meals) {
       const button = document.createElement("button");
       button.type = "button";
-      button.innerHTML = `<img src="/Assets/demo-images/cafe-${item[0]}.webp" alt="" loading="lazy"><span>${item[1]}</span>`;
+      button.innerHTML = `<img src="${item[0]}" alt="" loading="lazy"><span>${item[1]}</span>`;
       button.addEventListener("click", () => chooseMeal(item));
       get(".pair-meals").append(button);
     }

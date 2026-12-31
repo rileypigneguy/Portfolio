@@ -9,8 +9,8 @@
     <meta name="description" content="A demo barber website: see the next free chair, pick a barber and book it. Three Chairs Barbers is a made-up business." />
     <link rel="icon" href="/demos/barber/icon.svg" type="image/svg+xml" />
     <link rel="preload" href="/Assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/Assets/demo-images/barber-hero-wide.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
-    <link rel="preload" href="/Assets/demo-images/barber-hero.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
+    <link rel="preload" href="/Assets/previews/barber-hero-wide-2600-be072db051.webp" as="image" media="(min-width: 861px)" fetchpriority="high" />
+    <link rel="preload" href="/Assets/previews/barber-hero-1200-4cb608af3c.webp" as="image" media="(max-width: 860px)" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/shared.css" />
     <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
     <style>
@@ -704,6 +704,7 @@
         }
       }
     </style>
+    <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
   <body>
@@ -727,8 +728,8 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <picture>
-          <source srcset="/Assets/demo-images/barber-hero-wide.webp" media="(min-width: 861px)" width="2600" height="1352" />
-          <img src="/Assets/demo-images/barber-hero.webp" width="1200" height="1350" alt="A barber and his customer laughing as they check a finished cut in a hand mirror" fetchpriority="high" />
+          <source srcset="/Assets/previews/barber-hero-wide-2600-be072db051.webp" media="(min-width: 861px)" width="2600" height="1352" />
+          <img src="/Assets/previews/barber-hero-1200-4cb608af3c.webp" srcset="/Assets/previews/barber-hero-280-62d93c5a39.webp 280w, /Assets/previews/barber-hero-400-98d9798962.webp 400w, /Assets/previews/barber-hero-640-d0f19055f1.webp 640w, /Assets/previews/barber-hero-1200-4cb608af3c.webp 1200w" sizes="100vw" width="1200" height="1350" alt="A barber and his customer laughing as they check a finished cut in a hand mirror" fetchpriority="high" />
         </picture>
         <div>
           <p class="open" data-open>Mount Lawley, Perth WA</p>
@@ -746,12 +747,12 @@
           <p>Same price with any of the three barbers. Pay by card or cash when you’re done.</p>
         </div>
         <ul>
-          <li><button type="button" data-cut="Haircut"><img src="/Assets/demo-images/barber-haircut.webp" width="560" height="560" alt="A man with short grey hair and a neat beard, seen from the side" loading="lazy" /><span><span class="big">Haircut</span>Clippers, scissors or both, with your neck shaved clean. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Skin fade"><img src="/Assets/demo-images/barber-skin-fade.webp" width="560" height="560" alt="The back of a head with sides faded to the skin" loading="lazy" /><span><span class="big">Skin fade</span>Down to the skin at the bottom, blended up by hand. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Longer hair"><img src="/Assets/demo-images/barber-long-hair.webp" width="560" height="560" alt="A smiling customer with fresh, shoulder-length waves" loading="lazy" /><span><span class="big">Longer hair</span>Cut with scissors, then dried, so you see how it sits before you go. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Cut and beard"><img src="/Assets/demo-images/barber-cut-beard.webp" width="560" height="560" alt="A man smiling, with short hair and a trimmed grey beard" loading="lazy" /><span><span class="big">Cut and beard</span>Any cut on this list, then the beard trimmed and lined with a razor. 1 hour.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Hot towel shave"><img src="/Assets/demo-images/barber-shave.webp" width="560" height="560" alt="A customer lying back for a razor shave" loading="lazy" /><span><span class="big">Hot towel shave</span>Two hot towels and an open razor. Come with two days’ growth. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
-          <li><button type="button" data-cut="Kids under 12"><img src="/Assets/demo-images/barber-kids.webp" width="560" height="560" alt="A smiling boy in the barber’s chair with a fresh cut" loading="lazy" /><span><span class="big">Kids under 12</span>Any style, fades too. Booster seat here, and you can sit beside them. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Haircut"><img src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A man with short grey hair and a neat beard, seen from the side" loading="lazy" /><span><span class="big">Haircut</span>Clippers, scissors or both, with your neck shaved clean. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Skin fade"><img src="/Assets/previews/barber-skin-fade-560-3f0fa90bde.webp" srcset="/Assets/previews/barber-skin-fade-280-477625073b.webp 280w, /Assets/previews/barber-skin-fade-400-11f58126f4.webp 400w, /Assets/previews/barber-skin-fade-560-3f0fa90bde.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="The back of a head with sides faded to the skin" loading="lazy" /><span><span class="big">Skin fade</span>Down to the skin at the bottom, blended up by hand. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Longer hair"><img src="/Assets/previews/barber-long-hair-560-1ff461447b.webp" srcset="/Assets/previews/barber-long-hair-280-e8fa52fc4f.webp 280w, /Assets/previews/barber-long-hair-400-23bfc4f016.webp 400w, /Assets/previews/barber-long-hair-560-1ff461447b.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A smiling customer with fresh, shoulder-length waves" loading="lazy" /><span><span class="big">Longer hair</span>Cut with scissors, then dried, so you see how it sits before you go. 45 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Cut and beard"><img src="/Assets/previews/barber-cut-beard-560-2f3dc73272.webp" srcset="/Assets/previews/barber-cut-beard-280-b39c581a0b.webp 280w, /Assets/previews/barber-cut-beard-400-23fa1e50fd.webp 400w, /Assets/previews/barber-cut-beard-560-2f3dc73272.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A man smiling, with short hair and a trimmed grey beard" loading="lazy" /><span><span class="big">Cut and beard</span>Any cut on this list, then the beard trimmed and lined with a razor. 1 hour.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Hot towel shave"><img src="/Assets/previews/barber-shave-560-6e83ccbbd3.webp" srcset="/Assets/previews/barber-shave-280-b1e332b860.webp 280w, /Assets/previews/barber-shave-400-e3f5f3c003.webp 400w, /Assets/previews/barber-shave-560-6e83ccbbd3.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A customer lying back for a razor shave" loading="lazy" /><span><span class="big">Hot towel shave</span>Two hot towels and an open razor. Come with two days’ growth. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
+          <li><button type="button" data-cut="Kids under 12"><img src="/Assets/previews/barber-kids-560-bb1e7c870b.webp" srcset="/Assets/previews/barber-kids-280-d2dcc33ab5.webp 280w, /Assets/previews/barber-kids-400-d7fdf2f683.webp 400w, /Assets/previews/barber-kids-560-bb1e7c870b.webp 560w" sizes="(max-width: 860px) 84px, 132px" width="560" height="560" alt="A smiling boy in the barber’s chair with a fresh cut" loading="lazy" /><span><span class="big">Kids under 12</span>Any style, fades too. Booster seat here, and you can sit beside them. 30 minutes.</span><span><span class="big" data-price></span><em>Book</em></span></button></li>
         </ul>
       </section>
 
@@ -768,9 +769,9 @@
         </div>
         <div class="days" role="radiogroup" aria-label="Day" data-days></div>
         <div class="team">
-          <div class="barber"><img src="/Assets/demo-images/barber-marcus.webp" width="1000" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-toby.webp" width="1000" height="1000" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Best for scissor cuts and longer hair</p></div><ul class="slots" data-slots="Toby"></ul></div>
-          <div class="barber"><img src="/Assets/demo-images/barber-jay.webp" width="1000" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Best for fades and beards</p></div><ul class="slots" data-slots="Marcus"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Best for scissor cuts and longer hair</p></div><ul class="slots" data-slots="Toby"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="(max-width: 700px) 48vw, 32vw" width="1000" height="1000" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Best for kids and quick tidy-ups</p></div><ul class="slots" data-slots="Jay"></ul></div>
         </div>
         <div class="confirm" id="confirm">
           <h3 data-summary tabindex="-1">Haircut, $50. Pick a time above.</h3>
@@ -792,8 +793,8 @@
 
       <section class="first" aria-labelledby="first-title">
         <div class="pole" aria-hidden="true">
-          <span><img src="/Assets/demo-images/pole-stripes.webp" width="271" height="1043" alt="" /></span>
-          <img src="/Assets/demo-images/pole-light.webp" width="1000" height="1500" alt="" loading="lazy" />
+          <span><img src="/Assets/previews/pole-stripes-271-bf026b0663.webp" width="271" height="1043" alt="" /></span>
+          <img src="/Assets/previews/pole-light-1000-7426848334.webp" srcset="/Assets/previews/pole-light-280-368729f3ca.webp 280w, /Assets/previews/pole-light-400-23f5b3d601.webp 400w, /Assets/previews/pole-light-640-5095768e41.webp 640w, /Assets/previews/pole-light-1000-7426848334.webp 1000w" sizes="(max-width: 860px) 250px, min(36vw, 440px)" width="1000" height="1500" alt="" loading="lazy" />
         </div>
         <div>
           <h2 id="first-title">Good to know</h2>
@@ -807,7 +808,7 @@
       </section>
 
       <section class="shop" id="shop" aria-labelledby="shop-title">
-        <img src="/Assets/demo-images/barber-room.webp" width="2200" height="1269" alt="Inside the shop: a customer in the chair, two more waiting, and mirrors along a blue-grey wall" loading="lazy" />
+        <img src="/Assets/previews/barber-room-2200-bedd878b1a.webp" srcset="/Assets/previews/barber-room-280-d333e39249.webp 280w, /Assets/previews/barber-room-400-6207045cc8.webp 400w, /Assets/previews/barber-room-640-5514df8979.webp 640w, /Assets/previews/barber-room-960-7d28790737.webp 960w, /Assets/previews/barber-room-1280-f0291849fa.webp 1280w, /Assets/previews/barber-room-1600-8533b8e925.webp 1600w, /Assets/previews/barber-room-2200-bedd878b1a.webp 2200w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 72vw, 100vw" width="2200" height="1269" alt="Inside the shop: a customer in the chair, two more waiting, and mirrors along a blue-grey wall" loading="lazy" />
         <div>
           <div>
             <h2 id="shop-title">Find us</h2>
@@ -825,9 +826,9 @@
     </main>
     <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</footer>
 
-    <script src="/demos/barber/shop.js?v=paired-1"></script>
+    <script src="/demos/barber/shop.js?v=sizes-1"></script>
     <script src="/demos/pair.js?v=counter-1"></script>
-    <script src="/demos/barber/pair.js?v=counter-1"></script>
+    <script src="/demos/barber/pair.js?v=sizes-1"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -964,7 +965,7 @@
             const button = make(
               "button",
               { type: "button" },
-              make("img", { src: `/Assets/demo-images/barber-${offer.name.toLowerCase()}.webp`, width: 1000, height: 1000, alt: "" }),
+              make("img", { src: PORTRAITS[offer.name], width: 1000, height: 1000, alt: "" }),
               make("span", {}, make("span", { className: "big" }, offer.name), isToday(offer.date) ? `Free at ${clock(offer.hour)}` : `Free ${dayName(offer.date)}, ${clock(offer.hour)}`),
               make("i", {}, "Book"),
             );
