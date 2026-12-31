@@ -45,11 +45,9 @@ html {
 .plane a:hover,
 .plane button {
   text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.18em;
 }
 .plane button:hover {
-  text-decoration-thickness: 0.2em;
+  --underline-drop: 0.42em;
 }
 .plane .when {
   left: calc(944 * var(--u));
@@ -84,14 +82,16 @@ html {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-decoration: underline;
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.16em;
 }
 .plane .booking span {
-  margin: 0.36em 0 0 1.5em;
+  margin: 0.75em 0 0 1.5em;
+}
+/* Only the first line is underlined, so the hover doesn't draw a second line. */
+.plane .booking:hover {
+  text-decoration: none;
 }
 .plane .booking:hover b {
-  text-decoration-thickness: 0.2em;
+  --underline-drop: 0.42em;
 }
 .plane .what {
   left: calc(452 * var(--u));
@@ -212,8 +212,6 @@ html {
 }
 .plane .press-play:hover span {
   text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.16em;
 }
 .plane .press-play:focus-visible {
   outline: calc(5 * var(--u)) solid #f4f3f0;

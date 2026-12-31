@@ -99,12 +99,19 @@ h2 {
 h3 {
   font-size: clamp(32px, 3vw, 44px);
 }
-/* Thin, and low enough to clear letters like p and y, so the line never breaks. */
+/* Every underline on the site, hover included: thin, unbroken, and low enough to clear letters like p and y.
+   !important because "text-decoration: underline" anywhere else quietly brings back the browser's thick line.
+   Buttons don't take it from links, so it is on everything. To answer a hover, set --underline-drop to 0.42em,
+   which lowers the line. --strike is for crossed-out text only. tools/underlines.py checks all this. */
+*,
+::before,
+::after {
+  text-decoration-thickness: var(--strike, clamp(1px, 0.06em, 2px)) !important;
+  text-decoration-skip-ink: none !important;
+  text-underline-offset: var(--underline-drop, 0.32em) !important;
+}
 a {
   color: inherit;
-  text-decoration-thickness: max(1px, 0.06em);
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.32em;
 }
 img {
   display: block;
@@ -219,7 +226,7 @@ button {
   font-weight: 550;
 }
 .link:hover {
-  text-decoration-thickness: 2px;
+  --underline-drop: 0.42em;
 }
 .lead {
   max-width: 44ch;
@@ -271,13 +278,11 @@ button {
 }
 .site-header nav a:not(.button):hover {
   text-decoration: underline;
-  text-decoration-thickness: max(1px, 0.06em);
 }
 /* The section you are in, marked by script.js. */
 .site-header nav a[aria-current] {
   color: var(--ember);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
 }
 .site-header nav .button[aria-current] {
   background: var(--ember);
@@ -718,7 +723,7 @@ body:has(.flip:disabled) .post-head p {
 .to b {
   font-weight: 500;
   padding: 1.6cqw 0 1cqw;
-  border-bottom: 1px solid #c9c4ba;
+  border-bottom: 1px solid #c9c4ba; /* not an underline: a ruled line on the card */
 }
 .to small {
   margin-top: auto;
@@ -1743,15 +1748,14 @@ figcaption {
 }
 .film-length { color: var(--soft); }
 .film-try {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  padding: 0;
+  line-height: 44px;
   font-weight: 620;
 }
-.film-try::after { content: "↑"; }
-.film-try[href^="/work/"]::after { content: "→"; }
-.film-try[target]::after { content: "↗"; }
+/* The space is part of the text, not a flex gap, which would cut the underline before the arrow. */
+.film-try::after { content: " ↑"; }
+.film-try[href^="/work/"]::after { content: " →"; }
+.film-try[target]::after { content: " ↗"; }
 .film-try:hover { color: var(--ember); }
 @media (max-width: 680px) {
   .film-label {

@@ -38,11 +38,19 @@ ul,
 ol {
   list-style: none;
 }
+/* Every underline on the site, hover included: thin, unbroken, and low enough to clear letters like p and y.
+   !important because "text-decoration: underline" anywhere else quietly brings back the browser's thick line.
+   Buttons don't take it from links, so it is on everything. To answer a hover, set --underline-drop to 0.42em,
+   which lowers the line. --strike is for crossed-out text only. tools/underlines.py checks all this. */
+*,
+::before,
+::after {
+  text-decoration-thickness: var(--strike, clamp(1px, 0.06em, 2px)) !important;
+  text-decoration-skip-ink: none !important;
+  text-underline-offset: var(--underline-drop, 0.32em) !important;
+}
 a {
   color: inherit;
-  text-decoration-thickness: max(1px, 0.06em);
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.32em;
 }
 button,
 input,
@@ -197,7 +205,6 @@ img {
   border: 0;
   padding: 8px 0;
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .demo-outro {
   padding-block: 28px;
