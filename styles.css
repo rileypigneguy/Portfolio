@@ -23,6 +23,8 @@
 :root {
   --paper: #f6f6f5;
   --panel: #ececea;
+  --sand: #eee0cd;
+  --crest-height: clamp(26px, 4.2vw, 64px);
   --line: #cfcfcc;
   --ink: #1d1b1b;
   --soft: #5c5755;
@@ -1850,18 +1852,58 @@ figcaption {
   background: var(--paper);
   counter-increment: step;
 }
-.how li::before,
-.offer ol > li summary::before {
+.how li::before {
   content: counter(step);
   color: var(--ember);
-  font: italic 30px/1 var(--serif);
+  font: italic clamp(64px, 6vw, 88px) / 0.8 var(--serif);
 }
-/* On the homepage the steps follow straight on from the prices, on the page's own paper. */
-.offer + .how:not(.panel) {
-  padding-top: 0;
+/* Prices open and close, so they get a plus or a minus. Numbers belong to the steps alone. */
+.offer summary::before {
+  content: "";
+  align-self: center;
+  width: 17px;
+  height: 17px;
+  background:
+    linear-gradient(var(--ember) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--ember) 0 0) center / 2px 100% no-repeat;
 }
-.how:not(.panel) li {
-  background: var(--panel);
+.offer [open] summary::before {
+  background-size: 100% 2px, 0 0;
+}
+/* The homepage takes turns between paper and the sand of the rooms' walls and tables, so every section
+   has its own ground. The sand meets the paper along one line of the swell. */
+.sand {
+  position: relative;
+  background: var(--sand);
+}
+.sand::before,
+.sand:not(:has(+ .contact))::after {
+  --crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C170 2 330 4 520 26S860 62 1060 34 1330 6 1440 22V60H0z'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: var(--crest-height);
+  background: var(--sand);
+  -webkit-mask: var(--crest) 0 0 / 100% 100% no-repeat;
+  mask: var(--crest) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.sand:not(:has(+ .contact))::after {
+  top: calc(100% - 1px);
+  bottom: auto;
+  rotate: 180deg;
+}
+/* Paper sections make room for the line that dips into them. */
+.band:not(.sand):has(+ .sand) {
+  padding-bottom: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
+}
+.sand + .band {
+  padding-top: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
+}
+.sand + .contact canvas {
+  background: var(--sand);
 }
 .how h3 {
   margin: 16px 0 14px;
@@ -1941,11 +1983,9 @@ figcaption {
 .offer ol {
   align-self: start;
   border-bottom: 1px solid #b3b1ad;
-  counter-reset: step;
 }
 .offer ol > li {
   border-top: 1px solid #b3b1ad;
-  counter-increment: step;
 }
 .offer details {
   transition: background 0.35s;
