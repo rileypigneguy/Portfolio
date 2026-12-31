@@ -2,6 +2,8 @@
 const cafePair = (() => {
   const root = document.querySelector("[data-pair]");
   const walkthrough = root.closest("[data-walkthrough]");
+  const caption = walkthrough?.querySelector("p");
+  const prompt = caption?.textContent;
   const follow = mountCounter(root, "Early Tern", "Kitchen tablet", `
       <div data-choose>
         <div class="pair-title">Order ahead</div>
@@ -51,6 +53,11 @@ const cafePair = (() => {
   queue();
   function update() {
     const step = mine.step;
+    if (caption) caption.textContent = [
+      `The kitchen has a ${money(mine.total)} order for ${mine.time}. Start making it on the tablet to update the customer’s phone.`,
+      "The customer can see the kitchen has started. Mark it ready on the tablet to tell them when to collect it.",
+      `The customer knows their order is ready. They’ll pay ${money(mine.total)} at pickup, and the kitchen didn’t have to take a call.`,
+    ][step];
     get("[data-number]").textContent = "#" + mine.no;
     get("[data-k-name]").textContent = mine.name;
     get("[data-pickup]").textContent = "Pickup " + mine.time;
@@ -128,6 +135,7 @@ const cafePair = (() => {
       place(names[next % names.length], select.value, ["1 × " + meal[1]], meal[2]);
     };
     again.onclick = () => {
+      caption.textContent = prompt;
       mine = null;
       root.classList.remove("arrived");
       get("[data-choose]").hidden = false;
