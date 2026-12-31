@@ -281,7 +281,9 @@ header.over .state.open::before {
 .plates {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
-  column-gap: clamp(16px, 2vw, 34px);
+  --gap: clamp(16px, 2vw, 34px);
+  container-type: inline-size;
+  column-gap: var(--gap);
   margin-top: clamp(34px, 4vw, 64px);
 }
 /* Picture, name and words share rows across the dishes, so the pictures end on one line however long
@@ -294,8 +296,19 @@ header.over .state.open::before {
 .plates img {
   align-self: end;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  /* 4 to 5, worked out from the column. With aspect-ratio, Firefox makes the row as tall as the photo
+     file, which leaves a gap. */
+  height: calc((100cqw - 2 * var(--gap)) * var(--share) / 12 * 1.25);
   object-fit: cover;
+}
+.plates li {
+  --share: 5;
+}
+.plates li:nth-child(2) {
+  --share: 4;
+}
+.plates li:nth-child(3) {
+  --share: 3;
 }
 .plates h3 {
   display: flex;
@@ -609,14 +622,17 @@ footer small {
   }
   .plates {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
+    --gap: 16px;
   }
   .plates li:first-child {
     grid-column: 1 / -1;
     margin-bottom: 34px;
   }
+  .plates img {
+    height: calc((100cqw - var(--gap)) / 2 * 1.25);
+  }
   .plates li:first-child img {
-    aspect-ratio: 1;
+    height: 100cqw;
   }
   .plates li:not(:first-child) h3 {
     display: block;
