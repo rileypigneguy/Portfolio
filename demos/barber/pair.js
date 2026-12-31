@@ -3,7 +3,7 @@ const barberPair = (() => {
   const root = document.querySelector("[data-pair]");
   const walkthrough = root.closest("[data-walkthrough]");
   const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
-      <img class="pair-cut" src="/Assets/demo-images/barber-haircut.webp" alt="" loading="lazy">
+      <img class="pair-cut" src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="232px" alt="" loading="lazy">
       <div data-select>
         <div class="pair-title">Haircut · $50</div>
         <label class="pair-field">Day <select data-date></select></label>
@@ -34,7 +34,7 @@ const barberPair = (() => {
   for (const name of BARBERS) {
     const th = element("th", name);
     const portrait = document.createElement("img");
-    portrait.src = "/Assets/demo-images/barber-" + name.toLowerCase() + ".webp";
+    portrait.src = PORTRAITS[name];
     portrait.alt = "";
     portrait.loading = "lazy";
     th.prepend(portrait);

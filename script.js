@@ -831,6 +831,9 @@ const setUpScreens = () => {
     view.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "mouse") sleep();
     });
+    // The close-up of each device, ready before the mouse gets there (early.js fetches these).
+    for (const { face, top } of screens[name])
+      (window.early ??= []).push("/Assets/previews/" + face, "/Assets/previews/" + top);
     const near = [];
     let glide; // the zoom that is running, if any
     let landing;
