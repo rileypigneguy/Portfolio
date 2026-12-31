@@ -1859,6 +1859,24 @@ figcaption {
   margin-top: auto;
   border-radius: 4px;
 }
+/* What owners ask before saying yes, lined up under the three steps. */
+.sure {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(16px, 1.6vw, 24px);
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.sure div {
+  padding: 18px clamp(18px, 1.7vw, 26px) 0;
+  border-top: 1px solid var(--line);
+}
+.sure dt {
+  font-weight: 600;
+}
+.sure dd {
+  margin: 8px 0 0;
+  color: var(--soft);
+}
 /* Rows that open. The answer's height grows as a grid row, from 0fr to 1fr, because Firefox can't move a height
    to `auto` and jumped instead. It needs exactly one thing inside, with no padding or border above or below. */
 :is(.offer details, .own details, .built)::details-content {
@@ -2445,6 +2463,7 @@ h2 + .year {
   .faq .wrap,
   .offer .wrap,
   .how ol,
+  .sure,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
