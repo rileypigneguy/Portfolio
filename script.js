@@ -1166,12 +1166,12 @@ for (const button of document.querySelectorAll(".button, .copy-button")) {
 
 // Visitors who come from a demo get a head start on their message.
 const demoMessages = {
-  cafe: "Hi Riley, I tried Early Tern. Could we talk about pickup orders and a kitchen screen for my café?",
-  averley: "Hi Riley, I liked Averley. Could you quote a simple site with our menu, opening hours and directions?",
-  barber: "Hi Riley, I tried Three Chairs. Could we talk about online bookings for my barbershop?",
-  painter: "Hi Riley, I tried Second Coat. Could we talk about a quote form that collects the details I need before a site visit?",
-  dj: "Hi Riley, I tried DJ Gorse. Could we talk about a site where people can hear my work, see my dates and book me?",
-  sound: "Hi Riley, I looked at The Sound Sculptor. Could we talk about a site where people can hear my work and buy it?",
+  cafe: "Hi Riley, could you price a way for customers to order ahead and send pickup times straight to our kitchen?",
+  averley: "Hi Riley, could you quote a café site with our menu, kitchen hours and directions?",
+  barber: "Hi Riley, I’d like customers to find a free time and book a cut. What would work with our current setup?",
+  painter: "Hi Riley, I’d like to get job details before I drive out to quote. What would a basic site cost, and how much would it be to add photos or an estimate?",
+  dj: "Hi Riley, could you price a site where venues can hear my work, check dates and enquire about a gig?",
+  sound: "Hi Riley, I’d like people to preview my work and buy a download. What would a shop like that cost?",
 };
 // Keep in-page navigation in the same document, including the live walkthrough
 // and any draft the visitor has already started.
@@ -1201,7 +1201,12 @@ addEventListener("popstate", restoreExample);
 for (const example of document.querySelectorAll("[data-example]")) {
   example.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (event.target.closest("a, button, select, video")) rememberExample(example.dataset.example);
+    if (!event.target.closest("a, button, select, video")) return;
+    rememberExample(example.dataset.example);
+    // Keep any campaign parameters too. Dropping even one reloads the page and loses a draft.
+    const link = event.target.closest("a");
+    if (link && link.origin === location.origin && link.pathname === location.pathname && link.hash)
+      link.search = location.search;
   });
 }
 

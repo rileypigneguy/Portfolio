@@ -1359,7 +1359,7 @@ figcaption {
 /* The top of the homepage: who Riley is on one side, and on the other a film of a wall of websites, in a
    frame that always keeps its shape. The line under the film says which website is being shown (script.js). */
 .opening {
-  --film: min(63vw, (100svh - var(--bar) - 128px) * 1.5, 1300px);
+  --film: min(63vw, var(--all) - var(--gap) - 300px, (100svh - var(--bar) - 128px) * 1.5, 1300px);
   --all: min(1840px, 100vw - 2 * var(--gutter));
   --gap: clamp(28px, 3vw, 56px);
 }
@@ -1449,19 +1449,37 @@ figcaption {
   border: 1px solid var(--line);
   background: none;
 }
+@media (max-width: 1300px) {
+  .opening .actions {
+    gap: 8px 18px;
+    font-size: 16px;
+  }
+  .opening .actions .button {
+    padding-inline: 18px;
+  }
+}
 @media (max-width: 900px) {
   .opening {
     --film: 100%;
   }
   .page-top.opening .wrap {
-    grid-template: "name" "film" "note" / minmax(0, 1fr);
+    grid-template: "name" "note" "film" / minmax(0, 1fr);
     row-gap: 18px;
   }
   .opening h1 {
     font-size: clamp(44px, 12.4vw, 104px);
   }
-  .opening .hero-note {
-    margin-top: 6px;
+  .page-top.opening .hero-note {
+    margin: 0 0 6px;
+  }
+  .page-top.opening .hero-note .lead {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 345px) {
+  .opening .actions {
+    gap: 12px;
+    font-size: 15px;
   }
 }
 /* Phones get a taller film of the sites' phone layouts. */
@@ -1824,6 +1842,9 @@ figcaption {
   margin: 14px 0 24px;
   color: var(--soft);
 }
+.how .yours b {
+  display: block;
+}
 .how b,
 .offer b {
   color: var(--ink);
@@ -1871,8 +1892,11 @@ figcaption {
 .offer p + p {
   margin-top: 14px;
 }
-.offer .button {
+.offer .button, .offer .actions {
   margin-top: 26px;
+}
+.offer .actions .button {
+  margin-top: 0;
 }
 .offer ol {
   align-self: start;
@@ -1938,6 +1962,111 @@ figcaption {
   height: 8px;
   border-radius: 50%;
   background: var(--ember);
+}
+
+/* Trade pricing. Keep the example separate from the quote form. */
+.break-even {
+  padding-block: clamp(40px, 5vw, 76px);
+}
+.break-even .wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px var(--split);
+}
+.break-even h2 {
+  max-width: 16ch;
+  font-size: clamp(42px, 5vw, 78px);
+}
+.break-even h2 em {
+  color: var(--ember);
+}
+.break-even h2 ~ p {
+  max-width: 42ch;
+  margin-top: 20px;
+}
+.break-even .kind {
+  font-size: 15px;
+}
+.job-costs label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.job-costs label + label {
+  border-top: 1px solid var(--line);
+}
+.job-costs span {
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  border: 1px solid #aaa8a4;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--soft);
+}
+.job-costs span:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.job-costs span:has([aria-invalid="true"]) {
+  border-color: var(--ember);
+}
+.job-costs input[inputmode] {
+  width: 10ch;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.job-costs label:last-child {
+  justify-content: start;
+  font-size: 16px;
+  padding-block: 18px;
+}
+.job-costs input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ember);
+}
+.job-result {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+  margin-bottom: 10px;
+}
+.job-result strong {
+  display: block;
+  font: 400 clamp(38px, 3.6vw, 56px)/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+@media (max-width: 860px) {
+  .break-even .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+    gap: 10px;
+  }
+  .break-even h2 ~ p {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .job-costs label {
+    padding-block: 7px;
+    font-size: 16px;
+  }
+  .job-costs input[inputmode] {
+    width: 8ch;
+  }
 }
 
 /* About */
