@@ -50,10 +50,6 @@
   border: 0;
   text-decoration: underline;
 }
-.legal :is(a, button) {
-  text-underline-offset: 0.2em;
-  text-decoration-skip-ink: auto;
-}
 .legal :is(a, button):hover {
   color: var(--ember);
 }

@@ -216,7 +216,6 @@
   background: none;
   padding: 6cqw 0;
   text-decoration: underline;
-  text-underline-offset: .3em;
 }
 .pair-customer :focus-visible, .pair-ticket :focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
 .pair [data-your-items] { margin-bottom: 3cqw; }
@@ -247,7 +246,7 @@
 }
 .pair-head a { font-size: max(12px, 2.8cqw); padding: 1.8cqw 0; }
 .pair-head a::after { display: inline-block; content: "→"; transform: rotate(-45deg); margin-left: .3em; }
-.pair-head a:hover, .pair-again:hover { text-decoration-thickness: 2px; }
+.pair-head a:hover, .pair-again:hover { --underline-drop: 0.42em; }
 .pair-queue {
   padding: 2.6cqw 3cqw;
   overflow: auto;
