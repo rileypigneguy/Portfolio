@@ -10,8 +10,9 @@ SC = {
  'barber':  dict(dev='phone',   rot=20,  wall=(.84,.78,.68), top='black', prop='barber', sun=(.62,.62,-.42), loc=(.6,-9.4,1.5), tg=(.03,.1,.96), lens=82, f=.35, exp=.2),
  'painter': dict(dev='phones',  rot=0,   wall=(.90,.56,.07), top='white', prop='paint', sun=(-.62,.62,-.46), loc=(-.7,-10.6,3.0), tg=(-.02,.05,.93), lens=73, f=.5, exp=.2),
  'averley': dict(dev='stand',   rot=0,   wall=(.33,.40,.325), top='marble', prop='garden', sun=(.60,.66,-.46), loc=(.9,-11.2,2.9), tg=(.0,.1,1.22), lens=69, f=.45, exp=.2),
+ 'dj':      dict(dev='laptop',  rot=-24, wall=(0,0,0), top='stone', prop='dj', sun=(.60,.62,-.42), loc=(1.7,-11.8,3.1), tg=(.34,.3,1.12), lens=66, f=.3, exp=.2),
 }[name]
-# The four demos share one room (one wall, one table, one light), so that side by side on the
+# The five demos share one room (one wall, one table, one light), so that side by side on the
 # homepage the only strong colours are the websites' own. The two real sites keep their own rooms.
 SHARED = name not in ('sound', 'danielle')
 if SHARED: SC.update(wall=eval(os.environ.get('WALL','(.80,.725,.63)')), top='stone')
@@ -224,6 +225,9 @@ if P=='paint':
     g=bpy.data.objects.new('g',None); C.objects.link(g); g.location=(1.55,-.55,0); g.rotation_euler[2]=math.radians(-62)
     rr(.95,.15,.07,.08,mat('hd',(.68,.46,.24),.4),g,(-.72,0,.03),.03); rr(.24,.36,.03,.11,st,g,(-.15,0,.015),.015); rr(.42,.34,.03,.09,mat('br',(.80,.76,.68),.9),g,(.17,0,.02),.03); rr(.12,.345,.03,.096,blue,g,(.34,0,.017),.03)
 
+if P=='dj':
+    exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','dj','props.py')).read())
+    record(-2.35,-.55,.0,20,.92); sleeve(-2.6,.75,.0,-11,.80); headphones(2.62,-.55,.03,14,.74,False,-9)
 def leaf(L,w,m,parent,loc,rot):
     """One olive leaf: narrow, with a fold down the middle and a slight curl."""
     n=9;v=[];f=[]

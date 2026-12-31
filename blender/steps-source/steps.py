@@ -16,9 +16,10 @@ SC = {
 
  'fsound':dict(dev='tablet', rot=-8, wall=(.62,.115,.035), top='white', prop='music', sun=(-.50,.34,-.78), loc=(-.1,-2.6,12.2), tg=(-.1,.0,0), lens=55, f=1.2, exp=.12),
  'fdan':dict(dev='tablet', rot=4, wall=(.93,.90,.84), top='oak', prop='camera', sun=(.55,.30,-.78), loc=(.05,-2.6,12.2), tg=(.05,.0,0), lens=55, f=1.2, exp=.2),
+ 'fdj':dict(dev='tablet', rot=4, wall=(.40,.33,.29), top='concrete', prop='fdj', sun=(.55,.30,-.78), loc=(0,0,0), tg=(0,0,0), lens=55, f=1.2, exp=.2),
 }[name]
 # Pictures for the 'How it works' steps: STEP=1 (notebook), 2 (sketch and first version), 3 (live, with cards).
-STEP=int(os.environ['STEP']); SITE={'cafe':'cafe','nightjar':'barber','coat':'painter'}[name]; TX='/tmp/hw/s/'
+STEP=int(os.environ['STEP']); SITE={'cafe':'cafe','nightjar':'barber','coat':'painter','fdj':'dj'}[name]; TX='/tmp/hw/s/'
 SC=dict(SC,rot=0,loc=(.0,-2.1,9.6),tg=(0,0,0),lens=62,f=1.0)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; C = S.collection
@@ -144,6 +145,7 @@ t.links.new(c.outputs['Object'],mp.inputs[0]); t.links.new(mp.outputs[0],n.input
 bp=t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.12; bp.inputs['Distance'].default_value=.01; t.links.new(n.outputs[0],bp.inputs['Height']); t.links.new(bp.outputs[0],b.inputs['Normal'])
 if SC['top']=='white': wood=mat('top',(.86,.84,.81),.38); bump(wood,30,.05,.01)
 if SC['top']=='black': wood=mat('top',(.022,.021,.021),.22); bump(wood,9,.06,.01)
+if SC['top']=='concrete': wood=mat('top',(.36,.345,.33),.6); bump(wood,14,.12,.012,10)
 if SITE=='painter':   # a painter's drop cloth
     wood=mat('cloth',(.36,.34,.31),.95); bump(wood,1.6,.5,.12,3); b_=wood.node_tree
 R = 7 if 1 else {'monitor':4.6,'laptop':3.6,'tablet':3.45,'phone':2.6,'phones':2.7}[SC['dev']]
@@ -321,8 +323,10 @@ def sheet(f,w,h,x,y,a,z,bend=None,rough=.7):
 def pencil(x,y,a,z=.07,col=(.62,.10,.03)):
     g=grp(x,y,a,z); g.rotation_euler=(0,math.radians(90),math.radians(a))
     lathe([(0,0),(.06,.0),(.062,.03),(.062,1.75)],mat('pc',col,.35),(0,0,0),6,g); lathe([(.062,1.75),(.022,1.97)],mat('pw2',(.78,.56,.34),.7),(0,0,0),24,g); lathe([(.022,1.97),(0,2.04)],dark,(0,0,0),24,g)
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','dj','props.py')).read())
 def extra(x,y,k=1):
     """Something from the trade, at the edge of the picture."""
+    if SITE=='dj': record(x+.55,y+.1,0,20,1.05*k) if STEP!=2 else headphones(x+.35,y+.2,0,64,.95*k)
     if SITE=='cafe': cup(x,y,math.radians(215),1.15*k)
     if SITE=='barber':
         cm=mat('comb',(.80,.70,.52),.35); g=grp(x,y,72,0,1.15*k); rr(1.9,.17,.05,.05,cm,g,(0,.19,.01),.01)
@@ -367,7 +371,7 @@ cam.dof.use_dof=True; cam.dof.focus_distance=(loc-Vector((0,-.1,min(1,SC['tg'][2
 S.render.engine='CYCLES'; S.cycles.samples=SPP; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.02
 S.cycles.max_bounces=6; S.cycles.sample_clamp_indirect=6; S.render.resolution_x=W; S.render.resolution_y=round(W*2/3)
 S.view_settings.view_transform='Khronos PBR Neutral'
-S.view_settings.exposure={'cafe':-.12,'nightjar':-.05,'coat':-.2}[name]
+S.view_settings.exposure={'cafe':-.12,'nightjar':-.05,'coat':-.2,'fdj':-.1}[name]
 S.render.filepath=out+'.png'
 bpy.context.view_layer.update()
 json.dump([dict(image=i, radius=r, corners=[[p.x,1-p.y] for p in (world_to_camera_view(S,co,o.matrix_world@Vector(c)) for c in cs)]) for i,o,cs,r in quads],open(out+'.json','w'))

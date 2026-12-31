@@ -35,7 +35,7 @@ if (places.length > 2) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// The choices only appear once the gallery works. Without JS all four sites are visible.
+// The choices only appear once the gallery works. Without JS all the sites are visible.
 const picker = document.querySelector(".demo-picker");
 if (picker) {
   const choices = [...picker.querySelectorAll("button")];
@@ -482,6 +482,17 @@ const screens = {
       start: ".guide",
     },
   ],
+  dj: [
+    {
+      size: [1400, 848],
+      bar: 44,
+      top: "bar-dj-2800-78a4a4af54.webp",
+      face: "face-dj0-3000-5ff2fea3a1.webp",
+      radius: 34,
+      corners: [[38.54, 17.8], [79.1, 20.57], [74.92, 72.57], [34.21, 63.56]],
+      demo: "/demos/dj/",
+    },
+  ],
 };
 // The CSS transform that puts a flat w by h box onto four corners.
 const onto = (w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => {
@@ -850,14 +861,14 @@ const setUpScreens = () => {
       const flat = () => {
         const [across, down] = [view.clientWidth, view.clientHeight];
         // Leave the device in the room at rest. In the demo chooser, zoom in enough
-        // to read the site, with any content below the frame reachable by scrolling.
+        // to read a site on a tall screen, with any content below the frame reachable by scrolling.
         const wide = across / (w * 1.12);
         const whole = down / (h * (h > w ? 1.09 : 1.15));
         const close = h > w * 2 ? 0.82 : 0.65;
-        const fit = Math.min(wide, showcase ? Math.max(whole, close) : whole);
+        const fit = Math.min(wide, showcase && h > w ? Math.max(whole, close) : whole);
         const scale = Math.max(fit, across / (h * 2.8));
         const edge = (across - w * scale) / 2;
-        const top = Math.max((down - h * scale) / 2, showcase ? Math.min(edge, 18) : 0);
+        const top = Math.max((down - h * scale) / 2, showcase && h > w ? Math.min(edge, 18) : 0);
         const [right, bottom] = [across - edge, top + h * scale];
         // What runs off the bottom needs room to scroll to its end.
         const hidden = Math.max(0, (bottom - down) / scale);
@@ -1156,6 +1167,8 @@ const demoMessages = {
   averley: "Hi Riley, I liked Averley. Could you quote a simple site with our menu, opening hours and directions?",
   barber: "Hi Riley, I tried Three Chairs. Could we talk about online bookings for my barbershop?",
   painter: "Hi Riley, I tried Second Coat. Could we talk about a quote form that collects the details I need before a site visit?",
+  dj: "Hi Riley, I tried DJ Gorse. Could we talk about a site where people can hear my work, see my dates and book me?",
+  sound: "Hi Riley, I looked at The Sound Sculptor. Could we talk about a site where people can hear my work and buy it?",
 };
 // Keep in-page navigation in the same document, including the live walkthrough
 // and any draft the visitor has already started.

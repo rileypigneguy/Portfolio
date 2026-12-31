@@ -889,6 +889,9 @@ body:has(.flip:disabled) .post-head p {
     min-height: 48px;
     font-size: clamp(14px, 3.8vw, 17px);
   }
+  .demo-picker button:last-of-type:nth-of-type(odd) {
+    grid-column: 1 / -1;
+  }
   .demo-picker svg {
     width: 21px;
   }
@@ -1729,7 +1732,8 @@ figcaption {
   font-weight: 620;
 }
 .film-try::after { content: "↑"; }
-.film-try[target]::after { content: "→"; transform: rotate(-45deg); }
+.film-try[href^="/work/"]::after { content: "→"; }
+.film-try[target]::after { content: "↗"; }
 .film-try:hover { color: var(--ember); }
 @media (max-width: 680px) {
   .film-label {

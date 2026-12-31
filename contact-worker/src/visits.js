@@ -9,6 +9,7 @@ const PAGES = {
   cafes: "Cafes page",
   barbers: "Barbers page",
   tradies: "Tradies page",
+  creatives: "Creatives page",
   "sound-sculptor": "The Sound Sculptor's story",
   "danielle-thompson": "Danielle Thompson's story",
 };
@@ -17,6 +18,7 @@ const DEMOS = {
   averley: "Averley (cafe)",
   barber: "Three Chairs (barber)",
   painter: "Second Coat (painter)",
+  dj: "DJ Gorse (DJ)",
 };
 const STEPS = { page: PAGES, try: DEMOS, finish: DEMOS, start: PAGES };
 // Far more than real visitors make. Keeps a flood of made-up steps inside the free plan.

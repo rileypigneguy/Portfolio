@@ -16,6 +16,7 @@ SC = {
  'fsound':dict(dev='tablet', rot=-8, wall=(.62,.115,.035), top='white', prop='music', sun=(-.50,.34,-.78), loc=(-.1,-2.6,12.2), tg=(-.1,.0,0), lens=55, f=1.2, exp=.12),
  'fdan':dict(dev='tablet', rot=4, wall=(.93,.90,.84), top='oak', prop='camera', sun=(.55,.30,-.78), loc=(.05,-2.6,12.2), tg=(.05,.0,0), lens=55, f=1.2, exp=.2),
  'averley':dict(dev='tablet', rot=-5, wall=(.33,.40,.325), top='marble', prop='lunch', sun=(.55,.30,-.78), loc=(-.05,-2.6,12.2), tg=(-.05,.0,0), lens=55, f=1.2, exp=.2),
+ 'fdj':dict(dev='tablet', rot=4, wall=(.40,.33,.29), top='concrete', prop='fdj', sun=(.55,.30,-.78), loc=(.05,-2.6,12.2), tg=(.05,.0,0), lens=55, f=1.2, exp=.2),
 }[name]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; C = S.collection
@@ -113,6 +114,7 @@ def slab(w, asp, r, t, img, loc, tilt, turn, body, edge):
 if name == 'cafe': slab(2.55, 820/1130, .17, .08, 'cafe', (.0,-1.72,.085), 0, 0, alu, .11); slab(.98, 390/848, .165, .1, 'barber', (2.08,-1.23,.14), 0, -21, mat('ti',(.62,.62,.61),.28,1), .034)
 if name == 'fsound': slab(2.55, 820/1130, .17, .08, 'fsound', (.0,-1.72,.085), 0, 0, alu, .11); slab(.98, 390/848, .165, .1, 'fsound', (-2.12,-1.15,.17), 0, 17, mat('ti',(.62,.62,.61),.28,1), .034)
 if name == 'fdan': slab(3.5, 1130/820, .17, .08, 'fdan', (-.55,-1.62,.085), 0, 0, mat('sg',(.10,.10,.105),.34,1), .11); slab(.98, 390/848, .165, .1, 'fdan', (2.2,-1.25,.15), 0, -13, mat('ti',(.16,.155,.15),.3,1), .034)
+if name == 'fdj': slab(3.5, 1130/820, .17, .08, 'dj-tablet', (-.62,-1.5,.085), 0, 0, mat('sg',(.62,.61,.60),.3,1), .11); slab(.98, 390/848, .165, .1, 'dj-phone', (2.12,-1.3,.17), 0, -12, mat('ti',(.62,.62,.61),.28,1), .034)
 if name == 'averley': slab(3.5, 1130/820, .17, .08, 'averley-wide', (.55,-1.55,.085), 0, 0, mat('sg',(.42,.46,.42),.3,1), .11); slab(.98, 390/848, .165, .1, 'averley-phone', (-2.2,-1.2,.17), 0, 14, mat('ti',(.62,.62,.61),.28,1), .034)
 if name == 'coat': slab(2.55, 820/1130, .17, .08, 'painter', (.0,-1.72,.085), 0, 0, alu, .11); slab(.98, 390/848, .165, .1, 'painter', (2.08,-1.23,.14), 0, -19, mat('ti',(.62,.62,.61),.28,1), .034)
 if name == 'nightjar': slab(.98, 390/848, .165, .1, 'barber', (.42,-1.0,.17), 0, -9, mat('ti',(.62,.62,.61),.28,1), .034)
@@ -125,7 +127,7 @@ quads = []
 for img, par, sc, sw, sh, rad in screens:
     em = bpy.data.materials.new('scr'); em.use_nodes=True; nt=em.node_tree; nt.nodes.clear()
     e=nt.nodes.new('ShaderNodeEmission'); o_=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0],o_.inputs[0])
-    ti_=nt.nodes.new('ShaderNodeTexImage'); ti_.image=bpy.data.images.load('/tmp/sc/'+{'averley':img,'cafe':'cafe','nightjar':'barber','coat':'painter'}.get(name,name)+'-screen.png'); nt.links.new(ti_.outputs[0],e.inputs[0]); e.inputs[1].default_value=.8
+    ti_=nt.nodes.new('ShaderNodeTexImage'); ti_.image=bpy.data.images.load('/tmp/sc/'+{'averley':img,'fdj':img,'cafe':'cafe','nightjar':'barber','coat':'painter'}.get(name,name)+'-screen.png'); nt.links.new(ti_.outputs[0],e.inputs[0]); e.inputs[1].default_value=.8
     cs=[(sc[0]+a*sw/2, sc[1]+b*sh/2, sc[2]) for a,b in ((-1,1),(1,1),(1,-1),(-1,-1))]
     k=.9 if rad else 1   # the picture is laid on afterwards; this one only lights the room
     me=bpy.data.meshes.new('s'); me.from_pydata([(sc[0]+(x-sc[0])*k, sc[1]+(y-sc[1])*k, z) for x,y,z in cs],[],[(3,2,1,0)]); uv=me.uv_layers.new()
@@ -140,6 +142,7 @@ t.links.new(c.outputs['Object'],mp.inputs[0]); t.links.new(mp.outputs[0],n.input
 bp=t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.12; bp.inputs['Distance'].default_value=.01; t.links.new(n.outputs[0],bp.inputs['Height']); t.links.new(bp.outputs[0],b.inputs['Normal'])
 if SC['top']=='white': wood=mat('top',(.86,.84,.81),.38); bump(wood,30,.05,.01)
 if SC['top']=='black': wood=mat('top',(.022,.021,.021),.22); bump(wood,9,.06,.01)
+if SC['top']=='concrete': wood=mat('top',(.40,.385,.365),.6); bump(wood,14,.12,.012,10)
 if SC['top']=='marble':
     wood=mat('top',(.88,.87,.85),.16); t=wood.node_tree; b=t.nodes['Principled BSDF']; c=t.nodes.new('ShaderNodeTexCoord')
     n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.62; n.inputs['Detail'].default_value=10; n.inputs['Roughness'].default_value=.55; n.inputs['Distortion'].default_value=1.4
@@ -304,6 +307,9 @@ if P=='camera':
         m=mat('st%d'%k,c_,.75); bump(m,24,.25,.01); o=ball(x,y,s_*.5,s_,m,(1.2,.92,.52)); o.rotation_euler[2]=k*.9+.3
     ln=mat('ln',(.20,.25,.27),.92); bump(ln,80,.4,.006); g=grp(2.42,-.18,-7); rr(1.45,2.2,.03,.04,ln,g,(0,0,0),.014); rr(1.41,2.16,.02,.03,mat('pg',(.88,.85,.78),.9),g,(.0,-.012,-.0),0)
 
+if P=='fdj':
+    exec(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','dj','props.py')).read())
+    sleeve(2.45,.05,.0,-17,.92,2.62,'milk-crate'); record(2.02,1.72,.032,30,.92); headphones(-2.35,1.95,.0,28,.95); record(-3.05,-1.45,.0,0,.8,label=(.47,.40,.33))
 def leaf(L,w,m,parent,loc,rot):
     """One olive leaf: narrow, with a fold down the middle and a slight curl."""
     n=9;v=[];f=[]

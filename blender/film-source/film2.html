@@ -21,6 +21,7 @@ const phone=i=>({i,w:390,h:848,bar:46,r:56}),tablet=i=>({i,w:820,h:1130,bar:28,r
 const click=q=>D=>D.querySelector(q).click();
 const val=(q,v)=>D=>{const e=D.querySelector(q);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
 const slot=(l,n)=>`button[aria-label="${l} with ${n}"]`;
+const NIGHT='[data-days] button:not(:disabled)[aria-label^="Sat"]';
 const films={
 get chairs(){const slot='[data-slots=Toby] button';return{page:'barber',bar:['#080809','#efe9dc'],dot:'#b9aea699',end:19,devs:[phone(0)],
   cams:[[0,W],[.6,W],[2.6,V(0,-60,-60,.98,4)],[6.0,V(0,30,-40,1.02,1.5)],[10.0,V(0,60,-10,1.06,-1.5)],[15.6,V(0,-40,20,1.02,1)],[18.2,W],[19,W]],
@@ -49,6 +50,15 @@ get chairs(){const slot='[data-slots=Toby] button';return{page:'barber',bar:['#0
    ['tap',11.0,'header nav a:last-child',0,()=>{}],['page',11.15,1],['scroll',11.8,1.4,'.visit',-120],['scroll',13.5,1.3,'#groups',-60],
    ['type',14.7,.3,'[data-ask] [name=name]','Grace'],['type',15.05,.4,'[data-ask] [name=reach]','0491 570 156'],['type',15.5,.02,'[data-ask] [name=day]','2027-01-16'],['type',15.65,.2,'[data-ask] [name=people]','12'],['tap',16.3,'[data-ask] .button',0,click('[data-ask] .button')]]}},
 
+ // The tablet plays a record and scratches it, the phone books a night. dj-frame.js holds the page's clock.
+ get dj(){return{page:'dj',css:'.demo-invite{display:none!important}',bar:['#262525','#eceae6'],dot:'#f3f1ecaa',end:20,devs:[{i:0,w:1130,h:820,bar:28,r:21},phone(1)],
+  cams:[[0,W],[.5,W],[2.3,V(0,-120,30,1.0,-2)],[4.6,V(0,-40,0,.96,-.5)],[7.6,V(0,-60,20,1.02,1)],[9.6,V(1,-90,-20,1.06,3)],[16.4,V(1,-80,20,1.1,1)],[18.9,W],[20,W]],
+  acts:[['tap',2.6,'[data-press]',0,click('[data-press]')],['spin',5.0,2.3],
+   ['tap',9.7,'.booking',0,()=>{},1],['jump',9.85,1.2,'#book',-10,1],['tap',11.6,NIGHT,0,click(NIGHT),1],
+   ['scroll',12.1,1.2,'.fields',-330,1],['type',13.4,.3,'.fields [name=name]','Sam',1],['type',13.75,.55,'.fields [name=email]','sam@example.com',1],['type',14.35,.45,'.fields [name=place]','Northbridge',1],
+   ['scroll',14.85,.9,'.ask',-560,1],['tap',16.0,'.ask',0,click('.ask'),1],['jump',16.12,.01,'[data-sent]',-70,1],['back',18.1,1.5,1]],
+  // Back and forth under one finger, then let go.
+  hand:u=>1.15*Math.sin(u*Math.PI*2*1.5)*Math.sin(Math.PI*u)}},
  // The two real sites, run from their own code on this machine. The Sound Sculptor's leaves out every part that names a person.
  get sound(){const play='[aria-controls=audio-saxophone]';return{src:'http://localhost:4181/',bar:['#faf6f0','#2a1a33'],dot:'#2a1a3338',end:20.5,devs:[tablet(0),phone(1)],
   css:'.brand-type small,.hero-lede,.hero-actions .text-link,.site-nav a[href="#about"],.about-section,.credentials-section,.site-footer{display:none!important}.reveal{opacity:1!important;transform:none!important}',
@@ -73,7 +83,7 @@ const c=.2,a=1/(c*c+2*c*(1-c)/3);const F=u=>u<=0?0:u>=1?1:u<c?a*u*u:a*c*c+2*a*c*
 // everything that happens, in order. Each entry runs once, so a film can start in the middle.
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 let queue=null;const typed=[];
-function setup(){queue=film.acts.map(x=>{const k=x[0];return k=='scroll'||k=='jump'?{k,t:x[1],l:x[2],q:x[3],off:x[4],d:x[5]??0}:k=='tap'?{k,t:x[1],q:x[2],up:x[3],run:x[4],d:x[5]??0,both:x[6]}:k=='page'?{k,t:x[1],n:x[2],d:x[3]??0}:k=='type'?{k,t:x[1],l:x[2],q:x[3],text:x[4],d:x[5]??0}:{k,t:x[1],l:x[2],d:x[3]??0}}).sort((x,y)=>x.t-y.t)}
+function setup(){queue=film.acts.map(x=>{const k=x[0];return k=='scroll'||k=='jump'?{k,t:x[1],l:x[2],q:x[3],off:x[4],d:x[5]??0}:k=='tap'?{k,t:x[1],q:x[2],up:x[3],run:x[4],d:x[5]??0,both:x[6]}:k=='page'?{k,t:x[1],n:x[2],d:x[3]??0}:k=='spin'?{k,t:x[1],l:x[2],d:x[3]??0}:k=='type'?{k,t:x[1],l:x[2],q:x[3],text:x[4],d:x[5]??0}:{k,t:x[1],l:x[2],d:x[3]??0}}).sort((x,y)=>x.t-y.t)}
 const abs=(d,q)=>d.win.document.querySelector(q).getBoundingClientRect().top+d.win.scrollY;
 function seek(s){if(!queue)setup();
  while(queue.length&&queue[0].t-(queue[0].k=='tap'?.3:0)<=s){const x=queue[0],d=film.devs[x.d];
@@ -82,6 +92,7 @@ function seek(s){if(!queue)setup();
   if(x.run)(x.both?film.devs:[d]).forEach(e=>x.run(e.win.document))}
   if(x.k=='page'){d.on=x.n;[...d.el.querySelectorAll('iframe')].forEach((f,i)=>f.style.visibility=i==x.n?'visible':'hidden');Object.assign(d.el.firstElementChild.style,{background:d.bars[x.n][0],color:d.bars[x.n][1]});d.scrolls.push({...x,l:.01,from:0,to:0})}
   if(x.k=='type')typed.push(x);
+  if(x.k=='spin'){d.spin=x;d.win.deck.hold(0,true)}
   if(x.k=='scroll'||x.k=='jump'||x.k=='back'){const last=d.scrolls.at(-1);const max=d.win.document.documentElement.scrollHeight-d.win.innerHeight;d.scrolls.push({...x,from:last?last.to:0,to:x.k=='back'?0:Math.max(0,Math.min(max,abs(d,x.q)+x.off))})}
   queue.shift()}
  for(const x of typed)if(!x.done){const n=Math.min(x.text.length,Math.ceil(x.text.length*(s-x.t)/x.l+.01));val(x.q,x.text.slice(0,n))(film.devs[x.d].win.document);x.done=n==x.text.length}
@@ -89,8 +100,11 @@ function seek(s){if(!queue)setup();
   for(const x of d.scrolls){const u=(s-x.t)/x.l;top=x.from+(x.to-x.from)*(x.k=='scroll'?F(u):E(u));if(x.k!='scroll')continue;const v=s-x.t;if(v<x.l*c+.18){o=clamp(Math.min((v+.05)/.12,(x.l*c+.18-v)/.18));dx=d.w*.64;const D=x.to-x.from;dy=d.h*.72-D*F(Math.min(u,c))*(D>700?.6:1)}}
   d.win.scrollTo({top,behavior:'instant'});
   for(const x of d.taps){const v=s-x.t;if(v<.35){x.at??=(()=>{let e=d.win.document.querySelector(x.q);if(x.up)e=e.closest(x.up);const g=e.getBoundingClientRect();return[g.x+Math.min(g.width*.62,g.width-24),g.y+g.height/2]})();o=clamp(Math.min((v+.3)/.2,(.35-v)/.2));dx=x.at[0];dy=x.at[1]+d.bar;sc=1-.22*Math.max(0,1-Math.abs(v)/.14)}}
+  if(d.spin){const x=d.spin,v=s-x.t,u=clamp(v/x.l),a=film.hand(u);if(!x.done){d.win.deck.drag(0,a-(x.a??0));x.a=a;if(u==1){x.done=1;d.win.deck.hold(0,false)}}
+   if(v<x.l+.3){const[X,Y]=d.win.onRecord(0,.5+a,.68);o=clamp(Math.min((v+.05)/.15,(x.l+.3-v)/.25));dx=X;dy=Y+d.bar;sc=.9}}
   d.dot.style.opacity=o;d.dot.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`}
  window.scrollTo(0,0);
+ for(const d of film.devs)d.win.filmTo?.(s,window.SHOW!==false);
  if(film.tick)for(const d of film.devs)film.tick(s,d.win.document);
  // CSS animations (the turning pole) follow the film's clock, stretched to a whole number of turns.
  for(const d of film.devs)for(const a of d.win.document.getAnimations()){const T=a.effect.getComputedTiming().duration;a.pause();if(T<2000){a._t??=s;a.currentTime=(s-a._t)*1000}else a.currentTime=s*1000*Math.round(film.end*1000/T)*T/(film.end*1000)}
