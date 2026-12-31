@@ -2261,6 +2261,11 @@ h2 + .year {
   padding-block: 6px;
 }
 
+.abn {
+  margin-left: 14px;
+  white-space: nowrap;
+}
+
 /* Privacy and terms: the same rows as the experience on the About page. */
 .legal .year:first-child {
   margin-top: 0;
@@ -2334,6 +2339,10 @@ h2 + .year {
   }
 }
 @media (max-width: 640px) {
+  .abn {
+    display: block;
+    margin-left: 0;
+  }
   .offer summary {
     grid-template-columns: 34px minmax(0, 1fr);
   }
