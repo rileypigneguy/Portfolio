@@ -699,11 +699,10 @@ body:has(.flip:disabled) .post-head p {
   transform: rotateY(180deg);
   box-shadow: -5px 7px 9px #4a2a1238, -2px 2px 3px #4a2a1240;
   display: grid;
-  grid-template-columns: 62fr 38fr;
+  grid-template-columns: 61fr 39fr;
   padding: 5cqw;
 }
 .msg {
-  align-self: start;
   padding-right: 4cqw;
   border-right: 1px solid #c9c4ba;
   font: italic 4.75cqw / 1.19 var(--serif);
@@ -714,21 +713,41 @@ body:has(.flip:disabled) .post-head p {
   padding-left: 4cqw;
   font-size: 3.3cqw;
 }
-.to svg {
-  width: 13cqw;
+.stamp {
+  width: 16cqw;
+  margin-bottom: auto;
   align-self: flex-end;
-  margin-bottom: 9cqw;
-  filter: drop-shadow(0 0 1px #0004);
+  filter: drop-shadow(0 0.2cqw 0.3cqw #4a2a1259);
 }
-.to b {
-  font-weight: 500;
-  padding: 1.6cqw 0 1cqw;
-  border-bottom: 1px solid #c9c4ba; /* not an underline: a ruled line on the card */
+/* The white edge, with holes along it like a real stamp's: 8 across and 10 down. */
+.stamp > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 1.2cqw;
+  background: #fff;
+  mask: linear-gradient(#000 0 0) content-box no-repeat, radial-gradient(circle, #0000 0.52cqw, #000 0.6cqw) -1cqw -1cqw / 2cqw 2cqw;
 }
 .to small {
-  margin-top: auto;
   color: var(--soft);
-  font-size: 2.9cqw;
+  font-size: 3cqw;
+}
+.to strong {
+  margin: 0.6cqw 0 1.6cqw;
+  font: 7.2cqw / 0.98 var(--serif);
+}
+.to b {
+  padding: 1.3cqw 0 1.1cqw;
+  border-top: 1px solid #c9c4ba;
+  font-weight: 500;
+  font-size: 3.1cqw;
+  line-height: 1.3;
+}
+.signed {
+  display: block;
+  margin-top: 3cqw;
 }
 @media (max-width: 800px) {
   .desk {
@@ -742,6 +761,9 @@ body:has(.flip:disabled) .post-head p {
   .flip + .flip {
     left: 8%;
     top: 52%;
+  }
+  .to small, .to b {
+    font-size: 3.35cqw;
   }
 }
 
