@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f6f5" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="description" content="Riley Pigneguy makes websites for tradies. Based in Perth. Try a working demo and see real sites." />
+    <meta name="description" content="Perth websites for tradies from $750. Show recent jobs and service areas. Try a painter’s quote request and calculate how many extra jobs could cover a site." />
     <meta name="author" content="Riley Pigneguy" />
     <title>Websites for tradies | Riley Pigneguy, Perth</title>
     <link rel="canonical" href="https://riley-pigneguy-portfolio.vercel.app/tradies/" />
@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Websites for tradies | Riley Pigneguy, Perth" />
-    <meta property="og:description" content="Riley Pigneguy makes websites for tradies. Based in Perth. Try a working demo and see real sites." />
+    <meta property="og:description" content="Perth websites for tradies from $750. Show recent jobs and service areas. Try a painter’s quote request and calculate how many extra jobs could cover a site." />
     <meta property="og:url" content="https://riley-pigneguy-portfolio.vercel.app/tradies/" />
     <meta property="og:site_name" content="Riley Pigneguy" />
     <meta property="og:locale" content="en_AU" />
@@ -25,9 +25,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=editorial-1" />
+    <link rel="stylesheet" href="/styles.css?v=value-1" />
     <link rel="preload" href="/Assets/previews/film-painter-poster-214d87120d.webp" as="image" fetchpriority="high" />
-    <script defer src="/script.js?v=editorial-1"></script>
+    <script defer src="/script.js?v=value-1"></script>
+    <script type="module" src="/tradies/break-even.js"></script>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
@@ -47,8 +48,8 @@
     <div class="page-top">
       <div class="wrap">
         <h1>Websites for <em>tradies</em></h1>
-        <p class="lead">I build websites for Perth tradies. Show the jobs you want more of and get the suburb, photos and scope while you’re still on site.</p>
-        <div class="actions"><a class="button" href="#second-coat">See the estimator ↓</a><a class="link" href="#price">Pricing from $750</a></div>
+        <p class="lead">Show the jobs you want more of. While you’re on site, customers can send the suburb, photos and job details in one go.</p>
+        <div class="actions"><a class="button" href="#second-coat">See a quote request ↓</a><a class="link" href="#price">Pricing from $750</a></div>
       </div>
     </div>
     <main id="main">
@@ -57,7 +58,7 @@
           <p class="kind">Fictional business</p>
           <h2 id="second-coat-title">Second Coat <em>demo</em></h2>
           <div class="actions">
-            <a class="link" href="/demos/painter/" target="_blank" rel="noopener">Open full demo</a>
+            <a class="link" href="/demos/painter/#brief" target="_blank" rel="noopener">See the job brief</a>
             <a class="link" href="?demo=painter#price">See pricing ↓</a>
           </div>
         </div>
@@ -78,13 +79,16 @@
         </div>
         <div class="wrap example-body">
           <div>
-            <h3>What would it cost to paint this room?</h3>
-            <p>Try a colour on the wall, then change the area and condition to see how preparation affects the estimate. Choose “See what the painter receives” to preview the job without entering personal details. The colours and prices are a guide.</p>
-            <p>A painter could receive the measurements, wall condition, colour, photos and estimate together. For a different trade, I’d start with the questions you ask before driving out to a job.</p>
-            <a class="button" href="/tradies/?demo=painter#contact">Plan my quote form</a>
+            <h3>Is this job worth a site visit?</h3>
+            <p>A homeowner can check a guide price before picking up the phone. Change the wall size or condition, then choose “See what the painter receives”.</p>
+            <p>The suburb, measurements and any photos arrive together. You can decide whether to visit without chasing those details by phone.</p>
+            <div class="actions">
+              <a class="button" href="/tradies/?demo=painter#contact">Plan my quote form</a>
+              <a class="link" href="#break-even">Run the numbers ↓</a>
+            </div>
           </div>
           <div class="shots">
-          <figure><a class="shot" href="/demos/painter/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-painter-2000-b9fb622950.webp" srcset="/Assets/previews/scene-painter-280-5baa3758ce.webp 280w, /Assets/previews/scene-painter-400-f0ce8562f8.webp 400w, /Assets/previews/scene-painter-640-a277024317.webp 640w, /Assets/previews/scene-painter-960-8b8d876ea6.webp 960w, /Assets/previews/scene-painter-1280-b92060c03c.webp 1280w, /Assets/previews/scene-painter-1600-0c6f7d1c84.webp 1600w, /Assets/previews/scene-painter-2000-b9fb622950.webp 2000w" sizes="(max-width: 900px) 91vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">The real website, running on the screen. Move onto the picture, then scroll and click around.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
+          <figure><a class="shot" href="/demos/painter/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-painter-2000-b9fb622950.webp" srcset="/Assets/previews/scene-painter-280-5baa3758ce.webp 280w, /Assets/previews/scene-painter-400-f0ce8562f8.webp 400w, /Assets/previews/scene-painter-640-a277024317.webp 640w, /Assets/previews/scene-painter-960-8b8d876ea6.webp 960w, /Assets/previews/scene-painter-1280-b92060c03c.webp 1280w, /Assets/previews/scene-painter-1600-0c6f7d1c84.webp 1600w, /Assets/previews/scene-painter-2000-b9fb622950.webp 2000w" sizes="(max-width: 900px) 91vw, 1320px" width="2000" height="1125" alt="The Second Coat homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">Move onto the screen to try the demo. You can scroll and click inside it.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
         </div>
         </div>
         <details class="wrap built" id="second-coat-built">
@@ -109,9 +113,9 @@
         <div class="wrap">
           <h2 id="how-title">How it <em>works</em></h2>
           <ol>
-            <li><h3>We <em>talk</em></h3><p>By phone, video or email. You tell me about your work and what people keep asking you. I write down what I’ll build and what it costs, and you decide.</p><p class="yours"><b>From you:</b> a chat. You don’t need to know anything technical.</p><img src="/Assets/previews/step-painter1-1200-58986a9598.webp" srcset="/Assets/previews/step-painter1-280-aa502eaf81.webp 280w, /Assets/previews/step-painter1-400-4ee8b6dab9.webp 400w, /Assets/previews/step-painter1-640-f2f2b62291.webp 640w, /Assets/previews/step-painter1-960-c9b1dd7c2a.webp 960w, /Assets/previews/step-painter1-1200-58986a9598.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a painter: try a colour, add up the rooms, show a price" decoding="async" loading="lazy" /></li>
-            <li><h3>I <em>build it</em></h3><p>I sketch the pages, then make them. You get a private link early on, so you can open it on your phone and tell me what to change.</p><p class="yours"><b>From you:</b> photos and dot points, even rough ones, and an honest opinion.</p><img src="/Assets/previews/step-painter2-1200-1eb04d9109.webp" srcset="/Assets/previews/step-painter2-280-e1096876ef.webp 280w, /Assets/previews/step-painter2-400-4fe4b2941e.webp 400w, /Assets/previews/step-painter2-640-be0e44107e.webp 640w, /Assets/previews/step-painter2-960-2a8b06f68e.webp 960w, /Assets/previews/step-painter2-1200-1eb04d9109.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A pencil sketch of the painter’s page next to the first version on a phone, with a note asking to add a number" decoding="async" loading="lazy" /></li>
-            <li><h3>It goes <em>live</em></h3><p>On your own web address, working on phones, and set up so Google can find it. After that I can manage it for you for $25 a month, or you can run it yourself.</p><p class="yours"><b>From you:</b> one last look, then you say when.</p><img src="/Assets/previews/step-painter3-1200-93187d6eca.webp" srcset="/Assets/previews/step-painter3-280-31f4df61e3.webp 280w, /Assets/previews/step-painter3-400-86aa8ffb58.webp 400w, /Assets/previews/step-painter3-640-ce9b1f3fbb.webp 640w, /Assets/previews/step-painter3-1200-93187d6eca.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished painter website on a phone, next to colour cards and the painter’s cards" decoding="async" loading="lazy" /></li>
+            <li><h3>We <em>talk</em></h3><p>We’ll go through a recent enquiry and the calls it took to get enough detail to quote. I’ll put the scope and price in writing before you decide.</p><p class="yours"><b>From you</b> Your trade, suburbs and an example job.</p><img src="/Assets/previews/step-painter1-1200-58986a9598.webp" srcset="/Assets/previews/step-painter1-280-aa502eaf81.webp 280w, /Assets/previews/step-painter1-400-4ee8b6dab9.webp 400w, /Assets/previews/step-painter1-640-f2f2b62291.webp 640w, /Assets/previews/step-painter1-960-c9b1dd7c2a.webp 960w, /Assets/previews/step-painter1-1200-58986a9598.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a painter: try a colour, add up the rooms, show a price" decoding="async" loading="lazy" /></li>
+            <li><h3>I <em>build it</em></h3><p>I’ll send you a private preview. Check a past job on your phone and try sending yourself an enquiry.</p><p class="yours"><b>From you</b> A few job photos and the details you need to quote.</p><img src="/Assets/previews/step-painter2-1200-1eb04d9109.webp" srcset="/Assets/previews/step-painter2-280-e1096876ef.webp 280w, /Assets/previews/step-painter2-400-4fe4b2941e.webp 400w, /Assets/previews/step-painter2-640-be0e44107e.webp 640w, /Assets/previews/step-painter2-960-2a8b06f68e.webp 960w, /Assets/previews/step-painter2-1200-1eb04d9109.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A pencil sketch of the painter’s page next to the first version on a phone, with a note asking to add a number" decoding="async" loading="lazy" /></li>
+            <li><h3>It goes <em>live</em></h3><p>I’ll test the site on phones and computers, check that enquiries reach you and publish it on your web address.</p><p class="yours"><b>From you</b> A final check and the go-ahead to launch.</p><img src="/Assets/previews/step-painter3-1200-93187d6eca.webp" srcset="/Assets/previews/step-painter3-280-31f4df61e3.webp 280w, /Assets/previews/step-painter3-400-86aa8ffb58.webp 400w, /Assets/previews/step-painter3-640-ce9b1f3fbb.webp 640w, /Assets/previews/step-painter3-1200-93187d6eca.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished painter website on a phone, next to colour cards and the painter’s cards" decoding="async" loading="lazy" /></li>
           </ol>
         </div>
       </section>
@@ -119,29 +123,61 @@
         <div class="wrap">
           <div>
             <h2 id="price-title">What it <em>costs</em></h2>
-            <p>Show your work, service area and contact form from <b>$750</b>. I quote photo uploads and custom estimates separately.</p>
-            <a class="button" href="#contact">Get a price</a>
+            <p>A site with recent jobs, service areas and a contact form starts at <b>$750</b>. Photo uploads and the estimator shown above are quoted separately.</p>
+            <div class="actions">
+              <a class="button" href="#contact">Ask for a quote</a>
+              <a class="link" href="#break-even">Run the numbers ↓</a>
+            </div>
           </div>
           <ol>
-              <li><details name="offer" open><summary><h3>A new website</h3><span>From $750</span></summary><ul><li>Up to five pages, designed around your business</li><li>Made for phones first, then tablets and computers</li><li>A contact form that goes to your email</li><li>Set up so Google can find it</li><li>On your own web address</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Quote forms and bookings</h3><span>By quote</span></summary><ul><li>A form that asks the right questions</li><li>A guide price people can work out themselves</li><li>Bookings for a visit or a call</li><li>You know the price before I start</li></ul></details></li>
-              <li><details name="offer"><summary><h3>A fix for the site you’ve got</h3><span>By quote</span></summary><ul><li>Send me the link and I’ll tell you honestly if it needs a tidy or a fresh start</li><li>Pages that are slow, or don’t work on a phone</li><li>Old wording, photos and prices</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Managing it for you</h3><span>$25 a month, optional</span></summary><ul><li>Hosting, and keeping the site online</li><li>Up to 30 minutes of small changes a month, like new hours or prices</li><li>I quote anything bigger first</li><li>Rather do it yourself? You can take the site and host it anywhere</li></ul></details></li>
+              <li><details name="offer" open><summary><h3>A new website</h3><span>From $750</span></summary><ul><li>Show completed jobs, the work you take on and the suburbs you cover</li><li>Up to five pages, designed for phones and larger screens</li><li>A contact form that sends enquiries to your inbox</li><li>Setup for Google Search and your web address (domain fees are separate)</li></ul></details></li>
+              <li><details name="offer"><summary><h3>Quote forms and bookings</h3><span>By quote</span></summary><ul><li>Ask for the details you usually chase by phone</li><li>Collect photos before committing to a site visit</li><li>Give a guide price based on your rates or book a visit</li><li>I’ll confirm what’s included and the price before work begins</li></ul></details></li>
+              <li><details name="offer"><summary><h3>Improve an existing site</h3><span>By quote</span></summary><ul><li>Send me your link and I’ll check what’s getting in the way</li><li>Speed up slow pages and fix awkward mobile layouts</li><li>Update outdated photos, prices and information</li></ul></details></li>
+              <li><details name="offer"><summary><h3>Managing it for you</h3><span>$25 a month, optional</span></summary><ul><li>Hosting and keeping the site online</li><li>Up to 30 minutes of small changes a month, like new hours or prices</li><li>I quote anything bigger first</li><li>You can also take the site and host it yourself</li></ul></details></li>
           </ol>
+        </div>
+      </section>
+      <section class="break-even panel" id="break-even" aria-labelledby="break-even-title">
+        <div class="wrap">
+          <div>
+            <h2 id="break-even-title">How many jobs would <em>cover the cost?</em></h2>
+            <p>Try a typical job. Include labour, materials and travel in your costs.</p>
+            <p class="kind">This example shows what it takes to break even. It doesn’t predict how many jobs you’ll win.</p>
+          </div>
+          <div>
+            <div class="job-costs" hidden>
+              <label>Job price
+                <span>$<input id="job-price" inputmode="numeric" value="2000" aria-describedby="cost-hint" /></span>
+              </label>
+              <label>Costs per job
+                <span>$<input id="job-cost" inputmode="numeric" value="1200" aria-describedby="cost-hint" /></span>
+              </label>
+              <label>Website cost
+                <span>$<input id="site-cost" inputmode="numeric" value="750" aria-describedby="cost-hint" /></span>
+              </label>
+              <p id="cost-hint" class="kind">Use whole Australian dollars. Include extras, domain fees and any separate hosting costs.</p>
+              <label><input type="checkbox" id="site-care" /> Include a year of hosting and management ($25/month)</label>
+            </div>
+            <div class="job-result" role="status" aria-atomic="true">
+              <strong>1 extra job</strong>
+              <p>A $2,000 job less $1,200 in direct costs leaves $800. That would cover the $750 starting price for a basic site.</p>
+            </div>
+            <a class="link" href="#contact">Get a price for my site →</a>
+          </div>
         </div>
       </section>
       <section class="band faq" aria-labelledby="faq-title">
         <div class="wrap">
           <h2 id="faq-title">Common <em>questions</em></h2>
-          <div><details><summary>Do I have to show prices?</summary><p>No. If you need to inspect the job first, the form can collect the details you need to decide on a visit.</p></details><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a tidy or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
+          <div><details><summary>Most of my work comes from referrals. What would a site add?</summary><p>Someone who gets your number from a neighbour can check similar jobs, see if you cover their suburb and ask for a quote after hours. If your current site already does that well, we can focus on the part that still takes up your time.</p></details><details><summary>Do I have to show prices?</summary><p>No. If you need to inspect the job first, the form can collect the details you need to decide on a visit.</p></details><details><summary>Do I have to pay every month?</summary><p>Not to me. Every website needs hosting and a web address, and those have their own fees. I can manage the site for you, hosting included, for $25 a month, or you can set it up yourself.</p></details><details><summary>Is the site mine?</summary><p>Yes. The web address is bought in your name, and you can take the site somewhere else whenever you like.</p></details><details><summary>I don’t have photos or wording. Is that a problem?</summary><p>No. Send whatever you’ve got, even phone photos and dot points, and we’ll work out the rest together.</p></details><details><summary>I’ve already got a website. Can you fix it?</summary><p>Often, yes. Send me the link and I’ll tell you honestly whether it needs a few fixes or a fresh start.</p></details><details><summary>Do I have to be in Perth?</summary><p>No. One of my clients is in Tasmania. We can do it all by phone, video and email.</p></details></div>
         </div>
       </section>
 
       <section class="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
-            <h2 id="contact-title">Tell me about <em>your business</em></h2>
-            <p>What trade are you in, where do you work and what do you need to know before quoting? I usually reply within 24 hours. <a href="/about/">More about me</a></p>
+            <h2 id="contact-title">What do you need <em>to quote?</em></h2>
+            <p>Tell me your trade and the details you keep chasing. I usually reply within 24 hours with a suggestion for your quote form. <a href="/about/">More about me</a></p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
@@ -179,7 +215,7 @@
                   name="message"
                   rows="5"
                   maxlength="5000"
-                  placeholder="What’s the business, and what would you like the site to do?"
+                  placeholder="I work in … and before I can quote, I need …"
                   required
                   aria-describedby="form-status"
                 ></textarea>

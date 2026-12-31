@@ -2,6 +2,8 @@
 const barberPair = (() => {
   const root = document.querySelector("[data-pair]");
   const walkthrough = root.closest("[data-walkthrough]");
+  const caption = walkthrough?.querySelector("p");
+  const prompt = caption?.textContent;
   const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
       <img class="pair-cut" src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="232px" alt="" loading="lazy">
       <div data-select>
@@ -122,6 +124,7 @@ const barberPair = (() => {
     get("[data-result]").textContent = dayLabel(new Date(visit.day)) + " at " + clock(visit.hour) + " booked for " + visit.name + ".";
     root.classList.add("arrived");
     draw(visit, true);
+    if (caption) caption.textContent = `That ${clock(visit.hour)} gap is now a $${details.price} booking for ${visit.barber}. The customer picked a time without calling the shop.`;
     get(".pair-owner").setAttribute("aria-label", "Shop calendar. " + get("[data-result]").textContent + " $" + details.price + " added to bookings.");
     follow(true, walkthrough && get(".pair-owner"));
   }
@@ -136,6 +139,7 @@ const barberPair = (() => {
       }
     };
     again.onclick = () => {
+      caption.textContent = prompt;
       root.classList.remove("arrived");
       get(".pair-owner").setAttribute("aria-label", "Shop calendar");
       get("[data-visit]").hidden = true;

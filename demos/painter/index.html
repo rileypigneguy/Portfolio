@@ -1372,7 +1372,7 @@
               <p class="error" role="alert" data-error></p>
               <small>Theo calls within a day to pick a time. Demo only: prices are samples, and nothing is sent, photos included.</small>
             </div>
-            <div class="sent" data-sent hidden tabindex="-1">
+            <div class="sent" id="brief" data-sent hidden tabindex="-1">
               <h3 data-thanks>Thanks. We’ll call you.</h3>
               <p>Here’s the brief a painter could receive. This is a demo and nothing was sent.</p>
               <dl data-mail></dl>
@@ -1806,6 +1806,8 @@
         showBrief(false);
       });
       $("[data-preview]").addEventListener("click", () => showBrief(true));
+      // The trade page can open the sample inbox directly, without a form submission.
+      if (location.hash === "#brief") showBrief(true);
       function showBrief(sample) {
         if (!quote) return;
         if (!sample) window.visits?.finished();

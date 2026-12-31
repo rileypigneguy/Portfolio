@@ -47,7 +47,27 @@ Track industry, the problem spotted, offer, replies, demo visits, enquiry starts
 
 ## Tradie sales discussion
 
-Discussion notes for future planning. The offer, prices and demo remain unchanged.
+The portfolio now shows what reaches the owner and lets tradies check a break-even example. The starting price and optional management rate are unchanged.
+
+### Matching the pitch to the site
+
+Keep Riley’s introduction personal. In outreach, start with one detail you’ve checked yourself. Choose one task, show the relevant example and ask whether it would help. Use a single link. For a painter who invites quote requests by phone, try this after checking their current process.
+
+> Hi [name], I saw your [specific job] in [suburb]. I noticed you take quote requests by phone.
+>
+> I’m Riley, a web developer in Perth. I made a [sample painting enquiry](demos/painter/index.html#brief) so you can see how the measurements, wall condition and suburb could land in your inbox together. Would that save you a call before heading out?
+
+If price comes up, use the [break-even example](tradies/index.html#break-even) with their job costs and the full proposed price. At $2,000 per job less $1,200 in direct costs, $800 remains. One additional job covers the $750 starting price. With a year of optional care the total becomes $1,050 and it takes two. Add domain fees and any extras to the estimate. The demo estimator and photo uploads need a separate quote.
+
+| When the owner mentions | Show | Ask |
+| --- | --- | --- |
+| Calls about kitchen hours | [Averley](cafes/index.html#averley) | What do people ask before deciding to come in? |
+| A queue during the morning rush | [Early Tern](cafes/index.html#early-tern) | Where would a pickup order need to appear so the team sees it? |
+| Bookings by message | [Three Chairs](barbers/index.html#three-chairs) | Can someone book tomorrow’s first gap after the shop shuts? |
+| Sending files after each sale | [The Sound Sculptor](creatives/index.html#sound-sculptor) | What do you still have to send by hand after someone pays? |
+| Going back and forth with venues | [DJ Gorse](creatives/index.html#dj-gorse) | What details do you need before you can say yes to a gig? |
+
+For outreach, use the public page URLs once live, keeping the section link and dropping `index.html`. The Sound Sculptor is a client project. The other examples here are simulations.
 
 ### Marketing feedback
 
