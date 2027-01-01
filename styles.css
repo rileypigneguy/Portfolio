@@ -2046,7 +2046,7 @@ figcaption {
   background: var(--sand);
 }
 .sand::before,
-.sand:not(:has(+ .contact))::after {
+.sand:not(:has(+ :is(.contact, .demos)))::after {
   --crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C170 2 330 4 520 26S860 62 1060 34 1330 6 1440 22V60H0z'/%3E%3C/svg%3E");
   content: "";
   position: absolute;
@@ -2059,19 +2059,20 @@ figcaption {
   mask: var(--crest) 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
-.sand:not(:has(+ .contact))::after {
+.sand:not(:has(+ :is(.contact, .demos)))::after {
   top: calc(100% - 1px);
   bottom: auto;
   rotate: 180deg;
 }
-/* Paper sections make room for the line that dips into them. */
-.band:not(.sand):has(+ .sand) {
+/* Paper sections make room for the line that dips into them. Not the demos: their words start below the
+   swell, which needs far more room, and it rises straight out of the sand. */
+.band:not(.sand, .demos):has(+ .sand) {
   padding-bottom: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
 }
-.sand + .band {
+.sand + .band:not(.demos) {
   padding-top: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
 }
-.sand + .contact {
+.sand + :is(.contact, .demos) {
   --ground: var(--sand);
 }
 .how h3 {
