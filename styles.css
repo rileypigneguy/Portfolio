@@ -974,9 +974,6 @@ body:has(.flip:disabled) .post-head p {
   border-top: 1px solid #ffffff70;
   font-size: 14px;
 }
-.offer + .how .actions {
-  margin-top: 30px;
-}
 @media (max-width: 900px) {
   .showcase {
     grid-template-columns: minmax(0, 1fr);
@@ -1971,7 +1968,13 @@ figcaption {
   color: var(--ember);
   font: 400 clamp(34px, 3.6vw, 56px) / 1.1 var(--serif);
 }
-.price-feature .button {
+.price-feature .price-scope {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.price-feature > .button,
+.price-feature .actions {
   margin-top: 22px;
 }
 .price-options > div {
@@ -2026,19 +2029,6 @@ figcaption {
   color: var(--ember);
   font: italic clamp(64px, 6vw, 88px) / 0.8 var(--serif);
 }
-/* Prices open and close, so they get a plus or a minus. Numbers belong to the steps alone. */
-.offer summary::before {
-  content: "";
-  align-self: center;
-  width: 17px;
-  height: 17px;
-  background:
-    linear-gradient(var(--ember) 0 0) center / 100% 2px no-repeat,
-    linear-gradient(var(--ember) 0 0) center / 2px 100% no-repeat;
-}
-.offer [open] summary::before {
-  background-size: 100% 2px, 0 0;
-}
 /* The homepage takes turns between paper and the sand of the rooms' walls and tables, so every section
    has its own ground. The sand meets the paper along one line of the swell. */
 .sand {
@@ -2085,8 +2075,7 @@ figcaption {
 .how .yours b {
   display: block;
 }
-.how b,
-.offer b {
+.how b {
   color: var(--ink);
   font-weight: 600;
 }
@@ -2109,101 +2098,19 @@ figcaption {
 }
 /* Rows that open. The answer's height grows as a grid row, from 0fr to 1fr, because Firefox can't move a height
    to `auto` and jumped instead. It needs exactly one thing inside, with no padding or border above or below. */
-:is(.offer details, .own details, .built)::details-content {
+:is(.own details, .built)::details-content {
   display: grid;
   grid-template-rows: 0fr;
   transition:
     grid-template-rows 0.35s ease,
     content-visibility 0.35s allow-discrete;
 }
-:is(.offer details, .own details, .built)[open]::details-content {
+:is(.own details, .built)[open]::details-content {
   grid-template-rows: 1fr;
 }
-:is(.offer details, .own details, .built) > :not(summary) {
+:is(.own details, .built) > :not(summary) {
   min-height: 0;
   overflow: hidden;
-}
-/* What I do and what it costs. One row is open at a time, the cheapest first. */
-.offer .wrap {
-  display: grid;
-  grid-template-columns: var(--cols);
-  gap: 36px var(--split);
-}
-.offer h2 + p {
-  max-width: 34ch;
-  margin-top: 24px;
-}
-.offer p + p {
-  margin-top: 14px;
-}
-.offer .button, .offer .actions {
-  margin-top: 26px;
-}
-.offer .actions .button {
-  margin-top: 0;
-}
-.offer ol {
-  align-self: start;
-  border-bottom: 1px solid #b3b1ad;
-}
-.offer ol > li {
-  border-top: 1px solid #b3b1ad;
-}
-.offer details {
-  transition: background 0.35s;
-}
-.offer summary {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 4px 0;
-  padding: 20px clamp(14px, 1.6vw, 24px);
-  list-style: none;
-  cursor: pointer;
-}
-.offer summary::-webkit-details-marker {
-  display: none;
-}
-.offer summary h3 {
-  font-size: clamp(30px, 3.1vw, 46px);
-  transition: color 0.2s;
-}
-.offer summary span {
-  padding-left: 20px;
-  font: 400 clamp(22px, 2vw, 28px) / 1.1 var(--serif);
-}
-.offer summary:hover h3 {
-  color: var(--ember);
-}
-.offer [open] {
-  background: var(--panel);
-}
-.offer.panel [open] {
-  background: var(--paper);
-}
-.offer ul {
-  padding: 0 24px 0 calc(44px + clamp(14px, 1.6vw, 24px));
-}
-.offer ul li {
-  position: relative;
-  max-width: 58ch;
-  padding: 5px 0 5px 22px;
-}
-.offer ul li:first-child {
-  margin-top: 2px;
-}
-.offer ul li:last-child {
-  margin-bottom: 28px;
-}
-.offer ul li::before {
-  content: "";
-  position: absolute;
-  top: 0.95em;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ember);
 }
 
 /* Trade pricing. Keep the example separate from the quote form. */
@@ -2682,7 +2589,6 @@ h2 + .year {
   .year,
   .toolkit dl div,
   .faq .wrap,
-  .offer .wrap,
   .how ol,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2699,16 +2605,6 @@ h2 + .year {
   .abn {
     display: block;
     margin-left: 0;
-  }
-  .offer summary {
-    grid-template-columns: 34px minmax(0, 1fr);
-  }
-  .offer summary span {
-    grid-column: 2;
-    padding: 0;
-  }
-  .offer ul {
-    padding-left: 48px;
   }
   .name {
     font-size: clamp(21px, 7vw, 28px);
