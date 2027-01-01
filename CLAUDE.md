@@ -23,7 +23,7 @@ Before revising the trade offer, demo, pricing or outreach, read the [tradie sal
 - All pages share `styles.css` and `script.js`, but the header, contact form and footer are repeated in each page's HTML, so change them everywhere.
 - The Sound Sculptor: never name the person behind it or mention family, in text, image descriptions or screenshots. Its homepage opens with the name, but Riley wants that opening shown, so take pictures of it only through `sound-clean.js` (`blender/scene-source/`), which cuts just the name from the header and the intro and leaves out the About, teaching experience and footer sections.
 - `Assets/riley-pigneguy-cv.pdf` is Riley's CV, linked from `/about/` only. It is exported from the Google Doc "Riley Pigneguy CV - Dec 2026" with the phone number taken out. Never publish the phone number.
-- The header is sticky; `--bar` in `styles.css` is its height.
+- The header is sticky; `--bar` in `styles.css` is its height. Its links go in the order of the homepage's sections (Riley noticed them back to front), so moving a section means moving its link on every page.
 - `/privacy/` and `/terms/` are linked from the footer, and the note under each contact form links to the first. They are in plain words and must stay true: if what the site collects or counts, who handles it, or the list of demos changes, change them and the date at the top. They have no contact form and aren't counted. The demos don't link to them; their own footers say they are made up.
 - The favicon is the swell on paper: `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`. After a change, raise the `?v=` number in every page.
 - Fonts are self-hosted in `Assets/fonts/`.

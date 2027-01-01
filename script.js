@@ -41,9 +41,12 @@ const places = [...header.querySelectorAll('nav > a[href^="#"], .website-menu-pr
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
 const websiteRoutes = document.querySelector("#websites");
-if (websiteRoutes && websiteMenu) places.splice(1, 0, [websiteMenu.querySelector("summary"), websiteRoutes]);
+if (websiteRoutes && websiteMenu) places.push([websiteMenu.querySelector("summary"), websiteRoutes]);
 // Clear the active link over the testimonial.
-places.splice(-1, 0, [null, document.querySelector("#words") ?? document.body]);
+const testimonial = document.querySelector("#words");
+if (testimonial) places.push([null, testimonial]);
+// In the order of the page, whatever the order of the menu.
+places.sort(([, a], [, b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
