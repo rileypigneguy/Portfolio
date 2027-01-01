@@ -163,18 +163,62 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 50% 30%;
         opacity: 0;
-        transition: opacity 0.6s;
+      }
+      .moving :is(img, video) {
+        object-position: 67% 50%;
       }
       .moving video.ready {
         opacity: 1;
+      }
+      /* PREVIEW ONLY: opening 2 is the clip alone, across the whole window. */
+      [data-opening="2"] .faces {
+        grid-template-columns: 1fr;
+      }
+      [data-opening="2"] .faces > img {
+        display: none;
+      }
+      [data-opening="2"] .moving :is(img, video) {
+        object-position: 72% 50%;
+      }
+      .hero[data-opening="2"] .button {
+        right: 0;
+        left: auto;
+      }
+      .hero[data-opening="2"]::after {
+        inset: 0;
+        background: linear-gradient(75deg, #100f0ef2, #100f0e99 28%, transparent 52%);
+      }
+      .openings {
+        position: fixed;
+        z-index: 9;
+        top: 126px;
+        left: 14px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 6px 6px 16px;
+        background: #fff;
+        box-shadow: 0 2px 16px #0006;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .openings button {
+        width: 40px;
+        height: 36px;
+        margin-left: 2px;
+        border: 0;
+        background: #eee9de;
+      }
+      .openings [aria-pressed="true"] {
+        background: var(--black);
+        color: #fff;
       }
       .pause {
         position: absolute;
         z-index: 2;
         top: 14px;
-        left: 14px;
+        right: 14px;
         min-height: 36px;
         padding: 0 14px;
         border: 0;
@@ -745,10 +789,11 @@
           grid-template-columns: 1fr;
           min-height: 0;
         }
-        .faces > img {
+        [data-opening="1"] .moving,
+        [data-opening="3"] .moving {
           display: none;
         }
-        .hero :is(img, video) {
+        .faces > img {
           object-position: 50% 45%;
         }
         .hero > div:last-child {
@@ -763,7 +808,8 @@
           margin-top: 14px;
           font-size: 18px;
         }
-        .hero .button {
+        .hero .button,
+        .hero[data-opening="2"] .button {
           position: static;
           display: block;
           margin-top: 20px;
@@ -870,11 +916,11 @@
       <a class="button" href="#shop" data-open-book>Book</a>
     </header>
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" data-opening="1" aria-labelledby="hero-title">
         <button type="button" class="pause" data-pause hidden>Pause</button>
         <div class="faces">
-          <div class="moving"><img src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, (max-width: 860px) 110vw, 50vw" alt="A customer smiling in the chair, a drink in his hand, as his barber finishes his hair" fetchpriority="high" /><video data-smile="/Assets/previews/barber-smile-a0592602da.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
-          <img src="/Assets/previews/barber-dryer-2160-40dc8b1425.webp" srcset="/Assets/previews/barber-dryer-280-ea3d23d01d.webp 280w, /Assets/previews/barber-dryer-400-65c5d913f2.webp 400w, /Assets/previews/barber-dryer-640-ef61702c04.webp 640w, /Assets/previews/barber-dryer-960-16553a84b3.webp 960w, /Assets/previews/barber-dryer-1280-1680c3ec0f.webp 1280w, /Assets/previews/barber-dryer-1600-4288dcb348.webp 1600w, /Assets/previews/barber-dryer-2160-40dc8b1425.webp 2160w" sizes="50vw" alt="The barber drying a customer’s dark curls while another customer reads behind them" loading="lazy" />
+          <img src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, (max-width: 860px) 110vw, 50vw" alt="A customer smiling in the chair, a drink in his hand, as his barber finishes his hair" fetchpriority="high" />
+          <div class="moving"><img src="/Assets/previews/barber-drying-2560-c529b17dc7.webp" srcset="/Assets/previews/barber-drying-280-3bde7fd276.webp 280w, /Assets/previews/barber-drying-400-cf24eaaaee.webp 400w, /Assets/previews/barber-drying-640-d2f4cd2a29.webp 640w, /Assets/previews/barber-drying-960-cfb7e7c2dc.webp 960w, /Assets/previews/barber-drying-1280-5f6f162b74.webp 1280w, /Assets/previews/barber-drying-1600-96e0096a31.webp 1600w, /Assets/previews/barber-drying-2000-983836dba3.webp 2000w, /Assets/previews/barber-drying-2560-c529b17dc7.webp 2560w" sizes="(max-width: 860px) 200vw, 100vw" alt="The barber drying and brushing a customer’s dark curls while another customer reads behind them" /><video data-film-src="/Assets/previews/barber-drying-7af8595348.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
         </div>
         <div>
           <div>
@@ -1026,24 +1072,50 @@
       }
       new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
 
-      // The opening photo comes to life once the page has loaded. Not with reduced motion or data saving, nor on the portfolio's small screens.
-      const film = $("[data-smile]");
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData && window === top)
-        addEventListener("load", () => {
-          const pause = $("[data-pause]");
-          let stopped = false;
-          film.addEventListener("playing", () => {
-            film.classList.add("ready");
-            pause.hidden = false;
-          });
-          film.src = film.dataset.smile;
-          pause.addEventListener("click", () => {
-            stopped = !stopped;
-            pause.textContent = stopped ? "Play" : "Pause";
-            stopped ? film.pause() : film.play();
-          });
-          new IntersectionObserver(([entry]) => (entry.isIntersecting && !stopped ? film.play().catch(() => {}) : film.pause())).observe(film);
-        });
+      // The blow-dry photo comes to life once the page has loaded: the clip starts on the same picture. Not with reduced
+      // motion or data saving, nor on the portfolio's small screens, nor where the photo isn't shown.
+      const film = $("[data-film-src]");
+      const pause = $("[data-pause]");
+      let stopped = false;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || window !== top;
+      const moves = () => !calm && $(".hero").dataset.opening !== "3" && film.offsetParent !== null;
+      let inView = true;
+      function roll() {
+        pause.hidden = !moves();
+        film.style.display = $(".hero").dataset.opening === "3" ? "none" : "";
+        if (!moves() || stopped || !inView) return film.pause();
+        if (!film.src) film.src = film.dataset.filmSrc;
+        film.play().catch(() => {});
+      }
+      film.addEventListener("playing", () => film.classList.add("ready"));
+      pause.addEventListener("click", () => {
+        stopped = !stopped;
+        pause.textContent = stopped ? "Play" : "Pause";
+        roll();
+      });
+      addEventListener("load", () => {
+        roll();
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          roll();
+        }).observe($(".hero"));
+      });
+      addEventListener("resize", roll);
+
+      // PREVIEW ONLY: flip between the three openings.
+      if (window === top) {
+        const bar = make("div", { className: "openings" }, "Opening");
+        const show = (n) => {
+          $(".hero").dataset.opening = n;
+          for (const el of bar.querySelectorAll("button")) el.setAttribute("aria-pressed", String(el.textContent === n));
+          history.replaceState(null, "", `?opening=${n}${location.hash}`);
+          if (document.readyState === "complete") roll();
+        };
+        for (const n of ["1", "2", "3"]) bar.append(make("button", { type: "button", onclick: () => (show(n), scrollTo(0, 0)) }, n));
+        document.body.append(bar);
+        const asked = new URLSearchParams(location.search).get("opening");
+        show(["1", "2", "3"].includes(asked) ? asked : "1");
+      }
 
       // The prices: the row you're on shows its photo, and a click books that cut.
       for (const button of document.querySelectorAll("[data-cut]")) {
