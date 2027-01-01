@@ -2065,6 +2065,9 @@ figcaption {
 .sand + :is(.contact, .demos) {
   --ground: var(--sand);
 }
+.how .actions {
+  margin-top: clamp(28px, 3vw, 44px);
+}
 .how h3 {
   margin: 16px 0 14px;
   font-size: clamp(36px, 3.6vw, 52px);
