@@ -1777,7 +1777,6 @@ figcaption {
   font-size: 15px;
   color: var(--soft);
 }
-.walk-end a { color: #ae331b; }
 @media (max-width: 460px) {
   .example-choices {
     width: 100%;
@@ -2073,9 +2072,6 @@ figcaption {
 }
 .sand + :is(.contact, .demos) {
   --ground: var(--sand);
-}
-.how .actions {
-  margin-top: clamp(28px, 3vw, 44px);
 }
 .how h3 {
   margin: 16px 0 14px;
