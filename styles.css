@@ -602,6 +602,9 @@ main .wrap {
   font: italic clamp(23px, 1.9vw, 28px) / 1.28 var(--serif);
   text-wrap: pretty;
 }
+.quote blockquote p + p {
+  margin-top: 0.7em;
+}
 .quote figcaption {
   margin-top: 12px;
   color: var(--soft);
@@ -674,18 +677,6 @@ main .wrap {
   line-height: 38px;
 }
 
-/* A quote we're still waiting for. Replace or remove before the site goes live. */
-.to-come blockquote {
-  opacity: 0.55;
-}
-.to-come b {
-  margin-left: 8px;
-  padding: 3px 9px;
-  border: 1px dashed currentColor;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 550;
-}
 
 /* Project postcards */
 .post-head, .post .wrap > p {
@@ -832,10 +823,6 @@ body:has(.flip:disabled) .post-head p {
   font-weight: 500;
   font-size: 3.1cqw;
   line-height: 1.3;
-}
-.signed {
-  display: block;
-  margin-top: 3cqw;
 }
 @media (max-width: 800px) {
   .desk {

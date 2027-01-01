@@ -332,7 +332,7 @@ if (words) {
     for (const p of words.querySelectorAll("blockquote p")) {
       const style = getComputedStyle(p);
       const font = `italic ${style.fontSize} ${style.fontFamily}`;
-      const colour = p.closest(".to-come") ? "#8f8b88" : colours.getPropertyValue("--ink");
+      const colour = colours.getPropertyValue("--ink");
       const node = p.firstChild;
       const range = document.createRange();
       for (const { 0: text, index } of node.data.matchAll(/\S+/g)) {
