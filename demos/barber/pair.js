@@ -5,7 +5,7 @@ const barberPair = (() => {
   const caption = walkthrough?.querySelector("p");
   const prompt = caption?.textContent;
   const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
-      <img class="pair-cut" src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="232px" alt="" loading="lazy">
+      <img class="pair-cut" src="/Assets/previews/barber-blowdry-2000-3ff417c89c.webp" srcset="/Assets/previews/barber-blowdry-280-9d49a7abf1.webp 280w, /Assets/previews/barber-blowdry-400-8e5288b055.webp 400w, /Assets/previews/barber-blowdry-640-8a04ef5c27.webp 640w, /Assets/previews/barber-blowdry-960-7a1a241a9a.webp 960w, /Assets/previews/barber-blowdry-1280-56aa68ab57.webp 1280w, /Assets/previews/barber-blowdry-1600-4018eca153.webp 1600w, /Assets/previews/barber-blowdry-2000-3ff417c89c.webp 2000w" sizes="232px" alt="" loading="lazy">
       <div data-select>
         <div class="pair-title">Haircut · $50</div>
         <label class="pair-field">Day <select data-date></select></label>

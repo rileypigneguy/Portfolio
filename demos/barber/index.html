@@ -138,11 +138,21 @@
         background: #4a4f52;
         color: #fff;
       }
+      .faces {
+        display: grid;
+        grid-template: 100% / 1fr 1fr;
+        height: 100%;
+      }
+      .faces > * {
+        display: block;
+        min-height: 0;
+      }
       .hero img {
         width: 100%;
         height: 100%;
+        min-height: 0;
         object-fit: cover;
-        object-position: 50% 0;
+        object-position: 50% 30%;
       }
       .hero::after {
         content: "";
@@ -150,7 +160,7 @@
         inset: 45% 0 0;
         background: linear-gradient(transparent, #100f0ed9 78%);
       }
-      .hero > div {
+      .hero > div:last-child {
         position: absolute;
         z-index: 1;
         inset: auto var(--side) clamp(28px, 5vh, 54px);
@@ -541,7 +551,13 @@
         .hero {
           height: clamp(460px, 100svh - 58px - var(--demo-height), 760px);
         }
-        .hero > div {
+        .faces {
+          grid-template-columns: 1fr;
+        }
+        .faces > img {
+          display: none;
+        }
+        .hero > div:last-child {
           display: block;
         }
         h1 {
@@ -608,9 +624,6 @@
         }
       }
       /* PREVIEW ONLY: the switch between photo sets. */
-      .choose { position: fixed; z-index: 50; left: 50%; bottom: 14px; display: flex; align-items: center; gap: 4px; padding: 5px 5px 5px 16px; border-radius: 99px; background: #fff; color: #111; box-shadow: 0 4px 24px #0006; font: 500 15px/1 "Barlow", sans-serif; transform: translateX(-50%); white-space: nowrap; }
-      .choose a { min-width: 40px; padding: 12px; border-radius: 99px; text-align: center; text-decoration: none; }
-      .choose a[aria-current] { background: #111; color: #fff; }
     </style>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
@@ -635,10 +648,11 @@
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <picture>
-          <source srcset="/Assets/previews/barber-saturday-tall-1400-c9a012ff6b.webp" media="(max-width: 700px)" width="1400" height="1795" />
-          <img src="/Assets/previews/barber-saturday-2600-da3ed283fa.webp" srcset="/Assets/previews/barber-saturday-280-61aa87ca5e.webp 280w, /Assets/previews/barber-saturday-400-c201dacaec.webp 400w, /Assets/previews/barber-saturday-640-53837c9bb3.webp 640w, /Assets/previews/barber-saturday-960-2d4c7eb8cf.webp 960w, /Assets/previews/barber-saturday-1280-b90558c94c.webp 1280w, /Assets/previews/barber-saturday-1600-31f619dd59.webp 1600w, /Assets/previews/barber-saturday-2000-e9f4801728.webp 2000w, /Assets/previews/barber-saturday-2600-da3ed283fa.webp 2600w" sizes="100vw" alt="Inside the shop: a barber shakes out a cape beside his customer while another man waits by the window with the paper" fetchpriority="high" />
-        </picture>
+        <div class="faces">
+          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-jess-laughing-tall-280-15a2b7f9c1.webp 280w, /Assets/previews/barber-jess-laughing-tall-400-99cd8526d1.webp 400w, /Assets/previews/barber-jess-laughing-tall-640-f8865c398c.webp 640w, /Assets/previews/barber-jess-laughing-tall-960-0164d61950.webp 960w, /Assets/previews/barber-jess-laughing-tall-1280-a0f25e4f89.webp 1280w, /Assets/previews/barber-jess-laughing-tall-1500-05ddd17bc5.webp 1500w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, 110vw" />
+            <img src="/Assets/previews/barber-jess-laughing-2000-0922b278b5.webp" srcset="/Assets/previews/barber-jess-laughing-280-3ea35b556f.webp 280w, /Assets/previews/barber-jess-laughing-400-5fcb482804.webp 400w, /Assets/previews/barber-jess-laughing-640-a53f0cec56.webp 640w, /Assets/previews/barber-jess-laughing-960-1f59fbbe01.webp 960w, /Assets/previews/barber-jess-laughing-1280-c365e4980f.webp 1280w, /Assets/previews/barber-jess-laughing-1600-f8508c1b6c.webp 1600w, /Assets/previews/barber-jess-laughing-2000-0922b278b5.webp 2000w" sizes="50vw" alt="Jess, one of the barbers, laughing with someone in the shop" fetchpriority="high" /></picture>
+          <img src="/Assets/previews/barber-blowdry-2000-3ff417c89c.webp" srcset="/Assets/previews/barber-blowdry-280-9d49a7abf1.webp 280w, /Assets/previews/barber-blowdry-400-8e5288b055.webp 400w, /Assets/previews/barber-blowdry-640-8a04ef5c27.webp 640w, /Assets/previews/barber-blowdry-960-7a1a241a9a.webp 960w, /Assets/previews/barber-blowdry-1280-56aa68ab57.webp 1280w, /Assets/previews/barber-blowdry-1600-4018eca153.webp 1600w, /Assets/previews/barber-blowdry-2000-3ff417c89c.webp 2000w" sizes="50vw" alt="A customer with a red beard smiling while his hair is blow-dried" loading="lazy" />
+        </div>
         <div>
           <div>
             <h1 id="hero-title">Three Chairs</h1>
@@ -649,7 +663,7 @@
       </section>
 
       <section class="hello" aria-labelledby="hello-title">
-        <img src="/Assets/previews/barber-mirror-1800-9c77a64be9.webp" srcset="/Assets/previews/barber-mirror-280-a78719b808.webp 280w, /Assets/previews/barber-mirror-400-63e60ed14b.webp 400w, /Assets/previews/barber-mirror-640-2672a499f8.webp 640w, /Assets/previews/barber-mirror-960-03aa7c01e1.webp 960w, /Assets/previews/barber-mirror-1280-9fe75724bb.webp 1280w, /Assets/previews/barber-mirror-1600-a84179278b.webp 1600w, /Assets/previews/barber-mirror-1800-9c77a64be9.webp 1800w" sizes="(max-width: 860px) 100vw, 52vw" alt="A customer in a straw hat smiling at his cut in a hand mirror" loading="lazy" />
+        <img src="/Assets/previews/barber-marcus-cutting-1900-75dd9edad0.webp" srcset="/Assets/previews/barber-marcus-cutting-280-c8cb1972f5.webp 280w, /Assets/previews/barber-marcus-cutting-400-aac745e12d.webp 400w, /Assets/previews/barber-marcus-cutting-640-27448e9206.webp 640w, /Assets/previews/barber-marcus-cutting-960-b45e819687.webp 960w, /Assets/previews/barber-marcus-cutting-1280-18c2ac64b4.webp 1280w, /Assets/previews/barber-marcus-cutting-1600-c4efb82cbe.webp 1600w, /Assets/previews/barber-marcus-cutting-1900-75dd9edad0.webp 1900w" sizes="(max-width: 860px) 100vw, 52vw" alt="Marcus smiling as he cuts a customer’s hair" loading="lazy" />
         <div>
           <h2 id="hello-title">Walk in or book</h2>
           <p>Walk in whenever we’re open and we’ll tell you the wait at the door.</p>
@@ -673,16 +687,16 @@
       </section>
 
       <div class="photos">
-        <img src="/Assets/previews/barber-ball-1800-d786b7a711.webp" srcset="/Assets/previews/barber-ball-280-cd99240054.webp 280w, /Assets/previews/barber-ball-400-a195bb2b1d.webp 400w, /Assets/previews/barber-ball-640-c916b088b7.webp 640w, /Assets/previews/barber-ball-960-a82fc9c24f.webp 960w, /Assets/previews/barber-ball-1280-094cff1a81.webp 1280w, /Assets/previews/barber-ball-1600-e3222691e9.webp 1600w, /Assets/previews/barber-ball-1800-d786b7a711.webp 1800w" sizes="60vw" alt="Jay handing a basketball to a boy who has just had his hair cut" loading="lazy" />
-        <img src="/Assets/previews/barber-cape-1400-f04fffcfba.webp" srcset="/Assets/previews/barber-cape-280-089f4daaba.webp 280w, /Assets/previews/barber-cape-400-b9a3d64b87.webp 400w, /Assets/previews/barber-cape-640-64b4da301a.webp 640w, /Assets/previews/barber-cape-960-7e5950206b.webp 960w, /Assets/previews/barber-cape-1400-f04fffcfba.webp 1400w" sizes="40vw" alt="Marcus fastening a cape around a customer’s neck" loading="lazy" />
+        <img src="/Assets/previews/barber-laughing-curls-1900-04f4d474a8.webp" srcset="/Assets/previews/barber-laughing-curls-280-1847f52e79.webp 280w, /Assets/previews/barber-laughing-curls-400-dcdf6253ad.webp 400w, /Assets/previews/barber-laughing-curls-640-2fea51405a.webp 640w, /Assets/previews/barber-laughing-curls-960-c5d8b6b104.webp 960w, /Assets/previews/barber-laughing-curls-1280-2c566f3d6d.webp 1280w, /Assets/previews/barber-laughing-curls-1600-c5e59d04c1.webp 1600w, /Assets/previews/barber-laughing-curls-1900-04f4d474a8.webp 1900w" sizes="60vw" alt="A customer laughing with her eyes closed as her curls are finished" loading="lazy" />
+        <img src="/Assets/previews/barber-chairs-1500-8772f68e5e.webp" srcset="/Assets/previews/barber-chairs-280-9e89452af6.webp 280w, /Assets/previews/barber-chairs-400-e12476e968.webp 400w, /Assets/previews/barber-chairs-640-94b26e942e.webp 640w, /Assets/previews/barber-chairs-960-f7c4c61600.webp 960w, /Assets/previews/barber-chairs-1280-77ce767225.webp 1280w, /Assets/previews/barber-chairs-1500-8772f68e5e.webp 1500w" sizes="40vw" alt="Three black barber’s chairs in a row along the mirrors" loading="lazy" />
       </div>
 
       <section class="people" id="barbers" aria-labelledby="people-title">
         <h2 id="people-title">The barbers</h2>
         <ul>
-          <li><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Marcus, in a white T-shirt by his mirror" loading="lazy" /><div><h3>Marcus</h3><p>Fades and beards</p><button type="button" class="line" data-with="Marcus">Book with Marcus</button></div></li>
+          <li><img src="/Assets/previews/barber-marcus-smiling-697-00b99d9f70.webp" srcset="/Assets/previews/barber-marcus-smiling-280-19e8b9eb15.webp 280w, /Assets/previews/barber-marcus-smiling-400-b61bfc134c.webp 400w, /Assets/previews/barber-marcus-smiling-697-00b99d9f70.webp 697w" sizes="(max-width: 860px) 36vw, 29vw" alt="Marcus, smiling as he works, in a red leather apron" loading="lazy" /><div><h3>Marcus</h3><p>Kids’ cuts and tidy-ups</p><button type="button" class="line" data-with="Marcus">Book with Marcus</button></div></li>
           <li><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Toby, smiling, in a black apron" loading="lazy" /><div><h3>Toby</h3><p>Scissor cuts and longer hair</p><button type="button" class="line" data-with="Toby">Book with Toby</button></div></li>
-          <li><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Jay, smiling in a red shirt" loading="lazy" /><div><h3>Jay</h3><p>Kids’ cuts and tidy-ups</p><button type="button" class="line" data-with="Jay">Book with Jay</button></div></li>
+          <li><img src="/Assets/previews/barber-jess-1000-e189bae1de.webp" srcset="/Assets/previews/barber-jess-280-d4b0361c86.webp 280w, /Assets/previews/barber-jess-400-e5c19cf04c.webp 400w, /Assets/previews/barber-jess-640-19848f9d73.webp 640w, /Assets/previews/barber-jess-1000-e189bae1de.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Jess, smiling, in a brown shirt and denim apron" loading="lazy" /><div><h3>Jess</h3><p>Fades and beards</p><button type="button" class="line" data-with="Jess">Book with Jess</button></div></li>
         </ul>
       </section>
 
@@ -708,7 +722,7 @@
         </div>
       </section>
     </main>
-    <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</footer>
+    <footer>Three Chairs is a made-up barbershop. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels and Unsplash.</footer>
 
     <dialog id="book" aria-labelledby="book-title">
       <form data-book novalidate>
@@ -716,9 +730,9 @@
         <div class="pick">
           <label>Cut<select name="service"></select></label>
           <div class="days" role="radiogroup" aria-label="Day" data-days></div>
-          <div class="barber"><img src="/Assets/previews/barber-marcus-1000-8476446317.webp" srcset="/Assets/previews/barber-marcus-280-cb06711fdc.webp 280w, /Assets/previews/barber-marcus-400-d7aac37685.webp 400w, /Assets/previews/barber-marcus-640-7ff029bfbb.webp 640w, /Assets/previews/barber-marcus-1000-8476446317.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Marcus</div><ul class="slots" data-slots="Marcus"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-marcus-smiling-697-00b99d9f70.webp" srcset="/Assets/previews/barber-marcus-smiling-280-19e8b9eb15.webp 280w, /Assets/previews/barber-marcus-smiling-400-b61bfc134c.webp 400w, /Assets/previews/barber-marcus-smiling-697-00b99d9f70.webp 697w" sizes="56px" alt="" loading="lazy" /><div class="label">Marcus</div><ul class="slots" data-slots="Marcus"></ul></div>
           <div class="barber"><img src="/Assets/previews/barber-toby-1000-3e4db9fddc.webp" srcset="/Assets/previews/barber-toby-280-d58ae20d31.webp 280w, /Assets/previews/barber-toby-400-2f1af4763f.webp 400w, /Assets/previews/barber-toby-640-d933a3b4e6.webp 640w, /Assets/previews/barber-toby-1000-3e4db9fddc.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Toby</div><ul class="slots" data-slots="Toby"></ul></div>
-          <div class="barber"><img src="/Assets/previews/barber-jay-1000-85184ddd27.webp" srcset="/Assets/previews/barber-jay-280-f6f6a12e7c.webp 280w, /Assets/previews/barber-jay-400-297e0b71b0.webp 400w, /Assets/previews/barber-jay-640-04a2c55ca8.webp 640w, /Assets/previews/barber-jay-1000-85184ddd27.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Jay</div><ul class="slots" data-slots="Jay"></ul></div>
+          <div class="barber"><img src="/Assets/previews/barber-jess-1000-e189bae1de.webp" srcset="/Assets/previews/barber-jess-280-d4b0361c86.webp 280w, /Assets/previews/barber-jess-400-e5c19cf04c.webp 400w, /Assets/previews/barber-jess-640-19848f9d73.webp 640w, /Assets/previews/barber-jess-1000-e189bae1de.webp 1000w" sizes="56px" alt="" loading="lazy" /><div class="label">Jess</div><ul class="slots" data-slots="Jess"></ul></div>
         </div>
         <div class="confirm" id="confirm">
           <h3 data-summary tabindex="-1"></h3>
@@ -739,55 +753,9 @@
       </form>
     </dialog>
 
-    <script src="/demos/barber/shop.js?v=sizes-1"></script>
+    <script src="/demos/barber/shop.js?v=free-1"></script>
     <script src="/demos/pair.js?v=counter-1"></script>
-    <script src="/demos/barber/pair.js?v=sizes-1"></script>
-    <!-- PREVIEW ONLY: other photos to compare, at ?photos=1 or 2. Without it the page is unchanged. -->
-    <template data-photos="1">
-      <img data-slot="hero" src="/Assets/previews/barber-brick-shop-2600-48c901073f.webp" srcset="/Assets/previews/barber-brick-shop-280-67ebd2fa38.webp 280w, /Assets/previews/barber-brick-shop-400-e4119c59e3.webp 400w, /Assets/previews/barber-brick-shop-640-ee316c7f2c.webp 640w, /Assets/previews/barber-brick-shop-960-4aac48411d.webp 960w, /Assets/previews/barber-brick-shop-1280-909b10658f.webp 1280w, /Assets/previews/barber-brick-shop-1600-0eff4013b2.webp 1600w, /Assets/previews/barber-brick-shop-2000-02d1a9462d.webp 2000w, /Assets/previews/barber-brick-shop-2600-48c901073f.webp 2600w" sizes="100vw" alt="Inside the shop: a brick wall, a turning pole in the window and a barber shaving a customer under a striped cape" loading="lazy" />
-      <img data-slot="tall" src="/Assets/previews/barber-brick-shop-tall-1400-7c4353683f.webp" srcset="/Assets/previews/barber-brick-shop-tall-280-989421a768.webp 280w, /Assets/previews/barber-brick-shop-tall-400-d818e041d4.webp 400w, /Assets/previews/barber-brick-shop-tall-640-454e96ea48.webp 640w, /Assets/previews/barber-brick-shop-tall-960-a8e449bc26.webp 960w, /Assets/previews/barber-brick-shop-tall-1400-7c4353683f.webp 1400w" sizes="100vw" alt="" loading="lazy" />
-      <img data-slot="hello" src="/Assets/previews/barber-brick-beard-1600-629b15c6d1.webp" srcset="/Assets/previews/barber-brick-beard-280-0145286aea.webp 280w, /Assets/previews/barber-brick-beard-400-43ea423bab.webp 400w, /Assets/previews/barber-brick-beard-640-b2cdf7aa4e.webp 640w, /Assets/previews/barber-brick-beard-960-d42782294f.webp 960w, /Assets/previews/barber-brick-beard-1280-f58ad6a9c6.webp 1280w, /Assets/previews/barber-brick-beard-1600-629b15c6d1.webp 1600w" sizes="(max-width: 860px) 100vw, 52vw" alt="A barber trimming a customer’s beard with clippers" loading="lazy" />
-      <img data-slot="wide" src="/Assets/previews/barber-brick-dryer-1800-e4911d2685.webp" srcset="/Assets/previews/barber-brick-dryer-280-25c7c94958.webp 280w, /Assets/previews/barber-brick-dryer-400-3e1c9c79b5.webp 400w, /Assets/previews/barber-brick-dryer-640-70ccbfbf76.webp 640w, /Assets/previews/barber-brick-dryer-960-55de1168bd.webp 960w, /Assets/previews/barber-brick-dryer-1280-47399fa548.webp 1280w, /Assets/previews/barber-brick-dryer-1600-c6abeeb33c.webp 1600w, /Assets/previews/barber-brick-dryer-1800-e4911d2685.webp 1800w" sizes="60vw" alt="A customer having his hair dried" loading="lazy" />
-      <img data-slot="square" src="/Assets/previews/barber-brick-chair-1600-bd1d141069.webp" srcset="/Assets/previews/barber-brick-chair-280-a4859ebd94.webp 280w, /Assets/previews/barber-brick-chair-400-f9fe22295a.webp 400w, /Assets/previews/barber-brick-chair-640-96b977f0af.webp 640w, /Assets/previews/barber-brick-chair-960-abc272aca1.webp 960w, /Assets/previews/barber-brick-chair-1280-ece3f48b48.webp 1280w, /Assets/previews/barber-brick-chair-1600-bd1d141069.webp 1600w" sizes="40vw" alt="A customer in the chair, seen from behind, facing a brick wall of mirrors" loading="lazy" />
-      <img data-slot="cut" src="/Assets/previews/barber-brick-cut-560-6f3079bf99.webp" srcset="/Assets/previews/barber-brick-cut-280-2c0f92c6df.webp 280w, /Assets/previews/barber-brick-cut-400-d9255b5a48.webp 400w, /Assets/previews/barber-brick-cut-560-6f3079bf99.webp 560w" sizes="232px" alt="" loading="lazy" />
-      <img data-slot="Marcus" src="/Assets/previews/barber-brick-tattoo-1000-2c614e6493.webp" srcset="/Assets/previews/barber-brick-tattoo-280-8a4a4d4dc9.webp 280w, /Assets/previews/barber-brick-tattoo-400-300417e8ab.webp 400w, /Assets/previews/barber-brick-tattoo-640-88a88550cc.webp 640w, /Assets/previews/barber-brick-tattoo-1000-2c614e6493.webp 1000w" sizes="(max-width: 860px) 36vw, 29vw" alt="Marcus, in a denim vest and a backwards cap" loading="lazy" />
-      <img data-slot="Jay" src="/Assets/previews/barber-brick-glasses-759-73fe3ee20d.webp" srcset="/Assets/previews/barber-brick-glasses-280-4383ca9695.webp 280w, /Assets/previews/barber-brick-glasses-400-8cd0bd2091.webp 400w, /Assets/previews/barber-brick-glasses-640-6020f7c349.webp 640w, /Assets/previews/barber-brick-glasses-759-73fe3ee20d.webp 759w" sizes="(max-width: 860px) 36vw, 29vw" alt="Jay, in glasses and a black T-shirt" loading="lazy" />
-    </template>
-    <template data-photos="2">
-      <img data-slot="hero" src="/Assets/previews/barber-brick-shop-2600-48c901073f.webp" srcset="/Assets/previews/barber-brick-shop-280-67ebd2fa38.webp 280w, /Assets/previews/barber-brick-shop-400-e4119c59e3.webp 400w, /Assets/previews/barber-brick-shop-640-ee316c7f2c.webp 640w, /Assets/previews/barber-brick-shop-960-4aac48411d.webp 960w, /Assets/previews/barber-brick-shop-1280-909b10658f.webp 1280w, /Assets/previews/barber-brick-shop-1600-0eff4013b2.webp 1600w, /Assets/previews/barber-brick-shop-2000-02d1a9462d.webp 2000w, /Assets/previews/barber-brick-shop-2600-48c901073f.webp 2600w" sizes="100vw" alt="Inside the shop: a brick wall, a turning pole in the window and a barber shaving a customer under a striped cape" loading="lazy" />
-      <img data-slot="tall" src="/Assets/previews/barber-brick-shop-tall-1400-7c4353683f.webp" srcset="/Assets/previews/barber-brick-shop-tall-280-989421a768.webp 280w, /Assets/previews/barber-brick-shop-tall-400-d818e041d4.webp 400w, /Assets/previews/barber-brick-shop-tall-640-454e96ea48.webp 640w, /Assets/previews/barber-brick-shop-tall-960-a8e449bc26.webp 960w, /Assets/previews/barber-brick-shop-tall-1400-7c4353683f.webp 1400w" sizes="100vw" alt="" loading="lazy" />
-      <img data-slot="hello" src="/Assets/previews/barber-brick-beard-1600-629b15c6d1.webp" srcset="/Assets/previews/barber-brick-beard-280-0145286aea.webp 280w, /Assets/previews/barber-brick-beard-400-43ea423bab.webp 400w, /Assets/previews/barber-brick-beard-640-b2cdf7aa4e.webp 640w, /Assets/previews/barber-brick-beard-960-d42782294f.webp 960w, /Assets/previews/barber-brick-beard-1280-f58ad6a9c6.webp 1280w, /Assets/previews/barber-brick-beard-1600-629b15c6d1.webp 1600w" sizes="(max-width: 860px) 100vw, 52vw" alt="A barber trimming a customer’s beard with clippers" loading="lazy" />
-      <img data-slot="wide" src="/Assets/previews/barber-brick-dryer-1800-e4911d2685.webp" srcset="/Assets/previews/barber-brick-dryer-280-25c7c94958.webp 280w, /Assets/previews/barber-brick-dryer-400-3e1c9c79b5.webp 400w, /Assets/previews/barber-brick-dryer-640-70ccbfbf76.webp 640w, /Assets/previews/barber-brick-dryer-960-55de1168bd.webp 960w, /Assets/previews/barber-brick-dryer-1280-47399fa548.webp 1280w, /Assets/previews/barber-brick-dryer-1600-c6abeeb33c.webp 1600w, /Assets/previews/barber-brick-dryer-1800-e4911d2685.webp 1800w" sizes="60vw" alt="A customer having his hair dried" loading="lazy" />
-      <img data-slot="square" src="/Assets/previews/barber-brick-chair-1600-bd1d141069.webp" srcset="/Assets/previews/barber-brick-chair-280-a4859ebd94.webp 280w, /Assets/previews/barber-brick-chair-400-f9fe22295a.webp 400w, /Assets/previews/barber-brick-chair-640-96b977f0af.webp 640w, /Assets/previews/barber-brick-chair-960-abc272aca1.webp 960w, /Assets/previews/barber-brick-chair-1280-ece3f48b48.webp 1280w, /Assets/previews/barber-brick-chair-1600-bd1d141069.webp 1600w" sizes="40vw" alt="A customer in the chair, seen from behind, facing a brick wall of mirrors" loading="lazy" />
-      <img data-slot="cut" src="/Assets/previews/barber-brick-cut-560-6f3079bf99.webp" srcset="/Assets/previews/barber-brick-cut-280-2c0f92c6df.webp 280w, /Assets/previews/barber-brick-cut-400-d9255b5a48.webp 400w, /Assets/previews/barber-brick-cut-560-6f3079bf99.webp 560w" sizes="232px" alt="" loading="lazy" />
-      <img data-slot="Marcus" src="/Assets/previews/barber-brick-glasses-759-73fe3ee20d.webp" srcset="/Assets/previews/barber-brick-glasses-280-4383ca9695.webp 280w, /Assets/previews/barber-brick-glasses-400-8cd0bd2091.webp 400w, /Assets/previews/barber-brick-glasses-640-6020f7c349.webp 640w, /Assets/previews/barber-brick-glasses-759-73fe3ee20d.webp 759w" sizes="(max-width: 860px) 36vw, 29vw" alt="Marcus, in glasses and a black T-shirt" loading="lazy" />
-    </template>
-    <script>
-      // PREVIEW ONLY: puts the chosen photos in, before the rest of the page's script runs.
-      {
-        const pick = new URLSearchParams(location.search).get("photos");
-        if (["0", "1", "2"].includes(pick)) {
-          const put = (to, from) => to && ["sizes", "srcset", "src", "alt", "width", "height"].forEach((name) => to.setAttribute(name, from.getAttribute(name)));
-          for (const img of document.querySelector(`[data-photos="${pick}"]`)?.content.children ?? []) {
-            const slot = img.dataset.slot;
-            if (slot === "tall") document.querySelector(".hero source").srcset = img.getAttribute("src");
-            else if (slot === "cut") put(document.querySelector(".pair-cut"), img);
-            else if (PORTRAITS[slot]) {
-              PORTRAITS[slot] = img.getAttribute("srcset").split(" ")[0];
-              put(document.querySelector(`[data-with="${slot}"]`).closest("li").querySelector("img"), img);
-              document.querySelector(`[data-slots="${slot}"]`).parentElement.querySelector("img").src = PORTRAITS[slot];
-              document.querySelector(`[data-slots="${slot}"]`).parentElement.querySelector("img").removeAttribute("srcset");
-              for (const head of document.querySelectorAll(".barber-pair th")) if (head.textContent === slot) head.querySelector("img").src = PORTRAITS[slot];
-            } else put(document.querySelector({ hero: ".hero img", hello: ".hello img", wide: ".photos img", square: ".photos img + img" }[slot]), img);
-          }
-          const bar = document.createElement("nav");
-          bar.className = "choose";
-          bar.setAttribute("aria-label", "Photos to compare");
-          bar.innerHTML = "Photos" + [["1", "1"], ["2", "2"], ["0", "Now"]].map(([n, text]) => `<a href="?photos=${n}"${n === pick ? ' aria-current="page"' : ""}>${text}</a>`).join("");
-          document.body.append(bar);
-        }
-      }
-    </script>
+    <script src="/demos/barber/pair.js?v=free-1"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
