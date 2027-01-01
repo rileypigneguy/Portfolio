@@ -5,7 +5,7 @@ const barberPair = (() => {
   const caption = walkthrough?.querySelector("p");
   const prompt = caption?.textContent;
   const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
-      <img class="pair-cut" src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="232px" alt="" loading="lazy" />
+      <img class="pair-cut" src="/Assets/previews/barber-parting-2200-3eab5b9021.webp" srcset="/Assets/previews/barber-parting-280-1fdf03d56a.webp 280w, /Assets/previews/barber-parting-400-e4077793aa.webp 400w, /Assets/previews/barber-parting-640-bca7453766.webp 640w, /Assets/previews/barber-parting-960-d7f86af9a3.webp 960w, /Assets/previews/barber-parting-1280-9d7f4034de.webp 1280w, /Assets/previews/barber-parting-1600-44955ee732.webp 1600w, /Assets/previews/barber-parting-2200-3eab5b9021.webp 2200w" sizes="232px" alt="" loading="lazy" />
       <div data-select>
         <div class="pair-title">Haircut · $50</div>
         <label class="pair-field">Day <select data-date></select></label>

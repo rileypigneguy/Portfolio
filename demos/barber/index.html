@@ -139,13 +139,7 @@
         color: #fff;
       }
       .faces {
-        display: grid;
-        grid-template: 100% / 1fr 1fr;
         height: 100%;
-      }
-      .faces > * {
-        display: block;
-        min-height: 0;
       }
       .hero img {
         width: 100%;
@@ -156,6 +150,7 @@
       }
       .moving {
         position: relative;
+        height: 100%;
       }
       .moving video {
         position: absolute;
@@ -165,29 +160,14 @@
         object-fit: cover;
         opacity: 0;
       }
-      .moving :is(img, video) {
-        object-position: 67% 50%;
-      }
       .moving video.ready {
         opacity: 1;
       }
-      /* PREVIEW ONLY: opening 2 is the clip alone, across the whole window. */
-      [data-opening="2"] .faces {
-        grid-template-columns: 1fr;
-      }
-      [data-opening="2"] .faces > img {
+      /* PREVIEW ONLY: one of the three openings at a time. */
+      [data-opening="1"] .moving:not([data-shot="1"]),
+      [data-opening="2"] .moving:not([data-shot="2"]),
+      [data-opening="3"] .moving:not([data-shot="3"]) {
         display: none;
-      }
-      [data-opening="2"] .moving :is(img, video) {
-        object-position: 72% 50%;
-      }
-      .hero[data-opening="2"] .button {
-        right: 0;
-        left: auto;
-      }
-      .hero[data-opening="2"]::after {
-        inset: 0;
-        background: linear-gradient(75deg, #100f0ef2, #100f0e99 28%, transparent 52%);
       }
       .openings {
         position: fixed;
@@ -229,8 +209,8 @@
       .hero::after {
         content: "";
         position: absolute;
-        inset: 45% 50% 0 0;
-        background: linear-gradient(transparent, #100f0ed9 78%);
+        inset: 0;
+        background: linear-gradient(75deg, #100f0ef2, #100f0ea6 28%, transparent 56%);
       }
       .hero > div:last-child {
         position: absolute;
@@ -239,11 +219,10 @@
         display: flex;
         align-items: end;
       }
-      /* In the dark corner of the second photo, clear of both faces. */
       .hero .button {
         position: absolute;
+        right: 0;
         bottom: 0;
-        left: calc(50vw - var(--side) + 28px);
       }
       h1 {
         margin-left: -0.03em;
@@ -378,8 +357,13 @@
         margin-top: 34px;
       }
       .barbers li {
-        padding-top: 20px;
-        border-top: 1px solid var(--black);
+        display: flex;
+        flex-direction: column;
+      }
+      .barbers img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 20px;
       }
       .barbers li p {
         margin: 6px 0 20px;
@@ -786,15 +770,13 @@
         }
         .faces {
           flex: 1;
-          grid-template-columns: 1fr;
           min-height: 0;
         }
-        [data-opening="1"] .moving,
-        [data-opening="3"] .moving {
-          display: none;
+        [data-shot="2"] :is(img, video) {
+          object-position: 72% 50%;
         }
-        .faces > img {
-          object-position: 50% 45%;
+        [data-shot="1"] :is(img, video) {
+          object-position: 45% 50%;
         }
         .hero > div:last-child {
           position: static;
@@ -808,8 +790,7 @@
           margin-top: 14px;
           font-size: 18px;
         }
-        .hero .button,
-        .hero[data-opening="2"] .button {
+        .hero .button {
           position: static;
           display: block;
           margin-top: 20px;
@@ -856,7 +837,27 @@
         }
         .barbers ul {
           grid-template-columns: minmax(0, 1fr);
-          gap: 34px;
+          gap: 30px;
+        }
+        .barbers li {
+          display: grid;
+          grid-template-columns: 104px minmax(0, 1fr);
+          align-content: center;
+          gap: 0 18px;
+        }
+        .barbers img {
+          grid-row: span 2;
+          margin: 0;
+        }
+        .barbers h3 {
+          align-self: end;
+        }
+        .barbers li p {
+          margin: 4px 0 0;
+        }
+        .barbers button {
+          grid-column: 1 / -1;
+          margin-top: 14px;
         }
         .times ul {
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -919,8 +920,9 @@
       <section class="hero" data-opening="1" aria-labelledby="hero-title">
         <button type="button" class="pause" data-pause hidden>Pause</button>
         <div class="faces">
-          <img src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, (max-width: 860px) 110vw, 50vw" alt="A customer smiling in the chair, a drink in his hand, as his barber finishes his hair" fetchpriority="high" />
-          <div class="moving"><img src="/Assets/previews/barber-drying-2560-c529b17dc7.webp" srcset="/Assets/previews/barber-drying-280-3bde7fd276.webp 280w, /Assets/previews/barber-drying-400-cf24eaaaee.webp 400w, /Assets/previews/barber-drying-640-d2f4cd2a29.webp 640w, /Assets/previews/barber-drying-960-cfb7e7c2dc.webp 960w, /Assets/previews/barber-drying-1280-5f6f162b74.webp 1280w, /Assets/previews/barber-drying-1600-96e0096a31.webp 1600w, /Assets/previews/barber-drying-2000-983836dba3.webp 2000w, /Assets/previews/barber-drying-2560-c529b17dc7.webp 2560w" sizes="(max-width: 860px) 200vw, 100vw" alt="The barber drying and brushing a customer’s dark curls while another customer reads behind them" /><video data-film-src="/Assets/previews/barber-drying-7af8595348.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
+          <div class="moving" data-shot="1"><img src="/Assets/previews/barber-beard-film-1920-2c5c2abe86.webp" srcset="/Assets/previews/barber-beard-film-280-d734fd9353.webp 280w, /Assets/previews/barber-beard-film-400-deb105d985.webp 400w, /Assets/previews/barber-beard-film-640-2db9b41fe9.webp 640w, /Assets/previews/barber-beard-film-960-7b27640086.webp 960w, /Assets/previews/barber-beard-film-1280-9bc8eae04a.webp 1280w, /Assets/previews/barber-beard-film-1600-20e1682467.webp 1600w, /Assets/previews/barber-beard-film-1920-2c5c2abe86.webp 1920w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 145vw, (max-width: 860px) 200vw, 100vw" alt="A customer leaning back while his beard is trimmed with scissors and a comb" fetchpriority="high" /><video data-film-src="/Assets/previews/barber-beard-film-a2c88b9399.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
+          <div class="moving" data-shot="2"><img src="/Assets/previews/barber-drying-2560-c529b17dc7.webp" srcset="/Assets/previews/barber-drying-280-3bde7fd276.webp 280w, /Assets/previews/barber-drying-400-cf24eaaaee.webp 400w, /Assets/previews/barber-drying-640-d2f4cd2a29.webp 640w, /Assets/previews/barber-drying-960-cfb7e7c2dc.webp 960w, /Assets/previews/barber-drying-1280-5f6f162b74.webp 1280w, /Assets/previews/barber-drying-1600-96e0096a31.webp 1600w, /Assets/previews/barber-drying-2000-983836dba3.webp 2000w, /Assets/previews/barber-drying-2560-c529b17dc7.webp 2560w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 145vw, (max-width: 860px) 200vw, 100vw" alt="The barber drying and brushing a customer’s dark curls while another customer reads behind them" loading="lazy" /><video data-film-src="/Assets/previews/barber-drying-7af8595348.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
+          <div class="moving" data-shot="3"><picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-reel-tall-280-3e393dc0a3.webp 280w, /Assets/previews/barber-reel-tall-400-639b915d7f.webp 400w, /Assets/previews/barber-reel-tall-640-ede74fda16.webp 640w, /Assets/previews/barber-reel-tall-960-e82b7ef74a.webp 960w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, 110vw" /><img src="/Assets/previews/barber-reel-1920-81369e91e8.webp" srcset="/Assets/previews/barber-reel-280-24f6743ebb.webp 280w, /Assets/previews/barber-reel-400-7b6700caca.webp 400w, /Assets/previews/barber-reel-640-5e56e2ed68.webp 640w, /Assets/previews/barber-reel-960-31899e3620.webp 960w, /Assets/previews/barber-reel-1280-b8a560069a.webp 1280w, /Assets/previews/barber-reel-1600-60c71b4add.webp 1600w, /Assets/previews/barber-reel-1920-81369e91e8.webp 1920w" sizes="100vw" alt="A customer leaning back while his beard is trimmed with scissors and a comb" loading="lazy" /></picture><video data-film-src="/Assets/previews/barber-reel-de9dd8b015.mp4" data-tall="/Assets/previews/barber-reel-tall-6a22889e46.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
         </div>
         <div>
           <div>
@@ -968,9 +970,9 @@
           <p>All three do every cut. This is what each gets asked for most.</p>
         </div>
         <ul>
-          <li><h3>Marcus</h3><p>Fades and beards</p><button type="button" data-with="Marcus"><span data-first>Book with Marcus</span><span aria-hidden="true">→</span></button></li>
-          <li><h3>Toby</h3><p>Scissor cuts and longer hair</p><button type="button" data-with="Toby"><span data-first>Book with Toby</span><span aria-hidden="true">→</span></button></li>
-          <li><h3>Jay</h3><p>Kids’ cuts and tidy-ups</p><button type="button" data-with="Jay"><span data-first>Book with Jay</span><span aria-hidden="true">→</span></button></li>
+          <li><img src="/Assets/previews/barber-marcus-portrait-1000-37411e17e5.webp" srcset="/Assets/previews/barber-marcus-portrait-280-91c2dc21f6.webp 280w, /Assets/previews/barber-marcus-portrait-400-d0d85b2907.webp 400w, /Assets/previews/barber-marcus-portrait-640-96f05cda49.webp 640w, /Assets/previews/barber-marcus-portrait-1000-37411e17e5.webp 1000w" sizes="(max-width: 860px) 104px, 29vw" alt="Marcus, with a short beard, looking into the camera" loading="lazy" /><h3>Marcus</h3><p>Fades and beards</p><button type="button" data-with="Marcus"><span data-first>Book with Marcus</span><span aria-hidden="true">→</span></button></li>
+          <li><img src="/Assets/previews/barber-toby-portrait-1000-23a34cd81c.webp" srcset="/Assets/previews/barber-toby-portrait-280-39bbc53b25.webp 280w, /Assets/previews/barber-toby-portrait-400-b3e4b3079a.webp 400w, /Assets/previews/barber-toby-portrait-640-cde118a50e.webp 640w, /Assets/previews/barber-toby-portrait-1000-23a34cd81c.webp 1000w" sizes="(max-width: 860px) 104px, 29vw" alt="Toby, with curly hair and an apron, smiling" loading="lazy" /><h3>Toby</h3><p>Scissor cuts and longer hair</p><button type="button" data-with="Toby"><span data-first>Book with Toby</span><span aria-hidden="true">→</span></button></li>
+          <li><img src="/Assets/previews/barber-jay-portrait-1000-c24e2d5c72.webp" srcset="/Assets/previews/barber-jay-portrait-280-9e8bf950f7.webp 280w, /Assets/previews/barber-jay-portrait-400-8738543fcd.webp 400w, /Assets/previews/barber-jay-portrait-640-a2fa3ae528.webp 640w, /Assets/previews/barber-jay-portrait-1000-c24e2d5c72.webp 1000w" sizes="(max-width: 860px) 104px, 29vw" alt="Jay, leaning forward with a big smile" loading="lazy" /><h3>Jay</h3><p>Kids’ cuts and tidy-ups</p><button type="button" data-with="Jay"><span data-first>Book with Jay</span><span aria-hidden="true">→</span></button></li>
         </ul>
       </section>
 
@@ -1035,7 +1037,7 @@
 
     <script src="/demos/barber/shop.js?v=one-shop-1"></script>
     <script src="/demos/pair.js?v=counter-1"></script>
-    <script src="/demos/barber/pair.js?v=one-shop-1"></script>
+    <script src="/demos/barber/pair.js?v=one-shop-2"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -1072,22 +1074,28 @@
       }
       new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
 
-      // The blow-dry photo comes to life once the page has loaded: the clip starts on the same picture. Not with reduced
-      // motion or data saving, nor on the portfolio's small screens, nor where the photo isn't shown.
-      const film = $("[data-film-src]");
+      // The opening photo comes to life once the page has loaded: the clip starts on the same picture. Not with reduced
+      // motion or data saving, nor on the portfolio's small screens.
+      const films = [...document.querySelectorAll("[data-film-src]")];
       const pause = $("[data-pause]");
-      let stopped = false;
+      const narrow = matchMedia("(max-width: 860px)");
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || window !== top;
-      const moves = () => !calm && $(".hero").dataset.opening !== "3" && film.offsetParent !== null;
+      let stopped = false;
       let inView = true;
       function roll() {
-        pause.hidden = !moves();
-        film.style.display = $(".hero").dataset.opening === "3" ? "none" : "";
-        if (!moves() || stopped || !inView) return film.pause();
-        if (!film.src) film.src = film.dataset.filmSrc;
-        film.play().catch(() => {});
+        if (calm) return;
+        pause.hidden = false;
+        for (const film of films) {
+          if (stopped || !inView || film.offsetParent === null) {
+            film.pause();
+            continue;
+          }
+          const src = (narrow.matches && film.dataset.tall) || film.dataset.filmSrc;
+          if (film.getAttribute("src") !== src) film.src = src;
+          film.play().catch(() => {});
+        }
       }
-      film.addEventListener("playing", () => film.classList.add("ready"));
+      for (const film of films) film.addEventListener("playing", () => film.classList.add("ready"));
       pause.addEventListener("click", () => {
         stopped = !stopped;
         pause.textContent = stopped ? "Play" : "Pause";
@@ -1100,7 +1108,7 @@
           roll();
         }).observe($(".hero"));
       });
-      addEventListener("resize", roll);
+      narrow.addEventListener("change", roll);
 
       // PREVIEW ONLY: flip between the three openings.
       if (window === top) {
