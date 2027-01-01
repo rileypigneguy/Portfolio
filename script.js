@@ -100,21 +100,25 @@ if (picker) {
   picker.hidden = false;
 }
 
-// Turn a postcard by tapping, clicking or using the keyboard. Reveal the first note once.
+// Turn a postcard by tapping, clicking or using the keyboard (a key press on its button arrives
+// here as a click). Its link and selecting the note leave it alone. Reveal the first note once.
 const postcards = document.querySelectorAll(".flip");
 for (const card of postcards) {
-  card.disabled = false;
-  card.addEventListener("click", () => {
-    card.setAttribute("aria-pressed", card.getAttribute("aria-pressed") !== "true");
+  const button = card.querySelector("button");
+  button.disabled = false;
+  card.addEventListener("click", ({ target }) => {
+    if (target.closest("a") || (target !== button && String(getSelection()))) return;
+    button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
   });
 }
 if (postcards.length && !calm.matches) {
   const first = postcards[0];
-  first.setAttribute("aria-pressed", "false");
+  const button = first.querySelector("button");
+  button.setAttribute("aria-pressed", "false");
   const reveal = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     reveal.disconnect();
-    first.setAttribute("aria-pressed", "true");
+    button.setAttribute("aria-pressed", "true");
   }, { threshold: 0.7 });
   first.addEventListener("click", () => reveal.disconnect(), { once: true });
   reveal.observe(first);
@@ -335,7 +339,7 @@ if (words) {
     for (const p of words.querySelectorAll("blockquote p")) {
       const style = getComputedStyle(p);
       const font = `italic ${style.fontSize} ${style.fontFamily}`;
-      const colour = p.closest(".to-come") ? "#8f8b88" : colours.getPropertyValue("--ink");
+      const colour = colours.getPropertyValue("--ink");
       const node = p.firstChild;
       const range = document.createRange();
       for (const { 0: text, index } of node.data.matchAll(/\S+/g)) {
