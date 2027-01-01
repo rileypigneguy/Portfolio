@@ -678,8 +678,8 @@ main .wrap {
 }
 
 
-/* Project postcards */
-.post-head, .post .wrap > p {
+/* What clients say: postcards that flip */
+.post-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -689,14 +689,11 @@ main .wrap {
 .post-head {
   margin-bottom: 28px;
 }
-body:has(.flip:disabled) .post-head p {
+body:has(.flip > :disabled) .post-head p {
   display: none;
 }
 .post-head p {
   color: var(--soft);
-}
-.post .wrap > p {
-  margin-top: 14px;
 }
 .desk {
   position: relative;
@@ -724,16 +721,23 @@ body:has(.flip:disabled) .post-head p {
   left: 9.5%;
   width: 38.5%;
   aspect-ratio: 3 / 2;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--ink);
-  text-align: left;
-  cursor: pointer;
   rotate: -3deg;
   container-type: inline-size;
 }
-.flip:not(:disabled) {
+/* The button is for the keyboard and screen readers: the script turns the card wherever it is
+   clicked, so the link on the back can sit on the card without being inside the button. */
+.flip > button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+.flip:has(> :enabled) {
+  cursor: pointer;
   transition: translate 240ms var(--ease);
 }
 @media (hover: hover) {
@@ -752,8 +756,8 @@ body:has(.flip:disabled) .post-head p {
   transform-style: preserve-3d;
   transition: transform 0.85s cubic-bezier(0.35, 0.05, 0.2, 1);
 }
-.flip:disabled .both,
-.flip[aria-pressed="true"] .both {
+.flip:has(> :disabled) .both,
+.flip:has(> [aria-pressed="true"]) .both {
   transform: rotateY(180deg);
 }
 .front, .back {
@@ -816,6 +820,24 @@ body:has(.flip:disabled) .post-head p {
 .to strong {
   margin: 0.6cqw 0 1.6cqw;
   font: 7.2cqw / 0.98 var(--serif);
+}
+.to a {
+  text-decoration: underline;
+  position: relative;
+  transition: visibility 0s 0.4s;
+}
+/* Room for a thumb, so a near miss doesn't turn the card. */
+.to a::after {
+  content: "";
+  position: absolute;
+  inset: -1.5cqw -3cqw -4cqw;
+}
+.to a:hover {
+  --underline-drop: 0.42em;
+}
+/* No link to land on while the picture is up. */
+.flip:has(> [aria-pressed="false"]:enabled) a {
+  visibility: hidden;
 }
 .to b {
   padding: 1.3cqw 0 1.1cqw;
