@@ -154,6 +154,34 @@
         object-fit: cover;
         object-position: 50% 30%;
       }
+      .moving {
+        position: relative;
+      }
+      .moving video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 30%;
+        opacity: 0;
+        transition: opacity 0.6s;
+      }
+      .moving video.ready {
+        opacity: 1;
+      }
+      .pause {
+        position: absolute;
+        z-index: 2;
+        top: 14px;
+        left: 14px;
+        min-height: 36px;
+        padding: 0 14px;
+        border: 0;
+        background: #131210b3;
+        color: #fff;
+        font-size: 15px;
+      }
       .hero::after {
         content: "";
         position: absolute;
@@ -184,104 +212,159 @@
         line-height: 1.45;
       }
 
-      .hello,
-      .prices {
+      /* What people open a barber's site for, straight after the photo. */
+      .facts {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-        align-items: center;
-        gap: 40px clamp(40px, 8vw, 130px);
-        padding: var(--gap) var(--side);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 0 var(--side);
+        border-bottom: 1px solid var(--line);
       }
-      .hello img {
-        width: 100%;
-        height: auto;
+      .facts div {
+        padding: clamp(26px, 3vw, 44px) 24px clamp(26px, 3vw, 44px) 0;
       }
-      .hello h2 {
-        margin-bottom: 22px;
+      .facts div + div {
+        padding-left: clamp(20px, 3vw, 44px);
+        border-left: 1px solid var(--line);
       }
-      .hello p {
-        max-width: 34ch;
-        font-size: 19px;
-      }
-      .hello p + p {
-        margin-top: 14px;
+      .facts h2 {
+        margin-bottom: 8px;
+        font-size: 24px;
       }
 
+      /* Each cut's photo lives in its row. On wide screens they stack in the left column and the row you're on shows its own. */
       .prices {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-        align-items: start;
-        padding-top: 0;
+        position: relative;
+        padding: var(--gap) var(--side);
+        --photo: 36vw;
+      }
+      .prices .head,
+      .prices ul {
+        margin-left: calc(var(--photo) + clamp(32px, 5vw, 90px));
+      }
+      .prices .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 30px;
+        margin-bottom: 26px;
       }
       .prices .head p {
-        max-width: 26ch;
-        margin-top: 18px;
         color: var(--quiet);
       }
       .prices li {
-        border-bottom: 1px solid var(--line);
-      }
-      .prices li:first-child {
         border-top: 1px solid var(--line);
       }
-      .prices li button {
+      .prices li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .prices button {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto 3.2em;
-        gap: 0 24px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 24px;
         align-items: baseline;
         width: 100%;
-        padding: 19px 0;
+        padding: 20px 0 19px;
         border: 0;
         background: none;
         text-align: left;
-        font-size: 21px;
-        line-height: 1.3;
       }
-      .prices li button:hover {
-        color: var(--red);
+      .prices b,
+      .barbers h3 {
+        font: 700 clamp(28px, 2.6vw, 38px)/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+        text-transform: uppercase;
       }
-      .prices li span + span {
+      .prices span {
         color: var(--quiet);
         font-size: 16px;
+        line-height: 1.4;
       }
-      .prices li [data-price] {
-        color: inherit;
-        font-size: 21px;
+      .prices [data-price],
+      .prices span + span {
         text-align: right;
       }
-
-      .photos {
-        display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.05fr);
-        gap: 14px;
+      .prices b {
+        transition:
+          color 0.2s,
+          translate 0.3s;
       }
-      .photos img {
-        width: 100%;
-        height: clamp(240px, 44vw, 720px);
+      .prices .on b {
+        color: var(--red);
+      }
+      .prices img {
+        position: absolute;
+        top: var(--gap);
+        bottom: var(--gap);
+        left: var(--side);
+        width: var(--photo);
+        height: calc(100% - 2 * var(--gap));
         object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.35s;
+        pointer-events: none;
       }
-      .photos img:first-child {
-        object-position: 40% 50%;
+      .prices .on img {
+        opacity: 1;
       }
 
-      .people {
-        padding-top: var(--gap);
+      .floor {
+        width: 100%;
+        height: clamp(260px, 46vw, 760px);
+        object-fit: cover;
+        object-position: 50% 40%;
       }
-      .prices.people li button {
-        grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr) auto;
+      .barbers {
+        padding: clamp(48px, 6vw, 90px) var(--side) var(--gap);
       }
-      .people li span:last-child {
-        color: inherit;
-        text-decoration: underline 1px;
-        text-decoration-skip-ink: none;
-        text-underline-offset: 0.32em;
+      .barbers .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 30px;
+      }
+      .barbers .head p,
+      .barbers li p {
+        color: var(--quiet);
+      }
+      .barbers ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 48px);
+        margin-top: 34px;
+      }
+      .barbers li {
+        padding-top: 20px;
+        border-top: 1px solid var(--black);
+      }
+      .barbers li p {
+        margin: 6px 0 20px;
+      }
+      .barbers button {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #13121066;
+        background: none;
+        text-align: left;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .barbers button:hover {
+        border-color: var(--red);
+        background: var(--red);
+        color: #fff;
       }
 
       .shop {
         display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-        gap: 40px clamp(30px, 6vw, 100px);
+        grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) minmax(0, 1.9fr);
+        gap: 40px clamp(28px, 4vw, 70px);
         align-items: center;
-        padding: clamp(60px, 7vw, 110px) var(--side);
+        padding-left: var(--side);
         background: #080809;
         color: var(--bone);
       }
@@ -303,8 +386,44 @@
       .shop .today {
         font-weight: 700;
       }
-      .shop dl + p {
-        margin-top: 22px;
+      .shop dl {
+        margin: 30px 0 0;
+        padding-top: 22px;
+        border-top: 1px solid #ffffff2b;
+      }
+      .shop > div:nth-child(2) {
+        padding-block: clamp(50px, 5vw, 84px);
+      }
+      .map {
+        --zoom: 1.25;
+        position: relative;
+        align-self: stretch;
+        min-height: 560px;
+        overflow: hidden;
+        background: #100f0f;
+      }
+      .map :is(svg, img) {
+        position: absolute;
+        inset: calc((1 - var(--zoom)) * 50%);
+        width: calc(var(--zoom) * 100%);
+        max-width: none;
+        height: calc(var(--zoom) * 100%);
+        object-fit: cover;
+      }
+      .map text {
+        fill: #e6dfd1;
+        stroke: #131110;
+        stroke-width: 5px;
+        paint-order: stroke;
+        text-anchor: middle;
+        font-weight: 500;
+      }
+      .map small {
+        position: absolute;
+        right: 10px;
+        bottom: 6px;
+        color: #a39d92;
+        font-size: 12px;
       }
       .shop .line:hover {
         color: #fff;
@@ -365,7 +484,8 @@
         height: 100dvh;
         max-height: none;
         margin: 0;
-        padding: 0 clamp(20px, 4vw, 44px) 40px;
+        --pad: clamp(20px, 4vw, 44px);
+        padding: 0 var(--pad);
         border: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -374,6 +494,9 @@
       }
       dialog::backdrop {
         background: #0b0b0ca6;
+      }
+      dialog form > div:last-child {
+        padding-bottom: 40px;
       }
       dialog[open] {
         animation: open 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -409,43 +532,46 @@
         font-size: 30px;
         line-height: 1;
       }
-      dialog label,
-      .label {
+      dialog legend,
+      .confirm label {
         display: block;
+        padding: 0;
         font-size: 16px;
         font-weight: 700;
       }
-      dialog :is(select, .confirm input) {
-        display: block;
-        width: 100%;
-        height: 52px;
-        margin-top: 6px;
-        padding: 0 14px;
-        border: 1px solid #a39d92;
-        border-radius: 0;
-        background-color: #fff;
-        font-weight: 500;
+      dialog fieldset {
+        margin-top: 26px;
       }
-      .days {
+      dialog fieldset:first-child {
+        margin-top: 4px;
+      }
+      .tiles {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
         gap: 6px;
-        margin: 22px 0 8px;
+        margin-top: 10px;
       }
-      .days label {
+      .tiles label {
         position: relative;
-        padding: 9px 2px;
-        border: 1px solid #d5d0c6;
-        font-weight: 500;
-        line-height: 1.25;
-        text-align: center;
+        padding: 11px 13px;
+        border: 1px solid #cfc9be;
+        line-height: 1.3;
         cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
       }
-      .days b {
+      .tiles label:hover {
+        border-color: var(--black);
+      }
+      .tiles b {
         display: block;
-        font-size: 20px;
       }
-      .days input {
+      .tiles small {
+        color: var(--quiet);
+        font-size: 15px;
+      }
+      .tiles input {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -454,69 +580,141 @@
         opacity: 0;
         cursor: pointer;
       }
-      .days label:has(:checked) {
+      .tiles label:has(:checked) {
         border-color: var(--black);
         background: var(--black);
         color: #fff;
       }
-      .days label:has(:focus-visible) {
+      .tiles label:has(:checked) small {
+        color: #cfc9be;
+      }
+      .tiles label:has(:focus-visible) {
         outline: 3px solid var(--red);
         outline-offset: 2px;
       }
-      .barber {
-        padding: 18px 0;
-        border-bottom: 1px solid #e4dfd5;
+      .who,
+      .days {
+        text-align: center;
       }
-      .barber .label {
-        margin-bottom: 8px;
+      .who label {
+        padding-inline: 4px;
       }
-      .slots {
-        display: flex;
-        flex-wrap: wrap;
+      .days label {
+        padding: 9px 2px;
+      }
+      .days b {
+        font-size: 22px;
+        line-height: 1.15;
+      }
+      .days .full:not(:has(:checked)) {
+        color: #8b857a;
+        text-decoration: line-through 1px;
+      }
+      .times {
+        min-height: 190px;
+      }
+      .times p {
+        margin: 12px 0 6px;
+        color: var(--quiet);
+        font-size: 16px;
+      }
+      .times ul {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 6px;
       }
-      .slots button {
-        min-width: 86px;
-        height: 42px;
-        padding: 0 12px;
+      .times button {
+        width: 100%;
+        height: 44px;
+        padding: 0 4px;
         border: 1px solid #a39d92;
         background: #fff;
         font-size: 16px;
+        white-space: nowrap;
       }
-      .slots p {
-        padding-bottom: 6px;
-        color: var(--quiet);
+      .times > button {
+        width: auto;
+        padding-inline: 18px;
       }
-      .slots li:has(p) {
-        width: 100%;
+      .times button:hover {
+        border-color: var(--red);
+        color: var(--red);
       }
-      .slots button:hover {
-        border-color: var(--black);
-      }
-      .slots button[aria-pressed="true"] {
+      .times button[aria-pressed="true"] {
         border-color: var(--red);
         background: var(--red);
         color: #fff;
       }
+      /* What you've picked so far stays in sight, with the way on beside it. */
+      .next {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 26px calc(var(--pad) * -1) 0;
+        padding: 14px var(--pad);
+        border-top: 1px solid #cfc9be;
+        background: #fff;
+        line-height: 1.35;
+      }
+      .next p {
+        color: var(--quiet);
+      }
+      .next b {
+        display: block;
+        color: var(--black);
+      }
+      .next .button {
+        flex: none;
+      }
       .confirm {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        padding-top: 24px;
+        gap: 18px;
       }
-      .confirm h3 {
-        font: 700 19px/1.4 "Barlow", sans-serif;
-        text-transform: none;
+      .confirm input {
+        display: block;
+        width: 100%;
+        height: 54px;
+        margin-top: 6px;
+        padding: 0 14px;
+        border: 1px solid #a39d92;
+        border-radius: 0;
+        background-color: #fff;
+        font-weight: 500;
+      }
+      .bar h2 {
         outline: 0;
       }
-      .confirm > :is(h3, p, .button, .demo-help, [data-booked]) {
-        grid-column: 1 / -1;
+      [data-booked] .pair {
+        margin-top: 26px;
       }
       .confirm p:empty {
         display: none;
       }
-      dialog:has([data-booked]:not([hidden])) :is(.pick, .confirm > label, .confirm > .button, .demo-help) {
-        display: none;
+      [data-note] {
+        color: var(--red);
+        font-weight: 700;
+      }
+      .visit {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 6px 22px;
+        padding: 18px 0;
+        border-block: 1px solid #cfc9be;
+      }
+      .visit dt {
+        color: var(--quiet);
+      }
+      .visit dd {
+        font-weight: 700;
+      }
+      .after {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 26px;
+        align-items: center;
       }
 
       @media (max-width: 860px) {
@@ -547,10 +745,10 @@
           grid-template-columns: 1fr;
           min-height: 0;
         }
-        .faces > img + img {
+        .faces > img {
           display: none;
         }
-        .hero img {
+        .hero :is(img, video) {
           object-position: 50% 45%;
         }
         .hero > div:last-child {
@@ -570,45 +768,78 @@
           display: block;
           margin-top: 20px;
         }
-        .hello,
-        .prices {
+        .facts {
           grid-template-columns: minmax(0, 1fr);
         }
-        .hello > div {
-          order: -1;
+        .facts div,
+        .facts div + div {
+          padding: 20px 0;
+          border-left: 0;
         }
-        .hello img {
-          width: 100vw;
-          max-width: none;
-          margin-left: calc(var(--side) * -1);
+        .facts div + div {
+          border-top: 1px solid var(--line);
         }
-        .prices li button {
-          grid-template-columns: minmax(0, 1fr) auto;
-          padding: 15px 0;
-          font-size: 19px;
+        .prices .head,
+        .prices ul {
+          margin-left: 0;
         }
-        .prices li [data-price] {
-          grid-area: 1 / 2 / 3;
-          align-self: center;
-          font-size: 19px;
+        .prices li {
+          position: relative;
         }
-        .prices.people li button {
-          grid-template-columns: minmax(0, 1fr) auto;
+        .prices button {
+          padding: 16px 0 16px 92px;
+          min-height: 108px;
+          align-content: center;
         }
-        .people li span:last-child {
-          grid-area: 1 / 2 / 3;
-          align-self: center;
+        .prices b {
+          font-size: 27px;
         }
-        .photos {
-          gap: 6px;
+        .prices .on b:not([data-price]) {
+          color: inherit;
+        }
+        .prices .on [data-price] {
+          color: inherit;
+        }
+        .prices img {
+          top: 16px;
+          bottom: auto;
+          left: 0;
+          width: 76px;
+          height: 76px;
+          opacity: 1;
+        }
+        .barbers ul {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 34px;
+        }
+        .times ul {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .tiles label {
+          padding-inline: 10px;
+        }
+        .who label {
+          padding-inline: 2px;
+        }
+        .days label {
+          padding-inline: 0;
         }
         .shop {
           grid-template-columns: minmax(0, 1fr);
-          gap: 44px;
+          gap: 0;
+          padding-left: 0;
+        }
+        .shop > div:nth-child(2) {
+          padding: 56px var(--side) 40px;
+        }
+        .map {
+          --zoom: 1.7;
+          min-height: 400px;
         }
         .pole {
           order: 3;
           width: 190px;
+          margin-block: 40px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -640,8 +871,9 @@
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
+        <button type="button" class="pause" data-pause hidden>Pause</button>
         <div class="faces">
-          <img src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, (max-width: 860px) 110vw, 50vw" alt="A customer smiling in the chair, a drink in his hand, as his barber finishes his hair" fetchpriority="high" />
+          <div class="moving"><img src="/Assets/previews/barber-smile-2040-20b32ff606.webp" srcset="/Assets/previews/barber-smile-280-d6b04c58b5.webp 280w, /Assets/previews/barber-smile-400-a25b801f0f.webp 400w, /Assets/previews/barber-smile-640-85247ab8dd.webp 640w, /Assets/previews/barber-smile-960-872b0e3168.webp 960w, /Assets/previews/barber-smile-1280-8031016270.webp 1280w, /Assets/previews/barber-smile-1600-08c7240e6d.webp 1600w, /Assets/previews/barber-smile-2040-20b32ff606.webp 2040w" sizes="(max-width: 430px) and (min-resolution: 2.5dppx) 80vw, (max-width: 860px) 110vw, 50vw" alt="A customer smiling in the chair, a drink in his hand, as his barber finishes his hair" fetchpriority="high" /><video data-smile="/Assets/previews/barber-smile-a0592602da.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
           <img src="/Assets/previews/barber-dryer-2160-40dc8b1425.webp" srcset="/Assets/previews/barber-dryer-280-ea3d23d01d.webp 280w, /Assets/previews/barber-dryer-400-65c5d913f2.webp 400w, /Assets/previews/barber-dryer-640-ef61702c04.webp 640w, /Assets/previews/barber-dryer-960-16553a84b3.webp 960w, /Assets/previews/barber-dryer-1280-1680c3ec0f.webp 1280w, /Assets/previews/barber-dryer-1600-4288dcb348.webp 1600w, /Assets/previews/barber-dryer-2160-40dc8b1425.webp 2160w" sizes="50vw" alt="The barber drying a customer’s dark curls while another customer reads behind them" loading="lazy" />
         </div>
         <div>
@@ -653,44 +885,46 @@
         </div>
       </section>
 
-      <section class="hello" aria-labelledby="hello-title">
-        <img src="/Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp" srcset="/Assets/previews/barber-beard-trim-280-d860aba74c.webp 280w, /Assets/previews/barber-beard-trim-400-6d287e57bc.webp 400w, /Assets/previews/barber-beard-trim-640-a090ecd42b.webp 640w, /Assets/previews/barber-beard-trim-960-54402a73bc.webp 960w, /Assets/previews/barber-beard-trim-1280-8ee894267c.webp 1280w, /Assets/previews/barber-beard-trim-1600-e0e839b14b.webp 1600w, /Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp 2200w" sizes="(max-width: 860px) 100vw, 52vw" alt="A customer leaning back while his beard is trimmed with scissors and a comb" loading="lazy" />
+      <div class="facts">
         <div>
-          <h2 id="hello-title">Walk in or book</h2>
-          <p>Walk in whenever we’re open and we’ll tell you the wait at the door.</p>
-          <p>Saturdays fill up, so it’s worth booking those, or any day you want a certain barber.</p>
+          <h2>Hours</h2>
+          <p>Tuesday to Friday, 9 am to 6 pm<br />Saturday, 8 am to 3 pm</p>
         </div>
-      </section>
+        <div>
+          <h2>Find us</h2>
+          <p>8 Clipper Lane, Mount Lawley<br /><a class="line" href="#shop">Map and parking</a></p>
+        </div>
+        <div>
+          <h2>Walk in or book</h2>
+          <p>Walk in any time we’re open.<br />Saturdays fill up, so book those.</p>
+        </div>
+      </div>
 
       <section class="prices" id="cuts" aria-labelledby="cuts-title">
         <div class="head">
           <h2 id="cuts-title">Prices</h2>
-          <p>Same price with any barber. Pay by card or cash when you’re done.</p>
+          <p>Same price with any barber. Card or cash.</p>
         </div>
         <ul>
-          <li><button type="button" data-cut="Haircut"><span>Haircut</span><span>30 minutes</span><span data-price></span></button></li>
-          <li><button type="button" data-cut="Skin fade"><span>Skin fade</span><span>45 minutes</span><span data-price></span></button></li>
-          <li><button type="button" data-cut="Longer hair"><span>Longer hair</span><span>45 minutes</span><span data-price></span></button></li>
-          <li><button type="button" data-cut="Cut and beard"><span>Cut and beard</span><span>1 hour</span><span data-price></span></button></li>
-          <li><button type="button" data-cut="Hot towel shave"><span>Hot towel shave</span><span>30 minutes</span><span data-price></span></button></li>
-          <li><button type="button" data-cut="Kids under 12"><span>Kids under 12</span><span>30 minutes</span><span data-price></span></button></li>
+          <li class="on"><button type="button" data-cut="Haircut"><b>Haircut</b><b data-price></b><span>Clippers, scissors or both. Neck tidied with a razor.</span><span>30 min</span><img src="/Assets/previews/barber-comb-2200-71c8ebd359.webp" srcset="/Assets/previews/barber-comb-280-f3f17639ab.webp 280w, /Assets/previews/barber-comb-400-d18cf1d83b.webp 400w, /Assets/previews/barber-comb-640-b5491f8bbe.webp 640w, /Assets/previews/barber-comb-960-235bc5dfa5.webp 960w, /Assets/previews/barber-comb-1280-4592c9e830.webp 1280w, /Assets/previews/barber-comb-1600-79100d6204.webp 1600w, /Assets/previews/barber-comb-2200-71c8ebd359.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Skin fade"><b>Skin fade</b><b data-price></b><span>Down to the skin at the sides, blended up.</span><span>45 min</span><img style="object-position: 50% 50%" src="/Assets/previews/barber-clippers-2200-5d62b16df0.webp" srcset="/Assets/previews/barber-clippers-280-5cc26f3df7.webp 280w, /Assets/previews/barber-clippers-400-337bc6c888.webp 400w, /Assets/previews/barber-clippers-640-9095d7a62b.webp 640w, /Assets/previews/barber-clippers-960-fe228bcc15.webp 960w, /Assets/previews/barber-clippers-1280-f915597c2c.webp 1280w, /Assets/previews/barber-clippers-1600-b057b1b5ea.webp 1600w, /Assets/previews/barber-clippers-2200-5d62b16df0.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Longer hair"><b>Longer hair</b><b data-price></b><span>Washed first, then scissors only.</span><span>45 min</span><img style="object-position: 70% 50%" src="/Assets/previews/barber-parting-2200-3eab5b9021.webp" srcset="/Assets/previews/barber-parting-280-1fdf03d56a.webp 280w, /Assets/previews/barber-parting-400-e4077793aa.webp 400w, /Assets/previews/barber-parting-640-bca7453766.webp 640w, /Assets/previews/barber-parting-960-d7f86af9a3.webp 960w, /Assets/previews/barber-parting-1280-9d7f4034de.webp 1280w, /Assets/previews/barber-parting-1600-44955ee732.webp 1600w, /Assets/previews/barber-parting-2200-3eab5b9021.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Cut and beard"><b>Cut and beard</b><b data-price></b><span>A haircut, then your beard trimmed and lined up.</span><span>1 hour</span><img src="/Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp" srcset="/Assets/previews/barber-beard-trim-280-d860aba74c.webp 280w, /Assets/previews/barber-beard-trim-400-6d287e57bc.webp 400w, /Assets/previews/barber-beard-trim-640-a090ecd42b.webp 640w, /Assets/previews/barber-beard-trim-960-54402a73bc.webp 960w, /Assets/previews/barber-beard-trim-1280-8ee894267c.webp 1280w, /Assets/previews/barber-beard-trim-1600-e0e839b14b.webp 1600w, /Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Hot towel shave"><b>Hot towel shave</b><b data-price></b><span>Hot towel, warm foam, cut-throat razor.</span><span>30 min</span><img style="object-position: 22% 0" src="/Assets/previews/barber-foam-2200-898dcef713.webp" srcset="/Assets/previews/barber-foam-280-fb518d2aee.webp 280w, /Assets/previews/barber-foam-400-32bce496ab.webp 400w, /Assets/previews/barber-foam-640-87b0e7b9ee.webp 640w, /Assets/previews/barber-foam-960-6fbdbc37f9.webp 960w, /Assets/previews/barber-foam-1280-075bd28765.webp 1280w, /Assets/previews/barber-foam-1600-d3d687f281.webp 1600w, /Assets/previews/barber-foam-2200-898dcef713.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Kids under 12"><b>Kids under 12</b><b data-price></b><span>Any cut. Bring a photo if they have one in mind.</span><span>30 min</span><img style="object-position: 85% 50%" src="/Assets/previews/barber-dryer-2160-40dc8b1425.webp" srcset="/Assets/previews/barber-dryer-280-ea3d23d01d.webp 280w, /Assets/previews/barber-dryer-400-65c5d913f2.webp 400w, /Assets/previews/barber-dryer-640-ef61702c04.webp 640w, /Assets/previews/barber-dryer-960-16553a84b3.webp 960w, /Assets/previews/barber-dryer-1280-1680c3ec0f.webp 1280w, /Assets/previews/barber-dryer-1600-4288dcb348.webp 1600w, /Assets/previews/barber-dryer-2160-40dc8b1425.webp 2160w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
         </ul>
       </section>
 
-      <div class="photos">
-        <img src="/Assets/previews/barber-comb-2200-71c8ebd359.webp" srcset="/Assets/previews/barber-comb-280-f3f17639ab.webp 280w, /Assets/previews/barber-comb-400-d18cf1d83b.webp 400w, /Assets/previews/barber-comb-640-b5491f8bbe.webp 640w, /Assets/previews/barber-comb-960-235bc5dfa5.webp 960w, /Assets/previews/barber-comb-1280-4592c9e830.webp 1280w, /Assets/previews/barber-comb-1600-79100d6204.webp 1600w, /Assets/previews/barber-comb-2200-71c8ebd359.webp 2200w" sizes="(max-width: 860px) 60vw, 59vw" alt="The barber combing up a customer’s dark hair to cut it" loading="lazy" />
-        <img src="/Assets/previews/barber-foam-2200-898dcef713.webp" srcset="/Assets/previews/barber-foam-280-fb518d2aee.webp 280w, /Assets/previews/barber-foam-400-32bce496ab.webp 400w, /Assets/previews/barber-foam-640-87b0e7b9ee.webp 640w, /Assets/previews/barber-foam-960-6fbdbc37f9.webp 960w, /Assets/previews/barber-foam-1280-075bd28765.webp 1280w, /Assets/previews/barber-foam-1600-d3d687f281.webp 1600w, /Assets/previews/barber-foam-2200-898dcef713.webp 2200w" sizes="(max-width: 860px) 50vw, 50vw" alt="A bowl of shaving foam being mixed by hand" loading="lazy" />
-      </div>
-
-      <section class="prices people" id="barbers" aria-labelledby="people-title">
+      <img class="floor" src="/Assets/previews/barber-spray-2200-93b04d379d.webp" srcset="/Assets/previews/barber-spray-280-af1d3922d5.webp 280w, /Assets/previews/barber-spray-400-730a1c9cc3.webp 400w, /Assets/previews/barber-spray-640-7309395d72.webp 640w, /Assets/previews/barber-spray-960-dd374c9100.webp 960w, /Assets/previews/barber-spray-1280-cfa05cdfee.webp 1280w, /Assets/previews/barber-spray-1600-b4b829f634.webp 1600w, /Assets/previews/barber-spray-2200-93b04d379d.webp 2200w" sizes="(max-width: 860px) 130vw, 100vw" alt="A customer in the chair, his hair combed and damp, with the shop floor behind him" loading="lazy" />
+      <section class="barbers" id="barbers" aria-labelledby="barbers-title">
         <div class="head">
-          <h2 id="people-title">The barbers</h2>
-          <p>Ask for one of them, or take whoever’s free first.</p>
+          <h2 id="barbers-title">The barbers</h2>
+          <p>All three do every cut. This is what each gets asked for most.</p>
         </div>
         <ul>
-          <li><button type="button" data-with="Marcus"><span>Marcus</span><span>Fades and beards</span><span>Book</span></button></li>
-          <li><button type="button" data-with="Toby"><span>Toby</span><span>Scissor cuts and longer hair</span><span>Book</span></button></li>
-          <li><button type="button" data-with="Jay"><span>Jay</span><span>Kids’ cuts and tidy-ups</span><span>Book</span></button></li>
+          <li><h3>Marcus</h3><p>Fades and beards</p><button type="button" data-with="Marcus"><span data-first>Book with Marcus</span><span aria-hidden="true">→</span></button></li>
+          <li><h3>Toby</h3><p>Scissor cuts and longer hair</p><button type="button" data-with="Toby"><span data-first>Book with Toby</span><span aria-hidden="true">→</span></button></li>
+          <li><h3>Jay</h3><p>Kids’ cuts and tidy-ups</p><button type="button" data-with="Jay"><span data-first>Book with Jay</span><span aria-hidden="true">→</span></button></li>
         </ul>
       </section>
 
@@ -701,18 +935,19 @@
         </div>
         <div>
           <h2 id="shop-title">Find us</h2>
-          <p>8 Example Lane<br />Mount Lawley WA 6050</p>
-          <p>One street back from Beaufort Street. Look for the pole. There’s free parking behind the shop.</p>
+          <p>8 Clipper Lane<br />Mount Lawley WA 6050</p>
+          <p>One street back from Beaufort Street, where the 950 bus stops. Look for the pole. There’s free parking behind the shop.</p>
           <p><a class="line" href="tel:+61855500168">+61 8 5550 0168</a></p>
-        </div>
-        <div>
-          <h2>Hours</h2>
           <dl data-hours>
             <div><dt>Tuesday to Friday</dt><dd>9 am to 6 pm</dd></div>
             <div><dt>Saturday</dt><dd>8 am to 3 pm</dd></div>
             <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
           </dl>
-          <p>Running late? Ring us. We hold your chair for ten minutes.</p>
+        </div>
+        <div class="map" role="img" aria-label="Street map: Three Chairs is one street back from Beaufort Street, near Walcott Street">
+          <img src="/demos/barber/map.svg?v=1" alt="" loading="lazy" />
+          <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text transform="translate(695 427) rotate(-54)" y="8" font-size="24">Beaufort Street</text><text transform="translate(243 353) rotate(45)" y="8" font-size="24">Walcott Street</text><text transform="translate(301 574) rotate(0)" y="6" font-size="17">Raglan Road</text><text transform="translate(334 706) rotate(0)" y="6" font-size="17">Grosvenor Road</text><text transform="translate(879 339) rotate(29)" y="6" font-size="17">Queens Crescent</text><text transform="translate(330 832) rotate(0)" y="6" font-size="17">Chelmsford Road</text><text transform="translate(333 197) rotate(45)" y="6" font-size="17">Rookwood Street</text><g id="pin" transform="translate(500 500)"><path d="M0 0c-4-16-27-27-27-52a27 27 0 0 1 54 0c0 25-23 36-27 52z" fill="#b8151f"/><g transform="translate(0 -52) scale(.62) translate(-32 -32)"><rect x="19" y="8" width="26" height="6.5" rx="1.5" fill="#fff"/><path d="M24 8.4a8 7 0 0 1 16 0zM24 55.6a8 7 0 0 0 16 0z" fill="#fff"/><rect x="22" y="14" width="20" height="36" fill="#fff"/><path d="M22 31.700 42 20.300M22 43.700 42 32.300" stroke="#b8151f" stroke-width="5"/><rect x="19" y="49.5" width="26" height="6.5" rx="1.5" fill="#fff"/></g></g></svg>
+          <small>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
         </div>
       </section>
     </main>
@@ -720,22 +955,27 @@
 
     <dialog id="book" aria-labelledby="book-title">
       <form data-book novalidate>
-        <div class="bar"><h2 id="book-title">Book a cut</h2><button type="button" class="close" data-close aria-label="Close">×</button></div>
-        <div class="pick">
-          <label>Cut<select name="service"></select></label>
-          <div class="days" role="radiogroup" aria-label="Day" data-days></div>
-          <div class="barber"><div class="label">Marcus</div><ul class="slots" data-slots="Marcus"></ul></div>
-          <div class="barber"><div class="label">Toby</div><ul class="slots" data-slots="Toby"></ul></div>
-          <div class="barber"><div class="label">Jay</div><ul class="slots" data-slots="Jay"></ul></div>
+        <div class="bar"><h2 id="book-title" data-summary tabindex="-1">Book a cut</h2><button type="button" class="close" data-close aria-label="Close">×</button></div>
+        <div class="pick" data-step="pick">
+          <fieldset><legend>Cut</legend><div class="tiles" data-services></div></fieldset>
+          <fieldset><legend>Barber</legend><div class="tiles who" style="--n: 4" data-who></div></fieldset>
+          <fieldset><legend>Day</legend><div class="tiles days" style="--n: 6" data-days></div></fieldset>
+          <fieldset><legend>Time</legend><div class="times" data-times></div></fieldset>
+          <div class="next"><p data-so-far aria-live="polite"></p><button class="button" type="button" data-next>Next</button></div>
         </div>
-        <div class="confirm" id="confirm">
-          <h3 data-summary tabindex="-1"></h3>
-          <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
-          <label>Mobile<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
-          <button class="button" type="submit">Book it</button>
-          <p role="status" data-note></p>
-          <div class="demo-help">Demo only. No text will be sent. <button type="button" class="line" data-sample>Use sample details</button></div>
+        <div class="confirm" id="confirm" data-step="confirm" hidden>
+          <dl class="visit" data-visit></dl>
+          <div class="confirm" data-details>
+            <label>Name<input id="book-name" name="name" autocomplete="off" maxlength="60" /></label>
+            <label>Mobile, for a reminder text<input id="book-mobile" name="mobile" type="tel" autocomplete="off" maxlength="20" /></label>
+            <p role="status" data-note></p>
+            <button class="button" type="submit">Book it</button>
+            <div class="after"><button type="button" class="line" data-back>Change the cut or time</button><button type="button" class="line" data-sample>Use sample details</button></div>
+            <p>Pay in the shop when you’re done. Need to cancel? Ring us by the night before.</p>
+            <p class="demo-help">Demo only. No text will be sent.</p>
+          </div>
           <div data-booked hidden>
+            <p class="after"><a class="button" data-calendar download="three-chairs.ics">Add to calendar</a></p>
             <div class="pair barber-pair" data-pair></div>
             <aside class="demo-invite" aria-label="Web design by Riley">
               <strong>Want customers to book while you’re cutting hair?</strong>
@@ -754,37 +994,23 @@
       "use strict";
       const $ = (q) => document.querySelector(q);
       const form = $("[data-book]");
-      const summary = $("[data-summary]");
+      const fields = form.elements;
       const note = $("[data-note]");
-      const confirmation = $("[data-booked]");
-      $("[data-sample]").addEventListener("click", () => {
-        form.elements.name.value = "Alex";
-        form.elements.mobile.value = "0491 570 006";
-        form.querySelector('[type="submit"]').focus();
-      });
-      let slot = null;
-
+      const panel = $("#book");
       const format = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
       const make = (tag, props = {}, ...children) => {
         const el = Object.assign(document.createElement(tag), props);
         el.append(...children);
         return el;
       };
+      const ANYONE = "Anyone";
       const days = bookingDays();
       const dayName = (date) => {
         const ahead = Math.round((date - dayAhead(0)) / 864e5);
         return ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : format(date, { weekday: "long" });
       };
-      days.forEach((date, i) =>
-        $("[data-days]").append(
-          make("label", {}, make("input", { type: "radio", name: "day", value: String(i), checked: i === 0 }), isToday(date) ? "Today" : format(date, { weekday: "short" }), make("b", {}, format(date, { day: "numeric" }))),
-        ),
-      );
-      const day = () => days[Number(form.elements.day.value || 0)];
-      const service = () => form.elements.service.value;
-
-      for (const el of document.querySelectorAll("[data-cut]")) el.querySelector("[data-price]").textContent = `$${SERVICES[el.dataset.cut].price}`;
-      for (const [name, { price }] of Object.entries(SERVICES)) form.elements.service.append(new Option(`${name}, $${price}`, name));
+      const capital = (text) => text[0].toUpperCase() + text.slice(1);
+      const length = (minutes) => (minutes === 60 ? "1 hour" : `${minutes} min`);
 
       // Open or closed right now, and any public holiday in the next week.
       const today = dayAhead(0);
@@ -796,138 +1022,225 @@
       if (!holiday(today)) hours.children[{ 6: 1, 0: 2, 1: 2 }[today.getUTCDay()] ?? 0].classList.add("today");
       for (let ahead = 0; ahead < 8; ahead++) {
         const date = dayAhead(ahead);
-        if (holiday(date)) hours.append(make("div", {}, make("dt", {}, `${holiday(date)}, ${format(date, { weekday: "long", day: "numeric", month: "long" })}`), make("dd", {}, "Closed")));
+        if (holiday(date)) hours.append(make("div", {}, make("dt", {}, `${holiday(date)}, ${format(date, { weekday: "short", day: "numeric", month: "short" })}`), make("dd", {}, "Closed")));
+      }
+      new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
+
+      // The opening photo comes to life once the page has loaded. Not with reduced motion or data saving, nor on the portfolio's small screens.
+      const film = $("[data-smile]");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData && window === top)
+        addEventListener("load", () => {
+          const pause = $("[data-pause]");
+          let stopped = false;
+          film.addEventListener("playing", () => {
+            film.classList.add("ready");
+            pause.hidden = false;
+          });
+          film.src = film.dataset.smile;
+          pause.addEventListener("click", () => {
+            stopped = !stopped;
+            pause.textContent = stopped ? "Play" : "Pause";
+            stopped ? film.pause() : film.play();
+          });
+          new IntersectionObserver(([entry]) => (entry.isIntersecting && !stopped ? film.play().catch(() => {}) : film.pause())).observe(film);
+        });
+
+      // The prices: the row you're on shows its photo, and a click books that cut.
+      for (const button of document.querySelectorAll("[data-cut]")) {
+        const show = () => {
+          $(".prices .on").classList.remove("on");
+          button.parentElement.classList.add("on");
+        };
+        button.querySelector("[data-price]").textContent = `$${SERVICES[button.dataset.cut].price}`;
+        button.addEventListener("pointerenter", show);
+        button.addEventListener("focus", show);
+        button.addEventListener("click", () => openBook({ cut: button.dataset.cut }));
       }
 
-      function pick(name, hour) {
-        for (const el of form.querySelectorAll(".slots button")) el.setAttribute("aria-pressed", String(el.dataset.at === `${name} ${hour}`));
-        slot = { barber: name, hour };
-        update();
-      }
-      // A barber with nothing left that day offers their next free time instead.
-      function full(name, chair) {
-        const text = make("p", {}, `${name} is full ${isToday(day()) ? "today" : "that day"}.`);
-        const i = days.findIndex((date) => date > day() && timesOn(date, SERVICES[service()].minutes, chair).length);
-        if (i < 0) return make("li", {}, text);
-        const [hour] = timesOn(days[i], SERVICES[service()].minutes, chair);
-        const button = make("button", { type: "button" }, `${format(days[i], { weekday: "long" })} ${clock(hour)}`);
-        button.addEventListener("click", () => {
-          form.elements.day.value = String(i);
-          drawTimes();
-          pick(name, hour);
-        });
-        return make("li", {}, text, button);
-      }
-      function drawTimes() {
-        const keep = slot;
-        slot = null;
-        BARBERS.forEach((name, chair) => {
-          const times = timesOn(day(), SERVICES[service()].minutes, chair);
-          $(`[data-slots="${name}"]`).replaceChildren(
-            ...times.map((hour) => {
-              const button = make("button", { type: "button" }, clock(hour));
-              button.dataset.at = `${name} ${hour}`;
-              button.setAttribute("aria-label", `${clock(hour)} with ${name}`);
-              button.setAttribute("aria-pressed", "false");
-              button.addEventListener("click", () => pick(name, hour));
-              return make("li", {}, button);
-            }),
-            ...(times.length ? [] : [full(name, chair)]),
-          );
-          // Changing the cut keeps the time you picked, if it still fits.
-          if (keep?.barber === name && times.includes(keep.hour)) pick(name, keep.hour);
-        });
-        update();
-      }
+      // The booking panel. First what and when, then who you are, then the booking itself.
+      const tile = (name, value, checked, ...inside) => make("label", {}, make("input", { type: "radio", name, value, checked }), ...inside);
+      for (const [name, { price, minutes }] of Object.entries(SERVICES)) $("[data-services]").append(tile("service", name, name === "Haircut", make("b", {}, name), make("small", {}, `$${price}, ${length(minutes)}`)));
+      for (const name of [ANYONE, ...BARBERS]) $("[data-who]").append(tile("barber", name, name === ANYONE, name));
+      days.forEach((date, i) => $("[data-days]").append(tile("day", String(i), i === 0, isToday(date) ? "Today" : format(date, { weekday: "short" }), make("b", {}, format(date, { day: "numeric" })), make("small", {}, format(date, { month: "short" })))));
 
-      // The first time this barber could do a haircut.
+      const cut = () => fields.service.value;
+      const day = () => days[Number(fields.day.value)];
+      const chairs = () => (fields.barber.value === ANYONE ? BARBERS.map((_, i) => i) : [BARBERS.indexOf(fields.barber.value)]);
+      // Every time one of these chairs could start the cut, earliest first.
+      const timesFor = (date) => [...new Set(chairs().flatMap((chair) => timesOn(date, SERVICES[cut()].minutes, chair)))].sort((a, b) => a - b);
+      // With no barber picked, whoever has the quietest day takes it.
+      const chairAt = (hour) =>
+        chairs()
+          .filter((chair) => timesOn(day(), SERVICES[cut()].minutes, chair).includes(hour))
+          .sort((a, b) => booked(day(), a).length - booked(day(), b).length)[0];
       const firstFree = (name) => {
-        for (const [i, date] of days.entries()) {
+        for (const date of days) {
           const [hour] = timesOn(date, SERVICES.Haircut.minutes, BARBERS.indexOf(name));
-          if (hour) return { i, hour };
+          if (hour) return { date, hour };
         }
       };
-      const panel = $("#book");
-      function openBook() {
-        if (!confirmation.hidden) {
-          confirmation.hidden = true;
-          update();
+      let slot = null;
+
+      function pick(hour) {
+        slot = { hour, barber: BARBERS[chairAt(hour)] };
+        for (const el of document.querySelectorAll("[data-times] li button")) el.setAttribute("aria-pressed", String(Number(el.dataset.hour) === hour));
+        soFar();
+      }
+      function soFar() {
+        $("[data-so-far]").replaceChildren(make("b", {}, `${cut()}, $${SERVICES[cut()].price}`), slot ? `${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)} with ${slot.barber}` : "Pick a time");
+      }
+      function drawTimes() {
+        const keep = slot?.hour;
+        slot = null;
+        [...$("[data-days]").children].forEach((el, i) => el.classList.toggle("full", !timesFor(days[i]).length));
+        const times = timesFor(day());
+        const group = (title, list) =>
+          list.length
+            ? [
+                make("p", {}, title),
+                make(
+                  "ul",
+                  {},
+                  ...list.map((hour) => {
+                    const button = make("button", { type: "button", onclick: () => pick(hour) }, clock(hour));
+                    button.dataset.hour = hour;
+                    button.setAttribute("aria-pressed", "false");
+                    return make("li", {}, button);
+                  }),
+                ),
+              ]
+            : [];
+        const box = $("[data-times]");
+        box.replaceChildren(...group("Morning", times.filter((h) => h < 12)), ...group("Afternoon", times.filter((h) => h >= 12)));
+        if (!times.length) {
+          // Nothing left that day, so offer the next time there is.
+          const i = days.findIndex((date) => date > day() && timesFor(date).length);
+          box.append(make("p", {}, `${fields.barber.value === ANYONE ? "We’re" : `${fields.barber.value} is`} full ${isToday(day()) ? "today" : `on ${format(day(), { weekday: "long" })}`}.`));
+          if (i >= 0) {
+            const [hour] = timesFor(days[i]);
+            const jump = () => {
+              fields.day.value = String(i);
+              drawTimes();
+              pick(hour);
+            };
+            box.append(make("button", { type: "button", onclick: jump }, `Next free: ${capital(dayName(days[i]))} ${clock(hour)}`));
+          }
         }
-        if (!panel.open) panel.showModal();
+        // Changing the cut or barber keeps your time, if it still fits.
+        if (times.includes(keep)) pick(keep);
+        else soFar();
+      }
+
+      function step(name) {
+        for (const el of document.querySelectorAll("[data-step]")) el.hidden = el.dataset.step !== name;
         panel.scrollTo(0, 0);
       }
+      function openBook({ cut: service, barber, date, hour } = {}) {
+        $("[data-booked]").hidden = true;
+        $("[data-details]").hidden = false;
+        if (service) fields.service.value = service;
+        if (barber) fields.barber.value = barber;
+        if (date) fields.day.value = String(days.indexOf(date));
+        drawTimes();
+        if (hour) pick(hour);
+        $("[data-summary]").textContent = "Book a cut";
+        step("pick");
+        if (!panel.open) panel.showModal();
+      }
+      const visitList = (when) =>
+        $("[data-visit]").replaceChildren(
+          ...Object.entries({ When: when, Cut: `${cut()} with ${slot.barber}, ${length(SERVICES[cut()].minutes)}`, Price: `$${SERVICES[cut()].price}`, Where: "8 Clipper Lane, Mount Lawley" }).flatMap(([name, value]) => [make("dt", {}, name), make("dd", {}, value)]),
+        );
+      const whenText = () => `${format(day(), { weekday: "long", day: "numeric", month: "long" })}, ${clock(slot.hour)}`;
+
       for (const link of document.querySelectorAll("[data-open-book]"))
         link.addEventListener("click", (event) => {
           event.preventDefault();
           openBook();
         });
-      for (const button of document.querySelectorAll("[data-with]"))
-        button.addEventListener("click", () => {
-          const first = firstFree(button.dataset.with);
-          form.elements.service.value = "Haircut";
-          if (first) form.elements.day.value = String(first.i);
-          drawTimes();
-          if (first) pick(button.dataset.with, first.hour);
-          openBook();
-        });
+      function drawBarbers() {
+        for (const button of document.querySelectorAll("[data-with]")) {
+          const name = button.dataset.with;
+          const first = firstFree(name);
+          button.querySelector("[data-first]").textContent = first ? `Next free ${dayName(first.date)}, ${clock(first.hour)}` : `Book with ${name}`;
+          button.setAttribute("aria-label", `Book with ${name}. ${button.textContent.replace("→", "")}`);
+          button.onclick = () => openBook({ cut: "Haircut", barber: name, ...first });
+        }
+      }
       $("[data-close]").addEventListener("click", () => panel.close());
       // A click on the page beside the panel closes it.
       panel.addEventListener("click", (event) => {
         if (event.target === panel && event.clientX < panel.getBoundingClientRect().left) panel.close();
       });
-      if (location.hash === "#book") openBook();
-      new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
-      function update() {
-        const cut = `${service()}, $${SERVICES[service()].price}.`;
-        summary.textContent = slot ? `${cut} ${slot.barber}, ${format(day(), { weekday: "short", day: "numeric", month: "short" })}, ${clock(slot.hour)}.` : `${cut} Pick a time.`;
-        note.textContent = "";
-        confirmation.hidden = true;
-      }
-      for (const button of document.querySelectorAll("[data-cut]"))
-        button.addEventListener("click", () => {
-          form.elements.service.value = button.dataset.cut;
-          drawTimes();
-          openBook();
-        });
-
       form.addEventListener("change", (event) => {
-        if (["service", "day"].includes(event.target.name)) drawTimes();
+        if (["service", "barber", "day"].includes(event.target.name)) drawTimes();
       });
+      $("[data-next]").addEventListener("click", () => {
+        if (!slot) {
+          const first = $("[data-times] button");
+          first?.scrollIntoView({ block: "center" });
+          first?.focus();
+          return;
+        }
+        $("[data-summary]").textContent = "Your details";
+        note.textContent = "";
+        visitList(whenText());
+        step("confirm");
+        fields.name.focus({ preventScroll: true });
+      });
+      $("[data-back]").addEventListener("click", () => {
+        $("[data-summary]").textContent = "Book a cut";
+        step("pick");
+      });
+      $("[data-sample]").addEventListener("click", () => {
+        fields.name.value = "Alex";
+        fields.mobile.value = "0491 570 006";
+        form.querySelector('[type="submit"]').focus();
+      });
+
+      // A calendar file with the booking in it. Perth is always eight hours ahead of UTC.
+      function calendarFile({ hour, barber }) {
+        const at = (h) => new Date(day().getTime() + (h - 8) * 36e5).toISOString().replace(/[-:]|\.\d+/g, "");
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Three Chairs demo//EN", "BEGIN:VEVENT", `UID:${Date.now()}@three-chairs.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${at(hour)}`, `DTEND:${at(hour + SERVICES[cut()].minutes / 60)}`, `SUMMARY:${cut()} with ${barber} at Three Chairs (demo)`, "LOCATION:8 Clipper Lane\\, Mount Lawley WA 6050", "END:VEVENT", "END:VCALENDAR", ""];
+        return URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+      }
+
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const name = form.elements.name.value.trim();
-        confirmation.hidden = true;
-        if (!slot) {
-          note.textContent = "Pick a time first.";
-          form.querySelector(".slots button")?.focus();
-        } else if (!name) {
+        if (!slot || $("#confirm").hidden) return $("[data-next]").click();
+        const name = fields.name.value.trim();
+        if (!name) {
           note.textContent = "Add a name so we know who to call.";
-          form.elements.name.focus();
-        } else if (form.elements.mobile.value.replace(/\D/g, "").length < 8) {
+          fields.name.focus();
+        } else if (fields.mobile.value.replace(/\D/g, "").length < 8) {
           note.textContent = "Add a mobile number for the reminder text.";
-          form.elements.mobile.focus();
+          fields.mobile.focus();
+        } else if (!free(day(), slot.hour, SERVICES[cut()].minutes, BARBERS.indexOf(slot.barber))) {
+          note.textContent = "That time has just been taken. Go back and pick another.";
         } else {
-          const booking = { day: iso(day()), hour: slot.hour, barber: slot.barber, cut: service(), name };
-          if (!free(day(), slot.hour, SERVICES[service()].minutes, BARBERS.indexOf(slot.barber))) {
-            drawTimes();
-            note.textContent = "That time has just been taken. Pick another free time.";
-            return;
-          }
-          barberPair.reserve(booking);
-          const when = `${clock(slot.hour)} ${dayName(day())} with ${slot.barber}`;
-          slot = null;
-          drawTimes(); // that time is taken now
-          summary.textContent = `You’re in, ${name.split(" ")[0]}. ${when}.`;
-          confirmation.hidden = false;
+          visitList(whenText());
+          const link = $("[data-calendar]");
+          if (link.href) URL.revokeObjectURL(link.href);
+          link.href = calendarFile(slot);
+          barberPair.reserve({ day: iso(day()), hour: slot.hour, barber: slot.barber, cut: cut(), name });
+          slot = null; // that time is taken now
+          drawTimes();
+          drawBarbers();
+          $("[data-summary]").textContent = `You’re in, ${name.split(" ")[0]}`;
+          $("[data-details]").hidden = true;
+          $("[data-booked]").hidden = false;
           panel.scrollTo(0, 0);
-          summary.focus({ preventScroll: true });
+          $("[data-summary]").focus({ preventScroll: true });
         }
       });
       addEventListener("storage", (event) => {
         if (event.key !== KEY) return;
-        if (confirmation.hidden) drawTimes();
+        drawBarbers();
+        if (!$("[data-step=pick]").hidden) drawTimes();
       });
       drawTimes();
+      drawBarbers();
+      if (location.hash === "#book") openBook();
     </script>
   </body>
 </html>
