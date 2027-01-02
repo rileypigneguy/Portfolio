@@ -25,10 +25,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=value-1" />
+    <link rel="stylesheet" href="/styles.css?v=pricing-1" />
     <link rel="preload" href="/Assets/previews/film-cafe-poster-9a264b52d1.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/demos/pair.css?v=counter-1" />
-    <script defer src="/script.js?v=value-1"></script>
+    <script defer src="/script.js?v=websites-1"></script>
     <script defer src="/demos/cafe/shop.js?v=counter-1"></script>
     <script defer src="/demos/pair.js?v=counter-1"></script>
     <script defer src="/demos/cafe/pair.js?v=value-1"></script>
@@ -42,8 +42,18 @@
       <a class="name" href="/">Riley Pigneguy</a>
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
+        <details class="website-menu">
+          <summary>Websites for</summary>
+          <ul class="website-menu-links">
+            <li><a href="/cafes/" aria-current="page">Cafés</a></li>
+            <li><a href="/barbers/">Barbers</a></li>
+            <li><a href="/tradies/">Tradies</a></li>
+            <li><a href="/creatives/">Creatives</a></li>
+            <li><a href="/#contact">Other projects</a></li>
+            <li class="website-menu-price"><a href="#price">Services &amp; pricing</a></li>
+          </ul>
+        </details>
         <a href="/#demos">Demos</a>
-        <a href="#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -79,9 +89,9 @@
               <a class="link film-try" href="/demos/averley/visit/" target="_blank" rel="noopener">Check the hours</a>
             </div>
             <figure data-film data-ring>
-              <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-593b492ef8.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
-                <source src="/Assets/previews/film-averley-960-2cb5d74a5b.mp4" type="video/mp4" media="(max-width: 700px)" />
-                <source src="/Assets/previews/film-averley-1600-574615b13d.mp4" type="video/mp4" />
+              <video controls muted loop playsinline preload="none" width="1600" height="900" poster="/Assets/previews/film-averley-poster-5aced6c178.webp" aria-label="Averley being used on a phone and a tablet on a marble table. Someone reads the menu, checks the hours and asks about a table for twelve. No sound.">
+                <source src="/Assets/previews/film-averley-960-e0d5586e73.mp4" type="video/mp4" media="(max-width: 700px)" />
+                <source src="/Assets/previews/film-averley-1600-c70c97e5ef.mp4" type="video/mp4" />
               </video>
             </figure>
           </div>
@@ -92,7 +102,7 @@
             <p>At 11.30, “open” doesn’t tell you if the kitchen is still serving breakfast. Averley checks the time in Perth and shows the menu that’s available now.</p>
             <p>People can check prices, find parking and get directions without calling the counter. That makes it easier for a group to settle on your café.</p>
             <div class="actions">
-              <a class="button" href="/cafes/?demo=averley#contact">Ask about a menu site</a>
+              <a class="button" href="/demos/averley/" target="_blank" rel="noopener">Look around Averley</a>
               <a class="link" href="#early-tern">See order ahead ↓</a>
             </div>
           </div>
@@ -124,7 +134,6 @@
           <div class="pair cafe-pair" data-pair></div>
           <div class="walk-end">
             <span>Simulation in this browser. Ordering and kitchen screens are quoted separately.</span>
-            <a class="link" href="/cafes/?demo=cafe#contact">Ask about ordering →</a>
           </div>
         </div>
         <div class="film-block">
@@ -147,7 +156,7 @@
             <h3>What if the queue’s out the door?</h3>
             <p>A regular with ten minutes before work can order breakfast on the way. They choose a pickup time, see the total and pay at the counter.</p>
             <p>The kitchen gets the order in writing. Staff can let the customer know it’s ready with a tap, without taking a phone order during the rush.</p>
-            <a class="button" href="/cafes/?demo=cafe#contact">Ask about ordering</a>
+            <a class="button" href="/demos/cafe/" target="_blank" rel="noopener">Try ordering breakfast</a>
           </div>
           <div class="shots">
           <figure><a class="shot" href="/demos/cafe/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-cafe-2000-8b93c48499.webp" srcset="/Assets/previews/scene-cafe-280-64d4f4c32e.webp 280w, /Assets/previews/scene-cafe-400-e876cb2cd9.webp 400w, /Assets/previews/scene-cafe-640-46ada27ccc.webp 640w, /Assets/previews/scene-cafe-960-d26bee554d.webp 960w, /Assets/previews/scene-cafe-1280-b94220a1b3.webp 1280w, /Assets/previews/scene-cafe-1600-bc133b82e8.webp 1600w, /Assets/previews/scene-cafe-2000-8b93c48499.webp 2000w" sizes="(max-width: 900px) 91vw, 1320px" width="2000" height="1125" alt="The Early Tern homepage" decoding="async" loading="lazy" /></a><figcaption><span class="wide">Move onto the screen to try the demo. You can scroll and click inside it.</span><span class="narrow">Tap the picture to open the demo.</span></figcaption></figure>
@@ -171,29 +180,32 @@
           </div>
         </div>
       </section>
-      <section class="band how panel" id="how" aria-labelledby="how-title">
+      <section class="band how sand" id="how" aria-labelledby="how-title">
         <div class="wrap">
           <h2 id="how-title">How it <em>works</em></h2>
           <ol>
-            <li><h3>We <em>talk</em></h3><p>We’ll look at what customers ask before visiting and how your team handles the rush. I’ll put the scope and price in writing before you decide.</p><p class="yours"><b>From you</b> Your menu and kitchen hours, even as a photo.</p><img src="/Assets/previews/step-cafe1-1200-cd6639dd0c.webp" srcset="/Assets/previews/step-cafe1-280-91b22e2519.webp 280w, /Assets/previews/step-cafe1-400-2bd7c7aeb5.webp 400w, /Assets/previews/step-cafe1-640-b16fc3d498.webp 640w, /Assets/previews/step-cafe1-960-e9b026f336.webp 960w, /Assets/previews/step-cafe1-1200-cd6639dd0c.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a cafe: open today, how much, can I order ahead" decoding="async" loading="lazy" /></li>
-            <li><h3>I <em>build it</em></h3><p>I’ll send you a private preview. Check what someone sees at breakfast and how they’d find the café.</p><p class="yours"><b>From you</b> Your food photos, prices and any changes.</p><img src="/Assets/previews/step-cafe2-1200-2fd4e189e3.webp" srcset="/Assets/previews/step-cafe2-280-68405584a1.webp 280w, /Assets/previews/step-cafe2-400-886235993e.webp 400w, /Assets/previews/step-cafe2-640-933f68943e.webp 640w, /Assets/previews/step-cafe2-960-3b76a1ef41.webp 960w, /Assets/previews/step-cafe2-1200-2fd4e189e3.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A pencil sketch of the cafe’s page next to the first version on a phone, with a note asking for bigger photos" decoding="async" loading="lazy" /></li>
-            <li><h3>It goes <em>live</em></h3><p>I’ll test the site on phones and computers, check that enquiries reach you and publish it on your web address.</p><p class="yours"><b>From you</b> A final check and the go-ahead to launch.</p><img src="/Assets/previews/step-cafe3-1200-bf0770edc1.webp" srcset="/Assets/previews/step-cafe3-280-b7801d89c7.webp 280w, /Assets/previews/step-cafe3-400-14232e071a.webp 400w, /Assets/previews/step-cafe3-640-917a8b42bf.webp 640w, /Assets/previews/step-cafe3-1200-bf0770edc1.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished cafe website on a phone, next to a coffee and the cafe’s cards" decoding="async" loading="lazy" /></li>
+            <li><h3>We <em>talk</em></h3><p>We’ll go through what people ring to ask, how they check your menu and hours now, and what slows the counter down in a rush. I’ll suggest what’s worth building and put the price in writing before you decide.</p><p class="yours"><b>From you</b> A chat, and a photo of your menu.</p><img src="/Assets/previews/step-cafe1-1200-feeb16d2a9.webp" srcset="/Assets/previews/step-cafe1-280-ad79ea740d.webp 280w, /Assets/previews/step-cafe1-400-0ba831696f.webp 400w, /Assets/previews/step-cafe1-640-67951d2f97.webp 640w, /Assets/previews/step-cafe1-960-c689439d1d.webp 960w, /Assets/previews/step-cafe1-1200-feeb16d2a9.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a cafe: open today, how much, can I order ahead" decoding="async" loading="lazy" /></li>
+            <li><h3>You see a <em>plan</em></h3><p>You’ll see a wireframe of each page: where the menu, prices, hours and directions go, and how someone finds them on a phone. Move, cut or add things now, before I design it with your colours and food photos.</p><p class="yours"><b>From you</b> Food photos, prices and feedback.</p><img src="/Assets/previews/step-cafe2-1200-1aa5808e57.webp" srcset="/Assets/previews/step-cafe2-280-29c2c8974d.webp 280w, /Assets/previews/step-cafe2-400-2ea6f23008.webp 400w, /Assets/previews/step-cafe2-640-5a2ce5a161.webp 640w, /Assets/previews/step-cafe2-960-e3fac4f569.webp 960w, /Assets/previews/step-cafe2-1200-1aa5808e57.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A design program with grey wireframes of a café’s home page, menu and kitchen screen, for a computer, tablet and phone, and a note asking for bigger photos" decoding="async" loading="lazy" /></li>
+            <li><h3>It goes <em>live</em></h3><p>I’ll design and build it, then send you a private preview to try on your phone, menu and all. Once you’re happy, I’ll connect your web address, test everything and put it live. Run it yourself from there, or I’ll look after it for $25 a month.</p><p class="yours"><b>From you</b> A final check and your go-ahead.</p><img src="/Assets/previews/step-cafe3-1200-bf0770edc1.webp" srcset="/Assets/previews/step-cafe3-280-b7801d89c7.webp 280w, /Assets/previews/step-cafe3-400-14232e071a.webp 400w, /Assets/previews/step-cafe3-640-917a8b42bf.webp 640w, /Assets/previews/step-cafe3-1200-bf0770edc1.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished cafe website on a phone, next to a coffee and the cafe’s cards" decoding="async" loading="lazy" /></li>
           </ol>
         </div>
       </section>
-      <section class="band offer" id="price" aria-labelledby="price-title">
+      <section class="band pricing" id="price" aria-labelledby="price-title">
         <div class="wrap">
-          <div>
-            <h2 id="price-title">What it <em>costs</em></h2>
-            <p>A menu, hours and directions start at <b>$750</b>. I quote filters, pickup orders, kitchen screens and payments separately.</p>
-            <a class="button" href="#contact">Ask for a quote</a>
+          <h2 id="price-title">What it <em>costs</em></h2>
+          <div class="pricing-layout">
+            <div class="price-feature">
+              <h3>A café website</h3>
+              <p class="price-feature-amount">From $750</p>
+              <p>Give customers a menu they can read on their phone, with prices, kitchen hours and directions.</p>
+              <p class="price-scope">Up to five pages, with a contact form and Google Search setup. Domain fees are separate.</p>
+            </div>
+            <dl class="price-options">
+              <div><dt>Ordering, filters and bookings <span>By quote</span></dt><dd>Add pickup orders that reach a kitchen screen, dietary filters, table bookings or online payments.</dd></div>
+              <div><dt>Existing site improvements <span>By quote</span></dt><dd>Update your menu and hours or make your existing site easier to use on a phone.</dd></div>
+              <div><dt>Hosting and updates <span>$25/month, optional</span></dt><dd>Hosting and up to 30 minutes of small updates each month.</dd></div>
+            </dl>
           </div>
-          <ol>
-              <li><details name="offer" open><summary><h3>A new website</h3><span>From $750</span></summary><ul><li>Make your menu, prices, kitchen hours and directions easy to find</li><li>Up to five pages, designed for phones and larger screens</li><li>A contact form that sends enquiries to your inbox</li><li>Setup for Google Search and your web address (domain fees are separate)</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Ordering, menus and bookings</h3><span>By quote</span></summary><ul><li>Send pickup orders straight to a kitchen screen</li><li>Let people filter the menu by dietary needs</li><li>Take table bookings or sell products online</li><li>I’ll confirm what’s included and the price before work begins</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Improve an existing site</h3><span>By quote</span></summary><ul><li>Send me your link and I’ll check what’s getting in the way</li><li>Speed up slow pages and fix awkward mobile layouts</li><li>Update outdated photos, prices and information</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Managing it for you</h3><span>$25 a month, optional</span></summary><ul><li>Hosting and keeping the site online</li><li>Up to 30 minutes of small changes a month, like new hours or prices</li><li>I quote anything bigger first</li><li>You can also take the site and host it yourself</li></ul></details></li>
-          </ol>
         </div>
       </section>
       <section class="band faq" aria-labelledby="faq-title">
@@ -206,8 +218,8 @@
       <section class="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
-            <h2 id="contact-title">Tell me about <em>your café</em></h2>
-            <p>Send me your café’s name and what people keep ringing to ask. I usually reply within 24 hours with a suggestion for your menu or ordering setup. <a href="/about/">More about me</a></p>
+            <h2 id="contact-title">Get <em>in touch</em></h2>
+            <p>Whether it’s a website, a job or a question, send me a few lines. If you already have a site, include the link. I usually reply within 24 hours.</p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
@@ -239,13 +251,12 @@
                 />
               </div>
               <div class="form-field">
-                <label for="contact-message">What did you have in mind?</label
+                <label for="contact-message">Your message</label
                 ><textarea
                   id="contact-message"
                   name="message"
                   rows="5"
                   maxlength="5000"
-                  placeholder="We run a café in … and during the morning rush …"
                   required
                   aria-describedby="form-status"
                 ></textarea>

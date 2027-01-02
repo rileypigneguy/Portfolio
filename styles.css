@@ -23,6 +23,11 @@
 :root {
   --paper: #f6f6f5;
   --panel: #ececea;
+  --sand: #eee0cd;
+  --crest-height: clamp(26px, 4.2vw, 64px);
+  /* Every swell is drawn this much past its far edge, into the section beside it, because its lines
+     rise around the mouse and were cut off flat there. */
+  --room: 72px;
   --line: #cfcfcc;
   --ink: #1d1b1b;
   --soft: #5c5755;
@@ -99,12 +104,19 @@ h2 {
 h3 {
   font-size: clamp(32px, 3vw, 44px);
 }
-/* Thin, and low enough to clear letters like p and y, so the line never breaks. */
+/* Every underline on the site, hover included: thin, unbroken, and low enough to clear letters like p and y.
+   !important because "text-decoration: underline" anywhere else quietly brings back the browser's thick line.
+   Buttons don't take it from links, so it is on everything. To answer a hover, set --underline-drop to 0.42em,
+   which lowers the line. --strike is for crossed-out text only. tools/underlines.py checks all this. */
+*,
+::before,
+::after {
+  text-decoration-thickness: var(--strike, clamp(1px, 0.06em, 2px)) !important;
+  text-decoration-skip-ink: none !important;
+  text-underline-offset: var(--underline-drop, 0.32em) !important;
+}
 a {
   color: inherit;
-  text-decoration-thickness: max(1px, 0.06em);
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.32em;
 }
 img {
   display: block;
@@ -219,7 +231,7 @@ button {
   font-weight: 550;
 }
 .link:hover {
-  text-decoration-thickness: 2px;
+  --underline-drop: 0.42em;
 }
 .lead {
   max-width: 44ch;
@@ -271,13 +283,11 @@ button {
 }
 .site-header nav a:not(.button):hover {
   text-decoration: underline;
-  text-decoration-thickness: max(1px, 0.06em);
 }
 /* The section you are in, marked by script.js. */
 .site-header nav a[aria-current] {
   color: var(--ember);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
 }
 .site-header nav .button[aria-current] {
   background: var(--ember);
@@ -287,6 +297,85 @@ button {
 .site-header .button {
   min-height: 44px;
   padding-inline: 22px;
+}
+
+/* A disclosure keeps the same links available with or without JavaScript. */
+.website-menu {
+  position: relative;
+}
+.website-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding-right: 3px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.website-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.website-menu > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: rotate(45deg);
+}
+.website-menu[open] > summary,
+.website-menu > summary:hover,
+.website-menu > summary[aria-current],
+.website-menu:has([aria-current="page"]) > summary {
+  color: var(--ember);
+}
+.website-menu[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+.website-menu-links {
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  width: 222px;
+  max-height: calc(100dvh - var(--bar) - 12px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px #0002;
+}
+.site-header nav .website-menu-links a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 3px;
+}
+.website-menu-links a:focus-visible {
+  outline-offset: -2px;
+}
+.website-menu-links a:hover {
+  background: var(--panel);
+}
+.website-menu-price {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  .website-menu {
+    position: static;
+    grid-row: 2;
+    font-size: 15px;
+  }
+  .website-menu-links {
+    top: 100%;
+    left: auto;
+    right: var(--gutter);
+    width: min(250px, 100% - 2 * var(--gutter));
+  }
 }
 
 /* Swell. script.js draws it; without JavaScript it is plain stripes. */
@@ -313,8 +402,8 @@ button {
   --bleed: clamp(50px, 7vw, 110px);
 }
 .swell canvas {
-  top: calc(-1 * var(--climb));
-  height: calc(100% + var(--climb) + var(--bleed) + 60px);
+  top: calc(-1 * var(--climb) - var(--room));
+  height: calc(100% + var(--room) + var(--climb) + var(--bleed) + 60px);
 }
 /* The swell runs on into the next section, behind its words. */
 main .wrap {
@@ -395,12 +484,15 @@ main .wrap {
 .contact.drawn,
 .demos.drawn {
   padding-top: calc(var(--rise) + 24px);
+  /* What shows between the stripes: the ground of the section above. It stops 2px early, under solid
+     colour, so no hairline can show where it ends. */
+  background: linear-gradient(var(--ground, var(--paper)) 0 0) top / 100% calc(var(--rise) - 2px) no-repeat var(--ember);
 }
 .contact canvas,
 .demos canvas {
+  top: calc(-1 * var(--room));
   bottom: auto;
-  height: var(--rise);
-  background: var(--paper);
+  height: calc(var(--rise) + var(--room));
 }
 .contact ::selection,
 .demos ::selection {
@@ -510,6 +602,9 @@ main .wrap {
   font: italic clamp(23px, 1.9vw, 28px) / 1.28 var(--serif);
   text-wrap: pretty;
 }
+.quote blockquote p + p {
+  margin-top: 0.7em;
+}
 .quote figcaption {
   margin-top: 12px;
   color: var(--soft);
@@ -535,17 +630,18 @@ main .wrap {
 .words {
   position: relative;
   margin-top: clamp(-60px, -4vw, -20px);
-  padding-block: 112px 88px;
-  overflow: clip;
+  padding-block: 112px calc(88px + var(--crest-height) / 2);
+  overflow-x: clip;
 }
 .example + .words {
   margin-top: 0;
 }
 .words canvas {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--room)) 0 auto;
   width: 100%;
-  height: 100%;
+  height: calc(100% + var(--room));
+  pointer-events: none;
 }
 .words .wrap {
   position: relative;
@@ -581,21 +677,9 @@ main .wrap {
   line-height: 38px;
 }
 
-/* A quote we're still waiting for. Replace or remove before the site goes live. */
-.to-come blockquote {
-  opacity: 0.55;
-}
-.to-come b {
-  margin-left: 8px;
-  padding: 3px 9px;
-  border: 1px dashed currentColor;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 550;
-}
 
-/* Project postcards */
-.post-head, .post .wrap > p {
+/* What clients say: postcards that flip */
+.post-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -605,14 +689,11 @@ main .wrap {
 .post-head {
   margin-bottom: 28px;
 }
-body:has(.flip:disabled) .post-head p {
+body:has(.flip > :disabled) .post-head p {
   display: none;
 }
 .post-head p {
   color: var(--soft);
-}
-.post .wrap > p {
-  margin-top: 14px;
 }
 .desk {
   position: relative;
@@ -640,16 +721,23 @@ body:has(.flip:disabled) .post-head p {
   left: 9.5%;
   width: 38.5%;
   aspect-ratio: 3 / 2;
-  padding: 0;
-  border: 0;
-  background: none;
   color: var(--ink);
-  text-align: left;
-  cursor: pointer;
   rotate: -3deg;
   container-type: inline-size;
 }
-.flip:not(:disabled) {
+/* The button is for the keyboard and screen readers: the script turns the card wherever it is
+   clicked, so the link on the back can sit on the card without being inside the button. */
+.flip > button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+.flip:has(> :enabled) {
+  cursor: pointer;
   transition: translate 240ms var(--ease);
 }
 @media (hover: hover) {
@@ -668,8 +756,8 @@ body:has(.flip:disabled) .post-head p {
   transform-style: preserve-3d;
   transition: transform 0.85s cubic-bezier(0.35, 0.05, 0.2, 1);
 }
-.flip:disabled .both,
-.flip[aria-pressed="true"] .both {
+.flip:has(> :disabled) .both,
+.flip:has(> [aria-pressed="true"]) .both {
   transform: rotateY(180deg);
 }
 .front, .back {
@@ -694,11 +782,10 @@ body:has(.flip:disabled) .post-head p {
   transform: rotateY(180deg);
   box-shadow: -5px 7px 9px #4a2a1238, -2px 2px 3px #4a2a1240;
   display: grid;
-  grid-template-columns: 62fr 38fr;
+  grid-template-columns: 61fr 39fr;
   padding: 5cqw;
 }
 .msg {
-  align-self: start;
   padding-right: 4cqw;
   border-right: 1px solid #c9c4ba;
   font: italic 4.75cqw / 1.19 var(--serif);
@@ -709,21 +796,55 @@ body:has(.flip:disabled) .post-head p {
   padding-left: 4cqw;
   font-size: 3.3cqw;
 }
-.to svg {
-  width: 13cqw;
+.stamp {
+  width: 16cqw;
+  margin-bottom: auto;
   align-self: flex-end;
-  margin-bottom: 9cqw;
-  filter: drop-shadow(0 0 1px #0004);
+  filter: drop-shadow(0 0.2cqw 0.3cqw #4a2a1259);
 }
-.to b {
-  font-weight: 500;
-  padding: 1.6cqw 0 1cqw;
-  border-bottom: 1px solid #c9c4ba;
+/* The white edge, with holes along it like a real stamp's: 8 across and 10 down. */
+.stamp > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 1.2cqw;
+  background: #fff;
+  mask: linear-gradient(#000 0 0) content-box no-repeat, radial-gradient(circle, #0000 0.52cqw, #000 0.6cqw) -1cqw -1cqw / 2cqw 2cqw;
 }
 .to small {
-  margin-top: auto;
   color: var(--soft);
-  font-size: 2.9cqw;
+  font-size: 3cqw;
+}
+.to strong {
+  margin: 0.6cqw 0 1.6cqw;
+  font: 7.2cqw / 0.98 var(--serif);
+}
+.to a {
+  text-decoration: underline;
+  position: relative;
+  transition: visibility 0s 0.4s;
+}
+/* Room for a thumb, so a near miss doesn't turn the card. */
+.to a::after {
+  content: "";
+  position: absolute;
+  inset: -1.5cqw -3cqw -4cqw;
+}
+.to a:hover {
+  --underline-drop: 0.42em;
+}
+/* No link to land on while the picture is up. */
+.flip:has(> [aria-pressed="false"]:enabled) a {
+  visibility: hidden;
+}
+.to b {
+  padding: 1.3cqw 0 1.1cqw;
+  border-top: 1px solid #c9c4ba;
+  font-weight: 500;
+  font-size: 3.1cqw;
+  line-height: 1.3;
 }
 @media (max-width: 800px) {
   .desk {
@@ -737,6 +858,9 @@ body:has(.flip:disabled) .post-head p {
   .flip + .flip {
     left: 8%;
     top: 52%;
+  }
+  .to small, .to b {
+    font-size: 3.35cqw;
   }
 }
 
@@ -859,9 +983,6 @@ body:has(.flip:disabled) .post-head p {
   border-top: 1px solid #ffffff70;
   font-size: 14px;
 }
-.offer + .how .actions {
-  margin-top: 30px;
-}
 @media (max-width: 900px) {
   .showcase {
     grid-template-columns: minmax(0, 1fr);
@@ -965,6 +1086,8 @@ body:has(.flip:disabled) .post-head p {
   height: clamp(240px, 40svh, 420px);
 }
 .ebb canvas {
+  bottom: auto;
+  height: calc(100% + var(--room));
   transform: scaleY(-1);
 }
 .ebb + .band {
@@ -1654,7 +1777,6 @@ figcaption {
   font-size: 15px;
   color: var(--soft);
 }
-.walk-end a { color: #ae331b; }
 @media (max-width: 460px) {
   .example-choices {
     width: 100%;
@@ -1746,15 +1868,14 @@ figcaption {
 }
 .film-length { color: var(--soft); }
 .film-try {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  padding: 0;
+  line-height: 44px;
   font-weight: 620;
 }
-.film-try::after { content: "↑"; }
-.film-try[href^="/work/"]::after { content: "→"; }
-.film-try[target]::after { content: "↗"; }
+/* The space is part of the text, not a flex gap, which would cut the underline before the arrow. */
+.film-try::after { content: " ↑"; }
+.film-try[href^="/work/"]::after { content: " →"; }
+.film-try[target]::after { content: " ↗"; }
 .film-try:hover { color: var(--ember); }
 @media (max-width: 680px) {
   .film-label {
@@ -1781,29 +1902,116 @@ figcaption {
   margin-top: 0;
   align-self: center;
 }
-.service-list {
-  margin-top: 24px;
+.website-routes .section-intro {
+  margin-top: 18px;
 }
-.service-list a {
+.website-cards {
   display: grid;
-  grid-template-columns: 1fr auto;
-  border-top: 1px solid var(--line);
-  padding: 14px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.website-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--paper);
+  border-radius: 6px;
   text-decoration: none;
+}
+.website-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px 6px 0 0;
+}
+.website-card > div {
+  position: relative;
+  padding: clamp(12px, 1.6vw, 24px);
+}
+.website-card h3 {
+  text-wrap: wrap;
+  padding-right: 20px;
+  font-size: clamp(28px, 3vw, 44px);
+}
+.website-card h3::after {
+  position: absolute;
+  right: clamp(12px, 1.6vw, 24px);
+  content: "→";
+  font: 400 1rem / 1.6 "Mona Sans", sans-serif;
+  color: var(--ember);
+}
+.website-card:hover h3 {
+  color: var(--ember);
+}
+.website-card p {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: clamp(15px, 1.2vw, 17px);
+}
+.other-projects {
+  margin-top: 22px;
+}
+@media (max-width: 700px) {
+  .website-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pricing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 76px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.price-feature {
+  padding: clamp(22px, 3vw, 40px);
+  background: var(--panel);
+  border-top: 2px solid var(--ember);
+  border-radius: 0 0 6px 6px;
+}
+.price-feature-amount {
+  margin: 8px 0 12px;
+  color: var(--ember);
+  font: 400 clamp(34px, 3.6vw, 56px) / 1.1 var(--serif);
+}
+.price-feature .price-scope {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.price-feature > .button,
+.price-feature .actions {
+  margin-top: 22px;
+}
+.price-options > div {
+  padding-block: 17px;
+  border-top: 1px solid var(--line);
+}
+.price-options > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.price-options dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 16px;
+  font-weight: 650;
+}
+.price-options dt span {
+  font-size: 15px;
   font-weight: 550;
 }
-.service-list span {
-  grid-column: 1;
-  font-weight: 400;
+.price-options dd {
+  margin: 6px 0 0;
   color: var(--soft);
 }
-.service-list a::after {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: center;
-  content: "→";
-}
-.service-list a:hover {
-  color: var(--ember);
+@media (max-width: 700px) {
+  .pricing-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 #contact {
   scroll-margin-top: 24px;
@@ -1824,18 +2032,46 @@ figcaption {
   background: var(--paper);
   counter-increment: step;
 }
-.how li::before,
-.offer ol > li summary::before {
+.how li::before {
   content: counter(step);
   color: var(--ember);
-  font: italic 30px/1 var(--serif);
+  font: italic clamp(64px, 6vw, 88px) / 0.8 var(--serif);
 }
-/* On the homepage the steps follow straight on from the prices, on the page's own paper. */
-.offer + .how:not(.panel) {
-  padding-top: 0;
+/* The homepage takes turns between paper and the sand of the rooms' walls and tables, so every section
+   has its own ground. The sand meets the paper along one line of the swell. */
+.sand {
+  position: relative;
+  background: var(--sand);
 }
-.how:not(.panel) li {
-  background: var(--panel);
+.sand::before,
+.sand:not(:has(+ :is(.contact, .demos)))::after {
+  --crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C170 2 330 4 520 26S860 62 1060 34 1330 6 1440 22V60H0z'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: var(--crest-height);
+  background: var(--sand);
+  -webkit-mask: var(--crest) 0 0 / 100% 100% no-repeat;
+  mask: var(--crest) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.sand:not(:has(+ :is(.contact, .demos)))::after {
+  top: calc(100% - 1px);
+  bottom: auto;
+  rotate: 180deg;
+}
+/* Paper sections make room for the line that dips into them. Not the demos: their words start below the
+   swell, which needs far more room, and it rises straight out of the sand. */
+.band:not(.sand, .demos):has(+ .sand) {
+  padding-bottom: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
+}
+.sand + .band:not(.demos) {
+  padding-top: calc(clamp(76px, 9vw, 140px) + var(--crest-height) / 2);
+}
+.sand + :is(.contact, .demos) {
+  --ground: var(--sand);
 }
 .how h3 {
   margin: 16px 0 14px;
@@ -1848,8 +2084,7 @@ figcaption {
 .how .yours b {
   display: block;
 }
-.how b,
-.offer b {
+.how b {
   color: var(--ink);
   font-weight: 600;
 }
@@ -1859,112 +2094,32 @@ figcaption {
   margin-top: auto;
   border-radius: 4px;
 }
+/* The cards share their rows, so "From you" starts at one height, just above the pictures. */
+@media (min-width: 901px) {
+  .how ol {
+    row-gap: 0;
+  }
+  .how li {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
 /* Rows that open. The answer's height grows as a grid row, from 0fr to 1fr, because Firefox can't move a height
    to `auto` and jumped instead. It needs exactly one thing inside, with no padding or border above or below. */
-:is(.offer details, .own details, .built)::details-content {
+:is(.own details, .built)::details-content {
   display: grid;
   grid-template-rows: 0fr;
   transition:
     grid-template-rows 0.35s ease,
     content-visibility 0.35s allow-discrete;
 }
-:is(.offer details, .own details, .built)[open]::details-content {
+:is(.own details, .built)[open]::details-content {
   grid-template-rows: 1fr;
 }
-:is(.offer details, .own details, .built) > :not(summary) {
+:is(.own details, .built) > :not(summary) {
   min-height: 0;
   overflow: hidden;
-}
-/* What I do and what it costs. One row is open at a time, the cheapest first. */
-.offer .wrap {
-  display: grid;
-  grid-template-columns: var(--cols);
-  gap: 36px var(--split);
-}
-@media (min-width: 901px) {
-  .offer .wrap > div {
-    position: sticky;
-    top: calc(var(--bar) + clamp(24px, 6svh, 60px));
-    align-self: start;
-  }
-}
-.offer h2 + p {
-  max-width: 34ch;
-  margin-top: 24px;
-}
-.offer p + p {
-  margin-top: 14px;
-}
-.offer .button, .offer .actions {
-  margin-top: 26px;
-}
-.offer .actions .button {
-  margin-top: 0;
-}
-.offer ol {
-  align-self: start;
-  border-bottom: 1px solid #b3b1ad;
-  counter-reset: step;
-}
-.offer ol > li {
-  border-top: 1px solid #b3b1ad;
-  counter-increment: step;
-}
-.offer details {
-  transition: background 0.35s;
-}
-.offer summary {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 4px 0;
-  padding: 20px clamp(14px, 1.6vw, 24px);
-  list-style: none;
-  cursor: pointer;
-}
-.offer summary::-webkit-details-marker {
-  display: none;
-}
-.offer summary h3 {
-  font-size: clamp(30px, 3.1vw, 46px);
-  transition: color 0.2s;
-}
-.offer summary span {
-  padding-left: 20px;
-  font: 400 clamp(22px, 2vw, 28px) / 1.1 var(--serif);
-}
-.offer summary:hover h3 {
-  color: var(--ember);
-}
-.offer [open] {
-  background: var(--panel);
-}
-.offer.panel [open] {
-  background: var(--paper);
-}
-.offer ul {
-  padding: 0 24px 0 calc(44px + clamp(14px, 1.6vw, 24px));
-}
-.offer ul li {
-  position: relative;
-  max-width: 58ch;
-  padding: 5px 0 5px 22px;
-}
-.offer ul li:first-child {
-  margin-top: 2px;
-}
-.offer ul li:last-child {
-  margin-bottom: 28px;
-}
-.offer ul li::before {
-  content: "";
-  position: absolute;
-  top: 0.95em;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ember);
 }
 
 /* Trade pricing. Keep the example separate from the quote form. */
@@ -2443,7 +2598,6 @@ h2 + .year {
   .year,
   .toolkit dl div,
   .faq .wrap,
-  .offer .wrap,
   .how ol,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2460,16 +2614,6 @@ h2 + .year {
   .abn {
     display: block;
     margin-left: 0;
-  }
-  .offer summary {
-    grid-template-columns: 34px minmax(0, 1fr);
-  }
-  .offer summary span {
-    grid-column: 2;
-    padding: 0;
-  }
-  .offer ul {
-    padding-left: 48px;
   }
   .name {
     font-size: clamp(21px, 7vw, 28px);

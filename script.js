@@ -13,13 +13,40 @@ const updateHeader = () => {
 updateHeader();
 addEventListener("scroll", updateHeader, { passive: true });
 
+const websiteMenu = header.querySelector(".website-menu");
+if (websiteMenu) {
+  const trigger = websiteMenu.querySelector("summary");
+  document.addEventListener("click", event => {
+    if (websiteMenu.open && !websiteMenu.contains(event.target)) websiteMenu.open = false;
+  });
+  websiteMenu.addEventListener("focusout", event => {
+    if (event.relatedTarget && !websiteMenu.contains(event.relatedTarget)) websiteMenu.open = false;
+  });
+  websiteMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !websiteMenu.open) return;
+    websiteMenu.open = false;
+    trigger.focus();
+  });
+  websiteMenu.addEventListener("click", event => {
+    if (!event.target.closest("a") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    trigger.focus({ preventScroll: true });
+    websiteMenu.open = false;
+  });
+  window.addEventListener("pageshow", () => { websiteMenu.open = false; });
+}
+
 // On the homepage, mark the section you are in on the menu: the last one to have passed a line
 // a little above the middle of the window.
-const places = [...header.querySelectorAll('nav a[href^="#"]')]
+const places = [...header.querySelectorAll('nav > a[href^="#"], .website-menu-price a[href^="#"]')]
   .map((link) => [link, document.querySelector(link.hash)])
   .filter(([, section]) => section);
+const websiteRoutes = document.querySelector("#websites");
+if (websiteRoutes && websiteMenu) places.push([websiteMenu.querySelector("summary"), websiteRoutes]);
 // Clear the active link over the testimonial.
-places.splice(-1, 0, [null, document.querySelector("#words") ?? document.body]);
+const testimonial = document.querySelector("#words");
+if (testimonial) places.push([null, testimonial]);
+// In the order of the page, whatever the order of the menu.
+places.sort(([, a], [, b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
 if (places.length > 2) {
   const mark = () => {
     const [here] = places.findLast(([, el]) => el.getBoundingClientRect().top < innerHeight * 0.4) ?? [];
@@ -73,21 +100,25 @@ if (picker) {
   picker.hidden = false;
 }
 
-// Turn a postcard by tapping, clicking or using the keyboard. Reveal the first note once.
+// Turn a postcard by tapping, clicking or using the keyboard (a key press on its button arrives
+// here as a click). Its link and selecting the note leave it alone. Reveal the first note once.
 const postcards = document.querySelectorAll(".flip");
 for (const card of postcards) {
-  card.disabled = false;
-  card.addEventListener("click", () => {
-    card.setAttribute("aria-pressed", card.getAttribute("aria-pressed") !== "true");
+  const button = card.querySelector("button");
+  button.disabled = false;
+  card.addEventListener("click", ({ target }) => {
+    if (target.closest("a") || (target !== button && String(getSelection()))) return;
+    button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
   });
 }
 if (postcards.length && !calm.matches) {
   const first = postcards[0];
-  first.setAttribute("aria-pressed", "false");
+  const button = first.querySelector("button");
+  button.setAttribute("aria-pressed", "false");
   const reveal = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     reveal.disconnect();
-    first.setAttribute("aria-pressed", "true");
+    button.setAttribute("aria-pressed", "true");
   }, { threshold: 0.7 });
   first.addEventListener("click", () => reveal.disconnect(), { once: true });
   reveal.observe(first);
@@ -107,6 +138,8 @@ const swell = (host, fill) => {
   const ctx = canvas.getContext("2d");
   const colours = getComputedStyle(document.documentElement);
   const pointer = { x: 0, y: 0, toX: 0, toY: 0, force: 0, until: 0 };
+  const flipped = host.matches(".ebb");
+  const room = parseFloat(colours.getPropertyValue("--room")); // space past the far edge, for lines the mouse lifts
   let width = 0,
     height = 0,
     lanes = 0,
@@ -121,7 +154,7 @@ const swell = (host, fill) => {
     const size = Math.min(36, 20 + width / 70);
     const narrow = Math.max(1, 700 / width);
     const floor = bleed ? height - bleed - 90 : height;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, -room, width, height + room);
     ctx.fillStyle = paint;
     // Where the edge of a lane sits at x. Neighbouring lanes are slightly out of step, which
     // is what bunches the stripes together and opens them out again.
@@ -170,13 +203,13 @@ const swell = (host, fill) => {
   new ResizeObserver(() => {
     const scale = Math.min(devicePixelRatio, 2);
     width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    climb = -canvas.offsetTop;
+    height = canvas.clientHeight - room;
+    climb = flipped ? 0 : -canvas.offsetTop - room;
     bleed = Math.max(height - climb - host.clientHeight - 60, 0);
     lanes = Math.round((height - climb - bleed) / 21);
     canvas.width = width * scale;
-    canvas.height = height * scale;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.height = (height + room) * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, room * scale);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
     paint.addColorStop(0.85, colours.getPropertyValue("--ember"));
@@ -191,8 +224,7 @@ const swell = (host, fill) => {
   addEventListener("pointermove", (event) => {
     const box = canvas.getBoundingClientRect();
     pointer.toX = event.clientX - box.left;
-    pointer.toY =
-      host.matches(".ebb") ? box.bottom - event.clientY : event.clientY - box.top;
+    pointer.toY = (flipped ? box.bottom - event.clientY : event.clientY - box.top) - room;
     if (pointer.force < 0.02) {
       pointer.x = pointer.toX;
       pointer.y = pointer.toY;
@@ -219,6 +251,7 @@ if (words) {
   const ctx = canvas.getContext("2d");
   const colours = getComputedStyle(document.documentElement);
   const lane = 38;
+  const room = parseFloat(colours.getPropertyValue("--room"));
   const pointer = { x: 0, y: 0, force: 0, until: 0 };
   const captions = [...words.querySelectorAll("figcaption")];
   let width = 0,
@@ -241,7 +274,7 @@ if (words) {
   };
   const draw = (now) => {
     const t = now / 1000 + scrollY / 500;
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, -room, width, height + room);
     ctx.fillStyle = paint;
     for (const y of rows) {
       const here = gaps.filter((g) => y > g.top && y < g.bottom).sort((a, b) => a.from - b.from);
@@ -295,8 +328,8 @@ if (words) {
     width = home.width;
     height = home.height;
     canvas.width = width * scale;
-    canvas.height = height * scale;
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.height = (height + room) * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, room * scale);
     paint = ctx.createLinearGradient(0, 0, 0, height);
     paint.addColorStop(0, colours.getPropertyValue("--glow"));
     paint.addColorStop(0.7, colours.getPropertyValue("--ember"));
@@ -306,7 +339,7 @@ if (words) {
     for (const p of words.querySelectorAll("blockquote p")) {
       const style = getComputedStyle(p);
       const font = `italic ${style.fontSize} ${style.fontFamily}`;
-      const colour = p.closest(".to-come") ? "#8f8b88" : colours.getPropertyValue("--ink");
+      const colour = colours.getPropertyValue("--ink");
       const node = p.firstChild;
       const range = document.createRange();
       for (const { 0: text, index } of node.data.matchAll(/\S+/g)) {
@@ -335,7 +368,9 @@ if (words) {
     rows = lines.filter((y, i) => lines.findIndex((other) => Math.abs(other - y) < 12) === i).sort((a, b) => a - b);
     for (let i = 1; i < rows.length; i++) if (rows[i] - rows[i - 1] > lane * 1.5) rows.splice(i, 0, rows[i - 1] + (rows[i] - rows[i - 1]) / Math.round((rows[i] - rows[i - 1]) / lane));
     while (rows[0] > lane * 1.4) rows.unshift(rows[0] - lane);
-    while (rows.at(-1) < height - lane * 1.4) rows.push(rows.at(-1) + lane);
+    // The last one stays clear of the sand, which rises into this section in a wave of its own.
+    const crest = parseFloat(getComputedStyle(words.nextElementSibling, "::before").height) || 0;
+    while (rows.at(-1) < height - crest - lane * 1.6) rows.push(rows.at(-1) + lane);
     draw(calm.matches ? 0 : performance.now());
   };
   document.fonts.ready.then(() => {

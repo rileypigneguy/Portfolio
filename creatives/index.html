@@ -25,9 +25,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/Assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/Assets/fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=value-1" />
+    <link rel="stylesheet" href="/styles.css?v=pricing-1" />
     <link rel="preload" href="/Assets/previews/film-sound-poster-689d566344.webp" as="image" fetchpriority="high" />
-    <script defer src="/script.js?v=value-1"></script>
+    <script defer src="/script.js?v=websites-1"></script>
     <script defer src="/early.js"></script>
     <script defer src="/visits.js"></script>
   </head>
@@ -38,8 +38,18 @@
       <a class="name" href="/">Riley Pigneguy</a>
       <nav aria-label="Main navigation">
         <a href="/#work">Work</a>
+        <details class="website-menu">
+          <summary>Websites for</summary>
+          <ul class="website-menu-links">
+            <li><a href="/cafes/">Cafés</a></li>
+            <li><a href="/barbers/">Barbers</a></li>
+            <li><a href="/tradies/">Tradies</a></li>
+            <li><a href="/creatives/" aria-current="page">Creatives</a></li>
+            <li><a href="/#contact">Other projects</a></li>
+            <li class="website-menu-price"><a href="#price">Services &amp; pricing</a></li>
+          </ul>
+        </details>
         <a href="/#demos">Demos</a>
-        <a href="#price">Services</a>
         <a href="/about/">About</a>
         <a class="button" href="#contact">Contact</a>
       </nav>
@@ -88,7 +98,7 @@
             <p>A teacher planning tomorrow’s class can play a sample beside the price, buy a single piece or the whole set and download the score immediately.</p>
             <p>I built the shop to take payment and deliver the files automatically. The musician can sell a score during a lesson without stopping to send it.</p>
             <div class="actions">
-              <a class="button" href="/creatives/?demo=sound#contact">Ask about selling online</a>
+              <a class="button" href="/work/sound-sculptor/">Explore the project</a>
               <a class="link" href="/work/sound-sculptor/#built">How I built it</a>
             </div>
           </div>
@@ -126,7 +136,7 @@
             <h3>Can we book you for Friday?</h3>
             <p>A venue can hear your music, check a free night and see the fee in the same place. Try spinning a record, then pick a date.</p>
             <p>You get the date, venue, set length and available gear in the first enquiry. You can use your reply to talk about the gig.</p>
-            <a class="button" href="/creatives/?demo=dj#contact">Ask about gig enquiries</a>
+            <a class="button" href="/demos/dj/" target="_blank" rel="noopener">Spin a record</a>
           </div>
           <div class="shots">
           <figure><a class="shot" href="/demos/dj/" target="_blank" rel="noopener"><img src="/Assets/previews/scene-dj-2000-4dce3f0cb9.webp" srcset="/Assets/previews/scene-dj-280-4dfd9543ef.webp 280w, /Assets/previews/scene-dj-400-bc1696425c.webp 400w, /Assets/previews/scene-dj-640-fbcaf74b04.webp 640w, /Assets/previews/scene-dj-960-bc209f3af7.webp 960w, /Assets/previews/scene-dj-1280-225afc27cc.webp 1280w, /Assets/previews/scene-dj-1600-d5a9558004.webp 1600w, /Assets/previews/scene-dj-2000-4dce3f0cb9.webp 2000w" sizes="(max-width: 900px) 91vw, 1320px" width="2000" height="1125" alt="DJ Gorse’s homepage on a laptop, next to headphones and a record" decoding="async" loading="lazy" /></a><figcaption><span class="wide">Move onto the screen and press play to hear the demo.</span><span class="narrow">Tap the picture to open the demo. It has sound.</span></figcaption></figure>
@@ -150,29 +160,32 @@
           </div>
         </div>
       </section>
-      <section class="band how panel" id="how" aria-labelledby="how-title">
+      <section class="band how sand" id="how" aria-labelledby="how-title">
         <div class="wrap">
           <h2 id="how-title">How it <em>works</em></h2>
           <ol>
-            <li><h3>We <em>talk</em></h3><p>We’ll pick the work to lead with and what a buyer, gallery or venue should be able to do next. I’ll put the scope and price in writing before you decide.</p><p class="yours"><b>From you</b> A link to your work and the audience you want to reach.</p><img src="/Assets/previews/step-dj1-1200-d58c66fb7c.webp" srcset="/Assets/previews/step-dj1-280-32b7e4c28c.webp 280w, /Assets/previews/step-dj1-400-50d9200f38.webp 400w, /Assets/previews/step-dj1-640-4ed4a6cc9f.webp 640w, /Assets/previews/step-dj1-960-72e76b4720.webp 960w, /Assets/previews/step-dj1-1200-d58c66fb7c.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a DJ: hear them first, see the next dates, book a night" decoding="async" loading="lazy" /></li>
-            <li><h3>I <em>build it</em></h3><p>I’ll send you a private preview. Try it as a venue looking for a date or a buyer exploring your work.</p><p class="yours"><b>From you</b> Selected pieces, credits and feedback.</p><img src="/Assets/previews/step-dj2-1200-ccd0ca6138.webp" srcset="/Assets/previews/step-dj2-280-0b97a52331.webp 280w, /Assets/previews/step-dj2-400-332af749fa.webp 400w, /Assets/previews/step-dj2-640-86424bc182.webp 640w, /Assets/previews/step-dj2-1200-ccd0ca6138.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A pencil sketch of the DJ’s page next to the first version on a phone, with a note asking if people can scratch the records" decoding="async" loading="lazy" /></li>
-            <li><h3>It goes <em>live</em></h3><p>I’ll test the site on phones and computers, check that enquiries reach you and publish it on your web address.</p><p class="yours"><b>From you</b> A final check and the go-ahead to launch.</p><img src="/Assets/previews/step-dj3-1200-5abade42bb.webp" srcset="/Assets/previews/step-dj3-280-5e048b9f0e.webp 280w, /Assets/previews/step-dj3-400-4ec7fe699e.webp 400w, /Assets/previews/step-dj3-640-042a3d0e55.webp 640w, /Assets/previews/step-dj3-960-7c0d2b8daa.webp 960w, /Assets/previews/step-dj3-1200-5abade42bb.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished DJ website on a phone, next to a record and the DJ’s cards" decoding="async" loading="lazy" /></li>
+            <li><h3>We <em>talk</em></h3><p>We’ll go through the work you want to be known for, who you want to reach, and how they buy from you or book you now. I’ll suggest what’s worth building and put the price in writing before you decide.</p><p class="yours"><b>From you</b> A chat, and a link to your work.</p><img src="/Assets/previews/step-dj1-1200-d58c66fb7c.webp" srcset="/Assets/previews/step-dj1-280-32b7e4c28c.webp 280w, /Assets/previews/step-dj1-400-50d9200f38.webp 400w, /Assets/previews/step-dj1-640-4ed4a6cc9f.webp 640w, /Assets/previews/step-dj1-960-72e76b4720.webp 960w, /Assets/previews/step-dj1-1200-d58c66fb7c.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A notebook with notes about a DJ: hear them first, see the next dates, book a night" decoding="async" loading="lazy" /></li>
+            <li><h3>You see a <em>plan</em></h3><p>You’ll see a wireframe of each page: which work comes first, where your story goes, and how someone gets to buying or booking. Move, cut or add things now, before I design it around your work.</p><p class="yours"><b>From you</b> Your best pieces, credits and feedback.</p><img src="/Assets/previews/step-dj2-1200-a24dc63992.webp" srcset="/Assets/previews/step-dj2-280-f65fa9ab7a.webp 280w, /Assets/previews/step-dj2-400-f2d8b8c116.webp 400w, /Assets/previews/step-dj2-640-d5c4376870.webp 640w, /Assets/previews/step-dj2-960-858e4e9935.webp 960w, /Assets/previews/step-dj2-1200-a24dc63992.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="A design program with grey wireframes of a DJ’s home page, records and booking form, for a computer, tablet and phone, and a note asking if people can hear the records" decoding="async" loading="lazy" /></li>
+            <li><h3>It goes <em>live</em></h3><p>I’ll design and build it, then send you a private preview so you can try it as a buyer or venue would. Once you’re happy, I’ll connect your web address, test everything and put it live. Run it yourself from there, or I’ll look after it for $25 a month.</p><p class="yours"><b>From you</b> A final check and your go-ahead.</p><img src="/Assets/previews/step-dj3-1200-5abade42bb.webp" srcset="/Assets/previews/step-dj3-280-5e048b9f0e.webp 280w, /Assets/previews/step-dj3-400-4ec7fe699e.webp 400w, /Assets/previews/step-dj3-640-042a3d0e55.webp 640w, /Assets/previews/step-dj3-960-7c0d2b8daa.webp 960w, /Assets/previews/step-dj3-1200-5abade42bb.webp 1200w" sizes="(max-width: 500px) 77vw, (max-width: 900px) 87vw, min(26vw, 372px)" width="1200" height="800" alt="The finished DJ website on a phone, next to a record and the DJ’s cards" decoding="async" loading="lazy" /></li>
           </ol>
         </div>
       </section>
-      <section class="band offer" id="price" aria-labelledby="price-title">
+      <section class="band pricing" id="price" aria-labelledby="price-title">
         <div class="wrap">
-          <div>
-            <h2 id="price-title">What it <em>costs</em></h2>
-            <p>A site with your work, your story and a contact form starts at <b>$750</b>. I quote shops and booking calendars separately.</p>
-            <a class="button" href="#contact">Ask for a quote</a>
+          <h2 id="price-title">What it <em>costs</em></h2>
+          <div class="pricing-layout">
+            <div class="price-feature">
+              <h3>A portfolio website</h3>
+              <p class="price-feature-amount">From $750</p>
+              <p>Give galleries, venues and buyers one place to see your work, read your bio and get in touch.</p>
+              <p class="price-scope">Up to five pages, with a contact form and Google Search setup. Domain fees are separate.</p>
+            </div>
+            <dl class="price-options">
+              <div><dt>Shops and booking calendars <span>By quote</span></dt><dd>Let buyers hear a sample, pay and download your work. Show available dates and collect booking requests.</dd></div>
+              <div><dt>Existing site improvements <span>By quote</span></dt><dd>Refresh your portfolio or make your work quicker to browse on phones.</dd></div>
+              <div><dt>Hosting and updates <span>$25/month, optional</span></dt><dd>Hosting and up to 30 minutes of small updates each month.</dd></div>
+            </dl>
           </div>
-          <ol>
-              <li><details name="offer" open><summary><h3>A new website</h3><span>From $750</span></summary><ul><li>Give galleries, buyers and venues a portfolio, a short bio and a way to enquire</li><li>Up to five pages, designed for phones and larger screens</li><li>A contact form that sends enquiries to your inbox</li><li>Setup for Google Search and your web address (domain fees are separate)</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Shops, dates and bookings</h3><span>By quote</span></summary><ul><li>Let listeners hear a sample before buying</li><li>Take payment and deliver downloads automatically</li><li>Show available dates and collect booking requests</li><li>I’ll confirm what’s included and the price before work begins</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Improve an existing site</h3><span>By quote</span></summary><ul><li>Send me your link and I’ll check what’s getting in the way</li><li>Speed up slow pages and fix awkward mobile layouts</li><li>Update outdated photos, prices and information</li></ul></details></li>
-              <li><details name="offer"><summary><h3>Managing it for you</h3><span>$25 a month, optional</span></summary><ul><li>Hosting and keeping the site online</li><li>Up to 30 minutes of small changes a month, like new dates or photos</li><li>I quote anything bigger first</li><li>You can also take the site and host it yourself</li></ul></details></li>
-          </ol>
         </div>
       </section>
       <section class="band faq" aria-labelledby="faq-title">
@@ -185,8 +198,8 @@
       <section class="contact" aria-labelledby="contact-title">
         <div class="wrap contact-grid" id="contact">
           <div class="contact-copy">
-            <h2 id="contact-title">Tell me about <em>your work</em></h2>
-            <p>Send a link to your work and tell me what you’d like people to buy, book or ask about. I usually reply within 24 hours with a starting point. <a href="/about/">More about me</a></p>
+            <h2 id="contact-title">Get <em>in touch</em></h2>
+            <p>Whether it’s a website, a job or a question, send me a few lines. If you already have a site, include the link. I usually reply within 24 hours.</p>
             <a class="link" href="mailto:riley.pigneguy@gmail.com">riley.pigneguy@gmail.com</a>
             <button class="copy-button" type="button" data-copy>Copy email address</button>
             <p class="visually-hidden copy-status" role="status"></p>
@@ -218,13 +231,12 @@
                 />
               </div>
               <div class="form-field">
-                <label for="contact-message">What did you have in mind?</label
+                <label for="contact-message">Your message</label
                 ><textarea
                   id="contact-message"
                   name="message"
                   rows="5"
                   maxlength="5000"
-                  placeholder="I make … and I’d like people to be able to …"
                   required
                   aria-describedby="form-status"
                 ></textarea>

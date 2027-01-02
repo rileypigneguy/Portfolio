@@ -7,6 +7,8 @@ body{margin:0;overflow:hidden}
 .tab{height:52px;display:flex;align-items:center;gap:9px;padding:0 22px;background:#f1efeb;position:relative}
 .tab i{width:13px;height:13px;border-radius:9px;background:#cbc7c0}
 .tab b{position:absolute;left:50%;transform:translateX(-50%);height:34px;padding:0 22px;border-radius:17px;background:#fff;color:#2a2725;font:550 17px/34px M;white-space:nowrap}
+/* The bar reaches 2px over the page: at in-between zooms, a sliver of the page scrolling behind a fixed header shows along the header's top edge */
+.tab{z-index:2;padding-bottom:2px;margin-bottom:-2px}
 .tall .tab i{display:none}.tall .tab{height:40px}.tall .tab b{height:28px;font-size:14px;line-height:28px;padding:0 16px}.tall .card{border-radius:26px}
 .pg{position:relative;overflow:hidden}.pg img{display:block;position:absolute;left:0;top:0;width:100%}.pg iframe{border:0;display:block}
 #cur{position:absolute;left:0;top:0;width:40px;height:40px;opacity:0;transform-origin:0 0;filter:drop-shadow(0 4px 6px #0006)}

@@ -232,6 +232,8 @@ header.over .state.open::before {
 
 /* The day, drawn to scale from seven to three, with a line at the time it is now. */
 .day {
+  position: relative;
+  margin-top: -2px; /* overlaps the photo, or a pale line can show between them when the page is scaled */
   padding-block: clamp(34px, 4vw, 60px);
   background: var(--green);
   color: var(--brick);
