@@ -200,8 +200,7 @@
         color: var(--soft);
         font-size: 15px;
       }
-      .dish.out b,
-      .dish.hidden b {
+      .dish.out b {
         opacity: 0.6;
       }
       .dish.out small {
@@ -211,6 +210,10 @@
       .dish .button {
         padding-inline: 10px;
         font-size: 16px;
+      }
+      .removed {
+        background: none;
+        box-shadow: inset 0 0 0 2px var(--line);
       }
       .none {
         padding-block: 14px;
@@ -463,7 +466,6 @@
           <label><input type="checkbox" name="vg" />Vegan</label>
           <label><input type="checkbox" name="gf" />Gluten free</label>
           <label><input type="checkbox" name="milk" />Comes with a choice of milk</label>
-          <label><input type="checkbox" name="hidden" />Hide it from customers for now</label>
         </div>
         <p class="error" role="alert"></p>
         <div class="acts">
@@ -588,39 +590,76 @@
 
       function draw() {
         const held = document.activeElement?.dataset?.key;
-        const all = sections.flatMap((group) => group.items);
-        const out = all.filter((item) => isOut(item) && !item.hidden).length;
-        const hidden = all.filter((item) => item.hidden).length;
-        $("[data-summary]").textContent = [`${all.length} ${all.length === 1 ? "item" : "items"}`, out && `${out} sold out`, hidden && `${hidden} hidden`].filter(Boolean).join(", ");
+        const all = sections.flatMap((group) => group.items.filter((item) => !item.hidden));
+        const removed = sections.flatMap((group) => group.items.filter((item) => item.hidden).map((item) => ({ item, group })));
+        const out = all.filter(isOut).length;
+        $("[data-summary]").textContent = [`${all.length} ${all.length === 1 ? "item" : "items"}`, out && `${out} sold out`, removed.length && `${removed.length} removed`].filter(Boolean).join(", ");
         $("[data-reset]").hidden = JSON.stringify(sections) === JSON.stringify(written);
         $("[data-groups]").replaceChildren(
           ...sections.map((group, i) => {
             const add = make("button", { type: "button", className: "button", textContent: "Add an item", onclick: () => open(null, i) });
             add.dataset.key = `add-${i}`;
             add.setAttribute("aria-label", `Add an item to ${group.title}`);
-            const list = make("ul", {}, ...group.items.map((item) => make("li", {}, editing?.id === item.id ? editing.form : row(item))));
+            const list = make("ul", {}, ...group.items.filter((item) => !item.hidden).map((item) => make("li", {}, editing?.id === item.id ? editing.form : row(item))));
             if (editing && !editing.id && editing.group === i) list.prepend(make("li", {}, editing.form));
             if (!list.children.length) list.append(make("li", { className: "none", textContent: "Nothing here, so customers don’t see this heading." }));
             return make("section", { className: "group" }, make("div", {}, make("h2", { textContent: group.title }), add), list);
           }),
+          ...(removed.length
+            ? [
+                make(
+                  "section",
+                  { className: "group removed" },
+                  make("div", {}, make("h2", { textContent: "Removed items" })),
+                  make("ul", {}, ...removed.map(({ item, group }) => make("li", {}, removedRow(item, group)))),
+                ),
+              ]
+            : []),
         );
         if (held) $(`[data-key="${held}"]`)?.focus({ preventScroll: true });
       }
 
+      // Customers don't see these. Bringing one back puts it where it was, details and all.
+      function removedRow(item, group) {
+        const back = make("button", {
+          type: "button",
+          className: "button",
+          textContent: "Bring back",
+          onclick: () => change(`${item.name} is back on the menu.`, item.id, () => delete find(item.id)?.item.hidden),
+        });
+        back.setAttribute("aria-label", `Bring back ${item.name}`);
+        const drop = make("button", {
+          type: "button",
+          className: "button",
+          textContent: "Delete",
+          onclick: () =>
+            change(`${item.name} is deleted for good.`, "", () => {
+              const found = find(item.id);
+              if (found) found.group.items = found.group.items.filter((other) => other !== found.item);
+            }),
+        });
+        drop.setAttribute("aria-label", `Delete ${item.name} for good`);
+        return make(
+          "div",
+          { className: "dish" },
+          make("div", {}, make("b", { textContent: item.name }), make("small", { textContent: `From ${group.title}` })),
+          make("span", { textContent: money(item.price) }),
+          back,
+          drop,
+        );
+      }
+
       function row(item) {
         const out = isOut(item);
-        const about = item.hidden
-          ? "Hidden from customers"
-          : out
-            ? `Sold out. Back ${backOn()} by itself`
-            : item.diet.split(" ").filter(Boolean).map((d) => DIET[d]).join(", ");
+        const about = out
+          ? `Sold out. Back ${backOn()} by itself`
+          : item.diet.split(" ").filter(Boolean).map((d) => DIET[d]).join(", ");
         const toggle = make("button", {
           type: "button",
           className: out ? "button main" : "button",
-          textContent: item.hidden ? "Show it again" : out ? "Put it back" : "Mark sold out",
+          textContent: out ? "Put it back" : "Mark sold out",
           onclick: () => {
-            if (item.hidden) change(`${item.name} is back on the menu.`, item.id, () => delete find(item.id)?.item.hidden);
-            else if (out) change(`${item.name} is back on.`, item.id, () => delete find(item.id)?.item.out);
+            if (out) change(`${item.name} is back on.`, item.id, () => delete find(item.id)?.item.out);
             else
               change(`${item.name} is sold out ${service().label === "today" ? "for today" : `for ${service().label.replace("on ", "")}`}.`, item.id, () => {
                 const found = find(item.id);
@@ -635,7 +674,7 @@
         edit.setAttribute("aria-label", `Edit ${item.name}`);
         return make(
           "div",
-          { className: `dish${item.hidden ? " hidden" : out ? " out" : ""}` },
+          { className: `dish${out ? " out" : ""}` },
           make("div", {}, make("b", { textContent: item.name }), ...(about ? [make("small", { textContent: about })] : [])),
           make("span", { textContent: money(item.price) }),
           toggle,
@@ -667,7 +706,6 @@
           field.about.value = item.about;
           for (const d of item.diet.split(" ").filter(Boolean)) field[d].checked = true;
           field.milk.checked = item.milk;
-          field.hidden.checked = Boolean(item.hidden);
         }
         field.vg.addEventListener("change", () => field.vg.checked && (field.v.checked = true));
         field.v.addEventListener("change", () => !field.v.checked && (field.vg.checked = false));
@@ -676,9 +714,11 @@
         remove.hidden = !item;
         remove.addEventListener("click", () => {
           editing = null;
-          change(`${item.name} is off the menu.`, item.id, () => {
+          change(`${item.name} is off the menu. It’s under Removed items if you want it back.`, item.id, () => {
             const found = find(item.id);
-            if (found) found.group.items = found.group.items.filter((other) => other !== found.item);
+            if (!found) return;
+            found.item.hidden = true;
+            delete found.item.out;
           });
         });
         form.addEventListener("submit", (event) => {
@@ -703,8 +743,8 @@
         const price = Number(typed);
         if (!name) return wrong("Give it a name.", field.name);
         sections = currentMenu(written);
-        if (sections.some((group) => group.items.some((item) => item.id !== id && item.name.toLowerCase() === name.toLowerCase())))
-          return wrong(`${name} is already on the menu.`, field.name);
+        const twin = sections.flatMap((group) => group.items).find((item) => item.id !== id && item.name.toLowerCase() === name.toLowerCase());
+        if (twin) return wrong(twin.hidden ? `${name} is in your removed items. Bring it back from the bottom of this page.` : `${name} is already on the menu.`, field.name);
         if (!/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(typed) || !price) return wrong("Add a price, like 18 or 18.50.", field.price);
         if (price > 500) return wrong("That price is over $500. Check it’s right.", field.price);
         const to = Number(field.group.value);
@@ -715,10 +755,9 @@
           price,
           diet: ["v", "vg", "gf"].filter((d) => field[d].checked).join(" "),
           milk: field.milk.checked,
-          ...(field.hidden.checked && { hidden: true }),
         };
         editing = null;
-        change(id ? `${name} is saved.` : made.hidden ? `${name} is saved, and hidden for now.` : `${name} is on the menu.`, made.id, () => {
+        change(id ? `${name} is saved.` : `${name} is on the menu.`, made.id, () => {
           const found = id && find(id);
           if (found?.item.out) made.out = found.item.out;
           if (found && to === from) return found.group.items.splice(found.group.items.indexOf(found.item), 1, made);
