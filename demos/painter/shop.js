@@ -191,8 +191,8 @@ const workdays = (() => {
 const BOOKED = (() => {
   const before = workdays.filter((day) => day < iso(firstStart));
   const gaps = [2, 5, 6];
-  const names = [["Ros’s hallway", "Morley"], ["Toni’s bedroom", "Bedford"], ["Carl’s unit", "Bassendean"]];
-  const jobs = names.map(([name, place]) => ({ name, place, days: [] }));
+  const names = [["Ros", "Morley", "Paint the hallway"], ["Toni", "Bedford", "Paint the bedroom"], ["Carl", "Bassendean", "Paint the unit"]];
+  const jobs = names.map(([name, place, task]) => ({ name, place, task, days: [] }));
   before.forEach((day, i) => !gaps.includes(i) && jobs[i < 2 ? 0 : i < 5 ? 1 : 2].days.push(day));
   return { jobs, gaps: gaps.map((i) => before[i]) };
 })();
@@ -201,7 +201,7 @@ const diary = (state) => [
   ...BOOKED.jobs,
   ...allRequests(state)
     .filter((r) => r.did.days && (r.did.what === "yes" || r.did.what === "sent"))
-    .map((r) => ({ id: r.id, name: `${r.name}’s ${r.kind === "inside" ? "walls" : "house"}`, place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
+    .map((r) => ({ id: r.id, name: r.name, task: r.kind === "inside" ? "Paint the walls" : "Paint the outside", place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
 ];
 // Every place a job of `count` days could start, earliest first. `skip` is the job being moved.
 function starts(count, state, skip) {

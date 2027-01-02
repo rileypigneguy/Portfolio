@@ -314,47 +314,70 @@
         position: sticky;
         top: calc(var(--demo-height) + 20px);
       }
-      .diary > p {
-        margin: -6px 0 14px;
-        color: var(--soft);
+      /* One row a day: what Theo and Lena paint together, then who Theo goes to see on his own. */
+      .days {
+        max-height: calc(100vh - var(--demo-height) - 150px);
+        overflow: auto;
+        padding: 0 16px 10px;
+        border-radius: var(--round);
+        background: #fff;
       }
+      .who,
       .week {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 5px 4px;
-        padding: 10px 0 14px;
+        grid-template-columns: 58px minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 5px 10px;
+      }
+      .who {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+        padding: 14px 0 10px;
+        background: #fff;
+        font-size: 15px;
+        line-height: 1.3;
+        color: var(--soft);
+      }
+      .who p:first-child {
+        grid-column: 2;
+      }
+      .who b {
+        display: block;
+        color: var(--ink);
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      .week {
+        grid-auto-rows: minmax(44px, auto);
+        padding: 10px 0;
         border-top: 1px solid var(--line);
       }
       .week time {
-        font-size: 15px;
-        color: var(--soft);
-      }
-      .week time.gone {
-        opacity: 0.45;
-      }
-      .block {
-        min-height: 50px;
-        padding: 6px 10px;
-        border-radius: 9px;
-        background: #dcddd6;
+        grid-column: 1;
+        padding-top: 9px;
         font-size: 15px;
         line-height: 1.25;
-        overflow: hidden;
+        color: var(--soft);
       }
       .block,
       .call {
+        padding: 8px 12px;
+        border-radius: 9px;
+        font-size: 15px;
+        line-height: 1.3;
         overflow-wrap: anywhere;
       }
-      .block small,
-      .block b,
-      .block span {
-        display: block;
-        font-size: inherit;
+      .block {
+        grid-column: 2;
       }
-      .block.held {
-        border: 1.5px solid var(--new);
-        background: #f6e3da;
-        color: var(--ink);
+      .block b,
+      .call b {
+        display: block;
+        font-size: 16px;
+      }
+      .block,
+      .key i {
+        background: #dcddd6;
       }
       .block.free {
         border: 1.5px dashed #9da29c;
@@ -365,12 +388,21 @@
         background: none;
         color: var(--soft);
       }
-      .block.fresh:not(.held) {
+      .block.fresh,
+      .key .fresh {
         background: var(--new);
         color: #fff;
+      }
+      .block.fresh {
         animation: land 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
       }
-      .block.still:not(.held) {
+      .block.held,
+      .key .held {
+        background: #f6e3da;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1.5px var(--new);
+      }
+      .block.still {
         animation: none;
       }
       @keyframes land {
@@ -379,24 +411,20 @@
           opacity: 0;
         }
       }
-      .call {
-        min-height: 42px;
-        padding: 4px 8px;
-        border-radius: 9px;
-        background: #fff;
-        box-shadow: inset 0 0 0 1.5px var(--pick);
-        font-size: 14px;
-        line-height: 1.25;
+      .calls {
+        grid-column: 3;
+        display: grid;
+        gap: 5px;
+        align-content: start;
       }
-      .call b {
-        display: block;
-        white-space: nowrap;
+      .call {
+        box-shadow: inset 0 0 0 1.5px var(--pick);
       }
       .key {
         display: flex;
         flex-wrap: wrap;
         gap: 6px 20px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
         font-size: 15px;
       }
       .key li {
@@ -406,8 +434,7 @@
       }
       .key i {
         width: 24px;
-        min-height: 16px;
-        padding: 0;
+        height: 16px;
         border-radius: 5px;
       }
       .tools {
@@ -478,6 +505,13 @@
         .diary {
           position: static;
         }
+        .days {
+          max-height: none;
+          overflow: visible;
+        }
+        .who {
+          top: var(--demo-height);
+        }
       }
       @media (max-width: 560px) {
         .score {
@@ -494,17 +528,24 @@
         .asks > li {
           padding: 16px;
         }
-        .block {
-          min-height: 44px;
-          padding: 5px 6px;
-          font-size: 13px;
+        .days {
+          margin-inline: -4px;
+          padding-inline: 10px;
         }
+        .who,
+        .week {
+          grid-template-columns: 46px minmax(0, 1.25fr) minmax(0, 1fr);
+          gap: 5px 7px;
+        }
+        .who {
+          font-size: 14px;
+        }
+        .who b {
+          font-size: 17px;
+        }
+        .block,
         .call {
-          padding: 4px 5px;
-          font-size: 12px;
-        }
-        .block span {
-          display: none;
+          padding: 7px 9px;
         }
         .asks .pics img {
           width: 104px;
@@ -538,16 +579,20 @@
         <ul class="asks" data-asks></ul>
       </section>
       <section class="diary" aria-labelledby="diary-title">
-        <h2 id="diary-title">Painting and visits</h2>
-        <p>Every name is a customer. Theo and Lena paint each job together, and Theo does the visits after work and on Saturdays.</p>
+        <h2 id="diary-title">Who’s doing what</h2>
         <ul class="key">
-          <li><i class="block"></i>Painting, already booked</li>
-          <li><i class="block fresh still"></i>Painting, won from a request</li>
-          <li><i class="block held"></i>Price sent, days held</li>
-          <li><i class="call"></i>Visit to quote</li>
+          <li><i></i>Already booked</li>
+          <li><i class="fresh"></i>New, from a request</li>
+          <li><i class="held"></i>Price sent, days held</li>
         </ul>
-        <div data-weeks></div>
-        <button type="button" class="plain" data-later>Show four more weeks</button>
+        <div class="days" data-days tabindex="0" role="region" aria-labelledby="diary-title">
+          <div class="who" aria-hidden="true">
+            <p><b>Theo and Lena</b>Painting, 7 am to 5 pm</p>
+            <p><b>Theo</b>Visits to quote, after work</p>
+          </div>
+          <div data-weeks></div>
+          <button type="button" class="plain" data-later>Show two more weeks</button>
+        </div>
       </section>
     </main>
     <div class="wrap tools">
@@ -581,7 +626,7 @@
     </dialog>
     <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 
-    <script src="/demos/painter/shop.js?v=jobs-2"></script>
+    <script src="/demos/painter/shop.js?v=jobs-3"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -827,7 +872,7 @@
           say(`Sent ${dollars(did.price)} for ${span(did.days)}. Those days are held while ${r.name} decides.${did.refunded ? ` The $${did.refunded} visit fee was refunded.` : ""}`);
           actions(button("Take it back", () => settle(r.id, { what: null }), "plain"));
         } else if (did.what === "yes") {
-          say(`${r.name} said yes to ${dollars(did.price)}. Painting ${span(did.days)}.${less}`, true);
+          say(`${r.name} said yes to ${dollars(did.price)}. Theo and Lena paint ${span(did.days)}.${less}`, true);
           const move = make("select");
           const fill = () => {
             move.replaceChildren(...starts(did.days.length, now(), r.id).slice(0, 40).map((run) => make("option", { value: run.join(" ") }, span(run))));
@@ -838,7 +883,7 @@
           move.addEventListener("change", () => settle(r.id, { days: move.value.split(" ") }));
           li.append(make("div", { className: "do" }, make("label", {}, "Move the job", move), button("Job’s off", () => settle(r.id, { what: null }), "plain")));
         } else if (r.visit && !draft.pricing) {
-          say(`${r.visit.fee ? `Visit booked and $${r.visit.fee} paid` : "Free visit booked"}. ${longDay(r.visit.day)}, ${clock(r.visit.hour)}.`, true);
+          say(`Theo visits on ${longDay(r.visit.day)}, ${clock(r.visit.hour)}. ${r.visit.fee ? `$${r.visit.fee} paid.` : "No fee."}`, true);
           const move = make("select");
           const fill = () => {
             const times = [r.visit, ...visitTimes(now())].sort((a, z) => a.day.localeCompare(z.day) || a.hour - z.hour);
@@ -887,62 +932,70 @@
         else if (event.target === viewer || "shut" in event.target.dataset) viewer.close();
       });
 
-      // Monday to Saturday. A job that runs over a weekend carries on in the next row.
-      let showing = 4;
+      // A row a day, Monday to Saturday. A job covers the days it takes, and starts again after a weekend.
+      let showing = 2;
       $("[data-later]").addEventListener("click", () => {
-        showing += 4;
+        showing += 2;
         draw();
       });
+      const person = (job) => `Customer: ${job.name}, ${job.place}`;
       function weeks(state) {
         const jobs = diary(state);
         const visits = allRequests(state).filter((r) => r.visit);
         const monday = dateOf(workdays[0]);
         monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+        // Far enough to show everything that is booked.
+        const end = [...jobs.flatMap((job) => job.days), ...visits.map((r) => r.visit.day)].sort().at(-1);
+        showing = Math.max(showing, Math.floor((dateOf(end) - monday) / 6048e5) + 1);
         const rows = [];
         for (let w = 0; w < showing; w++) {
-          const row = make("div", { className: "week" });
-          const days = [...Array(6).keys()].map((i) => iso(dayAhead(w * 7 + i, iso(monday))));
-          days.forEach((day) => row.append(make("time", { dateTime: day, className: day <= perthToday ? "gone" : "" }, says(dateOf(day), { weekday: "short", day: "numeric", ...(w > 3 && { month: "short" }) }).replace(",", ""))));
+          const week = make("div", { className: "week" });
+          const days = [...Array(6).keys()].map((i) => iso(dayAhead(w * 7 + i, iso(monday)))).filter((day) => day > perthToday);
           let last = null;
           days.forEach((day, i) => {
-            if (i < 5 && holiday(dateOf(day))) {
-              const off = make("div", { className: "block off" }, "Holiday");
-              off.style.gridArea = `2 / ${i + 1}`;
-              row.append(off);
-            }
-            if (i === 5 || !workdays.includes(day)) return void (last = null);
+            const date = dateOf(day);
+            const time = make("time", { dateTime: day }, says(date, { weekday: "short" }), make("br"), says(date, { day: "numeric", month: "short" }));
+            time.style.gridRow = i + 1;
+            week.append(time);
+            const calls = visits.filter((r) => r.visit.day === day).sort((a, z) => a.visit.hour - z.visit.hour);
             const job = jobs.find((j) => j.days.includes(day));
-            if (job && last?.job === job) {
-              last.el.style.gridColumn = `${last.from} / ${i + 2}`;
-              return;
+            if (job && last?.job === job) last.el.style.gridRow = `${last.from} / ${i + 2}`;
+            else {
+              const el = job
+                ? make(
+                    "div",
+                    { className: `block${job.held ? " held" : job.fresh ? " fresh" : ""}${shown.has(job.id) ? " still" : ""}` },
+                    make("b", {}, job.held ? `${job.task}, if they say yes` : job.days[0] < day ? `${job.task}, continued` : job.task),
+                    person(job),
+                  )
+                : workdays.includes(day)
+                  ? make("div", { className: "block free" }, "Free to paint")
+                  : make("div", { className: "block off" }, holiday(date) ? "Public holiday" : "No painting");
+              el.style.gridRow = i + 1;
+              if (job?.fresh) el.dataset.job = job.id;
+              week.append(el);
+              last = job ? { job, el, from: i + 1 } : null;
             }
-            const el = job
-              ? make(
-                  "div",
-                  { className: `block${job.fresh ? " fresh" : ""}${job.held ? " held" : ""}${shown.has(job.id) ? " still" : ""}`, title: `${job.held ? "Held for" : "Painting"} ${job.name}, ${job.place}` },
-                  make("small", {}, job.held ? "Held" : "Paint"),
-                  make("b", {}, job.name),
-                  make("span", {}, job.place),
-                )
-              : make("div", { className: "block free" }, "Free");
-            el.style.gridArea = `2 / ${i + 1}`;
-            row.append(el);
-            last = job ? { job, el, from: i + 1 } : null;
+            if (calls.length) {
+              const box = make("div", { className: "calls" }, ...calls.map((r) => make("div", { className: "call" }, make("b", {}, `${clock(r.visit.hour)}, visit`), person({ name: r.name, place: r.suburb }))));
+              box.style.gridRow = i + 1;
+              week.append(box);
+            }
           });
-          const most = {};
-          for (const r of visits.sort((a, z) => a.visit.hour - z.visit.hour)) {
-            const i = days.indexOf(r.visit.day);
-            if (i < 0) continue;
-            most[i] = (most[i] ?? 2) + 1;
-            const el = make("div", { className: "call", title: `Theo visits ${r.name} in ${r.suburb} to quote` }, make("b", {}, clock(r.visit.hour)), `Visit ${r.name}`);
-            el.style.gridArea = `${most[i]} / ${i + 1}`;
-            row.append(el);
-          }
-          rows.push(row);
+          if (days.length) rows.push(week);
+        }
+        return rows;
+      }
+      // Bring a job that has just landed into view, inside the calendar only.
+      function landed(state) {
+        const box = $("[data-days]");
+        for (const job of diary(state).filter((each) => each.fresh && !each.held && !shown.has(each.id))) {
+          const el = box.querySelector(`[data-job="${job.id}"]`);
+          const gap = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+          if (gap < 80 || gap > box.clientHeight - 90) box.scrollTop += gap - 90;
         }
         shown.clear();
-        for (const job of jobs) if (job.fresh && !job.held) shown.add(job.id);
-        return rows;
+        for (const job of diary(state)) if (job.fresh && !job.held) shown.add(job.id);
       }
 
       // Only the requests that changed are drawn again, so an answer from one customer never
@@ -986,6 +1039,7 @@
           replies(r);
         });
         $("[data-weeks]").replaceChildren(...weeks(state));
+        landed(state);
       }
       addEventListener("storage", (event) => event.key === KEY && draw(true));
       $("[data-clear]").addEventListener("click", () => {
