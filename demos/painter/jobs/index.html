@@ -372,7 +372,7 @@
       }
       .week {
         display: grid;
-        grid-template-columns: 46px repeat(5, minmax(0, 1fr)) repeat(var(--rest, 1), minmax(0, 0.8fr));
+        grid-template-columns: 52px repeat(5, minmax(0, 1fr)) repeat(var(--rest, 1), minmax(0, 0.8fr));
         gap: 5px;
         padding: 12px 0 14px;
       }
@@ -390,6 +390,11 @@
         padding-top: 9px;
         font-size: 16px;
         letter-spacing: -0.01em;
+      }
+      .week .late {
+        color: var(--soft);
+        font-size: 14.5px;
+        line-height: 1.25;
       }
       .block {
         min-width: 0;
@@ -932,7 +937,7 @@
     </dialog>
     <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 
-    <script src="/demos/painter/shop.js?v=jobs-5"></script>
+    <script src="/demos/painter/shop.js?v=jobs-6"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -991,8 +996,12 @@
         return { days, who: names.length > 1 ? "" : names[0] };
       }
       const called = (job) => (job.off ? "a day off" : (job.title ?? `${job.name}’s job`));
+      const visitsDuring = (plan, state, id) => allRequests(state).filter((r) => r.visit && r.id !== id && plan[`${r.visit.day} Theo`] & duringWork(r.visit.hour));
       function warning(plan, id) {
-        const found = clashes(plan, now(), id);
+        const state = now();
+        // Visits in the middle of the painting count as well.
+        const visits = visitsDuring(plan, state, id).map((r) => ({ job: { id: `visit-${r.id}`, title: `a visit to ${r.name} at ${clock(r.visit.hour)}` }, day: r.visit.day, name: "Theo" }));
+        const found = [...clashes(plan, state, id), ...visits].sort((a, z) => a.day.localeCompare(z.day));
         if (!found.length) return "";
         const lines = new Map();
         for (const { job, day, name } of found) {
@@ -1008,7 +1017,7 @@
         const { day, hour } = r.visit;
         const other = allRequests(state).find((each) => each.id !== r.id && each.visit?.day === day && Math.abs(each.visit.hour - hour) < 0.5);
         if (other) return `Heads up: Theo visits ${other.name} at ${clock(other.visit.hour)} that day.`;
-        const job = diary(state).find((each) => each.plan[`${day} Theo`] & halfAt(hour) && (each.off || (hour >= 7 && hour < 17)));
+        const job = diary(state).find((each) => each.plan[`${day} Theo`] & (each.off ? halfAt(hour) : duringWork(hour)));
         return job ? `Heads up: Theo has ${called(job)} then.` : "";
       }
 
@@ -1400,7 +1409,7 @@
         const kind = [job.held ? "held" : job.asked && "fresh", shown.has(job.id) && "still", clash && "clash"].filter(Boolean).join(" ");
         const many = names.length > 1;
         const title = job.off ? `${both(names)} ${many ? "are" : "is"} off` : job.title ? `${both(names)}: ${job.title}` : `${both(names)} ${many ? "paint" : "paints"} ${job.what}`;
-        const about = [part < 3 && PART[part], job.name && `for ${job.name}`, job.name && large && job.place, job.held && "if they say yes"].filter(Boolean).join(", ");
+        const about = [job.name && `for ${job.name}`, job.name && large && job.place, !(job.off && part === 3) && HOURS[part], job.held && "if they say yes"].filter(Boolean).join(", ");
         return block(
           kind,
           large && (() => moveJob(job)),
@@ -1412,7 +1421,7 @@
       }
       const visitBlock = (r, large) => {
         const clash = visitWarning(r, now());
-        return block(`call${clash ? " clash" : ""}`, large && (() => toRequest(r.id)), make("b", {}, `Theo visits ${r.name}`), `${clock(r.visit.hour)}${large ? `, ${r.suburb}` : ""}`, clash && make("span", { className: "warn" }, "Clash"), make("span", { className: "hush" }, `, ${shortDay(r.visit.day)}`));
+        return block(`call${clash ? " clash" : ""}`, large && (() => toRequest(r.id)), make("b", {}, `Theo visits ${r.name}`), `${clock(r.visit.hour)}${r.visit.hour >= 17 ? ", after work" : ""}${large ? `, ${r.suburb}` : ""}`, clash && make("span", { className: "warn" }, "Clash"), make("span", { className: "hush" }, `, ${shortDay(r.visit.day)}`));
       };
       const dayName = (day) => make("time", { dateTime: day }, says(dateOf(day), { weekday: "short" }), make("br"), says(dateOf(day), { day: "numeric", month: "short" }));
       const FREE = { 1: "Morning free", 2: "Afternoon free", 3: "Free" };
@@ -1489,9 +1498,14 @@
         });
         rows.forEach((name, i) => {
           const title = make("h3", {}, name);
-          title.style.gridRow = `${i ? 2 + up : 2} / span ${count(name) + (name === "Theo" && calls.length ? 1 : 0)}`;
+          title.style.gridRow = `${i ? 2 + up : 2} / span ${count(name)}`;
           week.append(title);
         });
+        if (calls.length) {
+          const title = make("h3", { className: "late" }, calls.every((r) => r.visit.hour >= 17) ? "After work" : "Visits");
+          title.style.gridRow = under;
+          week.append(title);
+        }
         return week;
       }
       function weekList(w, { jobs, visits, doubled }, who, large) {
@@ -1668,7 +1682,7 @@
               ...weekDays(w).map((day) => {
                 const date = dateOf(day);
                 const mine = split(plan, day, (names, bits) => make("b", {}, said(names, bits)));
-                const clash = others.some((job) => PAINTERS.some((name) => job.plan[`${day} ${name}`] & plan[`${day} ${name}`]));
+                const clash = others.some((job) => PAINTERS.some((name) => job.plan[`${day} ${name}`] & plan[`${day} ${name}`])) || visitsDuring(plan, state, id).some((r) => r.visit.day === day);
                 const cell = make(
                   "button",
                   { type: "button", className: `cell${clash ? " clash" : ""}${isWorkday(day) ? "" : " rest"}`, disabled: day < perthToday && !mine.length },

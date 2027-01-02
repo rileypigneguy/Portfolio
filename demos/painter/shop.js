@@ -171,9 +171,12 @@ const allRequests = (state = load()) =>
     return { ...r, did, photos: [...r.photos, ...(did.extra ?? [])], visit: did.visit === undefined ? r.visit : did.visit };
   });
 const halfAt = (hour) => (hour < 12 ? 1 : 2);
-// Someone else has that time, or Theo has the day off.
+// Painting is 7 am to 5 pm, with the halves meeting at noon. These are the halves a half-hour visit would cut into.
+const HOURS = { 1: "7 am to noon", 2: "noon to 5 pm", 3: "7 am to 5 pm" };
+const duringWork = (hour) => (hour < 12 && hour + 0.5 > 7 ? 1 : 0) | (hour < 17 && hour + 0.5 > 12 ? 2 : 0);
+// Someone else has that time, or Theo is painting or has the day off.
 const taken = (day, hour, state = load()) =>
-  allRequests(state).some((r) => r.visit?.day === day && Math.abs(r.visit.hour - hour) < 0.5) || state.own.some((job) => job.off && job.plan[`${day} Theo`] & halfAt(hour));
+  allRequests(state).some((r) => r.visit?.day === day && Math.abs(r.visit.hour - hour) < 0.5) || diary(state).some((job) => job.plan[`${day} Theo`] & (job.off ? halfAt(hour) : duringWork(hour)));
 // The times to offer someone: the next two days Theo is on their side of town, and a Saturday.
 const offers = (suburb, busy = () => false) => {
   const side = sideOf(suburb);
@@ -233,6 +236,7 @@ const clashes = (plan, state, skip) =>
 function starts(count, state, skip, who) {
   const busy = {};
   for (const job of diary(state)) if (job.id !== skip) for (const key in job.plan) busy[key] |= job.plan[key];
+  for (const r of allRequests(state)) if (r.visit && r.id !== skip) busy[`${r.visit.day} Theo`] |= duringWork(r.visit.hour);
   const plans = [];
   const long = Math.ceil(count);
   for (let i = 0; i + long <= workdays.length; i++) {
