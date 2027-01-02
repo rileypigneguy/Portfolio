@@ -5,7 +5,7 @@ const barberPair = (() => {
   const caption = walkthrough?.querySelector("p");
   const prompt = caption?.textContent;
   const follow = mountCounter(root, "Three Chairs", "Shop calendar", `
-      <img class="pair-cut" src="/Assets/previews/barber-haircut-560-16c95b2a89.webp" srcset="/Assets/previews/barber-haircut-280-fa0b071d67.webp 280w, /Assets/previews/barber-haircut-400-f928ad66cc.webp 400w, /Assets/previews/barber-haircut-560-16c95b2a89.webp 560w" sizes="232px" alt="" loading="lazy">
+      <img class="pair-cut" src="/Assets/previews/barber-scissors-2200-378bbeebf9.webp" srcset="/Assets/previews/barber-scissors-280-515e650119.webp 280w, /Assets/previews/barber-scissors-400-f27c6864df.webp 400w, /Assets/previews/barber-scissors-640-c58f33cca3.webp 640w, /Assets/previews/barber-scissors-960-b7c236c8de.webp 960w, /Assets/previews/barber-scissors-1280-b8a5c2cd87.webp 1280w, /Assets/previews/barber-scissors-1600-ef35bb689a.webp 1600w, /Assets/previews/barber-scissors-2200-378bbeebf9.webp 2200w" sizes="232px" alt="" loading="lazy" />
       <div data-select>
         <div class="pair-title">Haircut · $50</div>
         <label class="pair-field">Day <select data-date></select></label>
@@ -35,11 +35,6 @@ const barberPair = (() => {
   const element = (tag, textContent) => Object.assign(document.createElement(tag), { textContent });
   for (const name of BARBERS) {
     const th = element("th", name);
-    const portrait = document.createElement("img");
-    portrait.src = PORTRAITS[name];
-    portrait.alt = "";
-    portrait.loading = "lazy";
-    th.prepend(portrait);
     th.scope = "col";
     get("thead tr").append(th);
   }

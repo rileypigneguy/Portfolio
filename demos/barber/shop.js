@@ -2,11 +2,6 @@
 // What the booking page and the barber's diary share. A booking made on one shows up on the other.
 // It is kept in this browser only and sent nowhere, and the mobile number isn't kept at all.
 const BARBERS = ["Marcus", "Toby", "Jay"];
-const PORTRAITS = {
-  Marcus: "/Assets/previews/barber-marcus-280-cb06711fdc.webp",
-  Toby: "/Assets/previews/barber-toby-280-d58ae20d31.webp",
-  Jay: "/Assets/previews/barber-jay-280-f6f6a12e7c.webp",
-};
 const SERVICES = {
   Haircut: { price: 50, minutes: 30 },
   "Skin fade": { price: 58, minutes: 45 },
@@ -15,7 +10,7 @@ const SERVICES = {
   "Hot towel shave": { price: 48, minutes: 30 },
   "Kids under 12": { price: 35, minutes: 30 },
 };
-const KEY = "three-chairs-diary";
+const KEY = "three-chairs-diary-3";
 const iso = (date) => date.toISOString().slice(0, 10);
 const perthToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Perth" }).format(new Date());
 // Public holidays the shop shuts for: the same date every year, then each year's Good Friday.

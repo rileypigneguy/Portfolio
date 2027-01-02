@@ -489,8 +489,8 @@ const screens = {
     {
       size: [390, 848],
       bar: 46,
-      top: "bar-barber-1170-32e667b606.webp",
-      face: "face-barber0-2400-0051d4a5c1.webp",
+      top: "bar-barber-1170-d6b3966822.webp",
+      face: "face-barber0-2400-49bd1ec54f.webp",
       radius: 57,
       corners: [[36.31, 8.89], [56.34, 9.36], [59.25, 88.85], [38.7, 90.53]],
       demo: "/demos/barber/",
