@@ -470,7 +470,8 @@ main .wrap {
 }
 
 .contact {
-  padding-block: clamp(76px, 9vw, 140px);
+  --end: clamp(76px, 9vw, 140px);
+  padding-block: var(--end);
 }
 .contact,
 .demos {
@@ -2013,8 +2014,15 @@ figcaption {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Where the contact links stop: a window's height up from the end of the section, so the footer stays out of
+   view. In a window too short for the whole form, 24px above the heading instead. */
 #contact {
-  scroll-margin-top: 24px;
+  position: absolute;
+  bottom: calc(-1 * var(--end));
+  height: max(100vh, 100% + var(--end) + var(--bar) + 24px);
+  height: max(100svh, 100% + var(--end) + var(--bar) + 24px);
+  scroll-margin-top: calc(-1 * var(--bar));
+  pointer-events: none;
 }
 
 .how ol {
