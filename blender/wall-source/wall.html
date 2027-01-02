@@ -48,6 +48,7 @@ function seek(t){
  let cu=0,rg=0;
  for(const a of q){const w=a.s.fr?.contentWindow,D=w?.document;
   if(a.k=='tap'&&!a.done&&t>=a.t-.6){if(!a.at){const g=D.querySelector(a.q).getBoundingClientRect();a.at=[a.s.l+g.x+g.width*(a.v.x??.5),a.s.t+g.y+g.height*(a.v.y??.6)];a.s.taps.push(a)}if(t>=a.t){a.done=1;D.querySelector(a.q).click()}}
+  if(a.k=='do'&&!a.done&&t>=a.t){a.done=1;D.querySelector(a.q).click()}
   if(a.k=='scroll'&&!a.done&&t>=a.t){a.done=1;const l=a.s.scrolls.at(-1);a.from=l?l.to:0;a.to=typeof a.q=='number'?a.q:D.querySelector(a.q).getBoundingClientRect().top+w.scrollY-(a.v.off||0);a.s.scrolls.push(a)}}
  for(const s of Object.values(S)){let y=0;for(const a of s.scrolls)y=lerp(a.from,a.to,E((t-a.t)/(a.v.l||1)));
   if(s.img)s.img.style.transform=`translateY(${-y}px)`;

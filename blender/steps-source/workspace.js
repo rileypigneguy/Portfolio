@@ -7,18 +7,19 @@ const font=`@font-face{font-family:K;font-weight:100 900;src:url(data:font/woff2
 // name, page, window width, then where it goes on the canvas: x, y, width, height shown. `at` starts lower down the page.
 const P={
  cafe:{pages:['Home','Kitchen screen'],note:'Bigger photos?',pin:[470,600],on:0,layers:['Header','Headline','Order button','Photos','Menu','Find us'],frames:[['Home','cafe/',1280,250,120,440,910],['Home, phone','cafe/',390,740,120,164,560],['Kitchen screen','cafe/orders/',1280,960,120,400,262],['Menu, phone','cafe/',390,960,440,164,590,'#menu'],['Home, tablet','cafe/',820,1170,440,300,590],['Visit, phone','cafe/',390,740,730,164,300,'#visit']]},
- barber:{pages:['Home','Shop diary'],note:'Next free time first',pin:[394,216],on:0,layers:['Header','Next free time','Book button','Barbers','Prices','Find us'],frames:[['Home','barber/',1280,250,120,440,910],['Home, phone','barber/',390,740,120,164,560],['Shop diary','barber/diary/',1280,960,120,400,262],['Booking, phone','barber/',390,960,440,164,590,'#book'],['Home, tablet','barber/',820,1170,440,300,590],['Prices, phone','barber/',390,740,730,164,300,'#cuts']]},
+ barber:{pages:['Home','Shop diary'],note:'Photos first',pin:[470,330],on:0,layers:['Header','Two photos','Book button','Prices','Barbers','Find us'],frames:[['Home','barber/',1280,250,120,440,910],['Home, phone','barber/',390,740,120,164,560],['Shop diary','barber/diary/',1280,960,120,400,262],['Booking, phone','barber/#book',390,960,440,164,590],['Home, tablet','barber/',820,1170,440,300,590],['Prices, phone','barber/',390,740,730,164,300,'#cuts']]},
  painter:{pages:['Home','Price a wall'],note:'Can I try a colour?',pin:[404,330],on:0,layers:['Header','Wall photo','Colours','Finished jobs','Price a wall','Contact'],frames:[['Home','painter/',1280,250,120,440,910],['Home, phone','painter/',390,740,120,164,560],['Price a wall','painter/',1280,960,120,400,262,'#price'],['Price, phone','painter/',390,960,440,164,590,'#price'],['Home, tablet','painter/',820,1170,440,300,590],['Jobs, phone','painter/',390,740,730,164,300,'#work']]},
  dj:{pages:['Home','Book a night'],note:'Can they hear these?',pin:[388,690],on:0,layers:['Name','Turntables','Play button','Records','Dates','Book a night'],frames:[['Home','dj/',1280,250,120,440,910],['Home, phone','dj/',390,740,120,164,560],['Book a night','dj/',1280,960,120,400,262,'#book'],['Records, phone','dj/',390,960,440,164,590,'#records'],['Home, tablet','dj/',820,1170,440,300,590],['Booking, phone','dj/',390,740,730,164,300,'#book']]},
 };
 // Runs in the page: the boxes, pictures, buttons and lines of text, in page pixels.
 const read=()=>{
- const out=[],W=innerWidth,Y=scrollY,box=r=>[r.left,r.top+Y,r.width,r.height].map(Math.round);
- const stuck=e=>{for(;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==='fixed'||(getComputedStyle(e).position==='sticky'&&getComputedStyle(e).bottom!=='auto'))return true};
+ // An open panel covers the page, so draw that and not what is behind it.
+ const ROOT=document.querySelector('dialog[open]')||document.body;const out=[],W=innerWidth,Y=scrollY,box=r=>[r.left,r.top+Y,r.width,r.height].map(Math.round);
+ const stuck=e=>{for(;e&&e!==ROOT&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==='fixed'||(getComputedStyle(e).position==='sticky'&&getComputedStyle(e).bottom!=='auto'))return true};
  const lum=c=>{const m=c.match(/[\d.]+/g);return !m||(m[3]!==undefined&&+m[3]<.5)?null:(.3*m[0]+.59*m[1]+.11*m[2])/255};
  const LAND=document.querySelector('.plane'),land=LAND&&document.querySelector('.hero').getBoundingClientRect();
  const seen=e=>!(LAND&&e.closest('.hero'))&&!stuck(e)&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})&&!e.closest('.demo-bar,[aria-hidden=true] svg');
- for(const e of document.body.querySelectorAll('*')){
+ for(const e of ROOT.querySelectorAll('*')){
   if(!seen(e))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(r.width<4||r.height<4||r.right<2||r.left>W)continue;
   const t=e.tagName;
   if(t==='IMG'||t==='VIDEO'){out.push(['pic',...box(r)]);continue}
@@ -31,14 +32,14 @@ const read=()=>{
   else if(r.width>W*.9&&r.height>90&&b!==null&&b<.93)out.push(['band',...box(r)]);
   else if((line||b!==null)&&r.width<W*.9&&r.height>40)out.push(['card',...box(r)]);
  }
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ const w=document.createTreeWalker(ROOT,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){
   const e=n.parentElement;if(!n.data.trim()||!seen(e)||/^(SCRIPT|STYLE|OPTION|NOSCRIPT)$/.test(e.tagName))continue;
   const s=getComputedStyle(e),z=parseFloat(s.fontSize),up=s.textTransform==='uppercase';const g=document.createRange();let cur=null;
   for(const m of n.data.matchAll(/\S+/g)){g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);const r=g.getBoundingClientRect();if(!r.width||r.right<0||r.left>W)continue;
    if(cur&&Math.abs(cur.y-r.top)<z*.5){cur.t+=' '+m[0];cur.R=r.right}else{cur={t:m[0],x:r.left,y:r.top,R:r.right,h:r.height};out.push(['text',cur,z,e.closest('button,a')?1:0])}}
   }
- return {land:land?box(land):null,H:document.documentElement.scrollHeight,out:out.map(o=>o[0]==='text'?['text',Math.round(o[1].x),Math.round(o[1].y+Y),Math.round(o[1].R-o[1].x),Math.round(o[1].h),o[1].t,o[2],o[3]]:o)};
+ return {land:land?box(land):null,H:ROOT===document.body?document.documentElement.scrollHeight:ROOT.scrollHeight,out:out.map(o=>o[0]==='text'?['text',Math.round(o[1].x),Math.round(o[1].y+Y),Math.round(o[1].R-o[1].x),Math.round(o[1].h),o[1].t,o[2],o[3]]:o)};
 };
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const draw=(d,w,k)=>{ // k: picture pixels per page pixel

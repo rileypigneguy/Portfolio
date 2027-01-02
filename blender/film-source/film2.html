@@ -24,12 +24,14 @@ const val=(q,v)=>D=>{const e=D.querySelector(q);e.value=v;e.dispatchEvent(new Ev
 const slot=(l,n)=>`button[aria-label="${l} with ${n}"]`;
 const NIGHT='[data-days] button:not(:disabled)[aria-label^="Sat"]';
 const films={
-get chairs(){const slot='[data-slots=Toby] button';return{page:'barber',bar:['#080809','#efe9dc'],dot:'#b9aea699',end:19,devs:[phone(0)],
-  cams:[[0,W],[.6,W],[2.6,V(0,-60,-60,.98,4)],[6.0,V(0,30,-40,1.02,1.5)],[10.0,V(0,60,-10,1.06,-1.5)],[15.6,V(0,-40,20,1.02,1)],[18.2,W],[19,W]],
-  acts:[['scroll',2.8,1.5,'#cuts ul',-80],['tap',5.0,'[data-cut="Cut and beard"]',0,click('[data-cut="Cut and beard"]')],
-   ['scroll',5.6,1.6,'.chips',-80],['tap',7.9,'[name=day][value="2"]','label',click('[name=day][value="2"]')],['scroll',8.3,.9,'.team',-120],['tap',9.6,slot,0,click(slot)],
-   ['scroll',10.2,1.5,'.confirm',-150],['tap',11.9,'#book-name',0],['type',12.1,.45,'#book-name','Sam'],['tap',12.7,'#book-mobile',0],['type',12.9,.8,'#book-mobile','0491 570 156'],
-   ['tap',14.05,'.confirm .button',0,click('.confirm .button')],['back',16.0,2.0]]}},
+get chairs(){const time='[data-times] li button[data-hour="10"]',pop=q=>D=>{const e=D.querySelector(q);e.click()};return{page:'barber',panel:'#book',bar:['#131210','#f4efe6'],dot:'#b9aea699',end:19,devs:[phone(0)],
+  cams:[[0,W],[.6,W],[2.6,V(0,-60,-60,.98,4)],[6.0,V(0,30,-40,1.02,1.5)],[9.2,V(0,20,160,.96,-1)],[10.0,V(0,20,160,.96,-1)],[11.8,V(0,20,-110,1.02,-1.5)],[15.6,V(0,-40,-190,.98,1)],[18.2,W],[19,W]],
+  // A cut from the price list opens the booking panel: who, which day, what time, then the details.
+  acts:[['scroll',2.7,1.4,'#cuts',-60],['tap',4.7,'[data-cut="Cut and beard"]',0,pop('[data-cut="Cut and beard"]')],
+   ['tap',5.9,'[name=barber][value=Toby]','label',pop('[name=barber][value=Toby]')],['tap',6.8,'[name=day][value="3"]','label',pop('[name=day][value="3"]')],
+   ['roll',7.3,1.0,'[data-who]',-90],['tap',8.9,time,0,pop(time)],['tap',9.9,'[data-next]',0,pop('[data-next]')],
+   ['tap',11.0,'#book-name',0],['type',11.2,.45,'#book-name','Callum'],['tap',11.9,'#book-mobile',0],['type',12.1,.8,'#book-mobile','0491 570 156'],
+   ['tap',13.3,'[data-details] [type=submit]',0,pop('[data-details] [type=submit]')],['tap',15.7,'[data-close]',0,pop('[data-close]')],['back',16.0,1.9]]}},
  // The phone tries two colours and measures the wall, the tablet follows along, then asks for the visit.
  get coat(){const sw=n=>`[data-swatches] [data-name="${n}"]`,pick=(t,n)=>['tap',t,sw(n),0,click(sw(n)),1,'both'],LOOK='[name=shape][value=cracks]';return{page:'painter',css:'.demo-invite,.demo-help{display:none!important}',bar:['#fff','#1b1f1d'],dot:'#11111138',end:20,devs:[tablet(0),phone(1)],
   cams:[[0,W],[.6,W],[2.5,V(1,-170,-10,1.0,4)],[6.4,V(1,-130,10,1.06,2.5)],[9.6,V(1,-110,30,1.1,1.5)],[11.4,V(0,20,-40,.96,-2)],[14.0,V(0,40,-20,1.0,-.5)],[17.0,V(0,-20,-20,.98,1.5)],[19.2,W],[20,W]],
@@ -86,7 +88,7 @@ const c=.2,a=1/(c*c+2*c*(1-c)/3);const F=u=>u<=0?0:u>=1?1:u<c?a*u*u:a*c*c+2*a*c*
 // everything that happens, in order. Each entry runs once, so a film can start in the middle.
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 let queue=null;const typed=[];
-function setup(){queue=film.acts.map(x=>{const k=x[0];return k=='scroll'||k=='jump'?{k,t:x[1],l:x[2],q:x[3],off:x[4],d:x[5]??0}:k=='tap'?{k,t:x[1],q:x[2],up:x[3],run:x[4],d:x[5]??0,both:x[6]}:k=='page'?{k,t:x[1],n:x[2],d:x[3]??0}:k=='spin'?{k,t:x[1],l:x[2],d:x[3]??0}:k=='slide'?{k,t:x[1],l:x[2],q:x[3],from:x[4],to:x[5],d:x[6]??0,both:x[7]}:k=='type'?{k,t:x[1],l:x[2],q:x[3],text:x[4],d:x[5]??0}:{k,t:x[1],l:x[2],d:x[3]??0}}).sort((x,y)=>x.t-y.t)}
+function setup(){queue=film.acts.map(x=>{const k=x[0];return k=='scroll'||k=='jump'||k=='roll'?{k,t:x[1],l:x[2],q:x[3],off:x[4],d:x[5]??0}:k=='tap'?{k,t:x[1],q:x[2],up:x[3],run:x[4],d:x[5]??0,both:x[6]}:k=='page'?{k,t:x[1],n:x[2],d:x[3]??0}:k=='spin'?{k,t:x[1],l:x[2],d:x[3]??0}:k=='slide'?{k,t:x[1],l:x[2],q:x[3],from:x[4],to:x[5],d:x[6]??0,both:x[7]}:k=='type'?{k,t:x[1],l:x[2],q:x[3],text:x[4],d:x[5]??0}:{k,t:x[1],l:x[2],d:x[3]??0}}).sort((x,y)=>x.t-y.t)}
 const abs=(d,q)=>d.win.document.querySelector(q).getBoundingClientRect().top+d.win.scrollY;
 function seek(s){if(!queue)setup();
  while(queue.length&&queue[0].t-(queue[0].k=='tap'?.3:0)<=s){const x=queue[0],d=film.devs[x.d];
@@ -96,6 +98,8 @@ function seek(s){if(!queue)setup();
   if(x.k=='page'){d.on=x.n;[...d.el.querySelectorAll('iframe')].forEach((f,i)=>f.style.visibility=i==x.n?'visible':'hidden');Object.assign(d.el.firstElementChild.style,{background:d.bars[x.n][0],color:d.bars[x.n][1]});d.scrolls.push({...x,l:.01,from:0,to:0})}
   if(x.k=='type')typed.push(x);
   if(x.k=='slide')d.slide=x;
+  // A roll scrolls the open panel (film.panel) instead of the page.
+  if(x.k=='roll'){const e=d.win.document.querySelector(film.panel),from=e.scrollTop,at=d.win.document.querySelector(x.q).getBoundingClientRect().top+from+x.off;d.roll={...x,e,from,to:Math.max(0,Math.min(e.scrollHeight-e.clientHeight,at))}}
   if(x.k=='spin'){d.spin=x;d.win.deck.hold(0,true)}
   if(x.k=='scroll'||x.k=='jump'||x.k=='back'){const last=d.scrolls.at(-1);const max=d.win.document.documentElement.scrollHeight-d.win.innerHeight;d.scrolls.push({...x,from:last?last.to:0,to:x.k=='back'?0:Math.max(0,Math.min(max,abs(d,x.q)+x.off))})}
   queue.shift()}
@@ -103,6 +107,7 @@ function seek(s){if(!queue)setup();
  for(const d of film.devs){let top=0,o=0,dx=0,dy=0,sc=1;
   for(const x of d.scrolls){const u=(s-x.t)/x.l;top=x.from+(x.to-x.from)*(x.k=='scroll'?F(u):E(u));if(x.k!='scroll')continue;const v=s-x.t;if(v<x.l*c+.18){o=clamp(Math.min((v+.05)/.12,(x.l*c+.18-v)/.18));dx=d.w*.64;const D=x.to-x.from;dy=d.h*.72-D*F(Math.min(u,c))*(D>700?.6:1)}}
   d.win.scrollTo({top,behavior:'instant'});
+  if(d.roll&&!d.roll.done){const x=d.roll,v=s-x.t,u=v/x.l,D=x.to-x.from;x.e.scrollTo(0,x.from+D*F(u));x.done=u>=1;if(v<x.l*c+.18){o=clamp(Math.min((v+.05)/.12,(x.l*c+.18-v)/.18));dx=d.w*.64;dy=d.h*.72-D*F(Math.min(u,c))}}
   for(const x of d.taps){const v=s-x.t;if(v<.35){x.at??=(()=>{let e=d.win.document.querySelector(x.q);if(x.up)e=e.closest(x.up);const g=e.getBoundingClientRect();return[g.x+Math.min(g.width*.62,g.width-24),g.y+g.height/2]})();o=clamp(Math.min((v+.3)/.2,(.35-v)/.2));dx=x.at[0];dy=x.at[1]+d.bar;sc=1-.22*Math.max(0,1-Math.abs(v)/.14)}}
   if(d.spin){const x=d.spin,v=s-x.t,u=clamp(v/x.l),a=film.hand(u);if(!x.done){d.win.deck.drag(0,a-(x.a??0));x.a=a;if(u==1){x.done=1;d.win.deck.hold(0,false)}}
    if(v<x.l+.3){const[X,Y]=d.win.onRecord(0,.5+a,.68);o=clamp(Math.min((v+.05)/.15,(x.l+.3-v)/.25));dx=X;dy=Y+d.bar;sc=.9}}

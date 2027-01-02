@@ -51,3 +51,15 @@ if what=='dj':   # DJ Gorse: scene, face, bar, film and the three steps, from /t
         for i in (1,2,3):
             a=Image.open(D+f'f-dj{i}-c.png').convert('RGB')
             for w in (1200,640): webp(a.resize((w,round(w*a.height/a.width)),Image.LANCZOS),f'step-dj{i}-{w}')
+if what=='barber':   # Three Chairs: scene, face, bar, film and steps two and three. tools/images.py then makes the smaller copies.
+    S='/tmp/sc/'
+    full=lambda src,base,q:webp(Image.open(src).convert('RGB'),base,q)
+    webp(Image.open(S+'D-barber.png').convert('RGB').resize((2000,1125),Image.LANCZOS),'scene-barber-2000',88)
+    full(S+'N2-barber0.png','face-barber0-2400',86)
+    webp(Image.open(S+'barber-screen.png').convert('RGB').crop((0,0,1170,138)),'bar-barber-1170',90)
+    for i in (2,3): full(f'/tmp/hw/f-barber{i}-c.png',f'step-barber{i}-1200',88)
+    put('film-barber-1600','mp4',open('/tmp/f3/d-chairs.mp4','rb').read());put('film-barber-960','mp4',open('/tmp/f3/m-chairs.mp4','rb').read())
+    webp(Image.open('/tmp/f3/f-chairs.png').convert('RGB').resize((1600,900),Image.LANCZOS),'film-barber-poster')
+    for page in ('index.html','barbers/index.html'):   # drop the old smaller copies from the tags
+        t=open(R+page).read()
+        t=re.sub(r'(<img src="/Assets/previews/(?:scene|step)-barber[^"]*") srcset="[^"]*"',r'\1',t);open(R+page,'w').write(t)
