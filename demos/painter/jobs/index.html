@@ -184,6 +184,7 @@
         color: #fff;
       }
       .asks .plain,
+      .bar .plain,
       .full .plain {
         min-height: 44px;
         padding: 6px 0;
@@ -371,7 +372,7 @@
       }
       .week {
         display: grid;
-        grid-template-columns: 46px repeat(5, minmax(0, 1fr)) minmax(0, 0.8fr);
+        grid-template-columns: 46px repeat(5, minmax(0, 1fr)) repeat(var(--rest, 1), minmax(0, 0.8fr));
         gap: 5px;
         padding: 12px 0 14px;
       }
@@ -458,6 +459,116 @@
         gap: 5px;
         align-content: start;
       }
+      .block.clash,
+      .cell.clash {
+        box-shadow: inset 0 0 0 3px #a3120a;
+      }
+      .warn {
+        color: #a3120a;
+        font-weight: 600;
+      }
+      .asks .warn {
+        margin-top: 10px;
+        color: #a3120a;
+        font-size: 16px;
+      }
+      .block .warn {
+        padding: 0 6px;
+        border-radius: 5px;
+        background: #fff;
+      }
+      /* Picking days: the whole day is the button, so it works the same with a mouse or a thumb. */
+      .cells {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px 0;
+      }
+      .cells + .cells {
+        border-top: 1px solid var(--line);
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-height: 98px;
+        padding: 9px 10px;
+        border: 1px solid #c9ccc6;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.25;
+        text-align: left;
+      }
+      .cell.rest {
+        background: var(--pale);
+      }
+      .cell:hover {
+        border-color: var(--ink);
+      }
+      .cell:disabled {
+        border-color: transparent;
+        color: var(--soft);
+        cursor: default;
+      }
+      .cell time {
+        color: var(--soft);
+      }
+      .cell i {
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: #dcddd6;
+        font-style: normal;
+      }
+      .cell b {
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: var(--new);
+        color: #fff;
+      }
+      .cell[aria-pressed="true"] {
+        border-color: var(--new);
+        background: #f6e3da;
+      }
+      .full .foot {
+        margin: 0 -20px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--line);
+      }
+      .full .bar.foot p {
+        color: var(--ink);
+      }
+      .foot p > * {
+        display: block;
+      }
+      .foot .warn:empty {
+        display: none;
+      }
+      .picker .bar [data-see] {
+        margin-left: auto;
+      }
+      .bar input,
+      .do input[type="date"],
+      .do input[type="time"] {
+        min-height: 46px;
+        padding: 6px 12px;
+        border: 1px solid #a9ada9;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 17px;
+      }
+      .bar input {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      .do input[type="date"],
+      .do input[type="time"] {
+        display: block;
+        margin-top: 4px;
+      }
       .hush {
         position: absolute;
         width: 1px;
@@ -503,7 +614,7 @@
         border-radius: var(--round) var(--round) 0 0;
       }
       .full .week {
-        grid-template-columns: 62px repeat(5, minmax(0, 1fr)) minmax(0, 0.9fr);
+        grid-template-columns: 62px repeat(5, minmax(0, 1fr)) repeat(var(--rest, 1), minmax(0, 0.9fr));
         gap: 6px;
       }
       .full .block {
@@ -662,8 +773,35 @@
         .pick {
           flex: 1 1 100%;
         }
-        .pick button {
+        .bar .pick button {
           flex: 1;
+          padding-inline: 8px;
+        }
+        .full .bar [data-add] {
+          order: 1;
+          flex: 1 1 100%;
+        }
+        .full .foot {
+          margin-inline: -12px;
+          padding: 10px 12px;
+        }
+        .full .foot p {
+          flex: 1 1 100%;
+        }
+        .foot button {
+          flex: 1 1 auto;
+        }
+        .cells {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .cell {
+          flex-flow: row wrap;
+          align-items: center;
+          gap: 5px 8px;
+          min-height: 50px;
+        }
+        .cell time {
+          flex: 0 0 84px;
         }
         .asks .pics img {
           width: 104px;
@@ -749,7 +887,8 @@
           <button type="button" data-only="Theo" aria-pressed="false">Theo</button>
           <button type="button" data-only="Lena" aria-pressed="false">Lena</button>
         </div>
-        <p data-free aria-live="polite"></p>
+        <p aria-live="polite"><span data-free></span> <button type="button" class="plain" data-undo hidden>Undo</button></p>
+        <button type="button" data-add>Add a job or day off</button>
         <button type="button" data-shut>Close</button>
       </div>
       <div class="days" data-large tabindex="0" role="region" aria-labelledby="full-title">
@@ -757,9 +896,43 @@
         <button type="button" class="plain" data-later>Show four more weeks</button>
       </div>
     </dialog>
+    <dialog class="full picker" data-picker aria-labelledby="pick-title">
+      <div class="bar">
+        <h2 id="pick-title"></h2>
+        <div class="pick" role="group" aria-label="What to add" data-kind>
+          <button type="button" value="off">Day off</button>
+          <button type="button" value="job">A job</button>
+        </div>
+        <input type="text" data-called maxlength="60" aria-label="What the job is" placeholder="Fence for Sam, Morley" />
+        <button type="button" class="plain" data-see>See the request</button>
+      </div>
+      <div class="bar">
+        <div class="pick" role="group" aria-label="Who" data-who>
+          <button type="button" value="">Theo and Lena</button>
+          <button type="button" value="Theo">Theo</button>
+          <button type="button" value="Lena">Lena</button>
+        </div>
+        <div class="pick" role="group" aria-label="How much of the day" data-part>
+          <button type="button" value="3">All day</button>
+          <button type="button" value="1">Morning</button>
+          <button type="button" value="2">Afternoon</button>
+        </div>
+        <div class="pick" role="group" aria-label="Move the whole job" data-shift>
+          <button type="button" value="-1">← A day earlier</button>
+          <button type="button" value="1">A day later →</button>
+        </div>
+      </div>
+      <div class="days" data-cells-box><div data-cells></div><button type="button" class="plain" data-longer>Show four more weeks</button></div>
+      <div class="bar foot">
+        <p aria-live="polite"><b data-picked></b><span class="warn" data-warn></span></p>
+        <button type="button" data-none>Clear</button>
+        <button type="button" data-cancel>Cancel</button>
+        <button type="button" class="main" data-done></button>
+      </div>
+    </dialog>
     <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 
-    <script src="/demos/painter/shop.js?v=jobs-4"></script>
+    <script src="/demos/painter/shop.js?v=jobs-5"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -784,8 +957,60 @@
         b.addEventListener("click", act);
         return b;
       };
+      const halves = (text) => (/^\s*\d+(\.[05]?|)\s*$/.test(text) ? Number(text) : whole(text));
       const whole = (text) => (/^\s*\$?\s*[\d,]+(\.\d+)?\s*$/.test(text) ? Math.round(Number(text.replace(/[$,\s]/g, ""))) : NaN);
-      const span = (days) => (days.length === 1 ? shortDay(days[0]) : `${shortDay(days[0])} to ${shortDay(days.at(-1))}`);
+      const PART = { 1: "morning", 2: "afternoon" };
+      // Days in words. Ones that follow on, with no working day skipped, are said as "Mon to Wed".
+      function when(plan, name) {
+        const days = daysOf(plan).filter((day) => plan[`${day} ${name}`]);
+        const runs = [];
+        for (const day of days) {
+          const part = plan[`${day} ${name}`];
+          const run = runs.at(-1);
+          let next = run && iso(dayAhead(1, run.end));
+          while (next && next < day && !isWorkday(next)) next = iso(dayAhead(1, next));
+          if (next === day && part === 3 && run.part === 3) run.end = day;
+          else runs.push({ start: day, end: day, part });
+        }
+        const words = runs.map(({ start, end, part }) => (start === end ? `${shortDay(start)}${PART[part] ? ` (${PART[part]})` : ""}` : `${shortDay(start)} to ${shortDay(end)}`));
+        return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : (words[0] ?? "");
+      }
+      const both = (names) => PAINTERS.filter((name) => names.includes(name)).join(" and ");
+      // "Theo and Lena paint Mon 11 Jan. Theo paints Tue 12 Jan (morning)."
+      function plain(plan, [one, many] = ["paints", "paint"]) {
+        const [theo, lena] = PAINTERS.map((name) => when(plan, name));
+        if (!theo && !lena) return "No days picked yet.";
+        if (theo === lena) return `Theo and Lena ${many} ${theo}.`;
+        return [theo && `Theo ${one} ${theo}.`, lena && `Lena ${one} ${lena}.`].filter(Boolean).join(" ");
+      }
+      // The whole days of a plan where everyone on it works the same ones, or nothing if it is more mixed than that.
+      function even(plan) {
+        const days = daysOf(plan);
+        const names = PAINTERS.filter((name) => days.some((day) => plan[`${day} ${name}`]));
+        if (!days.length || !days.every((day) => names.every((name) => plan[`${day} ${name}`] === 3))) return null;
+        return { days, who: names.length > 1 ? "" : names[0] };
+      }
+      const called = (job) => (job.off ? "a day off" : (job.title ?? `${job.name}’s job`));
+      function warning(plan, id) {
+        const found = clashes(plan, now(), id);
+        if (!found.length) return "";
+        const lines = new Map();
+        for (const { job, day, name } of found) {
+          const key = `${job.id} ${day}`;
+          lines.set(key, { job, day, names: [...(lines.get(key)?.names ?? []), name] });
+        }
+        const all = [...lines.values()];
+        const said = all.slice(0, 2).map(({ job, day, names }) => `${both(names)} ${names.length > 1 ? "have" : "has"} ${called(job)} on ${shortDay(day)}.`);
+        return `Heads up: ${said.join(" ")}${all.length > 2 ? ` And ${plural(all.length - 2, "more clash", "more clashes")}.` : ""} You can still book it.`;
+      }
+      // A visit in painting hours, on a day off or on top of another one.
+      function visitWarning(r, state) {
+        const { day, hour } = r.visit;
+        const other = allRequests(state).find((each) => each.id !== r.id && each.visit?.day === day && Math.abs(each.visit.hour - hour) < 0.5);
+        if (other) return `Heads up: Theo visits ${other.name} at ${clock(other.visit.hour)} that day.`;
+        const job = diary(state).find((each) => each.plan[`${day} Theo`] & halfAt(hour) && (each.off || (hour >= 7 && hour < 17)));
+        return job ? `Heads up: Theo has ${called(job)} then.` : "";
+      }
 
       // The made-up customers' side: they answer after a moment. Real ones take longer.
       const waiting = new Set();
@@ -828,7 +1053,8 @@
       function offer(r, draft, updates) {
         const { top, low, sum, days } = priceOf(r);
         draft.price ??= String(r.did.price ?? ten(sum));
-        draft.days ??= String(r.did.days?.length ?? days);
+        draft.days ??= String(days);
+        if (draft.plan === undefined) draft.plan = r.did.plan ?? null; // days Theo picked himself, if he did
         draft.note ??= r.did.note ?? "";
         const box = make("div");
         const price = make("input", { type: "text", inputMode: "numeric", className: "money", value: draft.price, autocomplete: "off" });
@@ -836,34 +1062,39 @@
         price.setAttribute("aria-label", `Price for ${r.name}, in dollars`);
         count.setAttribute("aria-label", `Days for ${r.name}’s job`);
         const start = make("select");
-        draft.who ??= r.did.who ?? "";
+        draft.who ??= "";
+        const first = (plan) => daysOf(plan)[0];
+        let fits = [];
+        const chosen = () => draft.plan ?? fits.find((plan) => first(plan) === start.value);
         const who = crewChoice(draft.who);
         const hint = make("p", { className: "hint" });
         const send = button("", () => {
-          const did = { what: "sent", price: whole(price.value), days: start.value.split(" "), who: draft.who, note: draft.note.trim(), heard: "" };
+          const did = { what: "sent", price: whole(price.value), plan: chosen(), note: draft.note.trim(), heard: "" };
           if (r.visit || r.did.seen) Object.assign(did, draft.going === false ? { visit: null, seen: null, refunded: r.visit?.fee || r.did.refunded } : { seen: r.visit?.fee ?? r.did.seen });
           delete drafts[r.id];
           settle(r.id, did);
         }, "main");
         const check = () => {
-          const [cost, many] = [whole(price.value), whole(count.value)];
-          const good = [cost >= 1 && cost <= 999999, many >= 1 && many <= 60];
+          const [cost, many] = [whole(price.value), halves(count.value)];
+          const good = [cost >= 1 && cost <= 999999, !!draft.plan || (many >= 0.5 && many <= 120)];
           price.setAttribute("aria-invalid", !good[0]);
           count.setAttribute("aria-invalid", !good[1]);
-          const runs = good[1] ? starts(many, now(), r.id, draft.who).slice(0, 40) : [];
-          const wanted = start.value.split(" ")[0] || draft.start;
-          start.replaceChildren(...runs.map((run) => make("option", { value: run.join(" ") }, span(run))));
-          const same = runs.find((run) => run[0] === wanted);
-          if (same) start.value = same.join(" ");
-          start.disabled = !runs.length;
-          send.disabled = !good[0] || !runs.length;
+          fits = good[1] && !draft.plan ? starts(many, now(), r.id, draft.who).slice(0, 40) : [];
+          const wanted = start.value || draft.start;
+          start.replaceChildren(...fits.map((plan) => make("option", { value: first(plan) }, when(plan, crew(draft.who)[0]))));
+          if (fits.some((plan) => first(plan) === wanted)) start.value = wanted;
+          start.disabled = !fits.length;
+          const clash = draft.plan ? warning(draft.plan, r.id) : "";
+          warn.textContent = clash;
+          warn.hidden = !clash;
+          send.disabled = !good[0] || !chosen();
           send.textContent = good[0] ? `Send ${dollars(cost)}` : "Send";
           hint.textContent = !good[0]
             ? "Put in a price, in whole dollars."
             : !good[1]
-              ? "Put in how many days it will take, up to 60."
-              : !runs.length
-                ? "There’s no gap that long in the next six months."
+              ? "Put in how many days it will take. Half days are fine, like 1.5."
+              : !chosen()
+                ? "There’s no clear gap that long in the next six months, so pick the days yourself."
                 : cost > top
                   ? `${r.name} saw ${dollars(low)} to ${dollars(top)} on the website, so say why it’s more.`
                   : cost < low
@@ -874,7 +1105,8 @@
         };
         const nudge = (input, by, least, label) => {
           const b = button(by > 0 ? "+" : "−", () => {
-            input.value = String(Math.max(least, (whole(input.value) || 0) + by));
+            const at = halves(input.value) || 0;
+            input.value = String(Math.max(least, by > 0 ? Math.floor(at) + by : Math.ceil(at) + by));
             input.dispatchEvent(new Event("input"));
           });
           b.setAttribute("aria-label", label);
@@ -883,7 +1115,8 @@
         price.addEventListener("input", () => ((draft.price = price.value), check()));
         count.addEventListener("input", () => ((draft.days = count.value), check()));
         who.addEventListener("change", () => ((draft.who = who.value), check()));
-        start.addEventListener("change", () => (draft.start = start.value.split(" ")[0]));
+        start.addEventListener("change", () => (draft.start = start.value));
+        const warn = make("p", { className: "warn" });
         const words = make("textarea", { rows: 2, maxLength: 400, value: draft.note, placeholder: "Two coats won’t cover that red, so it needs three." });
         words.addEventListener("input", () => (draft.note = words.value));
         const note = make("label", { className: "wide", hidden: !draft.note }, `Note to ${r.name}`, words);
@@ -892,10 +1125,23 @@
           make(
             "div",
             { className: "do" },
-            make("div", { className: "pair" }, group("Price", nudge(price, -50, 1, "$50 less"), make("span", {}, "$"), price, nudge(price, 50, 1, "$50 more")),
-            group("Days", nudge(count, -1, 1, "One day less"), count, nudge(count, 1, 1, "One day more"))),
-            make("div", { className: "pair" }, make("label", {}, "Who", who), make("label", {}, "When", start)),
+            make("div", { className: "pair" }, group("Price", nudge(price, -50, 1, "$50 less"), make("span", {}, "$"), price, nudge(price, 50, 1, "$50 more")), !draft.plan && group("Days", nudge(count, -1, 0.5, "One day less"), count, nudge(count, 1, 0.5, "One day more"))),
+            !draft.plan && make("div", { className: "pair" }, make("label", {}, "Who", who), make("label", {}, "When", start)),
             note,
+          ),
+        );
+        const choose = (plan) => {
+          draft.plan = plan;
+          draft.turn = (draft.turn ?? 0) + 1;
+          draw();
+        };
+        if (draft.plan) box.append(make("p", { className: "state" }, plain(draft.plan)), warn);
+        box.append(
+          make(
+            "div",
+            { className: "do more" },
+            button(draft.plan ? "Change the days" : "Pick the days yourself", () => pickDays({ id: r.id, title: `Days for ${r.name}`, plan: chosen() ?? {}, save: choose }), "plain"),
+            draft.plan && button("Suggest days", () => choose(null), "plain"),
           ),
         );
         // They've paid for a visit. Either it happened, or the photos turned out to be enough.
@@ -973,6 +1219,8 @@
           );
         else li.append(make("p", { className: "state" }, "No photos yet."));
         const say = (text, good) => text && li.append(make("p", { className: `state${good ? " good" : ""}`, textContent: text }));
+        const warn = (text) => text && li.append(make("p", { className: "warn" }, text));
+        const daysPicker = did.plan && button(daysOf(did.plan).length ? "Change the days" : "Pick the days", () => pickDays({ id: r.id, title: `Days for ${r.name}`, plan: did.plan, save: (plan) => settle(r.id, { plan }) }), "plain");
         const actions = (...parts) => li.append(make("div", { className: "do more" }, ...parts));
         const less = did.seen ? ` Less the $${did.seen} visit fee, that’s ${dollars(Math.max(0, did.price - did.seen))} to pay.` : "";
 
@@ -1010,44 +1258,69 @@
           actions(button("Change your mind", () => settle(r.id, { what: null }), "plain"));
         } else if (did.asking) say(did.asking === "photos" ? `Asked ${r.name} for another photo. Waiting.` : `Asked ${r.name} to pick a visit time${did.fee ? ` and pay $${did.fee}` : ""}. Waiting.`);
         else if (did.what === "sent") {
-          say(`Sent ${dollars(did.price)} for ${span(did.days)}. Those days are held while ${r.name} decides.${did.refunded ? ` The $${did.refunded} visit fee was refunded.` : ""}`);
-          actions(button("Take it back", () => settle(r.id, { what: null }), "plain"));
+          say(`Sent ${dollars(did.price)}. ${plain(did.plan)} ${daysOf(did.plan).length ? "Those days are held" : "You can pick them"} while ${r.name} decides.${did.refunded ? ` The $${did.refunded} visit fee was refunded.` : ""}`);
+          warn(warning(did.plan, r.id));
+          actions(daysPicker, button("Take it back", () => settle(r.id, { what: null }), "plain"));
         } else if (did.what === "yes") {
-          say(`${r.name} said yes to ${dollars(did.price)}. ${paint(did.who)} ${span(did.days)}.${less}`, true);
-          const who = make("label", {}, "Who paints");
-          const move = make("select");
-          const fill = () => {
-            // Only the painters who are free on those days.
-            const able = ["", ...PAINTERS].filter((name) => starts(did.days.length, now(), r.id, name).some((run) => run[0] === did.days[0]));
-            const choice = crewChoice(did.who ?? "", able);
-            choice.addEventListener("change", () => settle(r.id, { who: choice.value }));
-            who.replaceChildren("Who paints", choice);
-            move.replaceChildren(...starts(did.days.length, now(), r.id, did.who).slice(0, 40).map((run) => make("option", { value: run.join(" ") }, span(run))));
-            move.value = did.days.join(" ");
-          };
-          fill();
-          updates.push(fill);
-          move.addEventListener("change", () => settle(r.id, { days: move.value.split(" ") }));
-          li.append(make("div", { className: "do" }, make("label", {}, "Move the job", move), who, button("Job’s off", () => settle(r.id, { what: null }), "plain")));
+          say(`${r.name} said yes to ${dollars(did.price)}. ${plain(did.plan)}${less}`, true);
+          warn(warning(did.plan, r.id));
+          // Whole days that go together can move in one go. Anything else is picked on the calendar.
+          const same = even(did.plan);
+          const row = make("div", { className: "do" });
+          if (same) {
+            const move = make("select");
+            const fill = () => {
+              const fits = starts(same.days.length, now(), r.id, same.who).slice(0, 40);
+              const here = same.days[0];
+              if (!fits.some((plan) => daysOf(plan)[0] === here)) fits.unshift(did.plan);
+              move.replaceChildren(...fits.map((plan) => make("option", { value: daysOf(plan).join(" ") }, when(plan, crew(same.who)[0]))));
+              move.value = [...move.options].find((option) => option.value.startsWith(here)).value;
+            };
+            fill();
+            updates.push(fill);
+            move.addEventListener("change", () => settle(r.id, { plan: planFor(move.value.split(" "), same.who) }));
+            const who = crewChoice(same.who);
+            who.addEventListener("change", () => settle(r.id, { plan: planFor(same.days, who.value) }));
+            row.append(make("label", {}, "Move the job", move), make("label", {}, "Who paints", who));
+          }
+          li.append(row);
+          actions(daysPicker, button("Job’s off", () => settle(r.id, { what: null }), "plain"));
         } else if (r.visit && !draft.pricing) {
           say(`Theo visits on ${longDay(r.visit.day)}, ${clock(r.visit.hour)}. ${r.visit.fee ? `$${r.visit.fee} paid.` : "No fee."}`, true);
+          warn(visitWarning(r, state));
           const move = make("select");
           const fill = () => {
-            const times = [r.visit, ...visitTimes(now())].sort((a, z) => a.day.localeCompare(z.day) || a.hour - z.hour);
-            move.replaceChildren(...times.map(({ day, hour }) => make("option", { value: `${day} ${hour}` }, `${shortDay(day)}, ${clock(hour)}`)));
+            const times = [r.visit, ...visitTimes(now()).filter(({ day, hour }) => day !== r.visit.day || hour !== r.visit.hour)].sort((a, z) => a.day.localeCompare(z.day) || a.hour - z.hour);
+            move.replaceChildren(...times.map(({ day, hour }) => make("option", { value: `${day} ${hour}` }, `${shortDay(day)}, ${clock(hour)}`)), make("option", { value: "other" }, "Another time…"));
             move.value = `${r.visit.day} ${r.visit.hour}`;
           };
           fill();
           updates.push(fill);
           move.addEventListener("change", () => {
+            other.hidden = move.value !== "other";
+            if (!other.hidden) return;
             const [day, hour] = move.value.split(" ");
             settle(r.id, { visit: { ...r.visit, day, hour: Number(hour) } });
           });
+          // Any day and time at all, when none of the usual ones suit.
+          const day = make("input", { type: "date", min: perthToday, value: r.visit.day });
+          const time = make("input", { type: "time", value: `${String(Math.floor(r.visit.hour)).padStart(2, "0")}:${String(Math.round((r.visit.hour % 1) * 60)).padStart(2, "0")}` });
+          const other = make(
+            "div",
+            { className: "do", hidden: true },
+            make("label", {}, "Day", day),
+            make("label", {}, "Time", time),
+            button("Move the visit", () => {
+              if (!day.value || !time.value || !day.checkValidity()) return (day.value ? (day.checkValidity() ? time : day) : day).focus();
+              const [hours, minutes] = time.value.split(":").map(Number);
+              settle(r.id, { visit: { ...r.visit, day: day.value, hour: hours + minutes / 60 } });
+            }),
+          );
           const price = button("Send a price", () => {
             draft.pricing = true;
             draw();
           }, "main");
-          li.append(make("div", { className: "do" }, make("label", {}, "Move the visit", move), price));
+          li.append(make("div", { className: "do" }, make("label", {}, "Move the visit", move), price), other);
           actions(button("Ask for more photos", () => open(r.id, "photos"), "plain"), button("Say no", () => open(r.id, "no"), "plain"));
         } else {
           say(did.what === "why" ? `${r.name} asked why ${dollars(did.price)} is more than the website said.` : (did.heard ?? ""));
@@ -1087,9 +1360,8 @@
         first.setUTCDate(first.getUTCDate() - ((first.getUTCDay() + 6) % 7));
         return iso(first);
       })();
-      const weekOf = (day) => Math.floor((dateOf(day) - dateOf(MONDAY)) / 6048e5);
-      const weekDays = (w) => [...Array(6).keys()].map((i) => iso(dayAhead(w * 7 + i, MONDAY)));
-      const paint = (who) => `${crew(who).join(" and ")} ${who ? "paints" : "paint"}`;
+      const weekOf = (day) => Math.max(0, Math.floor((dateOf(day) - dateOf(MONDAY)) / 6048e5));
+      const weekDays = (w, count = 7) => [...Array(count).keys()].map((i) => iso(dayAhead(w * 7 + i, MONDAY)));
       let from = 0; // the first week on the small one
       let showing = 4; // how many weeks are in full screen
       let only = ""; // whose work full screen shows
@@ -1100,124 +1372,173 @@
         const visits = allRequests(state)
           .filter((r) => r.visit)
           .sort((a, z) => a.visit.hour - z.visit.hour);
-        const last = [...jobs.flatMap((job) => job.days), ...visits.map((r) => r.visit.day)].sort().at(-1);
-        return { jobs, visits, weeks: weekOf(last) + 1 };
+        const days = [...jobs.flatMap((job) => daysOf(job.plan)), ...visits.map((r) => r.visit.day)].sort();
+        // Jobs that put one painter in two places.
+        const doubled = new Map(jobs.map((job) => [job.id, clashes(job.plan, state, job.id)]));
+        const sunday = days.some((day) => dateOf(day).getUTCDay() === 0);
+        return { jobs, visits, doubled, sunday, weeks: days.length ? weekOf(days.at(-1)) + 1 : 1 };
       }
-      // In full screen, something that came from a request leads back to it.
-      function block(id, kind, large, ...words) {
-        const el = make(id && large ? "button" : "div", { className: `block ${kind}` }, ...words);
-        if (id && large) {
+      function toRequest(id) {
+        picker.close();
+        big.close();
+        const ask = document.querySelector(`[data-id="${id}"]`);
+        ask.scrollIntoView({ block: "center" });
+        ask.tabIndex = -1;
+        ask.focus({ preventScroll: true });
+      }
+      // In full screen a job opens its days, to move it, and a visit leads back to its request.
+      function block(kind, act, ...words) {
+        const el = make(act ? "button" : "div", { className: `block ${kind}` }, ...words);
+        if (act) {
           el.type = "button";
-          el.addEventListener("click", () => {
-            big.close();
-            const ask = document.querySelector(`[data-id="${id}"]`);
-            ask.scrollIntoView({ block: "center" });
-            ask.tabIndex = -1;
-            ask.focus({ preventScroll: true });
-          });
+          el.addEventListener("click", act);
         }
         return el;
       }
-      const jobBlock = (job, days, large) =>
-        block(
-          job.id,
-          `${job.held ? "held" : job.fresh ? "fresh" : ""}${shown.has(job.id) ? " still" : ""}`,
-          large,
-          make("b", {}, `${paint(job.who)} ${job.what}`),
-          `for ${job.name}${large ? `, ${job.place}` : ""}${job.held ? ", if they say yes" : ""}`,
-          make("span", { className: "hush" }, `, ${span(days)}`),
+      function jobBlock(job, names, part, days, large, doubled) {
+        const clash = doubled.get(job.id).find((each) => days.includes(each.day) && names.includes(each.name));
+        const kind = [job.held ? "held" : job.asked && "fresh", shown.has(job.id) && "still", clash && "clash"].filter(Boolean).join(" ");
+        const many = names.length > 1;
+        const title = job.off ? `${both(names)} ${many ? "are" : "is"} off` : job.title ? `${both(names)}: ${job.title}` : `${both(names)} ${many ? "paint" : "paints"} ${job.what}`;
+        const about = [part < 3 && PART[part], job.name && `for ${job.name}`, job.name && large && job.place, job.held && "if they say yes"].filter(Boolean).join(", ");
+        return block(
+          kind,
+          large && (() => moveJob(job)),
+          make("b", {}, title),
+          about && about[0].toUpperCase() + about.slice(1),
+          clash && make("span", { className: "warn" }, large ? `Clashes with ${called(clash.job)}` : "Clash"),
+          make("span", { className: "hush" }, `, ${days.length > 1 ? `${shortDay(days[0])} to ${shortDay(days.at(-1))}` : shortDay(days[0])}`),
         );
-      const visitBlock = (r, large) =>
-        block(r.id, "call", large, make("b", {}, `Theo visits ${r.name}`), `${clock(r.visit.hour)}${large ? `, ${r.suburb}` : ""}`, make("span", { className: "hush" }, `, ${shortDay(r.visit.day)}`));
+      }
+      const visitBlock = (r, large) => {
+        const clash = visitWarning(r, now());
+        return block(`call${clash ? " clash" : ""}`, large && (() => toRequest(r.id)), make("b", {}, `Theo visits ${r.name}`), `${clock(r.visit.hour)}${large ? `, ${r.suburb}` : ""}`, clash && make("span", { className: "warn" }, "Clash"), make("span", { className: "hush" }, `, ${shortDay(r.visit.day)}`));
+      };
       const dayName = (day) => make("time", { dateTime: day }, says(dateOf(day), { weekday: "short" }), make("br"), says(dateOf(day), { day: "numeric", month: "short" }));
+      const FREE = { 1: "Morning free", 2: "Afternoon free", 3: "Free" };
+      // What's left of someone's working day.
+      const spare = (day, name, jobs) => (day > perthToday && isWorkday(day) ? 3 & ~jobs.reduce((busy, job) => busy | job.plan[`${day} ${name}`], 0) : 0);
 
-      function weekGrid(w, { jobs, visits }, who, large) {
-        const days = weekDays(w);
+      function weekGrid(w, { jobs, visits, doubled, sunday }, who, large) {
+        const days = weekDays(w, sunday ? 7 : 6);
         const rows = who ? [who] : ["Lena", "Theo"];
         const week = make("div", { className: "week" });
+        if (sunday) week.style.setProperty("--rest", 2);
         const put = (el, row, tall, column, wide = 1) => {
           el.style.gridArea = `${row} / ${column + 2} / span ${tall} / span ${wide}`;
           week.append(el);
         };
         days.forEach((day, i) => put(dayName(day), 1, 1, i));
-        const calls = rows.includes("Theo") ? visits.filter((r) => days.includes(r.visit.day)) : [];
-        rows.forEach((name, i) => {
-          const title = make("h3", {}, name);
-          title.style.gridRow = `${i + 2} / span ${name === "Theo" && calls.length ? 2 : 1}`;
-          week.append(title);
-        });
-        for (const job of jobs) {
-          const mine = rows.filter((name) => crew(job.who).includes(name));
-          if (!mine.length) continue;
-          const row = rows.indexOf(mine[0]) + 2;
-          for (let i = 0; i < 6; i++) {
-            let wide = 0;
-            while (job.days.includes(days[i + wide])) wide++;
-            if (wide) put(jobBlock(job, days.slice(i, i + wide), large), row, mine.length, i, wide);
+
+        // Cut every job into blocks: days in a row with the same people for the same hours.
+        const pieces = [];
+        const slice = (partOf, draw) => {
+          for (let i = 0; i < days.length; ) {
+            const parts = rows.map((name) => partOf(days[i], name));
+            let wide = 1;
+            while (i + wide < days.length && rows.every((name, n) => partOf(days[i + wide], name) === parts[n])) wide++;
+            if (draw.single) wide = 1;
+            const on = days.slice(i, i + wide);
+            const piece = (names, part) => pieces.push({ names, i, wide, draw: (names) => draw(names, part, on) });
+            if (rows.length > 1 && parts[0] && parts[0] === parts[1]) piece(rows, parts[0]);
+            else rows.forEach((name, n) => parts[n] && piece([name], parts[n]));
             i += wide;
           }
+        };
+        for (const job of jobs) slice((day, name) => job.plan[`${day} ${name}`] ?? 0, (names, part, on) => jobBlock(job, names, part, on, large, doubled));
+        slice((day, name) => spare(day, name, jobs), Object.assign((names, part) => make("div", { className: "block free" }, FREE[part]), { single: true }));
+        slice((day) => (holiday(dateOf(day)) && !jobs.some((job) => rows.some((name) => job.plan[`${day} ${name}`])) ? 3 : 0), () => make("div", { className: "block off" }, "Public holiday"));
+
+        // Each painter's row gets as many lanes as their fullest day needs. Shared work sits where the two rows meet.
+        const lanes = Object.fromEntries(rows.map((name) => [name, [new Set()]]));
+        const columns = ({ i, wide }) => [...Array(wide).keys()].map((n) => i + n);
+        const clear = (name, lane, piece) => columns(piece).every((c) => !lanes[name][lane].has(c));
+        const take = (name, lane, piece) => columns(piece).forEach((c) => lanes[name][lane].add(c));
+        const placed = [];
+        const shared = ({ names }) => names.length > 1;
+        for (const piece of [...pieces.filter(shared), ...pieces.filter((each) => !shared(each))]) {
+          const groups = shared(piece) && !rows.every((name) => clear(name, 0, piece)) ? rows.map((name) => [name]) : [piece.names];
+          for (const names of groups) {
+            const at = {};
+            for (const name of names) {
+              let lane = 0;
+              while (!clear(name, lane, piece)) if (!lanes[name][++lane]) lanes[name].push(new Set());
+              take(name, lane, piece);
+              at[name] = [lane, lane];
+            }
+            placed.push({ ...piece, names, at });
+          }
         }
-        days.forEach((day, i) => {
-          if (day <= perthToday) return;
-          if (holiday(dateOf(day))) return put(make("div", { className: "block off" }, "Public holiday"), 2, rows.length, i);
-          if (!workdays.includes(day)) return;
-          const free = rows.filter((name) => !jobs.some((job) => job.days.includes(day) && crew(job.who).includes(name)));
-          if (free.length) put(make("div", { className: "block free" }, "Free"), rows.indexOf(free[0]) + 2, free.length, i);
-        });
+        const count = (name) => lanes[name]?.length ?? 0;
+        const up = rows.length > 1 ? count("Lena") : 0;
+        const rowOf = (name, lane) => (rows.length > 1 && name === "Lena" ? 1 + up - lane : 2 + up + lane);
+        for (const piece of placed) {
+          const cover = piece.names.flatMap((name) => {
+            let [first, last] = piece.at[name];
+            while (last + 1 < count(name) && clear(name, last + 1, piece)) take(name, ++last, piece);
+            return [rowOf(name, first), rowOf(name, last)];
+          });
+          const top = Math.min(...cover);
+          put(piece.draw(piece.names), top, Math.max(...cover) - top + 1, piece.i, piece.wide);
+        }
+        const calls = rows.includes("Theo") ? visits.filter((r) => days.includes(r.visit.day)) : [];
+        const under = 2 + rows.reduce((t, name) => t + count(name), 0);
         days.forEach((day, i) => {
           const on = calls.filter((r) => r.visit.day === day);
-          if (on.length) put(make("div", { className: "calls" }, ...on.map((r) => visitBlock(r, large))), rows.indexOf("Theo") + 3, 1, i);
+          if (on.length) put(make("div", { className: "calls" }, ...on.map((r) => visitBlock(r, large))), under, 1, i);
+        });
+        rows.forEach((name, i) => {
+          const title = make("h3", {}, name);
+          title.style.gridRow = `${i ? 2 + up : 2} / span ${count(name) + (name === "Theo" && calls.length ? 1 : 0)}`;
+          week.append(title);
         });
         return week;
       }
-      function weekList(w, { jobs, visits }, who, large) {
+      function weekList(w, { jobs, visits, doubled }, who, large) {
         const rows = who ? [who] : PAINTERS;
+        // The same thing for both of them is said once.
+        const together = (partOf, draw) => {
+          const parts = rows.map(partOf);
+          if (rows.length > 1 && parts[0] && parts[0] === parts[1]) return [draw(rows, parts[0])];
+          return rows.flatMap((name, n) => (parts[n] ? [draw([name], parts[n])] : []));
+        };
         const items = weekDays(w).map((day) => {
-          const on = jobs.filter((job) => job.days.includes(day) && crew(job.who).some((name) => rows.includes(name)));
+          const on = jobs.flatMap((job) => together((name) => job.plan[`${day} ${name}`], (names, part) => jobBlock(job, names, part, [day], large, doubled)));
           const calls = rows.includes("Theo") ? visits.filter((r) => r.visit.day === day) : [];
-          const off = holiday(dateOf(day));
-          const free = workdays.includes(day) ? rows.filter((name) => !on.some((job) => crew(job.who).includes(name))) : [];
-          if (day <= perthToday || !(on.length || calls.length || free.length || off)) return;
-          return make(
-            "li",
-            {},
-            dayName(day),
-            make(
-              "div",
-              { className: "calls" },
-              ...on.map((job) => jobBlock(job, [day], large)),
-              free.length > 0 && make("div", { className: "block free" }, `${free.join(" and ")} ${free.length > 1 ? "are" : "is"} free`),
-              off && make("div", { className: "block off" }, "Public holiday"),
-              ...calls.map((r) => visitBlock(r, large)),
-            ),
+          const free = together(
+            (name) => spare(day, name, jobs),
+            (names, part) => make("div", { className: "block free" }, `${both(names)} ${names.length > 1 ? "are" : "is"} free${PART[part] ? ` in the ${PART[part]}` : ""}`),
           );
+          const off = holiday(dateOf(day)) && !on.length;
+          if (!(on.length || calls.length || free.length || off)) return;
+          return make("li", {}, dayName(day), make("div", { className: "calls" }, ...on, ...free, off && make("div", { className: "block off" }, "Public holiday"), ...calls.map((r) => visitBlock(r, large))));
         });
         return make("ul", { className: "list" }, ...items);
       }
       function calendar(state) {
         const all = plan(state);
         // Something has just landed: turn the small calendar to it.
-        const landed = all.jobs.filter((job) => job.fresh && !job.held && !shown.has(job.id)).at(-1);
+        const landed = all.jobs.filter((job) => job.asked && !job.held && !shown.has(job.id)).at(-1);
         const size = narrow.matches ? 1 : 2;
         if (landed) {
-          const at = weekOf(landed.days[0]);
+          const at = weekOf(daysOf(landed.plan)[0]);
           if (at < from || at >= from + size) from = at;
         }
         const layout = narrow.matches ? weekList : weekGrid;
         const weeks = (first, count, ...rest) => [...Array(count).keys()].map((i) => layout(first + i, all, ...rest));
         $("[data-small]").replaceChildren(...weeks(from, size, "", false));
         $("[data-turn='-1']").disabled = !from;
-        $("[data-turn='1']").disabled = from + size >= weekOf(workdays.at(-1));
         if (big.open) {
           showing = Math.max(showing, all.weeks);
           $("[data-weeks]").replaceChildren(...weeks(0, showing, only, true));
           for (const b of big.querySelectorAll("[data-only]")) b.setAttribute("aria-pressed", b.dataset.only === only);
-          const next = starts(1, state, null, only)[0]?.[0];
+          const next = daysOf(starts(1, state, null, only)[0] ?? {})[0];
           $("[data-free]").textContent = next ? `${only ? `${only} is next free` : "Both are next free together"} on ${longDay(next)}.` : "";
-          $("[data-later]").hidden = showing >= weekOf(workdays.at(-1));
+          $("[data-undo]").hidden = !undo;
+          if (undo) $("[data-free]").textContent = undo.words;
         }
         shown.clear();
-        for (const job of all.jobs) if (job.fresh && !job.held) shown.add(job.id);
+        for (const job of all.jobs) if (job.asked && !job.held) shown.add(job.id);
       }
       const turn = (by) => {
         from = Math.max(0, from + by * (narrow.matches ? 1 : 2));
@@ -1225,6 +1546,7 @@
       };
       for (const b of document.querySelectorAll("[data-turn]")) b.addEventListener("click", () => turn(Number(b.dataset.turn)));
       function full() {
+        undo = null;
         big.showModal();
         showing = Math.max(showing, from + 2);
         calendar(now());
@@ -1233,6 +1555,15 @@
       }
       $("[data-full]").addEventListener("click", full);
       $("[data-small]").addEventListener("click", full);
+      $("[data-undo]").addEventListener("click", () => {
+        const { back } = undo;
+        undo = null;
+        back();
+      });
+      $("[data-add]").addEventListener("click", () => {
+        const id = `own-${Date.now()}`;
+        pickDays({ id, title: "Add to the calendar", plan: {}, own: { off: true }, save: (plan, own) => change(own.off ? "Day off added." : "Job added.", (state) => state.own.push({ id, ...own, plan })) });
+      });
       big.addEventListener("click", (event) => {
         const { only: name, shut } = event.target.dataset;
         if (event.target === big || shut !== undefined) return big.close();
@@ -1244,7 +1575,170 @@
         showing += 4;
         calendar(now());
       });
-      narrow.addEventListener("change", () => calendar(now()));
+      narrow.addEventListener("change", () => {
+        calendar(now());
+        if (picker.open) cells();
+      });
+
+      // Anything changed from the calendar can be undone there.
+      let undo = null;
+      function change(words, act) {
+        const state = now();
+        const before = structuredClone({ own: state.own, moved: state.moved });
+        act(state);
+        if (!keep(state)) loose = state;
+        undo = {
+          words,
+          back: () => {
+            const latest = { ...now(), ...before };
+            if (!keep(latest)) loose = latest;
+            draw();
+          },
+        };
+        draw();
+      }
+      function moveJob(job) {
+        const gone = (plan) => !Object.keys(plan).length;
+        if (job.asked)
+          return pickDays({
+            id: job.id,
+            title: `Days for ${job.name}`,
+            plan: job.plan,
+            see: true,
+            save: (plan) => {
+              undo = { words: `${job.name}’s days changed.`, back: () => settle(job.id, { plan: job.plan }) };
+              settle(job.id, { plan });
+            },
+          });
+        if (job.id in Object.fromEntries(BOOKED.jobs.map((each) => [each.id, 1])))
+          return pickDays({ id: job.id, title: `Days for ${job.name}`, plan: job.plan, remove: true, save: (plan) => change(gone(plan) ? `${job.name}’s job is off the calendar.` : `${job.name}’s days changed.`, (state) => (state.moved[job.id] = plan)) });
+        pickDays({
+          id: job.id,
+          title: "Change this",
+          plan: job.plan,
+          own: { off: job.off, title: job.title },
+          remove: true,
+          save: (plan, own) => change(gone(plan) ? "Taken off the calendar." : "Changed.", (state) => (state.own = state.own.flatMap((each) => (each.id !== job.id ? [each] : gone(plan) ? [] : [{ id: job.id, ...own, plan }])))),
+        });
+      }
+
+      // Picking days: any day, either painter, all or half of it. Clashes are pointed out, never stopped.
+      const picker = $("[data-picker]");
+      let picking = null;
+      function pickDays(job) {
+        const first = daysOf(job.plan)[0];
+        const same = even(job.plan);
+        picking = { ...job, plan: { ...job.plan }, own: job.own && { ...job.own }, who: same?.who ?? "", part: 3, weeks: Math.max(4, first ? weekOf(daysOf(job.plan).at(-1)) + 3 : 0) };
+        picker.showModal();
+        $("[data-called]").value = job.own?.title ?? "";
+        cells();
+        const box = $("[data-cells-box]");
+        const row = first ? $("[data-cells]").children[weekOf(first)] : null;
+        box.scrollTop = row && weekOf(first) ? row.offsetTop - box.offsetTop : 0;
+      }
+      function cells() {
+        const { id, title, plan, own, who, part, weeks, see, remove } = picking;
+        const state = now();
+        const others = diary(state).filter((job) => job.id !== id);
+        const visits = allRequests(state).filter((r) => r.visit);
+        const box = $("[data-cells-box]");
+        const at = { top: box.scrollTop, day: document.activeElement.dataset?.day };
+        $("#pick-title").textContent = title;
+        $("[data-see]").hidden = !see;
+        $("[data-kind]").hidden = !own;
+        $("[data-called]").hidden = !own || !!own.off;
+        for (const b of picker.querySelectorAll(".pick button")) {
+          const group = b.parentElement.dataset;
+          if ("who" in group) b.setAttribute("aria-pressed", b.value === who);
+          if ("part" in group) b.setAttribute("aria-pressed", Number(b.value) === part);
+          if ("kind" in group) b.setAttribute("aria-pressed", (b.value === "off") === !!own?.off);
+          if ("shift" in group) b.disabled = !shifted(plan, Number(b.value));
+        }
+        const said = (names, bits) => `${both(names)}${PART[bits] ? `, ${PART[bits]}` : ""}`;
+        const split = (from, day, draw) => {
+          const parts = PAINTERS.map((name) => from[`${day} ${name}`]);
+          if (parts[0] && parts[0] === parts[1]) return [draw(PAINTERS, parts[0])];
+          return PAINTERS.flatMap((name, n) => (parts[n] ? [draw([name], parts[n])] : []));
+        };
+        $("[data-cells]").replaceChildren(
+          ...[...Array(weeks).keys()].map((w) =>
+            make(
+              "div",
+              { className: "cells" },
+              ...weekDays(w).map((day) => {
+                const date = dateOf(day);
+                const mine = split(plan, day, (names, bits) => make("b", {}, said(names, bits)));
+                const clash = others.some((job) => PAINTERS.some((name) => job.plan[`${day} ${name}`] & plan[`${day} ${name}`]));
+                const cell = make(
+                  "button",
+                  { type: "button", className: `cell${clash ? " clash" : ""}${isWorkday(day) ? "" : " rest"}`, disabled: day < perthToday && !mine.length },
+                  make("time", { dateTime: day }, shortDay(day)),
+                  ...mine,
+                  clash && make("span", { className: "warn" }, "Clash"),
+                  ...others.flatMap((job) => split(job.plan, day, (names, bits) => make("i", {}, job.off ? `${said(names, bits)}: off` : `${said(names, bits)}: ${job.title ?? `${job.name}’s job`}`))),
+                  ...visits.filter((r) => r.visit.day === day).map((r) => make("i", {}, `Theo visits ${r.name}, ${clock(r.visit.hour)}`)),
+                  holiday(date) && make("span", {}, "Public holiday"),
+                );
+                cell.dataset.day = day;
+                cell.setAttribute("aria-pressed", mine.length > 0);
+                return cell;
+              }),
+            ),
+          ),
+        );
+        box.scrollTop = at.top;
+        if (at.day) picker.querySelector(`[data-day="${at.day}"]`)?.focus({ preventScroll: true });
+        const any = Object.keys(plan).length > 0;
+        $("[data-picked]").textContent = any ? plain(plan, own?.off ? ["is off", "are off"] : undefined) : "Tap the days you want.";
+        $("[data-warn]").textContent = warning(plan, id);
+        $("[data-none]").hidden = !any;
+        $("[data-done]").textContent = any ? "Use these days" : remove ? "Take it off the calendar" : own ? "Use these days" : "Sort the days later";
+        $("[data-done]").disabled = own && !remove && !any;
+      }
+      // The whole job a working day earlier or later, with its gaps kept. Nothing moves into the past.
+      function shifted(plan, by) {
+        const days = daysOf(plan);
+        if (!days.length) return null;
+        const used = new Map();
+        for (const day of by > 0 ? days : [...days].reverse()) {
+          let to = day;
+          do to = iso(dayAhead(by, to));
+          while (!isWorkday(to) || [...used.values()].includes(to));
+          used.set(day, to);
+        }
+        if ([...used.values()].some((day) => day < perthToday)) return null;
+        return Object.fromEntries(Object.entries(plan).map(([key, bits]) => [`${used.get(key.slice(0, 10))} ${key.slice(11)}`, bits]));
+      }
+      picker.addEventListener("click", (event) => {
+        if (event.target === picker) return picker.close();
+        const b = event.target.closest("button");
+        if (!b) return;
+        const { plan } = picking;
+        const group = b.parentElement.dataset;
+        if (b.dataset.day) {
+          const keys = crew(picking.who).map((name) => `${b.dataset.day} ${name}`);
+          const all = keys.every((key) => (plan[key] & picking.part) === picking.part);
+          for (const key of keys) {
+            const bits = all ? plan[key] & ~picking.part : plan[key] | picking.part;
+            if (bits) plan[key] = bits;
+            else delete plan[key];
+          }
+        } else if ("who" in group) picking.who = b.value;
+        else if ("part" in group) picking.part = Number(b.value);
+        else if ("kind" in group) picking.own.off = b.value === "off";
+        else if ("shift" in group) picking.plan = shifted(plan, Number(b.value)) ?? plan;
+        else if ("longer" in b.dataset) picking.weeks += 4;
+        else if ("none" in b.dataset) picking.plan = {};
+        else if ("cancel" in b.dataset) return picker.close();
+        else if ("see" in b.dataset) return toRequest(picking.id);
+        else if ("done" in b.dataset) {
+          const { save, own } = picking;
+          picker.close();
+          return save(plan, own && (own.off ? { off: true } : { title: $("[data-called]").value.trim() || "Another job" }));
+        }
+        cells();
+        if ("kind" in group && !picking.own.off) $("[data-called]").focus();
+      });
 
       // Only the requests that changed are drawn again, so an answer from one customer never
       // interrupts typing a price for another.
@@ -1253,7 +1747,7 @@
         const state = now();
         const requests = allRequests(state);
         const won = requests.filter((r) => r.did.what === "yes");
-        const filled = BOOKED.gaps.filter((day) => won.some((r) => r.did.days.includes(day))).length;
+        const filled = BOOKED.gaps.filter((day) => won.some((r) => daysOf(r.did.plan).includes(day))).length;
         $("[data-title]").textContent = `${requests.length} people asked for a price while Theo was painting`;
         $("[data-score]").replaceChildren(
           ...[
@@ -1270,7 +1764,7 @@
         const at = document.activeElement.closest?.("[data-id]")?.dataset.id;
         requests.forEach((r, i) => {
           const draft = drafts[r.id] ?? {};
-          const key = JSON.stringify([r.did, draft.panel, draft.pricing]);
+          const key = JSON.stringify([r.did, draft.panel, draft.pricing, draft.turn]);
           const old = cards.get(r.id);
           if (old?.key === key) return void old.updates.forEach((update) => update());
           const updates = [];

@@ -91,7 +91,10 @@ const dayAhead = (ahead, from = perthToday) => {
 const says = (date, options) => new Intl.DateTimeFormat("en-AU", { timeZone: "UTC", ...options }).format(date);
 const longDay = (day) => says(dateOf(day), { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
 const shortDay = (day) => says(dateOf(day), { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
-const clock = (hour) => `${Math.floor(hour) % 12 || 12}${hour % 1 ? ":30" : ""}\u00a0${hour < 12 ? "am" : "pm"}`;
+const clock = (hour) => {
+  const minutes = Math.round((hour % 1) * 60);
+  return `${Math.floor(hour) % 12 || 12}${minutes ? `:${String(minutes).padStart(2, "0")}` : ""}\u00a0${hour < 12 ? "am" : "pm"}`;
+};
 // Western Australia's public holidays that fall on a working day.
 const HOLIDAYS = ["2027-01-01", "2027-01-26", "2027-03-01", "2027-03-26", "2027-03-29", "2027-04-26", "2027-06-07", "2027-09-27", "2027-12-27", "2027-12-28", "2028-01-03", "2028-01-26"];
 const holiday = (date) => HOLIDAYS.includes(iso(date));
@@ -104,13 +107,13 @@ const firstStart = (() => {
 })();
 
 // The requests and what Theo did about them, in this browser.
-const KEY = "second-coat-jobs-2";
+const KEY = "second-coat-jobs-3";
 const load = () => {
   try {
     const kept = JSON.parse(localStorage.getItem(KEY));
-    return { mine: kept?.mine ?? [], done: kept?.done ?? {} };
+    return { mine: kept?.mine ?? [], done: kept?.done ?? {}, moved: kept?.moved ?? {}, own: kept?.own ?? [] };
   } catch {
-    return { mine: [], done: {} };
+    return { mine: [], done: {}, moved: {}, own: [] };
   }
 };
 const keep = (state) => {
@@ -167,7 +170,10 @@ const allRequests = (state = load()) =>
     const did = state.done[r.id] ?? {};
     return { ...r, did, photos: [...r.photos, ...(did.extra ?? [])], visit: did.visit === undefined ? r.visit : did.visit };
   });
-const taken = (day, hour, state) => allRequests(state).some((r) => r.visit?.day === day && r.visit.hour === hour);
+const halfAt = (hour) => (hour < 12 ? 1 : 2);
+// Someone else has that time, or Theo has the day off.
+const taken = (day, hour, state = load()) =>
+  allRequests(state).some((r) => r.visit?.day === day && Math.abs(r.visit.hour - hour) < 0.5) || state.own.some((job) => job.off && job.plan[`${day} Theo`] & halfAt(hour));
 // The times to offer someone: the next two days Theo is on their side of town, and a Saturday.
 const offers = (suburb, busy = () => false) => {
   const side = sideOf(suburb);
@@ -178,46 +184,60 @@ const offers = (suburb, busy = () => false) => {
     .filter((offer) => offer.hours.length);
 };
 
-// The painting diary, about six months of working days. Up to firstStart they are booked, apart from a
-// day and a pair of days that nobody took.
+// The painting diary. Up to firstStart it is booked, apart from a day and a pair of days that nobody took.
+const isWorkday = (day) => dateOf(day).getUTCDay() % 6 > 0 && !holiday(dateOf(day));
+// About six months of working days, to suggest dates from. Theo can pick any day he likes.
 const workdays = (() => {
   const days = [];
   for (let ahead = 1; days.length < 130; ahead++) {
-    const date = dayAhead(ahead);
-    if (date.getUTCDay() % 6 && !holiday(date)) days.push(iso(date));
+    const day = iso(dayAhead(ahead));
+    if (isWorkday(day)) days.push(day);
   }
   return days;
 })();
-// Who paints a job: one of them, or both when it doesn't say.
 const PAINTERS = ["Theo", "Lena"];
 const crew = (who) => (who ? [who] : PAINTERS);
+// A job's plan says who is there and when: {"2027-01-11 Theo": 3}. 1 is the morning, 2 the afternoon and 3
+// the whole day, so any mix of days, half days and painters can be written down.
+const planFor = (days, who, lastHalf) => Object.fromEntries(days.flatMap((day, i) => crew(who).map((name) => [`${day} ${name}`, lastHalf && i === days.length - 1 ? 1 : 3])));
+const daysOf = (plan) => [...new Set(Object.keys(plan).map((key) => key.slice(0, 10)))].sort();
 const BOOKED = (() => {
   const before = workdays.filter((day) => day < iso(firstStart));
   const gaps = [2, 5, 6];
   // The two of them can split up for small jobs. `on` says which of the days before the first gap each job takes.
   const jobs = [
-    { name: "Ros", place: "Morley", what: "the hallway", who: "Lena", on: [0, 1] },
-    { name: "Jo", place: "Embleton", what: "the ceilings", who: "Theo", on: [0, 1] },
-    { name: "Toni", place: "Bedford", what: "the bedroom", on: [3, 4] },
-    { name: "Carl", place: "Bassendean", what: "the unit", on: before.map((_, i) => i).filter((i) => i > 6) },
-  ].map(({ on, ...job }) => ({ ...job, days: on.map((i) => before[i]).filter(Boolean) }));
+    { id: "ros", name: "Ros", place: "Morley", what: "the hallway", who: "Lena", on: [0, 1] },
+    { id: "jo", name: "Jo", place: "Embleton", what: "the ceilings", who: "Theo", on: [0, 1] },
+    { id: "toni", name: "Toni", place: "Bedford", what: "the bedroom", on: [3, 4] },
+    { id: "carl", name: "Carl", place: "Bassendean", what: "the unit", on: before.map((_, i) => i).filter((i) => i > 6) },
+  ].map(({ on, who, ...job }) => ({ ...job, plan: planFor(on.map((i) => before[i]).filter(Boolean), who) }));
   return { jobs, gaps: gaps.map((i) => before[i]) };
 })();
 // Days are held from the moment a price is sent, so two customers can't be promised the same ones.
-const diary = (state) => [
-  ...BOOKED.jobs,
-  ...allRequests(state)
-    .filter((r) => r.did.days && (r.did.what === "yes" || r.did.what === "sent"))
-    .map((r) => ({ id: r.id, name: r.name, what: r.kind === "inside" ? "the walls" : "the outside", who: r.did.who, place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
-];
-// Every place a job of `count` days could start, earliest first. `skip` is the job being moved, `who` the painter if it only needs one.
+const diary = (state) =>
+  [
+    ...BOOKED.jobs.map((job) => ({ ...job, plan: state.moved[job.id] ?? job.plan })),
+    ...state.own,
+    ...allRequests(state)
+      .filter((r) => r.did.plan && (r.did.what === "yes" || r.did.what === "sent"))
+      .map((r) => ({ id: r.id, asked: true, name: r.name, what: r.kind === "inside" ? "the walls" : "the outside", place: r.suburb, held: r.did.what === "sent", plan: r.did.plan })),
+  ].filter((job) => Object.keys(job.plan).length);
+// Who a plan would double up: [{ job, day, name }]. Only ever a warning, because Theo knows his jobs best.
+const clashes = (plan, state, skip) =>
+  diary(state)
+    .filter((job) => job.id !== skip)
+    .flatMap((job) => Object.keys(plan).filter((key) => plan[key] & job.plan[key]).map((key) => ({ job, day: key.slice(0, 10), name: key.slice(11) })))
+    .sort((a, z) => a.day.localeCompare(z.day));
+// The gaps a job of `count` days would fit without any doubling up, earliest first. `skip` is the job being moved,
+// `who` the painter if it only needs one. Half a day left over is a morning.
 function starts(count, state, skip, who) {
-  const busy = diary(state).filter((job) => job.id !== skip && crew(job.who).some((each) => crew(who).includes(each)));
-  const full = new Set(busy.flatMap((job) => job.days));
-  const runs = [];
-  for (let i = 0; i + count <= workdays.length; i++) {
-    const run = workdays.slice(i, i + count);
-    if (!run.some((day) => full.has(day))) runs.push(run);
+  const busy = {};
+  for (const job of diary(state)) if (job.id !== skip) for (const key in job.plan) busy[key] |= job.plan[key];
+  const plans = [];
+  const long = Math.ceil(count);
+  for (let i = 0; i + long <= workdays.length; i++) {
+    const plan = planFor(workdays.slice(i, i + long), who, count % 1);
+    if (!Object.keys(plan).some((key) => plan[key] & busy[key])) plans.push(plan);
   }
-  return runs;
+  return plans;
 }
