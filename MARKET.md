@@ -55,7 +55,7 @@ Keep Riley’s introduction personal. In outreach, start with one detail you’v
 
 > Hi [name], I saw your [specific job] in [suburb]. I noticed you take quote requests by phone.
 >
-> I’m Riley, a web developer in Perth. I made a [sample painting enquiry](demos/painter/index.html#brief) so you can see how the measurements, wall condition and suburb could land in your inbox together. Would that save you a call before heading out?
+> I’m Riley, a web developer in Perth. I made a [sample painting enquiry](demos/painter/jobs/index.html) so you can see how the measurements, wall condition and suburb could land in your inbox together. Would that save you a call before heading out?
 
 If price comes up, use the [break-even example](tradies/index.html#break-even) with their job costs and the full proposed price. At $2,000 per job less $1,200 in direct costs, $800 remains. One additional job covers the $750 starting price. With a year of optional care the total becomes $1,050 and it takes two. Add domain fees and any extras to the estimate. The demo estimator and photo uploads need a separate quote.
 
@@ -80,7 +80,7 @@ The concern was that an attractive standalone site is hard to sell on its own. C
 Separate getting found from handling existing enquiries. A painter with few leads needs a different offer from one already getting referrals and spending evenings chasing details. A fully booked painter may value fewer wasted visits more than extra enquiries.
 
 1. Ask five painters to walk through their last three enquiries. Where did each come from? What was missing? How many calls or trips did it take to quote? Who followed up? What happened to the job?
-2. Show [Second Coat](demos/painter/index.html) at “See what the painter receives”. The simulated brief includes the suburb, wall area and condition, optional photos and a guide estimate. Ask what they could decide from that brief and what they would still need to ask. Check whether requiring too much detail would put customers off.
+2. Show [Second Coat](demos/painter/index.html) from the customer’s side, then the painter’s (`demos/painter/jobs/`). Each request has the suburb, wall area and condition, photos and a price range, and is either priced from photos or comes with a paid visit. Ask what they could decide from that brief and what they would still need to ask. Check whether requiring too much detail would put customers off.
 3. Offer one paid pilot for the most frequent problem. If details are missing, send a useful job summary to the existing inbox. If quotes go unanswered, try a reminder for the owner in their existing tools. A link can work from a current site or a text message. Build a separate dashboard only if owners need a shared view of outstanding jobs and will pay for it.
 
 ### Evidence and pricing
