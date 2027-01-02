@@ -133,16 +133,15 @@
 
       .hero {
         position: relative;
-        /* No taller than 62vw, or the two halves get too narrow for a whole face. */
+        /* No taller than 62vw, so the bare wall stays in view for the words. */
         height: clamp(460px, 100svh - 64px - var(--demo-height), min(1000px, 62vw));
         overflow: hidden;
         background: var(--black);
         color: #fff;
       }
-      .faces {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+      .faces,
+      .faces picture {
+        display: block;
         height: 100%;
       }
       .hero img {
@@ -152,80 +151,23 @@
         object-fit: cover;
         object-position: 50% 30%;
       }
-      .faces picture {
-        display: block;
-        min-height: 0;
-      }
-      .faces.one {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .hero .spritz {
-        object-position: 50% 24%;
-      }
-      .hero .laugh {
-        object-position: 50% 4%;
-      }
       .hero .wide {
         object-position: 100% 40%;
-      }
-      /* PREVIEW ONLY: one of the two openings at a time. */
-      [data-opening="1"] [data-shot="2"],
-      [data-opening="2"] [data-shot="1"] {
-        display: none;
-      }
-      .openings {
-        position: fixed;
-        z-index: 9;
-        top: 126px;
-        left: 14px;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        padding: 6px 6px 6px 16px;
-        background: #fff;
-        box-shadow: 0 2px 16px #0006;
-        font-size: 15px;
-      }
-      .openings button {
-        width: 40px;
-        height: 36px;
-        border: 0;
-        background: #eee9de;
-      }
-      .openings [aria-pressed="true"] {
-        background: var(--black);
-        color: #fff;
       }
       .hero::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(0deg, #100f0eeb, #100f0eb3 22%, transparent 44%) 0 0 / 50% 100% no-repeat;
+        background: linear-gradient(50deg, #100f0ef2, #100f0e99 20%, transparent 40%);
       }
       .hero > div:last-child {
         position: absolute;
         z-index: 1;
         inset: auto var(--side) clamp(28px, 5vh, 54px);
-        display: flex;
-        align-items: end;
       }
+      /* The button goes with the words, on the bare wall. */
       .hero .button {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-      }
-      /* One wide photo: the button goes with the words, on the bare wall. */
-      [data-opening="2"]::after {
-        background: linear-gradient(50deg, #100f0ef2, #100f0e99 20%, transparent 40%);
-      }
-      @media (min-width: 861px) {
-        [data-opening="2"] > div:last-child {
-          display: block;
-        }
-        [data-opening="2"] .button {
-          position: static;
-          margin-top: 26px;
-        }
+        margin-top: 26px;
       }
       h1 {
         margin-left: -0.03em;
@@ -762,7 +704,7 @@
         .hero {
           height: clamp(460px, 100svh - 58px - var(--demo-height), 760px);
         }
-        /* One photo above the other, with the words under both, so they never cover a face. */
+        /* The words sit under the photo here, so they never cover a face. */
         .hero {
           display: flex;
           flex-direction: column;
@@ -773,11 +715,7 @@
         }
         .faces {
           flex: 1;
-          grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
           min-height: 0;
-        }
-        .faces.one {
-          grid-template-rows: minmax(0, 1fr);
         }
         .hero .faces img {
           object-position: 50% 30%;
@@ -921,13 +859,9 @@
       <a class="button" href="#shop" data-open-book>Book</a>
     </header>
     <main id="top">
-      <section class="hero" data-opening="1" aria-labelledby="hero-title">
-        <div class="faces" data-shot="1">
-          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-chat-280-120f7c34c1.webp 280w, /Assets/previews/barber-chat-400-e7c0b670bf.webp 400w, /Assets/previews/barber-chat-640-fea7b890ea.webp 640w, /Assets/previews/barber-chat-960-0815ea5541.webp 960w, /Assets/previews/barber-chat-1280-f88a20bf2c.webp 1280w, /Assets/previews/barber-chat-1600-90a3a24ac4.webp 1600w, /Assets/previews/barber-chat-2200-1328926fc3.webp 2200w" sizes="100vw" /><img class="spritz" src="/Assets/previews/barber-spritz-1800-6d3ee415f9.webp" srcset="/Assets/previews/barber-spritz-280-0002b9df37.webp 280w, /Assets/previews/barber-spritz-400-0dcb22b5ce.webp 400w, /Assets/previews/barber-spritz-640-67d97e9e80.webp 640w, /Assets/previews/barber-spritz-960-c99dd6e1ff.webp 960w, /Assets/previews/barber-spritz-1280-c12892c158.webp 1280w, /Assets/previews/barber-spritz-1600-a4987a7737.webp 1600w, /Assets/previews/barber-spritz-1800-6d3ee415f9.webp 1800w" sizes="50vw" alt="The barber and his customer both smiling as he finishes the cut with a spray" fetchpriority="high" /></picture>
-          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-mirror-280-a78719b808.webp 280w, /Assets/previews/barber-mirror-400-63e60ed14b.webp 400w, /Assets/previews/barber-mirror-640-2672a499f8.webp 640w, /Assets/previews/barber-mirror-960-03aa7c01e1.webp 960w, /Assets/previews/barber-mirror-1280-9fe75724bb.webp 1280w, /Assets/previews/barber-mirror-1600-a84179278b.webp 1600w, /Assets/previews/barber-mirror-1800-9c77a64be9.webp 1800w" sizes="100vw" /><img class="laugh" src="/Assets/previews/barber-laugh-1800-4072d39abe.webp" srcset="/Assets/previews/barber-laugh-280-f1d0705872.webp 280w, /Assets/previews/barber-laugh-400-429cee1360.webp 400w, /Assets/previews/barber-laugh-640-6089e5e685.webp 640w, /Assets/previews/barber-laugh-960-5824a9d673.webp 960w, /Assets/previews/barber-laugh-1280-5329f4e2b3.webp 1280w, /Assets/previews/barber-laugh-1600-bc3a960f35.webp 1600w, /Assets/previews/barber-laugh-1800-4072d39abe.webp 1800w" sizes="50vw" alt="The barber laughing with a customer in a white hat"  /></picture>
-        </div>
-        <div class="faces one" data-shot="2">
-          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-hero-280-62d93c5a39.webp 280w, /Assets/previews/barber-hero-400-98d9798962.webp 400w, /Assets/previews/barber-hero-640-d0f19055f1.webp 640w, /Assets/previews/barber-hero-1200-4cb608af3c.webp 1200w" sizes="100vw" /><img class="wide" src="/Assets/previews/barber-hero-wide-2600-be072db051.webp" srcset="/Assets/previews/barber-hero-wide-280-f56e2229f6.webp 280w, /Assets/previews/barber-hero-wide-400-7775e84e9f.webp 400w, /Assets/previews/barber-hero-wide-640-64f6ced8c5.webp 640w, /Assets/previews/barber-hero-wide-960-10e315549e.webp 960w, /Assets/previews/barber-hero-wide-1280-ef2c7c3486.webp 1280w, /Assets/previews/barber-hero-wide-1600-730c090e24.webp 1600w, /Assets/previews/barber-hero-wide-2000-8122f16a85.webp 2000w, /Assets/previews/barber-hero-wide-2600-be072db051.webp 2600w" sizes="100vw" alt="The barber and his customer both laughing as he shows him the cut in a mirror" loading="lazy" /></picture>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="faces">
+          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-hero-280-62d93c5a39.webp 280w, /Assets/previews/barber-hero-400-98d9798962.webp 400w, /Assets/previews/barber-hero-640-d0f19055f1.webp 640w, /Assets/previews/barber-hero-1200-4cb608af3c.webp 1200w" sizes="100vw" /><img class="wide" src="/Assets/previews/barber-hero-wide-2600-be072db051.webp" srcset="/Assets/previews/barber-hero-wide-280-f56e2229f6.webp 280w, /Assets/previews/barber-hero-wide-400-7775e84e9f.webp 400w, /Assets/previews/barber-hero-wide-640-64f6ced8c5.webp 640w, /Assets/previews/barber-hero-wide-960-10e315549e.webp 960w, /Assets/previews/barber-hero-wide-1280-ef2c7c3486.webp 1280w, /Assets/previews/barber-hero-wide-1600-730c090e24.webp 1600w, /Assets/previews/barber-hero-wide-2000-8122f16a85.webp 2000w, /Assets/previews/barber-hero-wide-2600-be072db051.webp 2600w" sizes="100vw" alt="The barber and his customer both laughing as he shows him the cut in a mirror" fetchpriority="high" /></picture>
         </div>
         <div>
           <div>
@@ -968,7 +902,7 @@
         </ul>
       </section>
 
-      <img class="floor" src="/Assets/previews/barber-saturday-2600-da3ed283fa.webp" srcset="/Assets/previews/barber-saturday-280-61aa87ca5e.webp 280w, /Assets/previews/barber-saturday-400-c201dacaec.webp 400w, /Assets/previews/barber-saturday-640-53837c9bb3.webp 640w, /Assets/previews/barber-saturday-960-2d4c7eb8cf.webp 960w, /Assets/previews/barber-saturday-1280-b90558c94c.webp 1280w, /Assets/previews/barber-saturday-1600-31f619dd59.webp 1600w, /Assets/previews/barber-saturday-2000-e9f4801728.webp 2000w, /Assets/previews/barber-saturday-2600-da3ed283fa.webp 2600w" sizes="(max-width: 860px) 130vw, 100vw" alt="One customer getting his cape on while another reads the paper by the window" loading="lazy" />
+      <img class="floor" src="/Assets/previews/barber-grin-2600-1af1ccae35.webp" srcset="/Assets/previews/barber-grin-280-4a34e822d0.webp 280w, /Assets/previews/barber-grin-400-5d7c5da4f0.webp 400w, /Assets/previews/barber-grin-640-2164872ab8.webp 640w, /Assets/previews/barber-grin-960-8ed9fd948a.webp 960w, /Assets/previews/barber-grin-1280-2d83125d10.webp 1280w, /Assets/previews/barber-grin-1600-d468986f5b.webp 1600w, /Assets/previews/barber-grin-2000-4c52b5a815.webp 2000w, /Assets/previews/barber-grin-2600-1af1ccae35.webp 2600w" sizes="(max-width: 860px) 130vw, 100vw" alt="A customer in a white hat grinning at his new cut in a hand mirror" loading="lazy" />
       <section class="barbers" id="barbers" aria-labelledby="barbers-title">
         <div class="head">
           <h2 id="barbers-title">The barbers</h2>
@@ -1078,19 +1012,6 @@
         if (holiday(date)) hours.append(make("div", {}, make("dt", {}, `${holiday(date)}, ${format(date, { weekday: "short", day: "numeric", month: "short" })}`), make("dd", {}, "Closed")));
       }
       new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
-
-      // PREVIEW ONLY: flip between the two openings.
-      if (window === top) {
-        const bar = make("div", { className: "openings" }, "Opening");
-        const show = (n) => {
-          $(".hero").dataset.opening = n;
-          for (const el of bar.querySelectorAll("button")) el.setAttribute("aria-pressed", String(el.textContent === n));
-          history.replaceState(null, "", `?opening=${n}${location.hash}`);
-        };
-        for (const n of ["1", "2"]) bar.append(make("button", { type: "button", onclick: () => (show(n), scrollTo(0, 0)) }, n));
-        document.body.append(bar);
-        show(new URLSearchParams(location.search).get("opening") === "2" ? "2" : "1");
-      }
 
       // The prices: the row you're on shows its photo, and a click books that cut.
       for (const button of document.querySelectorAll("[data-cut]")) {
