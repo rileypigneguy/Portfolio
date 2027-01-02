@@ -366,11 +366,8 @@
         gap: 12px;
       }
       .top .dish {
-        grid-column: span 2;
+        grid-column: span var(--span, 2);
         height: clamp(300px, 33vw, 500px);
-      }
-      .top .wide {
-        grid-column: span 3;
       }
 
       .menu {
@@ -443,6 +440,43 @@
       }
       .lists .amount.in {
         justify-content: space-between;
+      }
+      .lists ul[hidden] + h3 {
+        margin-top: 0;
+      }
+      /* Sold out: still listed, so regulars know it exists, but it can't be ordered. */
+      .add:disabled {
+        background: none;
+        color: #a5321a;
+        cursor: default;
+        white-space: nowrap;
+      }
+      .lists li.out :is(b, p, div + span:not(.amount)),
+      .dish.out p {
+        opacity: 0.65;
+      }
+      .dish.out img {
+        filter: saturate(0.35);
+      }
+      .dish.out .add {
+        padding-inline: 8px;
+      }
+      /* The dish the owner just changed, in the preview on the owner's page. */
+      .lists li.changed {
+        animation: changed 1.8s;
+      }
+      @keyframes changed {
+        from {
+          background: var(--butter);
+          box-shadow: 0 0 0 10px var(--butter);
+        }
+      }
+      .notes {
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: var(--butter);
+        font-weight: 600;
       }
       .key {
         margin-top: 26px;
@@ -876,6 +910,7 @@
       <a class="demo-return" href="/?example=cafe#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
       <p>Demo only · Fictional business</p>
       <div>
+        <a class="demo-more" href="/demos/cafe/owner/" target="_blank" rel="noopener">Owner’s menu ↗</a>
         <a class="demo-more" href="/demos/cafe/orders/" target="_blank" rel="noopener">Kitchen screen ↗</a>
         <a class="demo-industry" href="/cafes/?demo=cafe#early-tern">Café&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
         <a href="/cafes/?demo=cafe#price">Pricing</a>
@@ -922,10 +957,10 @@
             <p>The kitchen runs all day, so it’s eggs at 2 pm if you like.</p>
           </div>
           <ul>
-            <li class="dish wide"><img src="/Assets/previews/cafe-benedict-1300-7e2a257198.webp" srcset="/Assets/previews/cafe-benedict-280-325d802001.webp 280w, /Assets/previews/cafe-benedict-400-e50dafa01a.webp 400w, /Assets/previews/cafe-benedict-640-a45948ea85.webp 640w, /Assets/previews/cafe-benedict-960-a4c076fa82.webp 960w, /Assets/previews/cafe-benedict-1300-7e2a257198.webp 1300w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 320px, (max-width: 480px) 450px, (max-width: 900px) 95vw, min(57vw, 860px)" width="1300" height="867" alt="Two poached eggs with hollandaise on ham, with roast potatoes and spinach" loading="lazy" /><div><p><b>Ham benedict</b><span>$25</span></p><button type="button" class="add" data-add="benedict" aria-label="Add Ham benedict to your order">Add</button></div></li>
-            <li class="dish "><img src="/Assets/previews/cafe-muffin-1000-1e34918999.webp" srcset="/Assets/previews/cafe-muffin-280-7d93fe7c71.webp 280w, /Assets/previews/cafe-muffin-400-09b0b1230b.webp 400w, /Assets/previews/cafe-muffin-640-77c6728be4.webp 640w, /Assets/previews/cafe-muffin-1000-1e34918999.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(38vw, 570px)" width="1000" height="1125" alt="Two toasted breakfast muffins with bacon, egg and cheese in brown paper" loading="lazy" /><div><p><b>Bacon and egg muffin</b><span>$14.50</span></p><button type="button" class="add" data-add="muffin" aria-label="Add Bacon and egg muffin to your order">Add</button></div></li>
-            <li class="dish "><img src="/Assets/previews/cafe-shakshuka-1000-c2cd07153c.webp" srcset="/Assets/previews/cafe-shakshuka-280-a70a80cc66.webp 280w, /Assets/previews/cafe-shakshuka-400-7e7adea69a.webp 400w, /Assets/previews/cafe-shakshuka-640-6748558971.webp 640w, /Assets/previews/cafe-shakshuka-1000-c2cd07153c.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(38vw, 570px)" width="1000" height="1050" alt="Eggs baked in tomato in a black pan, with herbs" loading="lazy" /><div><p><b>Shakshuka</b><span>$24</span></p><button type="button" class="add" data-add="shakshuka" aria-label="Add Shakshuka to your order">Add</button></div></li>
-            <li class="dish wide"><img src="/Assets/previews/cafe-pastries-1100-fe750cbb2d.webp" srcset="/Assets/previews/cafe-pastries-280-eab25ccb4e.webp 280w, /Assets/previews/cafe-pastries-400-cc9eed57da.webp 400w, /Assets/previews/cafe-pastries-640-14ac33a8d7.webp 640w, /Assets/previews/cafe-pastries-1100-fe750cbb2d.webp 1100w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(57vw, 860px)" width="1100" height="1027" alt="Plates of croissants and pastries on a marble counter" loading="lazy" /><div><p><b>Butter croissant</b><span>$6.50</span></p><button type="button" class="add" data-add="croissant" aria-label="Add Butter croissant to your order">Add</button></div></li>
+            <li class="dish" style="--span: 3"><img src="/Assets/previews/cafe-benedict-1300-7e2a257198.webp" srcset="/Assets/previews/cafe-benedict-280-325d802001.webp 280w, /Assets/previews/cafe-benedict-400-e50dafa01a.webp 400w, /Assets/previews/cafe-benedict-640-a45948ea85.webp 640w, /Assets/previews/cafe-benedict-960-a4c076fa82.webp 960w, /Assets/previews/cafe-benedict-1300-7e2a257198.webp 1300w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 320px, (max-width: 480px) 450px, (max-width: 900px) 95vw, min(57vw, 860px)" width="1300" height="867" alt="Two poached eggs with hollandaise on ham, with roast potatoes and spinach" loading="lazy" /><div><p><b>Ham benedict</b><span>$25</span></p><button type="button" class="add" data-add="benedict" aria-label="Add Ham benedict to your order">Add</button></div></li>
+            <li class="dish"><img src="/Assets/previews/cafe-muffin-1000-1e34918999.webp" srcset="/Assets/previews/cafe-muffin-280-7d93fe7c71.webp 280w, /Assets/previews/cafe-muffin-400-09b0b1230b.webp 400w, /Assets/previews/cafe-muffin-640-77c6728be4.webp 640w, /Assets/previews/cafe-muffin-1000-1e34918999.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(38vw, 570px)" width="1000" height="1125" alt="Two toasted breakfast muffins with bacon, egg and cheese in brown paper" loading="lazy" /><div><p><b>Bacon and egg muffin</b><span>$14.50</span></p><button type="button" class="add" data-add="muffin" aria-label="Add Bacon and egg muffin to your order">Add</button></div></li>
+            <li class="dish"><img src="/Assets/previews/cafe-shakshuka-1000-c2cd07153c.webp" srcset="/Assets/previews/cafe-shakshuka-280-a70a80cc66.webp 280w, /Assets/previews/cafe-shakshuka-400-7e7adea69a.webp 400w, /Assets/previews/cafe-shakshuka-640-6748558971.webp 640w, /Assets/previews/cafe-shakshuka-1000-c2cd07153c.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(38vw, 570px)" width="1000" height="1050" alt="Eggs baked in tomato in a black pan, with herbs" loading="lazy" /><div><p><b>Shakshuka</b><span>$24</span></p><button type="button" class="add" data-add="shakshuka" aria-label="Add Shakshuka to your order">Add</button></div></li>
+            <li class="dish" style="--span: 3"><img src="/Assets/previews/cafe-pastries-1100-fe750cbb2d.webp" srcset="/Assets/previews/cafe-pastries-280-eab25ccb4e.webp 280w, /Assets/previews/cafe-pastries-400-cc9eed57da.webp 400w, /Assets/previews/cafe-pastries-640-14ac33a8d7.webp 640w, /Assets/previews/cafe-pastries-1100-fe750cbb2d.webp 1100w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 68vw, (max-width: 900px) 95vw, min(57vw, 860px)" width="1100" height="1027" alt="Plates of croissants and pastries on a marble counter" loading="lazy" /><div><p><b>Butter croissant</b><span>$6.50</span></p><button type="button" class="add" data-add="croissant" aria-label="Add Butter croissant to your order">Add</button></div></li>
           </ul>
         </div>
       </section>
@@ -1035,12 +1070,14 @@
     <footer>
       <span class="wordmark"><svg class="mark" viewBox="0 2 64 47" aria-hidden="true"><path fill="currentColor" d="M1 38 13 32c4-4 9-4.500 13.500-3C27 18 34 9 48 3c-4.500 8-6 17-5 26.500 7 1.500 13-.5 20-6-3.500 7-8 11-13 13.500 5 1.500 9.500 4.500 12.500 9.500-8 .5-15-1-21-4C33 48 21 48 14 40z"/><circle cx="18" cy="34.500" r="2" fill="var(--butter)"/><path d="M33 31c1-7 3.500-12 7-17" fill="none" stroke="var(--butter)" stroke-width="2.600" stroke-linecap="round"/></svg><span>early tern <small>cafe</small></span></span>
       <span>A made-up cafe. Website by <a href="/">Riley Pigneguy</a>. Photos from Pexels.</span>
+      <a href="/demos/cafe/owner/" data-staff>Staff sign in</a>
     </footer>
 
     <button type="button" class="button bar" data-open-order data-bar hidden><span data-bar-text></span><span data-bar-total></span></button>
     <dialog data-order aria-labelledby="order-title">
       <form class="order" data-form novalidate>
         <header><h2 id="order-title">Your order</h2><button type="button" class="close" aria-label="Close" data-close>×</button></header>
+        <p class="notes" role="status" data-notes hidden></p>
         <p data-empty>Nothing here yet. Add something from the menu and it shows up here.</p>
         <ul class="lines" data-lines></ul>
         <div class="pick" data-pick>
@@ -1065,7 +1102,8 @@
       </div>
     </dialog>
 
-    <script src="/demos/cafe/shop.js?v=counter-1"></script>
+    <script src="/demos/cafe/shop.js?v=menu-1"></script>
+    <script src="/demos/cafe/menu.js?v=menu-1"></script>
     <script src="/demos/pair.js?v=counter-1"></script>
     <script src="/demos/cafe/pair.js?v=sizes-1"></script>
     <script>
@@ -1090,10 +1128,10 @@
       updateState();
       setInterval(updateState, 60000);
 
-      // The menu list is the one place names and prices are written. The order reads them from there.
-      const menu = Object.fromEntries(
-        $$("[data-item]").map((li) => [li.dataset.item, { name: $("[data-name]", li).textContent, price: Number(li.dataset.price), milk: "milk" in li.dataset }]),
-      );
+      // The menu list is the one place names and prices are written. The order reads them from there,
+      // and so does the owner's page, whose changes are laid over it (menu.js).
+      const written = writtenMenu(document);
+      const menu = {};
       const MILKS = ["Full cream", "Oat, 80c", "Soy, 80c", "Almond, 80c"];
       const order = new Map();
       const each = (id) => menu[id].price + (order.get(id).milk ? 0.8 : 0);
@@ -1120,11 +1158,15 @@
         $("[data-empty]").hidden = n > 0;
         $("[data-pick]").hidden = !n;
         for (const b of $$("[data-add]")) {
+          if (!menu[b.dataset.add]) continue; // a photo of a dish that is off the menu
           const line = order.get(b.dataset.add);
           const [less, n] = b.parentElement.children;
           b.parentElement.classList.toggle("in", Boolean(line));
-          b.textContent = line ? "+" : "Add";
-          b.setAttribute("aria-label", line ? `One more ${menu[b.dataset.add].name}` : `Add ${menu[b.dataset.add].name} to your order`);
+          const { out } = menu[b.dataset.add];
+          b.closest("li").classList.toggle("out", out);
+          b.disabled = out;
+          b.textContent = out ? "Sold out" : line ? "+" : "Add";
+          b.setAttribute("aria-label", out ? `${menu[b.dataset.add].name} is sold out` : line ? `One more ${menu[b.dataset.add].name}` : `Add ${menu[b.dataset.add].name} to your order`);
           n.textContent = line?.n ?? "";
           takeOut(less, b.dataset.add);
         }
@@ -1155,7 +1197,7 @@
         else order.delete(id);
         show();
       }
-      for (const b of $$("[data-add]")) {
+      function counter(b) {
         const less = make("button", {
           type: "button",
           onclick: () => {
@@ -1167,6 +1209,90 @@
         b.replaceWith(amount);
         amount.append(less, make("output"), b);
         b.addEventListener("click", () => add(b.dataset.add));
+      }
+      $$(".dish [data-add]").forEach(counter);
+
+      function row({ id, name, about, price, diet, milk }) {
+        const words = make("div", {}, make("b", { textContent: name }));
+        if (diet) words.append(" ", make("small", { textContent: diet }));
+        if (about) words.append(make("p", { textContent: about }));
+        const button = make("button", { type: "button", className: "add" });
+        button.dataset.add = id;
+        const li = make("li", {}, words, make("span", { textContent: money(price) }), button);
+        Object.assign(li.dataset, { item: id, diet });
+        counter(button);
+        return li;
+      }
+
+      // Lay the owner's changes over the page, and keep an order that is already started right.
+      let drawn;
+      function drawMenu() {
+        const sections = currentMenu(written);
+        const now = serviceDate() + JSON.stringify(sections);
+        if (now === drawn) return;
+        const before = structuredClone(menu);
+        for (const id in menu) delete menu[id];
+        sections.forEach(({ items }, i) => {
+          const shown = items.filter((item) => !item.hidden);
+          for (const item of shown) menu[item.id] = { ...item, out: isOut(item) };
+          const title = $$(".lists h3")[i];
+          title.hidden = title.nextElementSibling.hidden = !shown.length;
+          title.nextElementSibling.replaceChildren(...shown.map(row));
+        });
+        for (const button of $$(".dish [data-add]")) {
+          const dish = button.closest(".dish");
+          const item = menu[button.dataset.add];
+          dish.hidden = !item;
+          if (!item) continue;
+          $("b", dish).textContent = item.name;
+          $("p span", dish).textContent = money(item.price);
+        }
+        // Close the gaps left by photos of dishes that are gone.
+        const plates = $$(".plates .dish").filter((dish) => !dish.hidden);
+        $(".plates").hidden = !plates.length;
+        plates.forEach((dish, i) => {
+          dish.style.gridRow = plates.length < 3 ? "span 1" : "";
+          dish.style.gridColumn = plates.length < 3 ? "1 / -1" : "";
+        });
+        if (plates.length === 1) plates[0].style.gridRow = "1 / -1";
+        const top = $$(".top .dish").filter((dish) => !dish.hidden);
+        $(".top").hidden = !top.length;
+        top.forEach((dish, i) => {
+          dish.style.setProperty("--span", top.length % 2 && i === top.length - 1 ? 5 : i % 4 === 0 || i % 4 === 3 ? 3 : 2);
+        });
+
+        const notes = [];
+        for (const [id, line] of order) {
+          const was = before[id];
+          const item = menu[id];
+          if (!item || item.out) {
+            order.delete(id);
+            notes.push(`Sorry, ${was.name} ${item ? "just sold out" : "just came off the menu"}, so it’s out of your order.`);
+            continue;
+          }
+          if (!item.milk) line.milk = 0;
+          if (item.price !== was.price) notes.push(`${item.name} is now ${money(item.price)}.`);
+        }
+        if (notes.length) {
+          const box = $("[data-notes]");
+          if (!box.hidden) notes.unshift(box.textContent);
+          box.hidden = false;
+          box.textContent = notes.join(" ");
+        }
+        drawn = now;
+        filterMenu();
+        show();
+        if (dialog.open && !form.hidden) times();
+      }
+
+      // For the preview on the owner's page: bring the changed dish into view and light it up.
+      function pointAt(id) {
+        drawMenu();
+        const li = $$("[data-item]").find((li) => li.dataset.item === id);
+        if (!li) return;
+        li.classList.add("changed");
+        li.addEventListener("animationend", () => li.classList.remove("changed"), { once: true });
+        scrollTo({ top: scrollY + li.getBoundingClientRect().top - innerHeight / 2 });
       }
 
       function times() {
@@ -1190,6 +1316,7 @@
         });
       for (const b of $$("[data-close]")) b.addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+      dialog.addEventListener("close", () => ($("[data-notes]").hidden = true));
 
       $("[data-sample]").addEventListener("click", () => {
         form.elements.name.value = "Alex";
@@ -1217,17 +1344,23 @@
       filters.addEventListener("click", (event) => {
         const button = event.target.closest("button");
         if (!button) return;
-        const { diet } = button.dataset;
         for (const b of $$("button", filters)) b.setAttribute("aria-pressed", String(b === button));
+        $("[data-match]").textContent = `${filterMenu()} items match.`;
+      });
+      function filterMenu() {
+        const { diet } = $('[aria-pressed="true"]', filters).dataset;
         let shown = 0;
         for (const li of $$("[data-item]")) {
           const match = !diet || li.dataset.diet.split(" ").includes(diet);
           li.classList.toggle("off", !match);
           if (match) shown++;
         }
-        $("[data-match]").textContent = `${shown} items match.`;
-      });
-      show();
+        return shown;
+      }
+      drawMenu();
+      addEventListener("storage", (e) => (e.key === MENU_KEY || e.key === null) && drawMenu());
+      addEventListener("pageshow", drawMenu); // coming back with the Back button
+      setInterval(drawMenu, 60000); // sold out ends with the day
     </script>
   </body>
 </html>
