@@ -188,12 +188,19 @@ const workdays = (() => {
   }
   return days;
 })();
+// Who paints a job: one of them, or both when it doesn't say.
+const PAINTERS = ["Theo", "Lena"];
+const crew = (who) => (who ? [who] : PAINTERS);
 const BOOKED = (() => {
   const before = workdays.filter((day) => day < iso(firstStart));
   const gaps = [2, 5, 6];
-  const names = [["Ros", "Morley", "Paint the hallway"], ["Toni", "Bedford", "Paint the bedroom"], ["Carl", "Bassendean", "Paint the unit"]];
-  const jobs = names.map(([name, place, task]) => ({ name, place, task, days: [] }));
-  before.forEach((day, i) => !gaps.includes(i) && jobs[i < 2 ? 0 : i < 5 ? 1 : 2].days.push(day));
+  // The two of them can split up for small jobs. `on` says which of the days before the first gap each job takes.
+  const jobs = [
+    { name: "Ros", place: "Morley", what: "the hallway", who: "Lena", on: [0, 1] },
+    { name: "Jo", place: "Embleton", what: "the ceilings", who: "Theo", on: [0, 1] },
+    { name: "Toni", place: "Bedford", what: "the bedroom", on: [3, 4] },
+    { name: "Carl", place: "Bassendean", what: "the unit", on: before.map((_, i) => i).filter((i) => i > 6) },
+  ].map(({ on, ...job }) => ({ ...job, days: on.map((i) => before[i]).filter(Boolean) }));
   return { jobs, gaps: gaps.map((i) => before[i]) };
 })();
 // Days are held from the moment a price is sent, so two customers can't be promised the same ones.
@@ -201,11 +208,12 @@ const diary = (state) => [
   ...BOOKED.jobs,
   ...allRequests(state)
     .filter((r) => r.did.days && (r.did.what === "yes" || r.did.what === "sent"))
-    .map((r) => ({ id: r.id, name: r.name, task: r.kind === "inside" ? "Paint the walls" : "Paint the outside", place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
+    .map((r) => ({ id: r.id, name: r.name, what: r.kind === "inside" ? "the walls" : "the outside", who: r.did.who, place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
 ];
-// Every place a job of `count` days could start, earliest first. `skip` is the job being moved.
-function starts(count, state, skip) {
-  const full = new Set(diary(state).filter((job) => job.id !== skip).flatMap((job) => job.days));
+// Every place a job of `count` days could start, earliest first. `skip` is the job being moved, `who` the painter if it only needs one.
+function starts(count, state, skip, who) {
+  const busy = diary(state).filter((job) => job.id !== skip && crew(job.who).some((each) => crew(who).includes(each)));
+  const full = new Set(busy.flatMap((job) => job.days));
   const runs = [];
   for (let i = 0; i + count <= workdays.length; i++) {
     const run = workdays.slice(i, i + count);
