@@ -2008,6 +2008,14 @@ figcaption {
   margin: 6px 0 0;
   color: var(--soft);
 }
+/* A note under an option, quieter than the options themselves. */
+.price-options .price-note {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.price-note span {
+  color: var(--ink);
+}
 @media (max-width: 700px) {
   .pricing-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2184,10 +2192,10 @@ figcaption {
   text-align: right;
   color: var(--ink);
 }
-.job-costs label:last-child {
+.job-costs label:has([type="checkbox"]) {
   justify-content: start;
   font-size: 16px;
-  padding-block: 18px;
+  padding-block: 14px;
 }
 .job-costs input[type="checkbox"] {
   flex: none;
