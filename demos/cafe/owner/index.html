@@ -519,7 +519,7 @@
           return;
         }
         load();
-        if (!frame.src) frame.src = "/demos/cafe/#menu";
+        if (!frame.src) frame.src = "/demos/cafe/";
       }
       $("[data-sign-in]").addEventListener("submit", (event) => {
         event.preventDefault();
@@ -748,7 +748,12 @@
         page.head.append(Object.assign(page.createElement("style"), { textContent: ".demo-bar,[data-staff]{display:none!important}:root{--demo-height:0px!important}" }));
         for (const link of page.querySelectorAll('a[href^="/"]')) link.target = "_blank";
         if (last) point();
-        else page.querySelector("#menu")?.scrollIntoView({ behavior: "instant" });
+        else {
+          // Not scrollIntoView or #menu: those scroll the owner's page as well, which made it jump after signing in.
+          const top = page.querySelector("#menu").getBoundingClientRect().top;
+          const header = page.querySelector("header").offsetHeight;
+          frame.contentWindow.scrollTo({ top: frame.contentWindow.scrollY + top - header, behavior: "instant" });
+        }
       });
       addEventListener("storage", (event) => {
         if (written && (event.key === MENU_KEY || event.key === null)) load();
