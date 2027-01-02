@@ -152,17 +152,55 @@
         object-fit: cover;
         object-position: 50% 30%;
       }
-      .hero .drying {
-        object-position: 78% 50%;
+      .faces picture {
+        display: block;
+        min-height: 0;
       }
-      .hero .trimming {
-        object-position: 34% 50%;
+      .faces.one {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero .spritz {
+        object-position: 50% 24%;
+      }
+      .hero .laugh {
+        object-position: 50% 4%;
+      }
+      .hero .wide {
+        object-position: 100% 40%;
+      }
+      /* PREVIEW ONLY: one of the two openings at a time. */
+      [data-opening="1"] [data-shot="2"],
+      [data-opening="2"] [data-shot="1"] {
+        display: none;
+      }
+      .openings {
+        position: fixed;
+        z-index: 9;
+        top: 126px;
+        left: 14px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 6px 6px 16px;
+        background: #fff;
+        box-shadow: 0 2px 16px #0006;
+        font-size: 15px;
+      }
+      .openings button {
+        width: 40px;
+        height: 36px;
+        border: 0;
+        background: #eee9de;
+      }
+      .openings [aria-pressed="true"] {
+        background: var(--black);
+        color: #fff;
       }
       .hero::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(50deg, #100f0ef2, #100f0e99 20%, transparent 38%);
+        background: linear-gradient(0deg, #100f0eeb, #100f0eb3 22%, transparent 44%) 0 0 / 50% 100% no-repeat;
       }
       .hero > div:last-child {
         position: absolute;
@@ -171,11 +209,23 @@
         display: flex;
         align-items: end;
       }
-      /* In the dark corner of the second photo, clear of both faces. */
       .hero .button {
         position: absolute;
+        right: 0;
         bottom: 0;
-        left: calc(50vw - var(--side) + 28px);
+      }
+      /* One wide photo: the button goes with the words, on the bare wall. */
+      [data-opening="2"]::after {
+        background: linear-gradient(50deg, #100f0ef2, #100f0e99 20%, transparent 40%);
+      }
+      @media (min-width: 861px) {
+        [data-opening="2"] > div:last-child {
+          display: block;
+        }
+        [data-opening="2"] .button {
+          position: static;
+          margin-top: 26px;
+        }
       }
       h1 {
         margin-left: -0.03em;
@@ -287,7 +337,7 @@
         width: 100%;
         height: clamp(260px, 46vw, 760px);
         object-fit: cover;
-        object-position: 50% 40%;
+        object-position: 50% 0;
       }
       .barbers {
         padding: clamp(48px, 6vw, 90px) var(--side) var(--gap);
@@ -726,6 +776,12 @@
           grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
           min-height: 0;
         }
+        .faces.one {
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .hero .faces img {
+          object-position: 50% 30%;
+        }
         .hero > div:last-child {
           position: static;
           display: block;
@@ -865,10 +921,13 @@
       <a class="button" href="#shop" data-open-book>Book</a>
     </header>
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="faces">
-          <img class="trimming" src="/Assets/previews/barber-trimming-2560-d8209283b7.webp" srcset="/Assets/previews/barber-trimming-280-f3b9a7fdba.webp 280w, /Assets/previews/barber-trimming-400-10cf4e064c.webp 400w, /Assets/previews/barber-trimming-640-16fc596d99.webp 640w, /Assets/previews/barber-trimming-960-d8e6ec61e2.webp 960w, /Assets/previews/barber-trimming-1280-fe6053ec55.webp 1280w, /Assets/previews/barber-trimming-1600-8bea1b49fc.webp 1600w, /Assets/previews/barber-trimming-2000-daa81316b8.webp 2000w, /Assets/previews/barber-trimming-2560-d8209283b7.webp 2560w" sizes="100vw" alt="A customer leaning back while his beard is trimmed with scissors and a comb" fetchpriority="high" />
-          <img class="drying" src="/Assets/previews/barber-drying-2560-c529b17dc7.webp" srcset="/Assets/previews/barber-drying-280-3bde7fd276.webp 280w, /Assets/previews/barber-drying-400-cf24eaaaee.webp 400w, /Assets/previews/barber-drying-640-d2f4cd2a29.webp 640w, /Assets/previews/barber-drying-960-cfb7e7c2dc.webp 960w, /Assets/previews/barber-drying-1280-5f6f162b74.webp 1280w, /Assets/previews/barber-drying-1600-96e0096a31.webp 1600w, /Assets/previews/barber-drying-2000-983836dba3.webp 2000w, /Assets/previews/barber-drying-2560-c529b17dc7.webp 2560w" sizes="100vw" alt="The barber drying and brushing a customer’s dark curls while another customer reads behind them" />
+      <section class="hero" data-opening="1" aria-labelledby="hero-title">
+        <div class="faces" data-shot="1">
+          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-chat-280-120f7c34c1.webp 280w, /Assets/previews/barber-chat-400-e7c0b670bf.webp 400w, /Assets/previews/barber-chat-640-fea7b890ea.webp 640w, /Assets/previews/barber-chat-960-0815ea5541.webp 960w, /Assets/previews/barber-chat-1280-f88a20bf2c.webp 1280w, /Assets/previews/barber-chat-1600-90a3a24ac4.webp 1600w, /Assets/previews/barber-chat-2200-1328926fc3.webp 2200w" sizes="100vw" /><img class="spritz" src="/Assets/previews/barber-spritz-1800-6d3ee415f9.webp" srcset="/Assets/previews/barber-spritz-280-0002b9df37.webp 280w, /Assets/previews/barber-spritz-400-0dcb22b5ce.webp 400w, /Assets/previews/barber-spritz-640-67d97e9e80.webp 640w, /Assets/previews/barber-spritz-960-c99dd6e1ff.webp 960w, /Assets/previews/barber-spritz-1280-c12892c158.webp 1280w, /Assets/previews/barber-spritz-1600-a4987a7737.webp 1600w, /Assets/previews/barber-spritz-1800-6d3ee415f9.webp 1800w" sizes="50vw" alt="The barber and his customer both smiling as he finishes the cut with a spray" fetchpriority="high" /></picture>
+          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-mirror-280-a78719b808.webp 280w, /Assets/previews/barber-mirror-400-63e60ed14b.webp 400w, /Assets/previews/barber-mirror-640-2672a499f8.webp 640w, /Assets/previews/barber-mirror-960-03aa7c01e1.webp 960w, /Assets/previews/barber-mirror-1280-9fe75724bb.webp 1280w, /Assets/previews/barber-mirror-1600-a84179278b.webp 1600w, /Assets/previews/barber-mirror-1800-9c77a64be9.webp 1800w" sizes="100vw" /><img class="laugh" src="/Assets/previews/barber-laugh-1800-4072d39abe.webp" srcset="/Assets/previews/barber-laugh-280-f1d0705872.webp 280w, /Assets/previews/barber-laugh-400-429cee1360.webp 400w, /Assets/previews/barber-laugh-640-6089e5e685.webp 640w, /Assets/previews/barber-laugh-960-5824a9d673.webp 960w, /Assets/previews/barber-laugh-1280-5329f4e2b3.webp 1280w, /Assets/previews/barber-laugh-1600-bc3a960f35.webp 1600w, /Assets/previews/barber-laugh-1800-4072d39abe.webp 1800w" sizes="50vw" alt="The barber laughing with a customer in a white hat"  /></picture>
+        </div>
+        <div class="faces one" data-shot="2">
+          <picture><source media="(max-width: 860px)" srcset="/Assets/previews/barber-hero-280-62d93c5a39.webp 280w, /Assets/previews/barber-hero-400-98d9798962.webp 400w, /Assets/previews/barber-hero-640-d0f19055f1.webp 640w, /Assets/previews/barber-hero-1200-4cb608af3c.webp 1200w" sizes="100vw" /><img class="wide" src="/Assets/previews/barber-hero-wide-2600-be072db051.webp" srcset="/Assets/previews/barber-hero-wide-280-f56e2229f6.webp 280w, /Assets/previews/barber-hero-wide-400-7775e84e9f.webp 400w, /Assets/previews/barber-hero-wide-640-64f6ced8c5.webp 640w, /Assets/previews/barber-hero-wide-960-10e315549e.webp 960w, /Assets/previews/barber-hero-wide-1280-ef2c7c3486.webp 1280w, /Assets/previews/barber-hero-wide-1600-730c090e24.webp 1600w, /Assets/previews/barber-hero-wide-2000-8122f16a85.webp 2000w, /Assets/previews/barber-hero-wide-2600-be072db051.webp 2600w" sizes="100vw" alt="The barber and his customer both laughing as he shows him the cut in a mirror" loading="lazy" /></picture>
         </div>
         <div>
           <div>
@@ -900,16 +959,16 @@
           <p>Same price with any barber. Card or cash.</p>
         </div>
         <ul>
-          <li class="on"><button type="button" data-cut="Haircut"><b>Haircut</b><b data-price></b><span>Clippers, scissors or both. Neck tidied with a razor.</span><span>30 min</span><img src="/Assets/previews/barber-comb-2200-71c8ebd359.webp" srcset="/Assets/previews/barber-comb-280-f3f17639ab.webp 280w, /Assets/previews/barber-comb-400-d18cf1d83b.webp 400w, /Assets/previews/barber-comb-640-b5491f8bbe.webp 640w, /Assets/previews/barber-comb-960-235bc5dfa5.webp 960w, /Assets/previews/barber-comb-1280-4592c9e830.webp 1280w, /Assets/previews/barber-comb-1600-79100d6204.webp 1600w, /Assets/previews/barber-comb-2200-71c8ebd359.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
-          <li><button type="button" data-cut="Skin fade"><b>Skin fade</b><b data-price></b><span>Down to the skin at the sides, blended up.</span><span>45 min</span><img style="object-position: 50% 50%" src="/Assets/previews/barber-clippers-2200-5d62b16df0.webp" srcset="/Assets/previews/barber-clippers-280-5cc26f3df7.webp 280w, /Assets/previews/barber-clippers-400-337bc6c888.webp 400w, /Assets/previews/barber-clippers-640-9095d7a62b.webp 640w, /Assets/previews/barber-clippers-960-fe228bcc15.webp 960w, /Assets/previews/barber-clippers-1280-f915597c2c.webp 1280w, /Assets/previews/barber-clippers-1600-b057b1b5ea.webp 1600w, /Assets/previews/barber-clippers-2200-5d62b16df0.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
-          <li><button type="button" data-cut="Longer hair"><b>Longer hair</b><b data-price></b><span>Washed first, then scissors only.</span><span>45 min</span><img style="object-position: 70% 50%" src="/Assets/previews/barber-parting-2200-3eab5b9021.webp" srcset="/Assets/previews/barber-parting-280-1fdf03d56a.webp 280w, /Assets/previews/barber-parting-400-e4077793aa.webp 400w, /Assets/previews/barber-parting-640-bca7453766.webp 640w, /Assets/previews/barber-parting-960-d7f86af9a3.webp 960w, /Assets/previews/barber-parting-1280-9d7f4034de.webp 1280w, /Assets/previews/barber-parting-1600-44955ee732.webp 1600w, /Assets/previews/barber-parting-2200-3eab5b9021.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
-          <li><button type="button" data-cut="Cut and beard"><b>Cut and beard</b><b data-price></b><span>A haircut, then your beard trimmed and lined up.</span><span>1 hour</span><img src="/Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp" srcset="/Assets/previews/barber-beard-trim-280-d860aba74c.webp 280w, /Assets/previews/barber-beard-trim-400-6d287e57bc.webp 400w, /Assets/previews/barber-beard-trim-640-a090ecd42b.webp 640w, /Assets/previews/barber-beard-trim-960-54402a73bc.webp 960w, /Assets/previews/barber-beard-trim-1280-8ee894267c.webp 1280w, /Assets/previews/barber-beard-trim-1600-e0e839b14b.webp 1600w, /Assets/previews/barber-beard-trim-2200-b3a599a9fd.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
-          <li><button type="button" data-cut="Hot towel shave"><b>Hot towel shave</b><b data-price></b><span>Hot towel, warm foam, cut-throat razor.</span><span>30 min</span><img style="object-position: 22% 0" src="/Assets/previews/barber-foam-2200-898dcef713.webp" srcset="/Assets/previews/barber-foam-280-fb518d2aee.webp 280w, /Assets/previews/barber-foam-400-32bce496ab.webp 400w, /Assets/previews/barber-foam-640-87b0e7b9ee.webp 640w, /Assets/previews/barber-foam-960-6fbdbc37f9.webp 960w, /Assets/previews/barber-foam-1280-075bd28765.webp 1280w, /Assets/previews/barber-foam-1600-d3d687f281.webp 1600w, /Assets/previews/barber-foam-2200-898dcef713.webp 2200w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
-          <li><button type="button" data-cut="Kids under 12"><b>Kids under 12</b><b data-price></b><span>Any cut. Bring a photo if they have one in mind.</span><span>30 min</span><img style="object-position: 85% 50%" src="/Assets/previews/barber-dryer-2160-40dc8b1425.webp" srcset="/Assets/previews/barber-dryer-280-ea3d23d01d.webp 280w, /Assets/previews/barber-dryer-400-65c5d913f2.webp 400w, /Assets/previews/barber-dryer-640-ef61702c04.webp 640w, /Assets/previews/barber-dryer-960-16553a84b3.webp 960w, /Assets/previews/barber-dryer-1280-1680c3ec0f.webp 1280w, /Assets/previews/barber-dryer-1600-4288dcb348.webp 1600w, /Assets/previews/barber-dryer-2160-40dc8b1425.webp 2160w" sizes="(max-width: 860px) 130px, 52vw" alt="" loading="lazy" /></button></li>
+          <li class="on"><button type="button" data-cut="Haircut"><b>Haircut</b><b data-price></b><span>Clippers, scissors or both. Neck tidied with a razor.</span><span>30 min</span><img style="object-position: 64% 50%" src="/Assets/previews/barber-scissors-2200-378bbeebf9.webp" srcset="/Assets/previews/barber-scissors-280-515e650119.webp 280w, /Assets/previews/barber-scissors-400-f27c6864df.webp 400w, /Assets/previews/barber-scissors-640-c58f33cca3.webp 640w, /Assets/previews/barber-scissors-960-b7c236c8de.webp 960w, /Assets/previews/barber-scissors-1280-b8a5c2cd87.webp 1280w, /Assets/previews/barber-scissors-1600-ef35bb689a.webp 1600w, /Assets/previews/barber-scissors-2200-378bbeebf9.webp 2200w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Skin fade"><b>Skin fade</b><b data-price></b><span>Down to the skin at the sides, blended up.</span><span>45 min</span><img style="object-position: 50% 60%" src="/Assets/previews/barber-fade-1800-d9e6dccce8.webp" srcset="/Assets/previews/barber-fade-280-63e60af477.webp 280w, /Assets/previews/barber-fade-400-7c242ce4a1.webp 400w, /Assets/previews/barber-fade-640-2734fa3a04.webp 640w, /Assets/previews/barber-fade-960-676526ba90.webp 960w, /Assets/previews/barber-fade-1280-78eee1e6a6.webp 1280w, /Assets/previews/barber-fade-1600-2027c9f28c.webp 1600w, /Assets/previews/barber-fade-1800-d9e6dccce8.webp 1800w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Longer hair"><b>Longer hair</b><b data-price></b><span>Washed first, then scissors only.</span><span>45 min</span><img style="object-position: 18% 50%" src="/Assets/previews/barber-afro-2200-b2e3b65b02.webp" srcset="/Assets/previews/barber-afro-280-94d1a28716.webp 280w, /Assets/previews/barber-afro-400-8158626893.webp 400w, /Assets/previews/barber-afro-640-fc3a160495.webp 640w, /Assets/previews/barber-afro-960-f1b79946dd.webp 960w, /Assets/previews/barber-afro-1280-8e5756bd6c.webp 1280w, /Assets/previews/barber-afro-1600-ada7c14c02.webp 1600w, /Assets/previews/barber-afro-2200-b2e3b65b02.webp 2200w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Cut and beard"><b>Cut and beard</b><b data-price></b><span>A haircut, then your beard trimmed and lined up.</span><span>1 hour</span><img style="object-position: 8% 50%" src="/Assets/previews/barber-line-up-2200-36dfc6d1f9.webp" srcset="/Assets/previews/barber-line-up-280-d184529ac9.webp 280w, /Assets/previews/barber-line-up-400-a37837e67d.webp 400w, /Assets/previews/barber-line-up-640-cbf549d0c3.webp 640w, /Assets/previews/barber-line-up-960-5ff44c8c78.webp 960w, /Assets/previews/barber-line-up-1280-8debc97398.webp 1280w, /Assets/previews/barber-line-up-1600-c754f70446.webp 1600w, /Assets/previews/barber-line-up-2200-36dfc6d1f9.webp 2200w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Hot towel shave"><b>Hot towel shave</b><b data-price></b><span>Hot towel, warm foam, cut-throat razor.</span><span>30 min</span><img style="object-position: 88% 50%" src="/Assets/previews/barber-razor-2200-ff1fa5eccb.webp" srcset="/Assets/previews/barber-razor-280-0974253ffd.webp 280w, /Assets/previews/barber-razor-400-c1a5503eca.webp 400w, /Assets/previews/barber-razor-640-a837d75321.webp 640w, /Assets/previews/barber-razor-960-0df9167436.webp 960w, /Assets/previews/barber-razor-1280-207580d8e4.webp 1280w, /Assets/previews/barber-razor-1600-cb7d0b56ce.webp 1600w, /Assets/previews/barber-razor-2200-ff1fa5eccb.webp 2200w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
+          <li><button type="button" data-cut="Kids under 12"><b>Kids under 12</b><b data-price></b><span>Any cut. Bring a photo if they have one in mind.</span><span>30 min</span><img style="object-position: 50% 30%" src="/Assets/previews/barber-smile-kid-1800-5df6468c70.webp" srcset="/Assets/previews/barber-smile-kid-280-003c1ff758.webp 280w, /Assets/previews/barber-smile-kid-400-4cabb4cbf7.webp 400w, /Assets/previews/barber-smile-kid-640-c26af495ff.webp 640w, /Assets/previews/barber-smile-kid-960-045a4d104a.webp 960w, /Assets/previews/barber-smile-kid-1280-ae9db326b7.webp 1280w, /Assets/previews/barber-smile-kid-1600-a186867760.webp 1600w, /Assets/previews/barber-smile-kid-1800-5df6468c70.webp 1800w" sizes="(max-width: 860px) 130px, 56vw" alt="" loading="lazy" /></button></li>
         </ul>
       </section>
 
-      <img class="floor" src="/Assets/previews/barber-spray-2200-93b04d379d.webp" srcset="/Assets/previews/barber-spray-280-af1d3922d5.webp 280w, /Assets/previews/barber-spray-400-730a1c9cc3.webp 400w, /Assets/previews/barber-spray-640-7309395d72.webp 640w, /Assets/previews/barber-spray-960-dd374c9100.webp 960w, /Assets/previews/barber-spray-1280-cfa05cdfee.webp 1280w, /Assets/previews/barber-spray-1600-b4b829f634.webp 1600w, /Assets/previews/barber-spray-2200-93b04d379d.webp 2200w" sizes="(max-width: 860px) 130vw, 100vw" alt="A customer in the chair, his hair combed and damp, with the shop floor behind him" loading="lazy" />
+      <img class="floor" src="/Assets/previews/barber-saturday-2600-da3ed283fa.webp" srcset="/Assets/previews/barber-saturday-280-61aa87ca5e.webp 280w, /Assets/previews/barber-saturday-400-c201dacaec.webp 400w, /Assets/previews/barber-saturday-640-53837c9bb3.webp 640w, /Assets/previews/barber-saturday-960-2d4c7eb8cf.webp 960w, /Assets/previews/barber-saturday-1280-b90558c94c.webp 1280w, /Assets/previews/barber-saturday-1600-31f619dd59.webp 1600w, /Assets/previews/barber-saturday-2000-e9f4801728.webp 2000w, /Assets/previews/barber-saturday-2600-da3ed283fa.webp 2600w" sizes="(max-width: 860px) 130vw, 100vw" alt="One customer getting his cape on while another reads the paper by the window" loading="lazy" />
       <section class="barbers" id="barbers" aria-labelledby="barbers-title">
         <div class="head">
           <h2 id="barbers-title">The barbers</h2>
@@ -1019,6 +1078,19 @@
         if (holiday(date)) hours.append(make("div", {}, make("dt", {}, `${holiday(date)}, ${format(date, { weekday: "short", day: "numeric", month: "short" })}`), make("dd", {}, "Closed")));
       }
       new IntersectionObserver(([entry]) => $("header").classList.toggle("on-photo", entry.isIntersecting), { rootMargin: "-140px 0px 0px" }).observe($("h1"));
+
+      // PREVIEW ONLY: flip between the two openings.
+      if (window === top) {
+        const bar = make("div", { className: "openings" }, "Opening");
+        const show = (n) => {
+          $(".hero").dataset.opening = n;
+          for (const el of bar.querySelectorAll("button")) el.setAttribute("aria-pressed", String(el.textContent === n));
+          history.replaceState(null, "", `?opening=${n}${location.hash}`);
+        };
+        for (const n of ["1", "2"]) bar.append(make("button", { type: "button", onclick: () => (show(n), scrollTo(0, 0)) }, n));
+        document.body.append(bar);
+        show(new URLSearchParams(location.search).get("opening") === "2" ? "2" : "1");
+      }
 
       // The prices: the row you're on shows its photo, and a click books that cut.
       for (const button of document.querySelectorAll("[data-cut]")) {
