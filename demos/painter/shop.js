@@ -104,7 +104,7 @@ const firstStart = (() => {
 })();
 
 // The requests and what Theo did about them, in this browser.
-const KEY = "second-coat-jobs-1";
+const KEY = "second-coat-jobs-2";
 const load = () => {
   try {
     const kept = JSON.parse(localStorage.getItem(KEY));
@@ -130,22 +130,44 @@ const visitDates = (weekday, count) => {
   return days;
 };
 
-// Made-up requests, so Theo's side is never empty.
+// Made-up requests, so Theo's side is never empty. `more` is what they send when asked for more photos.
 const SAMPLES = [
-  { id: "priya", name: "Priya", suburb: "Bayswater", kind: "inside", shape: "cracks", m2: 14, run: 5.8, high: 2.4, colour: "Olive Grove", photos: ["cracks"], way: "photos" },
-  { id: "grant", name: "Grant", suburb: "Inglewood", kind: "inside", shape: "sound", m2: 36, run: 15, high: 2.4, ceiling: true, colour: "Limestone", photos: ["room"], way: "photos" },
-  { id: "helen", name: "Helen", suburb: "Maylands", kind: "timber", shape: "flaking", m2: 119, run: 44, high: 2.7, colour: "Tidewater", photos: ["flaking"], way: "visit", visit: { day: visitDates(2, 1)[0], hour: 17.5 } },
-  { id: "dev", name: "Dev", suburb: "Guildford", kind: "brick", shape: "sound", m2: 150, run: 50, high: 3, eaves: true, colour: "", photos: [], way: "visit", visit: { day: visitDates(4, 1)[0], hour: 18 } },
-  { id: "mick", name: "Mick", suburb: "Rockingham", kind: "inside", shape: "sound", m2: 12, run: 5, high: 2.4, colour: "Karri", photos: ["kitchen"], way: "far" },
+  { id: "priya", name: "Priya", suburb: "Bayswater", kind: "inside", shape: "cracks", m2: 14, run: 5.8, high: 2.4, colour: "Olive Grove", photos: ["dining", "crack"], more: ["crack-wide"], way: "photos" },
+  { id: "grant", name: "Grant", suburb: "Inglewood", kind: "inside", shape: "sound", m2: 36, run: 15, high: 2.4, ceiling: true, colour: "Limestone", photos: ["lounge", "lounge-far"], more: ["sound"], way: "photos" },
+  { id: "helen", name: "Helen", suburb: "Maylands", kind: "timber", shape: "flaking", m2: 119, run: 44, high: 2.7, colour: "Tidewater", photos: ["boards", "boards-close"], more: ["flaking"], way: "visit", visit: { day: visitDates(2, 1)[0], hour: 17.5, fee: VISIT_FEE } },
+  { id: "dev", name: "Dev", suburb: "Guildford", kind: "brick", shape: "sound", m2: 150, run: 50, high: 3, eaves: true, colour: "", photos: ["front"], more: ["front-close"], way: "visit", visit: { day: visitDates(4, 1)[0], hour: 18, fee: VISIT_FEE } },
+  { id: "mick", name: "Mick", suburb: "Rockingham", kind: "inside", shape: "sound", m2: 12, run: 5, high: 2.4, colour: "Karri", photos: ["bedroom"], more: ["hall"], way: "far" },
 ].map((job) => ({ ...job, sample: true }));
+// Each photo small, for the list, and large, for a closer look.
 const PICTURES = {
-  room: "/Assets/previews/painter-room-3-400-75a98fa9ae.webp",
-  kitchen: "/Assets/previews/painter-kitchen-400-ee40baa680.webp",
-  cracks: "/Assets/previews/painter-wall-cracks-400-9141cd6180.webp",
-  flaking: "/Assets/previews/painter-wall-flaking-400-5a059077df.webp",
+  dining: ["/Assets/previews/painter-ask-dining-400-358f92bac4.webp", "/Assets/previews/painter-ask-dining-1400-a3ae7e801e.webp"],
+  crack: ["/Assets/previews/painter-ask-crack-400-a2caef44f0.webp", "/Assets/previews/painter-ask-crack-1400-f74dec4dd6.webp"],
+  "crack-wide": ["/Assets/previews/painter-ask-crack-wide-400-bfabb403f4.webp", "/Assets/previews/painter-ask-crack-wide-1400-c034379c59.webp"],
+  lounge: ["/Assets/previews/painter-ask-lounge-400-24e3ad90f6.webp", "/Assets/previews/painter-ask-lounge-1400-4514e346a2.webp"],
+  "lounge-far": ["/Assets/previews/painter-ask-lounge-far-400-8a671efbb9.webp", "/Assets/previews/painter-ask-lounge-far-1400-d789336aaf.webp"],
+  bedroom: ["/Assets/previews/painter-ask-bedroom-400-9df3859f2b.webp", "/Assets/previews/painter-ask-bedroom-1400-ce79e87c8f.webp"],
+  hall: ["/Assets/previews/painter-ask-hall-400-7ff38f690b.webp", "/Assets/previews/painter-ask-hall-1400-98454cf26a.webp"],
+  boards: ["/Assets/previews/painter-ask-boards-400-f397cf26cc.webp", "/Assets/previews/painter-ask-boards-1400-6612437a23.webp"],
+  "boards-close": ["/Assets/previews/painter-ask-boards-close-400-0705cd2747.webp", "/Assets/previews/painter-ask-boards-close-630-b10f7862f3.webp"],
+  front: ["/Assets/previews/painter-ask-front-400-9f51c723a9.webp", "/Assets/previews/painter-ask-front-1400-7c9d6ff9d8.webp"],
+  "front-close": ["/Assets/previews/painter-ask-front-close-400-68b7414a5d.webp", "/Assets/previews/painter-ask-front-close-560-79a2259ff1.webp"],
+  sound: ["/Assets/previews/painter-wall-sound-400-4b0cafccea.webp", "/Assets/previews/painter-wall-sound-720-a269f331df.webp"],
+  flaking: ["/Assets/previews/painter-wall-flaking-400-5a059077df.webp", "/Assets/previews/painter-wall-flaking-720-c48b797780.webp"],
 };
-const allRequests = () => [...load().mine, ...SAMPLES];
-const taken = (day, hour) => allRequests().some((r) => r.visit?.day === day && r.visit.hour === hour);
+// Photos for someone trying the form without any of their own.
+const BORROWED = {
+  inside: { sound: ["lounge", "lounge-far"], cracks: ["dining", "crack"], flaking: ["bedroom", "flaking"] },
+  outside: { sound: ["front", "front-close"], cracks: ["front", "crack-wide"], flaking: ["boards", "boards-close"] },
+};
+const photo = (key) => PICTURES[key] ?? [key, key];
+
+// A request as it stands, with whatever Theo and the customer have settled since it came in.
+const allRequests = (state = load()) =>
+  [...state.mine, ...SAMPLES].map((r) => {
+    const did = state.done[r.id] ?? {};
+    return { ...r, did, photos: [...r.photos, ...(did.extra ?? [])], visit: did.visit === undefined ? r.visit : did.visit };
+  });
+const taken = (day, hour, state) => allRequests(state).some((r) => r.visit?.day === day && r.visit.hour === hour);
 // The times to offer someone: the next two days Theo is on their side of town, and a Saturday.
 const offers = (suburb, busy = () => false) => {
   const side = sideOf(suburb);
@@ -156,11 +178,11 @@ const offers = (suburb, busy = () => false) => {
     .filter((offer) => offer.hours.length);
 };
 
-// The painting diary: working days up to firstStart are booked, apart from a day and a pair of days
-// that nobody took. A job goes into the first run of free days long enough for it.
+// The painting diary, about six months of working days. Up to firstStart they are booked, apart from a
+// day and a pair of days that nobody took.
 const workdays = (() => {
   const days = [];
-  for (let ahead = 1; days.length < 40; ahead++) {
+  for (let ahead = 1; days.length < 130; ahead++) {
     const date = dayAhead(ahead);
     if (date.getUTCDay() % 6 && !holiday(date)) days.push(iso(date));
   }
@@ -169,17 +191,25 @@ const workdays = (() => {
 const BOOKED = (() => {
   const before = workdays.filter((day) => day < iso(firstStart));
   const gaps = [2, 5, 6];
-  const names = [["Ros", "Hallway, Morley"], ["Toni", "Bedroom, Bedford"], ["Carl", "Unit, Bassendean"]];
-  const jobs = names.map(([name, what]) => ({ name, what, days: [] }));
+  const names = [["Ros’s hallway", "Morley"], ["Toni’s bedroom", "Bedford"], ["Carl’s unit", "Bassendean"]];
+  const jobs = names.map(([name, place]) => ({ name, place, days: [] }));
   before.forEach((day, i) => !gaps.includes(i) && jobs[i < 2 ? 0 : i < 5 ? 1 : 2].days.push(day));
   return { jobs, gaps: gaps.map((i) => before[i]) };
 })();
-const diary = (state) => [...BOOKED.jobs, ...allRequests().filter((r) => state.done[r.id]?.days).map((r) => ({ id: r.id, name: r.name, what: r.suburb, fresh: true, days: state.done[r.id].days }))];
-function fit(count, state) {
-  const full = new Set(diary(state).flatMap((job) => job.days));
+// Days are held from the moment a price is sent, so two customers can't be promised the same ones.
+const diary = (state) => [
+  ...BOOKED.jobs,
+  ...allRequests(state)
+    .filter((r) => r.did.days && (r.did.what === "yes" || r.did.what === "sent"))
+    .map((r) => ({ id: r.id, name: `${r.name}’s ${r.kind === "inside" ? "walls" : "house"}`, place: r.suburb, held: r.did.what === "sent", fresh: true, days: r.did.days })),
+];
+// Every place a job of `count` days could start, earliest first. `skip` is the job being moved.
+function starts(count, state, skip) {
+  const full = new Set(diary(state).filter((job) => job.id !== skip).flatMap((job) => job.days));
+  const runs = [];
   for (let i = 0; i + count <= workdays.length; i++) {
     const run = workdays.slice(i, i + count);
-    if (!run.some((day) => full.has(day))) return run;
+    if (!run.some((day) => full.has(day))) runs.push(run);
   }
-  return workdays.slice(-count);
+  return runs;
 }

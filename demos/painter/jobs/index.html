@@ -104,6 +104,11 @@
         gap: 14px;
         align-items: baseline;
       }
+      .asks h3,
+      .asks p {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
       .asks h3 {
         font-size: 21px;
         letter-spacing: -0.02em;
@@ -129,9 +134,15 @@
         gap: 6px;
         margin-top: 12px;
       }
+      .asks .pics button {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+      }
       .asks .pics img {
-        width: 84px;
-        height: 63px;
+        width: 124px;
+        height: 93px;
         object-fit: cover;
         border-radius: 8px;
       }
@@ -143,15 +154,10 @@
       .asks .state.good {
         color: #1d6b4c;
       }
-      .do {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 10px;
-        margin-top: 14px;
-      }
-      .do button,
-      .tools button {
+      .asks button,
+      .asks select,
+      .tools button,
+      .look button {
         min-height: 46px;
         padding: 8px 18px;
         border: 1px solid #a9ada9;
@@ -160,32 +166,149 @@
         font-size: 16px;
         font-weight: 650;
       }
-      .do button:hover {
+      .asks button:hover {
         border-color: var(--ink);
       }
-      .do .main {
+      .asks button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .asks .main {
         border-color: var(--pick);
         background: var(--pick);
         color: #fff;
       }
-      .do .set {
+      .asks .plain,
+      .diary .plain {
+        min-height: 44px;
+        padding: 6px 0;
+        border: 0;
+        background: none;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      .do {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px 18px;
+        margin-top: 14px;
+      }
+      .do.more {
+        gap: 2px 20px;
+        margin-top: 8px;
+      }
+      .do label,
+      .do fieldset {
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .do legend {
+        padding: 0;
+      }
+      .set {
         display: flex;
         align-items: center;
         gap: 4px;
-        margin-right: 4px;
+        margin-top: 4px;
       }
-      .do .set button {
+      .asks .set button {
         width: 46px;
         padding: 0;
         font-size: 22px;
         line-height: 1;
       }
-      .do output {
-        min-width: 74px;
-        font-size: 20px;
-        font-weight: 750;
-        text-align: center;
+      .set span {
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .asks input[type="text"],
+      .asks textarea {
+        min-height: 46px;
+        padding: 6px 10px;
+        border: 1px solid #a9ada9;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
+      }
+      .asks input[aria-invalid="true"] {
+        border-color: #a3120a;
+      }
+      .asks .money {
+        width: 96px;
+      }
+      .asks .few {
+        width: 54px;
+        text-align: center;
+      }
+      .asks textarea {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        padding: 10px 12px;
+        font-size: 17px;
+        font-weight: 400;
+        resize: vertical;
+      }
+      .do .wide {
+        flex: 1 1 100%;
+      }
+      .asks select {
+        display: block;
+        max-width: 100%;
+        margin-top: 4px;
+        border-radius: 10px;
+        padding-inline: 10px;
+        color: var(--ink);
+      }
+      .asks .hint {
+        margin-top: 10px;
+        font-size: 16px;
+      }
+      .ticks label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .ticks input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: var(--ink);
+      }
+      .look {
+        width: min(1000px, 100% - 24px);
+        max-width: none;
+        padding: 12px;
+        border: 0;
+        border-radius: 18px;
+        color: var(--ink);
+      }
+      .look::backdrop {
+        background: #1b1f1dcc;
+      }
+      .look img {
+        width: 100%;
+        height: min(72vh, 660px);
+        object-fit: contain;
+      }
+      .look div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding-top: 12px;
+      }
+      .look p {
+        flex: 1 1 160px;
       }
       .diary {
         position: sticky;
@@ -218,12 +341,20 @@
         line-height: 1.25;
         overflow: hidden;
       }
+      .block,
+      .call {
+        overflow-wrap: anywhere;
+      }
+      .block small,
       .block b,
       .block span {
         display: block;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        font-size: inherit;
+      }
+      .block.held {
+        border: 1.5px solid var(--new);
+        background: #f6e3da;
+        color: var(--ink);
       }
       .block.free {
         border: 1.5px dashed #9da29c;
@@ -234,12 +365,12 @@
         background: none;
         color: var(--soft);
       }
-      .block.fresh {
+      .block.fresh:not(.held) {
         background: var(--new);
         color: #fff;
         animation: land 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
       }
-      .block.still {
+      .block.still:not(.held) {
         animation: none;
       }
       @keyframes land {
@@ -260,6 +391,24 @@
       .call b {
         display: block;
         white-space: nowrap;
+      }
+      .key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .key li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .key i {
+        width: 24px;
+        min-height: 16px;
+        padding: 0;
+        border-radius: 5px;
       }
       .tools {
         display: flex;
@@ -354,6 +503,13 @@
           padding: 4px 5px;
           font-size: 12px;
         }
+        .block span {
+          display: none;
+        }
+        .asks .pics img {
+          width: 104px;
+          height: 78px;
+        }
       }
     </style>
     <script defer src="/early.js"></script>
@@ -383,12 +539,19 @@
       </section>
       <section class="diary" aria-labelledby="diary-title">
         <h2 id="diary-title">Painting and visits</h2>
-        <p>Visits sit after work or on a Saturday, one side of town at a time.</p>
+        <p>Every name is a customer. Theo and Lena paint each job together, and Theo does the visits after work and on Saturdays.</p>
+        <ul class="key">
+          <li><i class="block"></i>Painting, already booked</li>
+          <li><i class="block fresh still"></i>Painting, won from a request</li>
+          <li><i class="block held"></i>Price sent, days held</li>
+          <li><i class="call"></i>Visit to quote</li>
+        </ul>
         <div data-weeks></div>
+        <button type="button" class="plain" data-later>Show four more weeks</button>
       </section>
     </main>
     <div class="wrap tools">
-      <p>What the painter sees. Requests made on the <a href="/demos/painter/#price">customer page</a> land here straight away. The other customers are made up, so they say yes very quickly.</p>
+      <p>What the painter sees. Requests made on the <a href="/demos/painter/#price">customer page</a> land here straight away. The other customers are made up, so they answer very quickly.</p>
       <button type="button" data-clear>Start again</button>
     </div>
     <section class="yours" aria-labelledby="yours-title" data-yours hidden>
@@ -412,9 +575,13 @@
         <div><a href="/tradies/?demo=painter#contact">Ask Riley about your site →</a><a href="/tradies/?demo=painter#price">See pricing</a></div>
       </aside>
     </div>
+    <dialog class="look" data-look aria-label="Photos">
+      <img alt="" />
+      <div><p></p><button type="button" data-step="-1">Back</button><button type="button" data-step="1">Next</button><button type="button" data-shut>Close</button></div>
+    </dialog>
     <noscript><p class="wrap">This page needs JavaScript.</p></noscript>
 
-    <script src="/demos/painter/shop.js?v=jobs-1"></script>
+    <script src="/demos/painter/shop.js?v=jobs-2"></script>
     <script>
       "use strict";
       const $ = (q) => document.querySelector(q);
@@ -424,37 +591,180 @@
         return el;
       };
       const shown = new Set(); // jobs already in the diary, so only a new one drops in
-      const prices = {}; // what Theo has changed a price to, before sending it
-      const change = (id, did) => {
-        const state = load();
-        state.done[id] = did;
-        // Storage can be blocked. Then the page still works until it is closed.
+      const drafts = {}; // what Theo is part way through on each request
+      let loose = null; // used if storage is blocked, so the page works until it is closed
+      const now = () => loose ?? load();
+      const settle = (id, did) => {
+        const state = now();
+        state.done[id] = { ...state.done[id], ...did };
         if (!keep(state)) loose = state;
         draw();
       };
-      let loose = null;
-      const now = () => loose ?? load();
 
-      const button = (text, act, main) => {
-        const b = make("button", { type: "button", textContent: text, className: main ? "main" : "" });
+      const button = (text, act, className = "") => {
+        const b = make("button", { type: "button", textContent: text, className });
         b.addEventListener("click", act);
         return b;
       };
-      // The customer's answer. Real ones take longer.
+      const whole = (text) => (/^\s*\$?\s*[\d,]+(\.\d+)?\s*$/.test(text) ? Math.round(Number(text.replace(/[$,\s]/g, ""))) : NaN);
+      const span = (days) => (days.length === 1 ? shortDay(days[0]) : `${shortDay(days[0])} to ${shortDay(days.at(-1))}`);
+
+      // The made-up customers' side: they answer after a moment. Real ones take longer.
       const waiting = new Set();
-      function answer(id, price) {
+      function reply(id, act) {
         if (waiting.has(id)) return;
         waiting.add(id);
         setTimeout(() => {
           waiting.delete(id);
-          if (now().done[id]?.what === "sent") change(id, { what: "yes", price, days: fit(daysFor(price), now()) });
+          const r = allRequests(now()).find((each) => each.id === id);
+          const did = r && act(r);
+          if (did) settle(id, did);
         }, 1600);
       }
+      function replies(r) {
+        if (r.did.what === "sent")
+          reply(r.id, ({ did, ...job }) => did.what === "sent" && { what: did.price > priceOf(job).top && !did.note ? "why" : "yes" });
+        if (r.did.asking === "photos")
+          reply(r.id, ({ did, more = ["sound"] }) => did.asking && { asking: null, extra: [...(did.extra ?? []), more[(did.extra?.length ?? 0) % more.length]], heard: "New photo in." });
+        if (r.did.asking === "visit")
+          reply(r.id, ({ did, suburb }) => {
+            if (!did.asking) return;
+            const near = offers(suburb)[0];
+            const first = near ? { day: near.day, hour: near.hours[0] } : visitTimes(now())[0];
+            return first ? { asking: null, visit: { ...first, fee: did.fee }, refunded: null, heard: "" } : { asking: null, heard: "No visit times are free in the next three weeks." };
+          });
+      }
+      // Every free visit time in the next three weeks.
+      const visitTimes = (state) =>
+        [2, 4, 6]
+          .flatMap((weekday) => visitDates(weekday, 3).flatMap((day) => TIMES[weekday].map((hour) => ({ day, hour }))))
+          .filter(({ day, hour }) => !taken(day, hour, state))
+          .sort((a, z) => a.day.localeCompare(z.day) || a.hour - z.hour);
 
-      function card(r, state) {
-        const { sum, low, top } = priceOf(r);
-        const did = state.done[r.id];
-        const price = prices[r.id] ?? ten(sum);
+      // Price, days and start date: the same for every request, whatever it is.
+      function offer(r, draft, updates) {
+        const { top, low, sum, days } = priceOf(r);
+        draft.price ??= String(r.did.price ?? ten(sum));
+        draft.days ??= String(r.did.days?.length ?? days);
+        draft.note ??= r.did.note ?? "";
+        const box = make("div");
+        const price = make("input", { type: "text", inputMode: "numeric", className: "money", value: draft.price, autocomplete: "off" });
+        const count = make("input", { type: "text", inputMode: "numeric", className: "few", value: draft.days, autocomplete: "off" });
+        price.setAttribute("aria-label", `Price for ${r.name}, in dollars`);
+        count.setAttribute("aria-label", `Days for ${r.name}’s job`);
+        const start = make("select");
+        const hint = make("p", { className: "hint" });
+        const send = button("", () => {
+          const did = { what: "sent", price: whole(price.value), days: start.value.split(" "), note: draft.note.trim(), heard: "" };
+          if (r.visit || r.did.seen) Object.assign(did, draft.going === false ? { visit: null, seen: null, refunded: r.visit?.fee || r.did.refunded } : { seen: r.visit?.fee ?? r.did.seen });
+          delete drafts[r.id];
+          settle(r.id, did);
+        }, "main");
+        const check = () => {
+          const [cost, many] = [whole(price.value), whole(count.value)];
+          const good = [cost >= 1 && cost <= 999999, many >= 1 && many <= 60];
+          price.setAttribute("aria-invalid", !good[0]);
+          count.setAttribute("aria-invalid", !good[1]);
+          const runs = good[1] ? starts(many, now(), r.id).slice(0, 40) : [];
+          const wanted = start.value.split(" ")[0] || draft.start;
+          start.replaceChildren(...runs.map((run) => make("option", { value: run.join(" ") }, span(run))));
+          const same = runs.find((run) => run[0] === wanted);
+          if (same) start.value = same.join(" ");
+          start.disabled = !runs.length;
+          send.disabled = !good[0] || !runs.length;
+          send.textContent = good[0] ? `Send ${dollars(cost)}` : "Send";
+          hint.textContent = !good[0]
+            ? "Put in a price, in whole dollars."
+            : !good[1]
+              ? "Put in how many days it will take, up to 60."
+              : !runs.length
+                ? "There’s no gap that long in the next six months."
+                : cost > top
+                  ? `${r.name} saw ${dollars(low)} to ${dollars(top)} on the website, so say why it’s more.`
+                  : cost < low
+                    ? `That’s under the ${dollars(low)} to ${dollars(top)} ${r.name} saw.`
+                    : "";
+          hint.hidden = !hint.textContent;
+          if (good[0] && cost > top) note.hidden = false;
+        };
+        const nudge = (input, by, least, label) => {
+          const b = button(by > 0 ? "+" : "−", () => {
+            input.value = String(Math.max(least, (whole(input.value) || 0) + by));
+            input.dispatchEvent(new Event("input"));
+          });
+          b.setAttribute("aria-label", label);
+          return b;
+        };
+        price.addEventListener("input", () => ((draft.price = price.value), check()));
+        count.addEventListener("input", () => ((draft.days = count.value), check()));
+        start.addEventListener("change", () => (draft.start = start.value.split(" ")[0]));
+        const words = make("textarea", { rows: 2, maxLength: 400, value: draft.note, placeholder: "Two coats won’t cover that red, so it needs three." });
+        words.addEventListener("input", () => (draft.note = words.value));
+        const note = make("label", { className: "wide", hidden: !draft.note }, `Note to ${r.name}`, words);
+        const group = (title, ...parts) => make("fieldset", {}, make("legend", {}, title), make("div", { className: "set" }, ...parts));
+        box.append(
+          make(
+            "div",
+            { className: "do" },
+            group("Price", nudge(price, -50, 1, "$50 less"), make("span", {}, "$"), price, nudge(price, 50, 1, "$50 more")),
+            group("Days", nudge(count, -1, 1, "One day less"), count, nudge(count, 1, 1, "One day more")),
+            make("label", {}, "When", start),
+            note,
+          ),
+        );
+        // They've paid for a visit. Either it happened, or the photos turned out to be enough.
+        if (r.visit) {
+          const fee = r.visit.fee;
+          const ticks = [
+            [true, `After the visit${fee ? `, with the $${fee} taken off` : ""}`],
+            [false, `Without going${fee ? `, and refund the $${fee}` : ""}`],
+          ].map(([value, text]) => {
+            const input = make("input", { type: "radio", name: `going-${r.id}`, checked: (draft.going ?? true) === value });
+            input.addEventListener("change", () => (draft.going = value));
+            return make("label", {}, input, text);
+          });
+          box.append(make("div", { className: "do ticks" }, ...ticks));
+        }
+        const add = button("Add a note", () => {
+          note.hidden = false;
+          words.focus();
+          add.hidden = true;
+        }, "plain");
+        add.hidden = !note.hidden;
+        box.append(hint, make("div", { className: "do" }, send, add));
+        check();
+        updates.push(check);
+        return box;
+      }
+
+      // A message Theo can change before it goes.
+      function message(r, draft, { title, text, fee, go, done }) {
+        draft.text ??= text;
+        const words = make("textarea", { rows: 3, maxLength: 600, value: draft.text });
+        words.addEventListener("input", () => (draft.text = words.value));
+        const parts = [make("label", { className: "wide" }, title, words)];
+        const amount = make("input", { type: "text", inputMode: "numeric", className: "money", value: draft.fee ?? VISIT_FEE });
+        const send = button(go, () => {
+          const said = draft.text.trim();
+          delete drafts[r.id];
+          settle(r.id, done(said, whole(amount.value)));
+        }, "main");
+        const check = () => (send.disabled = !draft.text.trim() || (fee && !(whole(amount.value) >= 0 && whole(amount.value) <= 999)));
+        words.addEventListener("input", check);
+        amount.addEventListener("input", () => ((draft.fee = amount.value), check()));
+        if (fee) parts.push(make("label", {}, "Visit fee, or 0 for free", make("div", { className: "set" }, make("span", {}, "$"), amount)));
+        check();
+        return make("div", { className: "do" }, ...parts, send, button("Go back", () => open(r.id, null), "plain"));
+      }
+      const open = (id, panel) => {
+        drafts[id] = { ...drafts[id], panel, text: undefined };
+        draw();
+      };
+
+      function card(r, state, updates) {
+        const { low, top } = priceOf(r);
+        const draft = (drafts[r.id] ??= {});
+        const did = r.did;
         const extras = alsoIn(r);
         const li = make(
           "li",
@@ -464,49 +774,135 @@
         );
         li.dataset.id = r.id;
         if (r.photos.length)
-          li.append(make("div", { className: "pics" }, ...r.photos.map((p, i) => make("img", { src: r.sample ? PICTURES[p] : p, alt: `${r.name}’s wall, photo ${i + 1}` }))));
-        const say = (text, good) => li.append(make("p", { className: `state${good ? " good" : ""}`, textContent: text }));
-        if (did?.what === "no") say("Told them it’s too far, politely. No drive, no phone call.");
-        else if (did?.what === "sent") {
-          say(`Price sent: ${dollars(did.price)}. Waiting for ${r.name}.`);
-          answer(r.id, did.price);
-        } else if (did?.what === "yes") {
-          const [first, last] = [did.days[0], did.days.at(-1)];
-          say(`${r.name} said yes to ${dollars(did.price)}. Painting ${shortDay(first)}${first === last ? "" : ` to ${shortDay(last)}`}.`, true);
-        } else if (r.visit) say(`Visit booked and $${VISIT_FEE} paid. ${longDay(r.visit.day)}, ${clock(r.visit.hour)}.`, true);
-        else {
-          if (r.way === "far") say(`${r.suburb} is outside your area.`);
-          const row = make("div", { className: "do" });
-          const send = button(`Send ${dollars(price)}`, () => change(r.id, { what: "sent", price: prices[r.id] ?? ten(sum) }), r.way !== "far");
-          if (r.way === "far") row.append(button("Say no, politely", () => change(r.id, { what: "no" }), true), send);
-          else {
-            const out = make("output", {}, dollars(price));
-            const by = (step) => () => {
-              prices[r.id] = Math.max(100, (prices[r.id] ?? ten(sum)) + step);
-              out.textContent = dollars(prices[r.id]);
-              send.textContent = `Send ${dollars(prices[r.id])}`;
-            };
-            const [less, more] = [button("−", by(-50)), button("+", by(50))];
-            less.setAttribute("aria-label", "$50 less");
-            more.setAttribute("aria-label", "$50 more");
-            row.append(make("div", { className: "set" }, less, out, more), send);
-          }
-          li.append(row);
+          li.append(
+            make(
+              "div",
+              { className: "pics" },
+              ...r.photos.map((p, i) => {
+                const b = button("", () => look(r, i));
+                b.append(make("img", { src: photo(p)[0], alt: `${r.name}’s photo ${i + 1} of ${r.photos.length}. Look closer` }));
+                return b;
+              }),
+            ),
+          );
+        else li.append(make("p", { className: "state" }, "No photos yet."));
+        const say = (text, good) => text && li.append(make("p", { className: `state${good ? " good" : ""}`, textContent: text }));
+        const actions = (...parts) => li.append(make("div", { className: "do more" }, ...parts));
+        const less = did.seen ? ` Less the $${did.seen} visit fee, that’s ${dollars(Math.max(0, did.price - did.seen))} to pay.` : "";
+
+        if (draft.panel === "no")
+          li.append(
+            message(r, draft, {
+              title: `What ${r.name} will read`,
+              text: r.way === "far" ? `Hi ${r.name}, thanks for asking. ${r.suburb} is further than we go, so we can’t take this one on. Good luck with it.` : `Hi ${r.name}, thanks for asking. We can’t take this one on, but good luck with it.`,
+              go: r.visit?.fee ? `Say no and refund $${r.visit.fee}` : "Say no",
+              done: (said) => ({ what: "no", said, days: null, visit: null, refunded: r.visit?.fee || did.refunded, asking: null, heard: "" }),
+            }),
+          );
+        else if (draft.panel === "photos")
+          li.append(
+            message(r, draft, {
+              title: `What ${r.name} will read`,
+              text: `Hi ${r.name}, could you send one more photo? A close-up of the worst part of the wall would help.`,
+              go: "Ask for photos",
+              done: (said) => ({ asking: "photos", said }),
+            }),
+          );
+        else if (draft.panel === "visit")
+          li.append(
+            message(r, draft, {
+              title: `What ${r.name} will read, with a link to pick a time`,
+              text: `Hi ${r.name}, I’d like to see this one before I fix a price. Pick a time that suits you.`,
+              fee: true,
+              go: "Ask to visit",
+              done: (said, fee) => ({ asking: "visit", said, fee }),
+            }),
+          );
+        else if (did.what === "no") {
+          say(`You said no${did.refunded ? `, and the $${did.refunded} was refunded` : ""}.`);
+          li.append(make("p", {}, did.said));
+          actions(button("Change your mind", () => settle(r.id, { what: null }), "plain"));
+        } else if (did.asking) say(did.asking === "photos" ? `Asked ${r.name} for another photo. Waiting.` : `Asked ${r.name} to pick a visit time${did.fee ? ` and pay $${did.fee}` : ""}. Waiting.`);
+        else if (did.what === "sent") {
+          say(`Sent ${dollars(did.price)} for ${span(did.days)}. Those days are held while ${r.name} decides.${did.refunded ? ` The $${did.refunded} visit fee was refunded.` : ""}`);
+          actions(button("Take it back", () => settle(r.id, { what: null }), "plain"));
+        } else if (did.what === "yes") {
+          say(`${r.name} said yes to ${dollars(did.price)}. Painting ${span(did.days)}.${less}`, true);
+          const move = make("select");
+          const fill = () => {
+            move.replaceChildren(...starts(did.days.length, now(), r.id).slice(0, 40).map((run) => make("option", { value: run.join(" ") }, span(run))));
+            move.value = did.days.join(" ");
+          };
+          fill();
+          updates.push(fill);
+          move.addEventListener("change", () => settle(r.id, { days: move.value.split(" ") }));
+          li.append(make("div", { className: "do" }, make("label", {}, "Move the job", move), button("Job’s off", () => settle(r.id, { what: null }), "plain")));
+        } else if (r.visit && !draft.pricing) {
+          say(`${r.visit.fee ? `Visit booked and $${r.visit.fee} paid` : "Free visit booked"}. ${longDay(r.visit.day)}, ${clock(r.visit.hour)}.`, true);
+          const move = make("select");
+          const fill = () => {
+            const times = [r.visit, ...visitTimes(now())].sort((a, z) => a.day.localeCompare(z.day) || a.hour - z.hour);
+            move.replaceChildren(...times.map(({ day, hour }) => make("option", { value: `${day} ${hour}` }, `${shortDay(day)}, ${clock(hour)}`)));
+            move.value = `${r.visit.day} ${r.visit.hour}`;
+          };
+          fill();
+          updates.push(fill);
+          move.addEventListener("change", () => {
+            const [day, hour] = move.value.split(" ");
+            settle(r.id, { visit: { ...r.visit, day, hour: Number(hour) } });
+          });
+          const price = button("Send a price", () => {
+            draft.pricing = true;
+            draw();
+          }, "main");
+          li.append(make("div", { className: "do" }, make("label", {}, "Move the visit", move), price));
+          actions(button("Ask for more photos", () => open(r.id, "photos"), "plain"), button("Say no", () => open(r.id, "no"), "plain"));
+        } else {
+          say(did.what === "why" ? `${r.name} asked why ${dollars(did.price)} is more than the website said.` : (did.heard ?? ""));
+          if (r.way === "far" && did.what !== "why") say(`${r.suburb} is outside your usual area. Price in the drive, or say no.`);
+          li.append(offer(r, draft, updates));
+          actions(
+            button("Ask for more photos", () => open(r.id, "photos"), "plain"),
+            r.visit ? button("Back to the visit", () => ((draft.pricing = false), draw()), "plain") : !did.seen && button("Ask to visit", () => open(r.id, "visit"), "plain"),
+            button("Say no", () => open(r.id, "no"), "plain"),
+          );
         }
         return li;
       }
 
-      // Four weeks, Monday to Saturday. A job that runs over a weekend carries on in the next row.
+      // A closer look at someone's photos.
+      const viewer = $("[data-look]");
+      let looking = null;
+      function look(r, i) {
+        looking = { r, i: (i + r.photos.length) % r.photos.length };
+        viewer.querySelector("img").src = photo(r.photos[looking.i])[1];
+        viewer.querySelector("img").alt = `${r.name}’s photo ${looking.i + 1}`;
+        viewer.querySelector("p").textContent = `${r.name}, photo ${looking.i + 1} of ${r.photos.length}`;
+        for (const b of viewer.querySelectorAll("[data-step]")) b.hidden = r.photos.length < 2;
+        if (!viewer.open) viewer.showModal();
+      }
+      viewer.addEventListener("click", (event) => {
+        const step = event.target.dataset.step;
+        if (step) look(looking.r, looking.i + Number(step));
+        else if (event.target === viewer || "shut" in event.target.dataset) viewer.close();
+      });
+
+      // Monday to Saturday. A job that runs over a weekend carries on in the next row.
+      let showing = 4;
+      $("[data-later]").addEventListener("click", () => {
+        showing += 4;
+        draw();
+      });
       function weeks(state) {
         const jobs = diary(state);
-        const visits = allRequests().filter((r) => r.visit);
+        const visits = allRequests(state).filter((r) => r.visit);
         const monday = dateOf(workdays[0]);
         monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
         const rows = [];
-        for (let w = 0; w < 4; w++) {
+        for (let w = 0; w < showing; w++) {
           const row = make("div", { className: "week" });
           const days = [...Array(6).keys()].map((i) => iso(dayAhead(w * 7 + i, iso(monday))));
-          days.forEach((day) => row.append(make("time", { dateTime: day, className: day < workdays[0] && day <= perthToday ? "gone" : "" }, says(dateOf(day), { weekday: "short", day: "numeric" }))));
+          days.forEach((day) => row.append(make("time", { dateTime: day, className: day <= perthToday ? "gone" : "" }, says(dateOf(day), { weekday: "short", day: "numeric", ...(w > 3 && { month: "short" }) }).replace(",", ""))));
           let last = null;
           days.forEach((day, i) => {
             if (i < 5 && holiday(dateOf(day))) {
@@ -521,7 +917,13 @@
               return;
             }
             const el = job
-              ? make("div", { className: `block${job.fresh ? " fresh" : ""}${shown.has(job.id) ? " still" : ""}`, title: `${job.name}, ${job.what}` }, make("b", {}, job.name), make("span", {}, job.what))
+              ? make(
+                  "div",
+                  { className: `block${job.fresh ? " fresh" : ""}${job.held ? " held" : ""}${shown.has(job.id) ? " still" : ""}`, title: `${job.held ? "Held for" : "Painting"} ${job.name}, ${job.place}` },
+                  make("small", {}, job.held ? "Held" : "Paint"),
+                  make("b", {}, job.name),
+                  make("span", {}, job.place),
+                )
               : make("div", { className: "block free" }, "Free");
             el.style.gridArea = `2 / ${i + 1}`;
             row.append(el);
@@ -532,52 +934,68 @@
             const i = days.indexOf(r.visit.day);
             if (i < 0) continue;
             most[i] = (most[i] ?? 2) + 1;
-            const el = make("div", { className: "call", title: `Visit: ${r.name}, ${r.suburb}` }, make("b", {}, clock(r.visit.hour)), r.name);
+            const el = make("div", { className: "call", title: `Theo visits ${r.name} in ${r.suburb} to quote` }, make("b", {}, clock(r.visit.hour)), `Visit ${r.name}`);
             el.style.gridArea = `${most[i]} / ${i + 1}`;
             row.append(el);
           }
           rows.push(row);
         }
-        for (const job of jobs) if (job.fresh) shown.add(job.id);
+        shown.clear();
+        for (const job of jobs) if (job.fresh && !job.held) shown.add(job.id);
         return rows;
       }
 
-      function draw() {
+      // Only the requests that changed are drawn again, so an answer from one customer never
+      // interrupts typing a price for another.
+      const cards = new Map();
+      function draw(all) {
         const state = now();
-        const requests = allRequests();
-        const filled = BOOKED.gaps.filter((day) => requests.some((r) => state.done[r.id]?.days?.includes(day))).length;
-        const visits = requests.filter((r) => r.visit).length;
-        const won = requests.reduce((t, r) => t + (state.done[r.id]?.what === "yes" ? state.done[r.id].price : 0), 0);
+        const requests = allRequests(state);
+        const won = requests.filter((r) => r.did.what === "yes");
+        const filled = BOOKED.gaps.filter((day) => won.some((r) => r.did.days.includes(day))).length;
         $("[data-title]").textContent = `${requests.length} people asked for a price while Theo was painting`;
         $("[data-score]").replaceChildren(
           ...[
-            ["Visits to drive to", `${visits} of ${requests.length}`],
+            ["Visits to drive to", `${requests.filter((r) => r.visit).length} of ${requests.length}`],
             ["Empty days filled", `${filled} of ${BOOKED.gaps.length}`],
-            ["Jobs won from photos", dollars(won)],
+            ["Work booked in", dollars(won.reduce((t, r) => t + r.did.price, 0))],
           ].map(([dt, dd]) => make("div", {}, make("dt", {}, dt), make("dd", {}, dd))),
         );
-        // Redrawing takes the keyboard's place with it, so put it back on the same request.
-        const at = document.activeElement.closest?.("[data-id]")?.dataset.id;
-        $("[data-asks]").replaceChildren(...requests.map((r) => card(r, state)));
-        $("[data-weeks]").replaceChildren(...weeks(state));
-        if (at) {
-          const li = $(`[data-id="${at}"]`);
-          if (li) {
-            li.tabIndex = -1;
-            li.style.outline = "0";
-            li.focus({ preventScroll: true });
-          }
+        const list = $("[data-asks]");
+        if (all) {
+          cards.clear();
+          list.replaceChildren();
         }
+        const at = document.activeElement.closest?.("[data-id]")?.dataset.id;
+        requests.forEach((r, i) => {
+          const draft = drafts[r.id] ?? {};
+          const key = JSON.stringify([r.did, draft.panel, draft.pricing]);
+          const old = cards.get(r.id);
+          if (old?.key === key) return void old.updates.forEach((update) => update());
+          const updates = [];
+          const el = card(r, state, updates);
+          if (old) old.el.replaceWith(el);
+          else list.insertBefore(el, list.children[i] ?? null);
+          cards.set(r.id, { key, el, updates });
+          // Redrawing takes the keyboard's place with it, so put it back on the same request.
+          if (at === r.id) {
+            el.tabIndex = -1;
+            el.style.outline = "0";
+            (el.querySelector("textarea:not([hidden] *)") ?? el).focus({ preventScroll: true });
+          }
+          replies(r);
+        });
+        $("[data-weeks]").replaceChildren(...weeks(state));
       }
-      addEventListener("storage", (event) => event.key === KEY && draw());
+      addEventListener("storage", (event) => event.key === KEY && draw(true));
       $("[data-clear]").addEventListener("click", () => {
         loose = null;
         try {
           localStorage.removeItem(KEY);
         } catch {}
         shown.clear();
-        for (const id in prices) delete prices[id];
-        draw();
+        for (const id in drafts) delete drafts[id];
+        draw(true);
       });
 
       const week = $("[data-week]");
