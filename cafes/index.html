@@ -156,6 +156,7 @@
             <h3>What if the queue’s out the door?</h3>
             <p>A regular with ten minutes before work can order breakfast on the way. They choose a pickup time, see the total and pay at the counter.</p>
             <p>The kitchen gets the order in writing. Staff can let the customer know it’s ready with a tap, without taking a phone order during the rush.</p>
+            <p>When the shakshuka runs out, the owner signs in on their phone and marks it sold out. New dishes and prices go up the same way. <a href="/demos/cafe/owner/" target="_blank" rel="noopener">Try the owner’s side</a>.</p>
             <a class="button" href="/demos/cafe/" target="_blank" rel="noopener">Try ordering breakfast</a>
           </div>
           <div class="shots">
@@ -166,7 +167,7 @@
           <summary><h3>How I built it</h3><p>Getting an order from a phone to the kitchen and back</p></summary><div>
           <dl>
             <div><dt>The problem</dt><dd><p>An order has two sides. The customer wants to know it arrived, and the kitchen wants to see what to make and when. Both need to be looking at the same thing.</p></dd></div>
-            <div><dt>What I chose</dt><dd><p>Each page is HTML with its own CSS and a little JavaScript, and no framework, so there’s very little to download.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The order reads its names and prices from that same menu, so a price only ever has to be changed in one place.</p></dd></div>
+            <div><dt>What I chose</dt><dd><p>Each page is HTML with its own CSS and a little JavaScript, and no framework, so there’s very little to download.</p><p>The menu is written into the page itself, so it’s still there if the JavaScript doesn’t load. The order reads its names and prices from that same menu, so a price only ever has to be changed in one place.</p><p>The owner’s page changes that same menu. If a dish sells out while someone is ordering it, it comes out of their order and the page tells them why. Sold out lasts for the day, so nobody has to remember to put a dish back.</p></dd></div>
             <div><dt>The tricky part</dt><dd><p>Pickup times come from the opening hours, going by the clock in Perth and not the visitor’s. When the cafe is shut, the page offers the next morning it’s open, skipping the Monday it’s closed.</p><p>The ordering page and the kitchen’s screen share one list of orders, and each hears when the other changes it. That’s how the order drops in, and how the phone finds out it’s being made. It’s a demo, so the list stays in your own browser and nothing is sent. A real cafe would need a small database behind it.</p></dd></div>
             <div><dt>Made with</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
           </dl>

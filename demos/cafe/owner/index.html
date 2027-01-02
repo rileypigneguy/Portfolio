@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#3b1230" />
+    <title>The owner’s menu, Early Tern | Demo website by Riley Pigneguy</title>
+    <meta name="description" content="Where the cafe marks a dish sold out, changes a price or adds something new. Early Tern is a made-up business." />
+    <link rel="icon" href="/demos/cafe/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/demos/shared.css" />
+    <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("/Assets/fonts/bricolage-grotesque.woff2") format("woff2");
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+        font-display: swap;
+      }
+      :root {
+        --butter: #ffd45e;
+        --plum: #3b1230;
+        --soft: #7b5a6d;
+        --cream: #fff8e4;
+        --line: #3b123026;
+        --edge: clamp(16px, 2.6vw, 40px);
+        --top: 72px;
+      }
+      body {
+        min-height: 100vh;
+        background: var(--cream);
+        color: var(--plum);
+        font: 500 17px/1.4 "Bricolage Grotesque", system-ui, sans-serif;
+      }
+      h1,
+      h2 {
+        font-weight: 800;
+        font-stretch: 75%;
+        letter-spacing: -0.022em;
+        line-height: 0.95;
+      }
+      .button {
+        min-height: 46px;
+        padding: 8px 18px;
+        border: 2px solid var(--plum);
+        border-radius: 10px;
+        background: none;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .button:hover {
+        background: #3b123014;
+      }
+      .button.main {
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .button.main:hover {
+        background: #220a1c;
+      }
+      .plain {
+        min-height: 46px;
+        padding: 8px 4px;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      .plain:hover {
+        --underline-drop: 0.42em;
+      }
+      label {
+        font-weight: 700;
+      }
+      input:not([type="checkbox"]),
+      select {
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        margin-top: 6px;
+        padding: 8px 12px;
+        border: 2px solid var(--plum);
+        border-radius: 10px;
+        background: #fff;
+        font-weight: 500;
+      }
+      .error {
+        color: #b3260a;
+        font-weight: 700;
+      }
+      .error:empty {
+        display: none;
+      }
+
+      /* Signing in. */
+      .door {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-height: calc(100svh - var(--demo-height));
+        background: var(--butter);
+      }
+      .door img {
+        width: 100%;
+        height: 100%;
+        max-height: calc(100svh - var(--demo-height));
+        object-fit: cover;
+      }
+      .door form {
+        display: grid;
+        gap: 20px;
+        align-self: center;
+        width: min(420px, 100% - 2 * var(--edge));
+        margin: 40px auto;
+      }
+      .door h1 {
+        font-size: clamp(48px, 5.4vw, 84px);
+      }
+      .door .main {
+        min-height: 58px;
+        font-size: 19px;
+      }
+
+      /* The menu, signed in. */
+      .bar {
+        position: sticky;
+        z-index: 3;
+        top: var(--demo-height);
+        display: flex;
+        align-items: center;
+        gap: 8px 26px;
+        min-height: var(--top);
+        padding: 8px var(--edge);
+        background: var(--plum);
+        color: var(--butter);
+      }
+      .bar h1 {
+        margin-right: auto;
+        font-size: 36px;
+      }
+      .bar a,
+      .bar button {
+        font-weight: 600;
+      }
+      .views {
+        display: none;
+      }
+      .desk {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: clamp(24px, 3.4vw, 60px);
+        align-items: start;
+        width: min(1360px, 100% - 2 * var(--edge));
+        margin-inline: auto;
+        padding-block: 30px 90px;
+      }
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 24px;
+        margin-bottom: 18px;
+      }
+      .group {
+        margin-bottom: 26px;
+        padding: 6px clamp(16px, 2vw, 26px) 8px;
+        border-radius: 16px;
+        background: #fff;
+      }
+      .group > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 12px;
+      }
+      .group h2 {
+        font-size: 30px;
+      }
+      .group li {
+        border-top: 1px solid var(--line);
+      }
+      .dish {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 66px 146px auto;
+        gap: 2px 14px;
+        align-items: center;
+        padding-block: 11px;
+      }
+      .dish b {
+        display: block;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .dish span {
+        font-weight: 700;
+      }
+      .dish small {
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .dish.out b {
+        opacity: 0.6;
+      }
+      .dish.out small {
+        color: #a5321a;
+        font-weight: 700;
+      }
+      .dish .button {
+        padding-inline: 10px;
+        font-size: 16px;
+      }
+      .removed {
+        background: none;
+        box-shadow: inset 0 0 0 2px var(--line);
+      }
+      .none {
+        padding-block: 14px;
+        color: var(--soft);
+      }
+
+      .edit {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 16px;
+        margin: 10px -10px;
+        padding: 18px;
+        border-radius: 12px;
+        background: var(--cream);
+      }
+      .edit > * {
+        grid-column: 1 / -1;
+      }
+      .edit .half {
+        grid-column: span 4;
+      }
+      .edit .price {
+        grid-column: span 2;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 22px;
+      }
+      .checks label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .checks input {
+        width: 21px;
+        height: 21px;
+        margin: 0;
+        accent-color: var(--plum);
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+      }
+      .acts [data-remove] {
+        margin-left: auto;
+        color: #a5321a;
+      }
+
+      /* The real customer page, beside it. */
+      .preview {
+        position: sticky;
+        top: calc(var(--demo-height) + var(--top) + 24px);
+      }
+      .preview p {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .preview iframe {
+        display: block;
+        width: 100%;
+        height: min(800px, 100svh - var(--demo-height) - var(--top) - 90px);
+        min-height: 420px;
+        border: 0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 0 0 2px var(--plum);
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 4;
+        bottom: 20px;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        gap: 4px 20px;
+        width: max-content;
+        max-width: calc(100% - 24px);
+        padding: 6px 20px;
+        border-radius: 12px;
+        background: var(--plum);
+        color: #fff;
+        box-shadow: 0 10px 30px #3b123055;
+        transform: translateX(-50%);
+      }
+      .toast button {
+        flex: none;
+        color: var(--butter);
+      }
+
+      @media (max-width: 1080px) {
+        .desk {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 760px;
+        }
+        .views {
+          display: flex;
+          gap: 6px;
+          margin-bottom: 20px;
+          padding: 5px;
+          border-radius: 13px;
+          background: #3b123018;
+        }
+        .views button {
+          flex: 1;
+          min-height: 46px;
+          border: 0;
+          border-radius: 9px;
+          background: none;
+          font-weight: 700;
+        }
+        .views [aria-pressed="true"] {
+          background: var(--plum);
+          color: var(--butter);
+        }
+        .desk:not(.showing) .preview,
+        .desk.showing .menu {
+          display: none;
+        }
+        .preview {
+          position: static;
+        }
+        .preview p {
+          justify-content: end;
+        }
+        .preview p span {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          --top: 60px;
+        }
+        .bar {
+          gap: 16px;
+          font-size: 16px;
+        }
+        .bar h1 {
+          font-size: 29px;
+        }
+        .door {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(140px, 26svh) 1fr;
+        }
+        .door img {
+          max-height: none;
+          object-position: 50% 30%;
+        }
+        .door form {
+          align-self: start;
+          margin-top: 28px;
+        }
+        .group h2 {
+          font-size: 26px;
+        }
+        .dish {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 9px 10px;
+          padding-block: 14px;
+        }
+        .dish > span {
+          align-self: start;
+        }
+        .dish .button {
+          width: 100%;
+        }
+        .edit .acts [data-remove] {
+          margin-left: 0;
+        }
+      }
+    </style>
+    <script defer src="/early.js"></script>
+    <script defer src="/visits.js"></script>
+  </head>
+  <body>
+    <aside class="demo-bar" aria-label="About this demo">
+      <a class="demo-return" href="/demos/cafe/">←&nbsp;<span>Customer demo</span><span class="demo-short">Demo</span></a>
+      <p>Demo only · Fictional business</p>
+      <div>
+        <a class="demo-more" href="/?example=cafe#demos">←&nbsp;<span>Riley’s demos</span><span class="demo-short">Demos</span></a>
+        <a class="demo-industry" href="/cafes/?demo=cafe#early-tern">Café&nbsp;<span>websites</span><span class="demo-short">sites</span></a>
+        <a href="/cafes/?demo=cafe#price">Pricing</a>
+        <a class="demo-enquire" href="/cafes/?demo=cafe#contact">Ask Riley</a>
+      </div>
+    </aside>
+    <noscript><p style="padding: 40px">This page needs JavaScript to change the menu.</p></noscript>
+
+    <main class="door" data-door hidden>
+      <img src="/Assets/previews/cafe-barista-1000-f1213460a0.webp" srcset="/Assets/previews/cafe-barista-280-2396bfeb89.webp 280w, /Assets/previews/cafe-barista-400-feddc8b43a.webp 400w, /Assets/previews/cafe-barista-640-818b5ef2d0.webp 640w, /Assets/previews/cafe-barista-1000-f1213460a0.webp 1000w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) 72vw, (max-width: 640px) 100vw, (max-width: 1100px) 56vw, 50vw" width="1000" height="1200" alt="A smiling barista in an apron putting a takeaway coffee on the counter" fetchpriority="high" />
+      <form data-sign-in>
+        <h1>Staff sign in</h1>
+        <p>Mark a dish sold out, change a price or add something new.</p>
+        <label>Email<input value="hello@earlytern.example" readonly /></label>
+        <label>Password<input value="••••••••••" readonly /></label>
+        <button class="button main">Sign in</button>
+        <small>It’s a demo, so the details are filled in for you. Your changes stay in this browser and nobody else sees them.</small>
+      </form>
+    </main>
+
+    <div data-inside hidden>
+      <header class="bar">
+        <h1>Menu</h1>
+        <a href="/demos/cafe/orders/">Orders</a>
+        <button type="button" class="plain" data-sign-out>Sign out</button>
+      </header>
+      <main class="desk" data-desk>
+        <div>
+          <div class="views" role="group" aria-label="What to show">
+            <button type="button" aria-pressed="true" data-view="menu">Your menu</button>
+            <button type="button" aria-pressed="false" data-view="preview">Customer’s page</button>
+          </div>
+          <div class="menu">
+            <div class="intro">
+              <p data-summary></p>
+              <button type="button" class="plain" data-reset hidden>Start the demo again</button>
+            </div>
+            <p class="error" role="alert" data-problem></p>
+            <div data-groups></div>
+            <aside class="demo-invite" aria-label="Web design by Riley">
+              <strong>Want to change your own menu in seconds?</strong>
+              <span>Menu sites start at $750. I quote a menu you can change yourself separately.</span>
+              <div><a href="/cafes/?demo=cafe#contact">Ask Riley about your site →</a><a href="/cafes/?demo=cafe#price">See pricing</a></div>
+            </aside>
+          </div>
+        </div>
+        <section class="preview" aria-label="What customers see">
+          <p><span>What customers see</span> <a href="/demos/cafe/#menu" target="_blank" rel="noopener">Open it</a></p>
+          <iframe title="The customer’s menu" data-frame></iframe>
+        </section>
+      </main>
+    </div>
+    <div class="toast" data-toast hidden><span role="status" data-said></span><button type="button" class="plain" data-undo>Undo</button></div>
+
+    <template data-form>
+      <form class="edit" novalidate>
+        <label class="half">Name<input name="name" maxlength="60" autocomplete="off" /></label>
+        <label class="price">Price, $<input name="price" inputmode="decimal" maxlength="8" autocomplete="off" /></label>
+        <label>What’s in it (optional)<input name="about" maxlength="120" autocomplete="off" /></label>
+        <label>Where it goes<select name="group"></select></label>
+        <div class="checks" role="group" aria-label="Dietary and options">
+          <label><input type="checkbox" name="v" />Vegetarian</label>
+          <label><input type="checkbox" name="vg" />Vegan</label>
+          <label><input type="checkbox" name="gf" />Gluten free</label>
+          <label><input type="checkbox" name="milk" />Comes with a choice of milk</label>
+        </div>
+        <p class="error" role="alert"></p>
+        <div class="acts">
+          <button class="button main">Save</button>
+          <button type="button" class="button" data-cancel>Cancel</button>
+          <button type="button" class="plain" data-remove>Remove from the menu</button>
+        </div>
+      </form>
+    </template>
+
+    <script src="../shop.js?v=menu-1"></script>
+    <script src="../menu.js?v=menu-1"></script>
+    <script>
+      const $ = (q, from = document) => from.querySelector(q);
+      const $$ = (q, from = document) => [...from.querySelectorAll(q)];
+      const make = (tag, props = {}, ...kids) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...kids);
+        return el;
+      };
+      const frame = $("[data-frame]");
+      const desk = $("[data-desk]");
+      let written; // the menu as written in the customer's page
+      let sections; // with the owner's changes
+      let editing = null; // { id, group, form }, and no id for a new dish
+      let undo = null;
+      let last = ""; // the dish changed most recently, to show on the customer's page
+
+      /* Signing in is only for show: there is nothing behind it to protect. */
+      const STAFF = "early-tern-staff";
+      const staff = (on) => {
+        try {
+          if (on === undefined) return sessionStorage.getItem(STAFF) === "yes";
+          sessionStorage.setItem(STAFF, on ? "yes" : "");
+        } catch {}
+        return false;
+      };
+      async function enter(inside) {
+        $("[data-door]").hidden = inside;
+        $("[data-inside]").hidden = !inside;
+        if (!inside) {
+          closeForm();
+          return hush();
+        }
+        try {
+          if (!written) {
+            const page = await fetch("/demos/cafe/");
+            if (!page.ok) throw new Error(page.status);
+            written = writtenMenu(new DOMParser().parseFromString(await page.text(), "text/html"));
+          }
+        } catch {
+          $("[data-problem]").textContent = "The menu didn’t load. Check your connection and reload the page.";
+          return;
+        }
+        load();
+        if (!frame.src) frame.src = "/demos/cafe/";
+      }
+      $("[data-sign-in]").addEventListener("submit", (event) => {
+        event.preventDefault();
+        staff(true);
+        enter(true);
+        scrollTo(0, 0);
+      });
+      $("[data-sign-out]").addEventListener("click", () => {
+        staff(false);
+        enter(false);
+      });
+
+      function load() {
+        sections = currentMenu(written);
+        draw();
+      }
+
+      /* Every change goes through here, so every change can be undone. */
+      function change(words, id, edit) {
+        const before = JSON.stringify(sections);
+        sections = currentMenu(written); // another tab may have changed it since
+        edit();
+        finish(words, id, () => {
+          sections = JSON.parse(before);
+          finish("Undone.", id);
+        });
+      }
+      function finish(words, id, back = null) {
+        const same = JSON.stringify(sections) === JSON.stringify(written);
+        const kept = keepMenu(written, same ? null : sections);
+        $("[data-problem]").textContent = kept ? "" : "This browser blocks storage, so changes can’t reach the customer’s page.";
+        undo = back;
+        last = id;
+        draw();
+        say(words);
+        point();
+      }
+      function point() {
+        // The little page hears about the change by itself. This only brings the dish into view.
+        if (last && frame.offsetParent) frame.contentWindow.pointAt?.(last);
+      }
+      let quiet;
+      function hush() {
+        clearTimeout(quiet);
+        $("[data-toast]").hidden = true;
+      }
+      function say(words) {
+        hush();
+        $("[data-toast]").hidden = false;
+        $("[data-said]").textContent = words;
+        $("[data-undo]").hidden = !undo;
+        quiet = setTimeout(hush, 9000);
+      }
+      $("[data-undo]").addEventListener("click", () => {
+        closeForm();
+        undo?.();
+      });
+
+      const find = (id) => {
+        for (const group of sections) {
+          const item = group.items.find((item) => item.id === id);
+          if (item) return { item, group };
+        }
+      };
+      const DIET = { v: "vegetarian", vg: "vegan", gf: "gluten free" };
+
+      function draw() {
+        const held = document.activeElement?.dataset?.key;
+        const all = sections.flatMap((group) => group.items.filter((item) => !item.hidden));
+        const removed = sections.flatMap((group) => group.items.filter((item) => item.hidden).map((item) => ({ item, group })));
+        const out = all.filter(isOut).length;
+        $("[data-summary]").textContent = [`${all.length} ${all.length === 1 ? "item" : "items"}`, out && `${out} sold out`, removed.length && `${removed.length} removed`].filter(Boolean).join(", ");
+        $("[data-reset]").hidden = JSON.stringify(sections) === JSON.stringify(written);
+        $("[data-groups]").replaceChildren(
+          ...sections.map((group, i) => {
+            const add = make("button", { type: "button", className: "button", textContent: "Add an item", onclick: () => open(null, i) });
+            add.dataset.key = `add-${i}`;
+            add.setAttribute("aria-label", `Add an item to ${group.title}`);
+            const list = make("ul", {}, ...group.items.filter((item) => !item.hidden).map((item) => make("li", {}, editing?.id === item.id ? editing.form : row(item))));
+            if (editing && !editing.id && editing.group === i) list.prepend(make("li", {}, editing.form));
+            if (!list.children.length) list.append(make("li", { className: "none", textContent: "Nothing here, so customers don’t see this heading." }));
+            return make("section", { className: "group" }, make("div", {}, make("h2", { textContent: group.title }), add), list);
+          }),
+          ...(removed.length
+            ? [
+                make(
+                  "section",
+                  { className: "group removed" },
+                  make("div", {}, make("h2", { textContent: "Removed items" })),
+                  make("ul", {}, ...removed.map(({ item, group }) => make("li", {}, removedRow(item, group)))),
+                ),
+              ]
+            : []),
+        );
+        if (held) $(`[data-key="${held}"]`)?.focus({ preventScroll: true });
+      }
+
+      // Customers don't see these. Bringing one back puts it where it was, details and all.
+      function removedRow(item, group) {
+        const back = make("button", {
+          type: "button",
+          className: "button",
+          textContent: "Bring back",
+          onclick: () => change(`${item.name} is back on the menu.`, item.id, () => delete find(item.id)?.item.hidden),
+        });
+        back.setAttribute("aria-label", `Bring back ${item.name}`);
+        const drop = make("button", {
+          type: "button",
+          className: "button",
+          textContent: "Delete",
+          onclick: () =>
+            change(`${item.name} is deleted for good.`, "", () => {
+              const found = find(item.id);
+              if (found) found.group.items = found.group.items.filter((other) => other !== found.item);
+            }),
+        });
+        drop.setAttribute("aria-label", `Delete ${item.name} for good`);
+        return make(
+          "div",
+          { className: "dish" },
+          make("div", {}, make("b", { textContent: item.name }), make("small", { textContent: `From ${group.title}` })),
+          make("span", { textContent: money(item.price) }),
+          back,
+          drop,
+        );
+      }
+
+      function row(item) {
+        const out = isOut(item);
+        const about = out
+          ? `Sold out. Back ${backOn()} by itself`
+          : item.diet.split(" ").filter(Boolean).map((d) => DIET[d]).join(", ");
+        const toggle = make("button", {
+          type: "button",
+          className: out ? "button main" : "button",
+          textContent: out ? "Put it back" : "Mark sold out",
+          onclick: () => {
+            if (out) change(`${item.name} is back on.`, item.id, () => delete find(item.id)?.item.out);
+            else
+              change(`${item.name} is sold out ${service().label === "today" ? "for today" : `for ${service().label.replace("on ", "")}`}.`, item.id, () => {
+                const found = find(item.id);
+                if (found) found.item.out = serviceDate();
+              });
+          },
+        });
+        toggle.dataset.key = `out-${item.id}`;
+        toggle.setAttribute("aria-label", `${toggle.textContent}: ${item.name}`);
+        const edit = make("button", { type: "button", className: "button", textContent: "Edit", onclick: () => open(item) });
+        edit.dataset.key = `edit-${item.id}`;
+        edit.setAttribute("aria-label", `Edit ${item.name}`);
+        return make(
+          "div",
+          { className: `dish${out ? " out" : ""}` },
+          make("div", {}, make("b", { textContent: item.name }), ...(about ? [make("small", { textContent: about })] : [])),
+          make("span", { textContent: money(item.price) }),
+          toggle,
+          edit,
+        );
+      }
+
+      const entered = (form) => JSON.stringify([...new FormData(form)]);
+      function closeForm() {
+        const was = editing;
+        editing = null;
+        if (sections) draw();
+        if (was) $(`[data-key="${was.id ? `edit-${was.id}` : `add-${was.group}`}"]`)?.focus({ preventScroll: true });
+      }
+
+      function open(item, at) {
+        if (editing && entered(editing.form) !== editing.began) {
+          $(".error", editing.form).textContent = "Save or cancel this one first.";
+          editing.form.scrollIntoView({ block: "center" });
+          return editing.form.elements.name.focus({ preventScroll: true });
+        }
+        const form = $("[data-form]").content.firstElementChild.cloneNode(true);
+        const field = form.elements;
+        const group = item ? sections.findIndex((group) => group.items.some((other) => other.id === item.id)) : at;
+        field.group.append(...sections.map(({ title }, i) => new Option(title, i, false, i === group)));
+        if (item) {
+          field.name.value = item.name;
+          field.price.value = item.price % 1 ? item.price.toFixed(2) : item.price;
+          field.about.value = item.about;
+          for (const d of item.diet.split(" ").filter(Boolean)) field[d].checked = true;
+          field.milk.checked = item.milk;
+        }
+        field.vg.addEventListener("change", () => field.vg.checked && (field.v.checked = true));
+        field.v.addEventListener("change", () => !field.v.checked && (field.vg.checked = false));
+        $("[data-cancel]", form).addEventListener("click", closeForm);
+        const remove = $("[data-remove]", form);
+        remove.hidden = !item;
+        remove.addEventListener("click", () => {
+          editing = null;
+          change(`${item.name} is off the menu. It’s under Removed items if you want it back.`, item.id, () => {
+            const found = find(item.id);
+            if (!found) return;
+            found.item.hidden = true;
+            delete found.item.out;
+          });
+        });
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          save(form, item?.id, group);
+        });
+        hush(); // it would cover the form on a phone
+        editing = { id: item?.id, group, form, began: entered(form) };
+        draw();
+        field.name.focus({ preventScroll: true });
+        form.scrollIntoView({ block: "nearest" });
+      }
+
+      function save(form, id, from) {
+        const field = form.elements;
+        const wrong = (words, input) => {
+          $(".error", form).textContent = words;
+          input.focus();
+        };
+        const name = field.name.value.trim().replace(/\s+/g, " ");
+        const typed = field.price.value.replace(/[$\s]/g, "").replace(/^(\d+),(\d{1,2})$/, "$1.$2");
+        const price = Number(typed);
+        if (!name) return wrong("Give it a name.", field.name);
+        sections = currentMenu(written);
+        const twin = sections.flatMap((group) => group.items).find((item) => item.id !== id && item.name.toLowerCase() === name.toLowerCase());
+        if (twin) return wrong(twin.hidden ? `${name} is in your removed items. Bring it back from the bottom of this page.` : `${name} is already on the menu.`, field.name);
+        if (!/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(typed) || !price) return wrong("Add a price, like 18 or 18.50.", field.price);
+        if (price > 500) return wrong("That price is over $500. Check it’s right.", field.price);
+        const to = Number(field.group.value);
+        const made = {
+          id: id ?? `new-${Date.now()}`,
+          name,
+          about: field.about.value.trim(),
+          price,
+          diet: ["v", "vg", "gf"].filter((d) => field[d].checked).join(" "),
+          milk: field.milk.checked,
+        };
+        editing = null;
+        change(id ? `${name} is saved.` : `${name} is on the menu.`, made.id, () => {
+          const found = id && find(id);
+          if (found?.item.out) made.out = found.item.out;
+          if (found && to === from) return found.group.items.splice(found.group.items.indexOf(found.item), 1, made);
+          if (found) found.group.items = found.group.items.filter((item) => item !== found.item);
+          sections[to].items.unshift(made); // something new goes first, where people see it
+        });
+        $(`[data-key="edit-${made.id}"]`)?.focus({ preventScroll: true });
+      }
+
+      $("[data-reset]").addEventListener("click", () => {
+        editing = null;
+        change("The menu is back to how it started.", "", () => (sections = structuredClone(written)));
+      });
+
+      /* On narrow screens it's one or the other. */
+      for (const button of $$("[data-view]"))
+        button.addEventListener("click", () => {
+          desk.classList.toggle("showing", button.dataset.view === "preview");
+          for (const b of $$("[data-view]")) b.setAttribute("aria-pressed", String(b === button));
+          point();
+        });
+
+      // The customer's page inside ours: without the demo strip, and its links open outside it.
+      frame.addEventListener("load", () => {
+        const page = frame.contentDocument;
+        if (!page?.head) return;
+        page.head.append(Object.assign(page.createElement("style"), { textContent: ".demo-bar,[data-staff]{display:none!important}:root{--demo-height:0px!important}" }));
+        for (const link of page.querySelectorAll('a[href^="/"]')) link.target = "_blank";
+        if (last) point();
+        else {
+          // Not scrollIntoView or #menu: those scroll the owner's page as well, which made it jump after signing in.
+          const top = page.querySelector("#menu").getBoundingClientRect().top;
+          const header = page.querySelector("header").offsetHeight;
+          frame.contentWindow.scrollTo({ top: frame.contentWindow.scrollY + top - header, behavior: "instant" });
+        }
+      });
+      addEventListener("storage", (event) => {
+        if (written && (event.key === MENU_KEY || event.key === null)) load();
+      });
+      addEventListener("pageshow", (event) => event.persisted && written && load());
+      // Sold out ends with the day, so a page left open has to notice.
+      let date = serviceDate();
+      setInterval(() => {
+        if (sections && date !== serviceDate()) draw();
+        date = serviceDate();
+      }, 60000);
+      enter(staff());
+    </script>
+  </body>
+</html>

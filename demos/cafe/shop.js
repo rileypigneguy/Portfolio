@@ -18,11 +18,12 @@ const perth = () => {
   return { day: DAYS.indexOf(parts.weekday), now: Number(parts.hour) * 60 + Number(parts.minute) };
 };
 // The next time the shop takes orders: today if there is time left, otherwise the next day it opens.
+// `ahead` is how many days away that is.
 const service = () => {
   const { day, now } = perth();
-  if (day !== 1 && now < CLOSE - 15) return { label: "today", first: Math.max(OPEN, Math.ceil((now + 5) / 5) * 5), open: now >= OPEN };
+  if (day !== 1 && now < CLOSE - 15) return { label: "today", first: Math.max(OPEN, Math.ceil((now + 5) / 5) * 5), open: now >= OPEN, ahead: 0 };
   const ahead = (day + 1) % 7 === 1 ? 2 : 1;
-  return { label: ahead === 1 ? "tomorrow" : `on ${DAYS[(day + ahead) % 7]}`, first: OPEN, open: false };
+  return { label: ahead === 1 ? "tomorrow" : `on ${DAYS[(day + ahead) % 7]}`, first: OPEN, open: false, ahead };
 };
 
 const orders = () => {
