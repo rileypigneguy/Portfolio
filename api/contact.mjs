@@ -1,4 +1,6 @@
 // Keep the existing email service and its secret in Cloudflare during the move.
+import { isOwn } from "./_lib/own.mjs";
+
 const WORKER_URL =
   "https://riley-portfolio-contact.soundsculptor-riley.workers.dev/";
 // Compatibility with the currently deployed Worker's origin allowlist.
@@ -53,7 +55,8 @@ export default async function handler(req, res) {
     const response = await fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: WORKER_ORIGIN },
-      body,
+      // Riley's own test messages are sent, but not counted as enquiries.
+      body: isOwn(req) ? JSON.stringify({ ...payload, visit: null }) : body,
       signal: AbortSignal.timeout(10000),
     });
     return res.status(response.status).json(await response.json());

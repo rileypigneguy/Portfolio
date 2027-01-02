@@ -2510,10 +2510,6 @@ h2 + .year {
   margin-top: 14px;
   font-weight: 550;
 }
-.form-note {
-  margin-top: 6px;
-  font-size: 15px;
-}
 .site-footer {
   padding: clamp(40px, 5vw, 68px) var(--gutter) 28px;
 }

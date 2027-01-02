@@ -1,4 +1,6 @@
 // Passes one step of a visit (see `visits.js`) to the Worker that stores it.
+import { isOwn } from "./_lib/own.mjs";
+
 const WORKER_URL =
   "https://riley-portfolio-contact.soundsculptor-riley.workers.dev/visit";
 // The Worker's allowlist still names the old address, as in `contact.mjs`.
@@ -18,6 +20,7 @@ export default async function handler(req, res) {
   }
   if (!SITE_ORIGINS.has(req.headers.origin)) return res.status(403).end();
   if (BOTS.test(req.headers["user-agent"] ?? "bot")) return res.status(204).end();
+  if (isOwn(req)) return res.status(204).end();
   try {
     const body = JSON.stringify(req.body ?? {});
     if (body.length > 500) return res.status(413).end();
