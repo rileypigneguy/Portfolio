@@ -2,6 +2,7 @@
 const calculator = document.querySelector("#break-even");
 const inputs = calculator.querySelectorAll("[inputmode=numeric]");
 const care = calculator.querySelector("#site-care");
+const bookings = calculator.querySelector("#site-bookings");
 const jobs = calculator.querySelector(".job-result strong");
 const explanation = calculator.querySelector(".job-result p");
 const format = new Intl.NumberFormat("en-AU");
@@ -17,7 +18,8 @@ function updateBreakEven() {
   });
   const [price, costs, build] = values;
   const left = price - costs;
-  const total = build + (care.checked ? 12 * 25 : 0);
+  const extras = [care.checked && "$300 for hosting and management", bookings.checked && "$300 for online bookings and quotes"].filter(Boolean);
+  const total = build + 12 * 25 * (care.checked + bookings.checked);
   const invalid = values.findIndex(Number.isNaN);
   if (invalid !== -1) {
     jobs.textContent = "";
@@ -32,7 +34,7 @@ function updateBreakEven() {
     const count = Math.ceil(total / left);
     jobs.textContent = format.format(count) + (count === 1 ? " extra job" : " extra jobs");
     explanation.textContent = "After direct costs, each job leaves " + dollars(left) +
-      " towards the " + dollars(total) + " website cost" + (care.checked ? ", including $300 for hosting and management." : ".");
+      " towards the " + dollars(total) + " website cost" + (extras.length ? ", including " + extras.join(" and ") + "." : ".");
   }
 }
 
